@@ -1,0 +1,16 @@
+gold=1000 otp_bank=240
+[fp32_onnx] 100/1000 rows, 735.5 ms/row
+[fp32_onnx] 200/1000 rows, 722.2 ms/row
+[fp32_onnx] 300/1000 rows, 716.7 ms/row
+[fp32_onnx] 400/1000 rows, 715.0 ms/row
+[fp32_onnx] 500/1000 rows, 716.8 ms/row
+[fp32_onnx] 600/1000 rows, 714.5 ms/row
+[fp32_onnx] 700/1000 rows, 714.4 ms/row
+[fp32_onnx] 800/1000 rows, 711.7 ms/row
+[fp32_onnx] 900/1000 rows, 712.1 ms/row
+[fp32_onnx] 1000/1000 rows, 711.8 ms/row
+[fp32_onnx] cached -> /home/z/my-project/frugal-decision-shield/artifacts/drift_cache_fp32_onnx.npz
+[fp32_onnx] F1=0.9721 ECE=0.0367 FPR_otp=0.0 cat_acc=0.7211 4.12MB 711.8ms/row
+saved artifacts/phase_4_report.json
+{}
+EXIT=0

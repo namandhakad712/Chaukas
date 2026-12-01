@@ -1,0 +1,4 @@
+[int8-2pass] 252 MatMuls -> pass1=126 pass2=126
+[int8-2pass] pass 1 ...
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+EXIT=137

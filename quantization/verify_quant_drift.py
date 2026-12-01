@@ -75,9 +75,9 @@ def main():
         path = graphs.get(name)
         if path is None:
             print(f"[skip] unknown graph name: {name}"); continue
-        if not os.path.exists(path):
-            print(f"[skip] {name}: {path} missing"); continue
         cache = os.path.join(ART, f"drift_cache_{name}.npz")
+        if not os.path.exists(path) and not (os.path.exists(cache) and not args.fresh):
+            print(f"[skip] {name}: {path} missing and no cache"); continue
         if os.path.exists(cache) and not args.fresh:
             d = np.load(cache)
             probs, cats, risks = d["probs"], d["cats"], d["risks"]
@@ -120,7 +120,7 @@ def main():
         r_corr = float(np.corrcoef(risks, risk_true)[0, 1])
         results[name] = {
             "path": path,
-            "size_mb": round(os.path.getsize(path) / 1e6, 2),
+            "size_mb": round(os.path.getsize(path) / 1e6, 2) if os.path.exists(path) else None,
             "macro_f1": round(f1, 4), "ece": round(e, 4),
             "fpr_otp_bank": None if fpr_otp is None else round(fpr_otp, 4),
             "category_acc": round(cat_acc, 4), "risk_r": round(r_corr, 3),
@@ -143,9 +143,9 @@ def main():
             gate[name] = {
                 "delta_macro_f1": round(base["macro_f1"] - r["macro_f1"], 4),
                 "delta_ece": round(r["ece"] - base["ece"], 4),
-                "f1_drop_ok": (base["macro_f1"] - r["macro_f1"]) <= 0.025,
-                "otp_fpr_ok": r["fpr_otp_bank"] is not None and r["fpr_otp_bank"] <= 0.02,
-                "size_ok_450mb": r["size_mb"] <= 450,
+                "f1_drop_ok": bool((base["macro_f1"] - r["macro_f1"]) <= 0.025),
+                "otp_fpr_ok": bool(r["fpr_otp_bank"] is not None and r["fpr_otp_bank"] <= 0.02),
+                "size_ok_450mb": bool(r["size_mb"] is not None and r["size_mb"] <= 450),
             }
     report = {"phase": 4, "calibration": {"T": T, "theta": theta}, "graphs": results, "gate": gate,
               "note": "x86_64 sandbox CPU timings are indicative; ARM/phone numbers from Phase-5 harness."}

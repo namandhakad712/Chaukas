@@ -61,11 +61,15 @@ class DecisionOnnxRunner private constructor(
         if (sessionRef.get() != null) return 0L
         val t0 = android.os.SystemClock.elapsedRealtime()
         val opts = OrtSession.SessionOptions().apply {
-            intra_op_num_threads = numThreads
+            setIntraOpNumThreads(numThreads)     // verified API in onnxruntime-android 1.32.0 AAR
             setCPUArenaAllocator(false)          // return arena to OS on unload
             setMemoryPatternOptimization(false)  // low-RAM footprint: no pattern cache
             setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-            addConfigEntry("session.xnnpack", "1") // XNNPACK CPU EP where available
+            try {
+                addXnnpack(emptyMap())           // XNNPACK CPU EP (mobile-optimized kernels)
+            } catch (_: Throwable) {
+                // EP unavailable in this build -> default CPU EP, still functional
+            }
         }
         sessionRef.set(env.createSession(modelFile.absolutePath, opts))
         return android.os.SystemClock.elapsedRealtime() - t0
@@ -170,9 +174,10 @@ class DecisionOnnxRunner private constructor(
 
         @Suppress("UNCHECKED_CAST")
         private fun tokenizeIds(text: String): Pair<LongArray, Int> {
-            if (tokenizer != null) {
+            val tok = tokenizer   // local snapshot: smart cast impossible on open/custom getter
+            if (tok != null) {
                 return try {
-                    val enc = tokenizer.javaClass.getMethod("encode", String::class.java).invoke(tokenizer, text)
+                    val enc = tok.javaClass.getMethod("encode", String::class.java).invoke(tok, text)
                     val ids = enc.javaClass.getMethod("getIds").invoke(enc) as LongArray
                     ids to ids.size
                 } catch (t: Throwable) {

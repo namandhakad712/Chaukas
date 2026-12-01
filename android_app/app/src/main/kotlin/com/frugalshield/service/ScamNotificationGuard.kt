@@ -56,7 +56,7 @@ class ScamNotificationGuard : NotificationListenerService() {
 
         when (verdict) {
             is Stage1Verdict.Benign -> {
-                Log.d(TAG, "S1 benign (${stage1Ms.format(2))}ms): ${body.take(40)}")
+                Log.d(TAG, "S1 benign (${stage1Ms.format(2)}ms): ${body.take(40)}")
             }
             is Stage1Verdict.Malicious -> {
                 Log.i(TAG, "S1 malicious: ${verdict.reason}")

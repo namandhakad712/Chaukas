@@ -1,0 +1,30 @@
+{
+  "phase": 6,
+  "gate": "assembleDebug clean build",
+  "status": "PASS",
+  "build": {
+    "command": "./gradlew assembleDebug --no-daemon",
+    "result": "BUILD SUCCESSFUL in 34s (37 actionable tasks)",
+    "apk": "app/build/outputs/apk/debug/app-debug.apk",
+    "apk_size_mb": 46.4,
+    "toolchain": "Gradle 8.7, AGP 8.5.2, Kotlin 1.9.24, JDK 21, compileSdk 34, minSdk 29, targetSdk 34"
+  },
+  "fixes_during_build": [
+    "ndk { abiFilters } block moved into defaultConfig (was misplaced at android {} level)",
+    "DecisionOnnxRunner: intra_op_num_threads -> setIntraOpNumThreads(n) + addXnnpack(emptyMap()) (verified against onnxruntime-android 1.32.0 AAR class file)",
+    "ScamNotificationGuard: string-template extra paren ${stage1Ms.format(2))} fixed",
+    "SetupActivity: corrupted nested setContentView replaced with ScrollView wrap + import added",
+    "SDK platform-34 reinstalled (android.jar had been truncated by the sandbox reaper)"
+  ],
+  "apk_size_note": "46.4MB debug APK (unminified debug build; includes tokenizer.json 7MB in assets). Release with minify+shrink + PAD-delivered model targets the <15MB base-APK budget. The 397MB INT4 model ships separately via Play Asset Delivery into filesDir/models/.",
+  "app_components": [
+    "Stage1RuleEngine",
+    "DecisionOnnxRunner (lazy load, 60s idle unload, XNNPACK, 4-thread)",
+    "ScamNotificationGuard (NotificationListenerService)",
+    "CoercionSignalTracker",
+    "VernacularAlertOverlay (pre-baked Hindi/English)",
+    "SetupActivity",
+    "BenchReceiver (adb am broadcast trigger)",
+    "AlertActionReceiver"
+  ]
+}

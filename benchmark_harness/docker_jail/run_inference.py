@@ -5,6 +5,13 @@ real hardware; userspace supervisor jail in this sandbox — see run_local_jail.
 Reads /proc/self/* for memory and I/O counters (no privileges required).
 """
 import argparse, json, os, resource, time
+
+# Jail memory ceiling self-application (userspace-jail mode): the supervisor passes
+# JAIL_MEM_MB; Docker mode ignores it (cgroup memory.max is the ceiling there).
+_mb = os.environ.get("JAIL_MEM_MB")
+if _mb:
+    _lim = int(_mb) * 1024 * 1024
+    resource.setrlimit(resource.RLIMIT_AS, (_lim, _lim))
 import numpy as np
 
 def rss_mb():

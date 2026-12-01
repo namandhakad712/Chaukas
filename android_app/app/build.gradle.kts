@@ -16,6 +16,10 @@ android {
         versionName = "1.0.0"
         // Base APK stays small: the INT4 ONNX model ships via Play Asset Delivery
         // (install-time asset pack 'models', ~420 MB) — not inside the APK.
+        // ORT native libs: arm64-v8a only (target class is 4GB LPDDR4X phones; keeps APK < 15MB base)
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     buildTypes {
@@ -38,11 +42,6 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
-    }
-
-    // ORT native libs: arm64-v8a only (target class is 4GB LPDDR4X phones; keeps APK < 15MB base)
-    ndk {
-        abiFilters += listOf("arm64-v8a")
     }
 
     // tokenizer.json from Phase-4 export pipeline, copied into assets

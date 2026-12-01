@@ -8,6 +8,7 @@ import android.provider.Settings
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -72,9 +73,7 @@ class SetupActivity : AppCompatActivity() {
             setPadding(0, pad / 2, 0, 0)
         })
 
-        setContentView(android.view.ViewGroup.LayoutParams.MATCH_PARENT.let {
-            setContentView(root)
-        })
+        setContentView(ScrollView(this).apply { addView(root) })
     }
 
     override fun onResume() {

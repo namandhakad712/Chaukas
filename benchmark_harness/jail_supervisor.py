@@ -94,15 +94,12 @@ def main():
     cmd = [sys.executable, child, "--model", args.model, "--tokenizer", args.tokenizer,
            "--gold", args.gold, "--out", args.out] + args.child_args
 
-    def preexec():
-        os.setsid()
-        lim = int(args.mem_limit_mb * 1024 * 1024)
-        resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
-        # no file writes outside the out path's dir; no core dumps
-        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-
     t0 = time.time()
-    proc = subprocess.Popen(cmd, preexec_fn=preexec, stderr=subprocess.PIPE, text=True)
+    env = dict(os.environ, JAIL_MEM_MB=str(int(args.mem_limit_mb)))
+    # no preexec_fn: RLIMIT_AS is self-applied by the child from $JAIL_MEM_MB;
+    # preexec_fn is unreliable under this sandbox's background-task process state.
+    proc = subprocess.Popen(cmd, stderr=subprocess.PIPE, text=True,
+                            start_new_session=True, env=env)
     quota = CpuQuota(proc.pid, args.cpu_quota, args.cpu_period); quota.start()
     throttle = ReadThrottle(proc.pid, args.read_bps); throttle.start()
     peak = 0
@@ -127,7 +124,6 @@ def main():
     print(stderr, file=sys.stderr, end="")
     print(json.dumps(summary, indent=2))
     with open(args.out + ".jail.json", "w") as f:
-        import json
         json.dump(summary, f, indent=2)
 
 if __name__ == "__main__":

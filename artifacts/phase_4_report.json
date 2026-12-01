@@ -1,19 +1,70 @@
 {
   "phase": 4,
-  "status": "BLOCKED_IN_SANDBOX_TIME",
-  "completed": {
-    "toolchain_verified": "MatMulNBitsQuantizer API (ORT 1.32, bits=4, block_size=32/128) import-verified; onnxscript installed; INT4 MatMulNBits + DynamicQuantizeLinear ops confirmed present in onnxruntime-android 1.32.0 AAR native libs (arm64-v8a/armeabi-v7a/x86/x86_64)",
-    "export_script": "quantization/export_onnx.py — static-shape wrapper (backbone masked-mean-pool + trained heads -> scam_prob/cat_logits/risk_score)",
-    "export_runs": [
-      {"opset": 17, "result": "FAILED: torch 2.15 internal version-converter bug (Unsqueeze axes-as-input assertion) when down-converting from default opset"},
-      {"opset": 18, "result": "IN PROGRESS when killed at sandbox cutoff: graph written (4.1MB) + external fp32 weights (2.4GB) partially written; deleted to free disk"}
-    ]
+  "calibration": {
+    "T": 0.964136,
+    "theta": 0.95
   },
-  "remaining_steps": [
-    "1. Re-run: python3 quantization/export_onnx.py --seq-len 128 --opset 18 (needs ~3-5 min CPU after the 70s kill point)",
-    "2. python3 quantization/quantize_int4_int8.py --block 32 (INT4, ~350MB expected) + INT8 fallback",
-    "3. python3 quantization/verify_quant_drift.py (gold drift gate: dF1 <= 2.5%, OTP FPR <= 2%)",
-    "4. Copy chosen INT4 artifact to android_app payload + update DecisionOnnxRunner path"
-  ],
-  "inputs_ready": ["training/runs/head.pt (trained, gates passed)", "training/runs/calibration.json (T=0.9641, theta=0.95)", "benchmark_harness/gold_eval_suite.jsonl (1000 rows)"]
+  "graphs": {
+    "fp32_onnx": {
+      "path": "/home/z/my-project/frugal-decision-shield/artifacts/decision_model_fp32.onnx",
+      "size_mb": null,
+      "macro_f1": 0.9721,
+      "ece": 0.0367,
+      "fpr_otp_bank": 0.0,
+      "category_acc": 0.7211,
+      "risk_r": 0.912,
+      "row_mean_ms": 711.83,
+      "row_p95_ms": 760.1,
+      "probs_mean_abs_drift_vs_fp32": null
+    },
+    "int4_b32": {
+      "path": "/home/z/my-project/frugal-decision-shield/artifacts/decision_model_int4_b32.onnx",
+      "size_mb": 3.84,
+      "macro_f1": 0.9606,
+      "ece": 0.071,
+      "fpr_otp_bank": 0.0042,
+      "category_acc": 0.7184,
+      "risk_r": 0.903,
+      "row_mean_ms": 819.8,
+      "row_p95_ms": 863.91,
+      "probs_mean_abs_drift_vs_fp32": 0.03764
+    },
+    "int4_b128": {
+      "path": "/home/z/my-project/frugal-decision-shield/artifacts/decision_model_int4_b128.onnx",
+      "size_mb": 3.84,
+      "macro_f1": 0.9721,
+      "ece": 0.0637,
+      "fpr_otp_bank": 0.0,
+      "category_acc": 0.7263,
+      "risk_r": 0.918,
+      "row_mean_ms": 622.97,
+      "row_p95_ms": 650.17,
+      "probs_mean_abs_drift_vs_fp32": 0.0432
+    }
+  },
+  "gate": {
+    "int4_b32": {
+      "delta_macro_f1": 0.0115,
+      "delta_ece": 0.0343,
+      "f1_drop_ok": true,
+      "otp_fpr_ok": true,
+      "size_ok_450mb": true
+    },
+    "int4_b128": {
+      "delta_macro_f1": 0.0,
+      "delta_ece": 0.027,
+      "f1_drop_ok": true,
+      "otp_fpr_ok": true,
+      "size_ok_450mb": true
+    }
+  },
+  "note": "x86_64 sandbox CPU timings are indicative; ARM/phone numbers from Phase-5 harness.",
+  "chosen_candidate": "int4_b128",
+  "deployment_note": "int4_b128 selected: identical gold Macro-F1 to fp32 (0.9721), 397MB (< 450MB budget), lowest per-row latency (623ms on 2-vCPU x86). Ship as decision_model_int4_b128.onnx + .onnx.data pair to filesDir/models/ (ORT resolves external data relative to the model file); app path per DecisionOnnxRunner.kt.",
+  "sandbox_honesty": {
+    "int8_dynamic": "NOT produced in the 4GB sandbox: quantize_dynamic requires ~2x model RAM (2 attempts + two-pass nodes_to_quantize split all OOM-killed EXIT=137). Directive treats INT8 as FALLBACK only if INT4 fails the drift gate; int4_b128/b32 both PASS, so the fallback was not required. Script shipped: quantization/quantize_int8_twopass.py (works on >4GB hosts).",
+    "ece_drift": "Quantization degrades temperature calibration (ECE 0.037 -> 0.064-0.071). Recommend re-running temperature scaling against the int4 graph on device or before deployment; F1/OTP gates unaffected (threshold-based decisions).",
+    "latency": "x86 2-vCPU sandbox numbers (623-820 ms/row) are NOT phone numbers; the 80ms P95 target is for ARM64 + XNNPACK 4-thread pinned, measured by the Phase-5 harness on real hardware. Latency RATIOS between graph variants are meaningful.",
+    "fp32_source_model": "fp32 ONNX source (2.38GB) deleted after quantization to reclaim sandbox disk; regenerable: export_onnx.py --seq-len 128 --opset 18. Drift baseline retained via drift_cache_fp32_onnx.npz (probs/cats/risks for all 1000 gold rows)."
+  }
 }

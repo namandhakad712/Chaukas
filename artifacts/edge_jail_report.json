@@ -1,0 +1,34 @@
+{
+  "environment": {
+    "model": "/home/z/my-project/frugal-decision-shield/artifacts/decision_model_int4_b128.onnx",
+    "threads": 4,
+    "seq_len": 128,
+    "bursts": 1,
+    "per_burst": 3,
+    "cpu_count": 2,
+    "rlimit_as_mb": 1363.0,
+    "cgroup_memory_max": 4294967296
+  },
+  "cold_start": {
+    "model_load_ms": 1959.3,
+    "first_inference_ms": 2138.9,
+    "cold_start_total_ms": 4098.1,
+    "model_read_bytes_during_load": 255365120,
+    "rss_after_load_mb": 391.5
+  },
+  "bursts": [
+    {
+      "burst": 1,
+      "p50_ms": 2108.15,
+      "p95_ms": 2159.65,
+      "mean_ms": 2097.92,
+      "rss_mb": 415.7
+    }
+  ],
+  "summary": {
+    "peak_rss_mb": 415.7,
+    "latency_p50_ms_overall": 2108.15,
+    "latency_p95_ms_overall": 2159.65,
+    "thermal_degradation_ratio": 0.0
+  }
+}

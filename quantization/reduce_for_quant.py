@@ -110,6 +110,11 @@ def main():
                 f.write(src[pos:pos + n].tobytes())
                 pos += n; remaining -= n
             offsets[t.name] = (cur, ln_t)
+            # CRITICAL: repoint the tensor to the NEW file/offset (else the saved graph
+            # keeps referencing the OLD fp32 .data and breaks when that file is removed)
+            t.raw_data = b""
+            edh.set_external_data(t, location=out_data, offset=cur, length=ln_t)
+            t.data_location = TensorProto.EXTERNAL
         total = f.tell()
     print(f"[data] wrote {out_data} ({total/1e6:.1f} MB)")
 
