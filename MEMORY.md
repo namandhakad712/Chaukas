@@ -60,6 +60,30 @@ LPDDR4X / 64GB eMMC, app RSS <= 650MB, model <= 450MB, Stage-1 <= 15ms, Stage-2 
 - Stage1 baseline: rule-only F1 0.62 vs neural 0.97; neural wake-up ~54% realistic mix (not 8-12%).
 - ENCODER GOTCHA: never run Gradle JVM + encoder together (OOM 137). Background jobs die at ~14 min.
 
+## SESSION 2026-12-01 (sandbox recycled again: venv wiped, HF cache wiped, SDK build-tools+cmdline-tools wiped)
+- Reinstalled venv: torch 2.15.0+cpu + transformers 5.24.1 (tokenizers 0.23.3 — requirements
+  pin 0.24.0 DOES NOT EXIST on PyPI; hub 2.5.0 required; requirements.txt fixed in repo).
+- Backbone re-downloaded (24s), safetensors deleted after export (re-downloadable).
+- PHASE 4a DONE: opset 18 seq 128, graph 2223 nodes, fp32 2.38GB external. The EXPORT_EXIT=137
+  was the in-process sanity step (torch model + ORT session > 4GB); files were COMPLETE.
+  Validated in fresh ORT-only process: 732 ms/row (2-vCPU x86). ORT resolves external data
+  relative to CWD — always run from inside artifacts/.
+- PHASE 4b OOM LAW (hit 3x): model + quantizer working set + serialize buffer > ~3GB in one
+  process = death. Fixes that WORK:
+  1. quantization/reduce_for_quant.py: streaming surgery — embed 622MB fp32 -> per-row symmetric
+     int8, Gather-then-DequantizeLinear (runtime dequant = L rows only, never the full table),
+     other tensors byte-copied. Embed rel-err 0.39%. Reduced model 1.92GB.
+  2. quantization/quantize_int4_safe.py: MatMulNBitsQuantizer + gc/malloc_trim + save with
+     use_external_data_format=True. RESULT: decision_model_int4_b32.onnx = 443.5MB total
+     (< 450MB budget!), reload check OK. Canonical script kept for real hardware.
+- onnx 1.23/ORT 1.32 gotchas: make_tensor rejects empty vals (build TensorProto manually,
+  raw_data=b"" before set_external_data); onnx.save_model forces external rewrite
+  (SerializeToString yourself); q.model is ONNXModel wrapper -> q.model.save_model_to_file().
+- verify_quant_drift.py PATCHED: per-row batch=1 (matches device), --graphs subsets, per-graph
+  npz cache + 100-row partial checkpoints (14-min reaper resume).
+- INT4 artifacts cannot go to git (100MB limit): ship via Play Asset Delivery path; keep in
+  artifacts/ + copy to download/ pack. Jail sandbox run: reduce --bursts (x86 too slow for 20x50).
+
 ## COMMIT RECORD (2026-12-01)
 - Working tree lost several files to sandbox recycling (Kotlin sources, quantization/,
   benchmark_harness/, research/, train.jsonl); fully recovered from

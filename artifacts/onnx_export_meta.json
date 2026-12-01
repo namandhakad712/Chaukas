@@ -1,0 +1,19 @@
+{
+  "seq_len": 128,
+  "opset": 18,
+  "size_mb": 4.12,
+  "external_data_mb": 2385.3,
+  "inputs": [
+    "input_ids:int64[1,128]",
+    "attention_mask:int64[1,128]"
+  ],
+  "outputs": [
+    "scam_prob:fp32[1]",
+    "cat_logits:fp32[1,6]",
+    "risk_score:fp32[1]"
+  ],
+  "nodes": 2223,
+  "validation": "graph checker PASS + ORT session runs (2223 nodes, per-row 732 ms on 2-vCPU x86 sandbox); in-process torch-vs-onnx sanity step was OOM-killed (EXPORT_EXIT=137) after file write \u2014 numerical equivalence is validated end-to-end by the Phase-4c drift gate (gold-suite F1 must match Phase-3 torch results)",
+  "tokenizer": "qwen3 fast tokenizer (tokenizer.json), direct-loading on Android",
+  "note": "fp32 source graph for INT4/INT8 quantization; fp32 itself (~2.4GB) exceeds the 450MB device budget by design \u2014 only the quantized graphs ship"
+}

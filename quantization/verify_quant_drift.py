@@ -38,6 +38,9 @@ def ece(probs, y, n_bins=15):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seq-len", type=int, default=256)
+    ap.add_argument("--graphs", default="fp32_onnx,int4_b32,int4_b128,int8_dynamic",
+                    help="comma-separated subset to evaluate this invocation (others load from cache)")
+    ap.add_argument("--fresh", action="store_true", help="ignore/recompute cached per-graph results")
     args = ap.parse_args()
 
     import onnxruntime as ort
@@ -68,22 +71,44 @@ def main():
     }
     results = {}
     base_probs = None
-    for name, path in graphs.items():
+    for name in [g.strip() for g in args.graphs.split(",") if g.strip()]:
+        path = graphs.get(name)
+        if path is None:
+            print(f"[skip] unknown graph name: {name}"); continue
         if not os.path.exists(path):
             print(f"[skip] {name}: {path} missing"); continue
-        sess = ort.InferenceSession(path, providers=["CPUExecutionProvider"],
-                                    sess_options=make_opts(2))
-        probs = np.zeros(len(rows)); cats = np.zeros((len(rows), 6)); risks = np.zeros(len(rows))
-        ts = []
-        B = 8
-        for i in range(0, len(rows), B):
-            ids_b = X_ids[i:i+B]; mk_b = X_mask[i:i+B]
-            t0 = time.perf_counter()
-            out = sess.run(None, {"input_ids": ids_b, "attention_mask": mk_b})
-            ts.append(time.perf_counter() - t0)
-            # outputs are [B,1],[B,6],[B,1] (exported with batch dim 1; ORT allows larger batch
-            # only if dynamic — static graphs: run per-row)
-            probs[i:i+B] = out[0].reshape(-1); cats[i:i+B] = out[1]; risks[i:i+B] = out[2].reshape(-1)
+        cache = os.path.join(ART, f"drift_cache_{name}.npz")
+        if os.path.exists(cache) and not args.fresh:
+            d = np.load(cache)
+            probs, cats, risks = d["probs"], d["cats"], d["risks"]
+            mean_ms, p95_ms = float(d["mean_ms"]), float(d["p95_ms"])
+            print(f"[{name}] loaded cache ({len(probs)} rows, {mean_ms:.1f} ms/row)")
+        else:
+            sess = ort.InferenceSession(path, providers=["CPUExecutionProvider"],
+                                        sess_options=make_opts(2))
+            probs = np.zeros(len(rows)); cats = np.zeros((len(rows), 6)); risks = np.zeros(len(rows))
+            ts = []; start = 0
+            part = cache + ".partial"
+            if os.path.exists(part) and not args.fresh:
+                d = np.load(part)
+                if len(d["probs"]) == len(rows):
+                    probs, cats, risks = d["probs"], d["cats"], d["risks"]
+                    start, ts = int(d["i"]), list(d["ts"])
+                    print(f"[{name}] resuming from row {start}", flush=True)
+            # static batch=1 graph (edge-predictable export): run per-row, exactly the
+            # on-device usage pattern; per-row latency is the honest Stage-2 number.
+            for i in range(start, len(rows)):
+                t0 = time.perf_counter()
+                out = sess.run(None, {"input_ids": X_ids[i:i+1], "attention_mask": X_mask[i:i+1]})
+                ts.append(time.perf_counter() - t0)
+                probs[i] = out[0].reshape(-1)[0]; cats[i] = out[1].reshape(6); risks[i] = out[2].reshape(-1)[0]
+                if (i + 1) % 100 == 0:
+                    np.savez(part, probs=probs, cats=cats, risks=risks, i=i+1, ts=np.array(ts))
+                    print(f"[{name}] {i+1}/{len(rows)} rows, {1000*float(np.mean(ts)):.1f} ms/row", flush=True)
+            mean_ms = 1000 * float(np.mean(ts)); p95_ms = 1000 * float(np.percentile(ts, 95))
+            np.savez(cache, probs=probs, cats=cats, risks=risks, mean_ms=mean_ms, p95_ms=p95_ms)
+            if os.path.exists(part): os.remove(part)
+            print(f"[{name}] cached -> {cache}")
         pred = (probs >= theta).astype(int)
         f1 = macro_f1_np(y, pred)
         e = ece(probs, y)
@@ -99,10 +124,10 @@ def main():
             "macro_f1": round(f1, 4), "ece": round(e, 4),
             "fpr_otp_bank": None if fpr_otp is None else round(fpr_otp, 4),
             "category_acc": round(cat_acc, 4), "risk_r": round(r_corr, 3),
-            "batch8_mean_ms": round(float(np.mean(ts)) * 1000 / B, 2),
+            "row_mean_ms": round(mean_ms, 2), "row_p95_ms": round(p95_ms, 2),
             "probs_mean_abs_drift_vs_fp32": None,
         }
-        print(f"[{name}] F1={f1:.4f} ECE={e:.4f} FPR_otp={fpr_otp} cat_acc={cat_acc:.4f} {results[name]['size_mb']}MB {results[name]['batch8_mean_ms']}ms/row")
+        print(f"[{name}] F1={f1:.4f} ECE={e:.4f} FPR_otp={fpr_otp} cat_acc={cat_acc:.4f} {results[name]['size_mb']}MB {mean_ms:.1f}ms/row")
         if base_probs is None:
             base_probs = probs
         else:

@@ -10,8 +10,14 @@ local.properties
 *.apk
 *.aab
 
-# Incomplete encoder checkpoints
+# Incomplete encoder checkpoints + drift-gate caches
 *.partial.npz
+drift_cache_*.npz
+
+# ONNX model binaries ship via Play Asset Delivery, not git (100MB hard limit).
+# Regenerate: quantization/reduce_for_quant.py + quantize_int4_safe.py / quantize_int4_int8.py
+decision_model_*.onnx
+*.onnx.data
 
 # Raw third-party dataset downloads (regenerate with data/build_dataset.py)
 data/raw/

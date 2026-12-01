@@ -1,8 +1,8 @@
 # Frugal Edge Decision-Model Scam Shield — training/quantization toolchain
 # Pinned to the exact versions verified in the Phase-1 audit (2026-11-30).
-torch==2.15.0            # CPU wheel (index: https://download.pytorch.org/whl/cpu)
+torch==2.15.0  # CPU wheel (index: https://download.pytorch.org/whl/cpu)
 transformers==5.24.1
-tokenizers==0.24.0
+tokenizers==0.23.3  # 0.24.0 does not exist on PyPI (verified); transformers 5.24.1 resolves 0.23.3
 onnx==1.23.2
 onnxruntime==1.32.0
 onnxslim==0.1.99
@@ -13,4 +13,5 @@ pyarrow==26.0.1
 scikit-learn==1.5.2
 datasketch==1.6.5
 safetensors>=0.6
-huggingface_hub==1.9.2
+huggingface_hub>=2.5  # transformers 5.24.1 requires hub 2.x (1.9.2 pin unresolvable)
+onnxscript==0.7.2  # opset-18 torch export path
