@@ -81,6 +81,9 @@ LPDDR4X / 64GB eMMC, app RSS <= 650MB, model <= 450MB, Stage-1 <= 15ms, Stage-2 
   (SerializeToString yourself); q.model is ONNXModel wrapper -> q.model.save_model_to_file().
 - verify_quant_drift.py PATCHED: per-row batch=1 (matches device), --graphs subsets, per-graph
   npz cache + 100-row partial checkpoints (14-min reaper resume).
+- SESSION-2 FINAL: Phases 4-6 done. INT4 b128 deployed-candidate (F1 0.9721 == fp32, 397MB,
+  OTP FPR 0.0). App builds (46.4MB debug APK), unit tests 10/10, jail measured (RSS 415.7MB,
+  0 OOM @ 1.3GB ceiling, cold 4.1s; latency gate needs real ARM device). Pushed 3bbf0cd.
 - INT4 artifacts cannot go to git (100MB limit): ship via Play Asset Delivery path; keep in
   artifacts/ + copy to download/ pack. Jail sandbox run: reduce --bursts (x86 too slow for 20x50).
 
