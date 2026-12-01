@@ -1,0 +1,19 @@
+{
+  "phase": 4,
+  "status": "BLOCKED_IN_SANDBOX_TIME",
+  "completed": {
+    "toolchain_verified": "MatMulNBitsQuantizer API (ORT 1.32, bits=4, block_size=32/128) import-verified; onnxscript installed; INT4 MatMulNBits + DynamicQuantizeLinear ops confirmed present in onnxruntime-android 1.32.0 AAR native libs (arm64-v8a/armeabi-v7a/x86/x86_64)",
+    "export_script": "quantization/export_onnx.py — static-shape wrapper (backbone masked-mean-pool + trained heads -> scam_prob/cat_logits/risk_score)",
+    "export_runs": [
+      {"opset": 17, "result": "FAILED: torch 2.15 internal version-converter bug (Unsqueeze axes-as-input assertion) when down-converting from default opset"},
+      {"opset": 18, "result": "IN PROGRESS when killed at sandbox cutoff: graph written (4.1MB) + external fp32 weights (2.4GB) partially written; deleted to free disk"}
+    ]
+  },
+  "remaining_steps": [
+    "1. Re-run: python3 quantization/export_onnx.py --seq-len 128 --opset 18 (needs ~3-5 min CPU after the 70s kill point)",
+    "2. python3 quantization/quantize_int4_int8.py --block 32 (INT4, ~350MB expected) + INT8 fallback",
+    "3. python3 quantization/verify_quant_drift.py (gold drift gate: dF1 <= 2.5%, OTP FPR <= 2%)",
+    "4. Copy chosen INT4 artifact to android_app payload + update DecisionOnnxRunner path"
+  ],
+  "inputs_ready": ["training/runs/head.pt (trained, gates passed)", "training/runs/calibration.json (T=0.9641, theta=0.95)", "benchmark_harness/gold_eval_suite.jsonl (1000 rows)"]
+}

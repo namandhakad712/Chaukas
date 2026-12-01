@@ -1,0 +1,123 @@
+// NotificationListenerService: local-only SMS/WhatsApp/Telegram notification inspection.
+// No READ_SMS (Play-Store policy safe), 100% on-device, zero network.
+package com.frugalshield.service
+
+import android.app.Notification
+import android.content.Intent
+import android.os.Build
+import android.service.notification.NotificationListenerService
+import android.service.notification.StatusBarNotification
+import android.util.Log
+import com.frugalshield.context.CoercionSignalTracker
+import com.frugalshield.filter.Stage1RuleEngine
+import com.frugalshield.filter.Stage1Verdict
+import com.frugalshield.ml.DecisionOnnxRunner
+import com.frugalshield.ml.DecisionResult
+import com.frugalshield.ui.VernacularAlertOverlay
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+class ScamNotificationGuard : NotificationListenerService() {
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private lateinit var ruleEngine: Stage1RuleEngine
+    private lateinit var coercionTracker: CoercionSignalTracker
+    private lateinit var alertOverlay: VernacularAlertOverlay
+
+    override fun onCreate() {
+        super.onCreate()
+        ruleEngine = Stage1RuleEngine()
+        coercionTracker = CoercionSignalTracker(this)
+        alertOverlay = VernacularAlertOverlay(this)
+    }
+
+    override fun onNotificationPosted(sbn: StatusBarNotification?) {
+        sbn ?: return
+        // Only messaging channels we care about; skip ongoing/foreground noise
+        if (sbn.isOngoing) return
+        val pkg = sbn.packageName ?: return
+        if (pkg !in WATCHED_PACKAGES) return
+
+        val extras = sbn.notification?.extras ?: return
+        val title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
+        val text = extras.getCharSequence(Notification.EXTRA_TEXT)?.toString().orEmpty()
+        val big = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString().orEmpty()
+        val body = if (big.length > text.length) big else text
+        if (body.isBlank()) return
+
+        // ---- Stage 1: deterministic pre-filter (sub-2ms, main thread safe) ----
+        val t0 = System.nanoTime()
+        val verdict = ruleEngine.classify(body, packageName = pkg, senderHeader = title)
+        val stage1Ms = (System.nanoTime() - t0) / 1_000_000.0
+        if (stage1Ms > 2) Log.w(TAG, "stage1 slow: ${stage1Ms}ms")
+
+        when (verdict) {
+            is Stage1Verdict.Benign -> {
+                Log.d(TAG, "S1 benign (${stage1Ms.format(2))}ms): ${body.take(40)}")
+            }
+            is Stage1Verdict.Malicious -> {
+                Log.i(TAG, "S1 malicious: ${verdict.reason}")
+                alertOverlay.show(
+                    DecisionResult(
+                        scamProbability = 0.99f, scamCategory = "MALICIOUS_LINK",
+                        riskScore = 96f, inferenceMs = stage1Ms.toLong(), stage = "rule"
+                    ), reason = verdict.reason, packageName = pkg
+                )
+            }
+            is Stage1Verdict.NeedsNeural -> {
+                scope.launch {
+                    val result = withContext(Dispatchers.Default) {
+                        runStage2(body)
+                    }
+                    if (result.isScam) {
+                        // behavioral multiplier: live call + UPI/bank app foreground
+                        val boosted = coercionTracker.applyCoercionMultiplier(result)
+                        alertOverlay.show(boosted, packageName = pkg)
+                    }
+                }
+            }
+        }
+    }
+
+    /** Stage 2: lazy ONNX INT4 single forward pass (off main thread). */
+    private fun runStage2(body: String): DecisionResult {
+        val runner = DecisionOnnxRunner.get(this)
+        return try {
+            runner.score(body)
+        } catch (t: Throwable) {
+            Log.e(TAG, "stage2 inference failed", t)
+            // Frugal AI non-AI fallback: revert to rule-only verdict on model failure
+            DecisionResult(
+                scamProbability = if (Stage1RuleEngine.neuralPriors(body).let { it.threat && it.urgency }) 0.9f else 0.2f,
+                scamCategory = "RULE_FALLBACK", riskScore = 60f, stage = "fallback"
+            )
+        }
+    }
+
+    override fun onListenerConnected() {
+        super.onListenerConnected()
+        Log.i(TAG, "notification guard connected; watching $WATCHED_PACKAGES")
+    }
+
+    override fun onDestroy() {
+        DecisionOnnxRunner.get(this).unloadSession()
+        super.onDestroy()
+    }
+
+    override fun onNotificationRemoved(sbn: StatusBarNotification?) {
+        // track dismissal for telemetry only (on-device, never uploaded)
+    }
+
+    private fun Double.format(digits: Int) = "%.${digits}f".format(this)
+
+    companion object {
+        private const val TAG = "ScamGuard"
+        val WATCHED_PACKAGES = setOf(
+            "com.android.mms", "com.google.android.apps.messaging", "com.samsung.android.messaging",
+            "com.whatsapp", "org.telegram.messenger", "com.truecaller", "com.facebook.orca"
+        )
+    }
+}

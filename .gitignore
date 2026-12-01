@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Gradle / Android build outputs (sources are committed, build products are not)
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+
+# Incomplete encoder checkpoints
+*.partial.npz
+
+# Raw third-party dataset downloads (regenerate with data/build_dataset.py)
+data/raw/
+
+# Android SDK (sandbox-local)
+android-sdk/
+
+# OS
+.DS_Store

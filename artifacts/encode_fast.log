@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 193/310 [00:00<00:00, 1920.39it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 2305.51it/s]
+plan: gold=1000 val=1498 train=5997
+  gold_test: 800/1000 rows 29896 tok 66s (455 tok/s)
+[done] gold_test: 1000 rows 94s
+  val: 800/1498 rows 20965 tok 97s (216 tok/s)
+[done] val: 1498 rows 194s

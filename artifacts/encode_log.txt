@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 194/310 [00:00<00:00, 1931.35it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 2539.99it/s]
+backbone params (M): 596.04992
+  train: 1600/36226 rows, 18450 tok, 50s (367 tok/s)
+  train: 3200/36226 rows, 47507 tok, 121s (391 tok/s)
+  train: 4800/36226 rows, 77762 tok, 209s (372 tok/s)
+  train: 6400/36226 rows, 112065 tok, 307s (365 tok/s)
+  train: 8000/36226 rows, 145505 tok, 408s (356 tok/s)
+  train: 9600/36226 rows, 185942 tok, 522s (356 tok/s)
+  train: 11200/36226 rows, 228226 tok, 663s (344 tok/s)
+  train: 12800/36226 rows, 269939 tok, 811s (333 tok/s)
+  train: 14400/36226 rows, 320799 tok, 1004s (320 tok/s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 274/310 [00:00<00:00, 2711.24it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 2669.15it/s]
+backbone params (M): 596.04992
+  train: 3200/36226 rows, 47507 tok, 117s (407 tok/s)
+  train: 6400/36226 rows, 112065 tok, 298s (376 tok/s)
+  train: 9600/36226 rows, 185942 tok, 518s (359 tok/s)
+  train: 12800/36226 rows, 269939 tok, 837s (322 tok/s)
+ENCODER_EXIT=137

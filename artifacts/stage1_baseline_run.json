@@ -1,0 +1,20 @@
+{
+  "phase": "3-precursor",
+  "stage1_deterministic_baseline_on_gold_suite": {
+    "n": 1000,
+    "latency_ms_per_msg_python": 0.055,
+    "traffic_share_benign_dropped": 0.313,
+    "traffic_share_malicious_direct": 0.108,
+    "traffic_share_to_neural": 0.579,
+    "rule_only_accuracy": 0.722,
+    "rule_only_macro_f1": 0.6232,
+    "scam_recall_direct_rules_only": 0.2763,
+    "scam_share_reaching_neural": 0.6711,
+    "cascade_conditionals": {
+      "benign_dropped_at_stage1": 0.4726,
+      "benign_reaching_neural": 0.5226,
+      "realistic_mix_neural_share_90_10": 0.5374
+    },
+    "frugal_interpretation": "Rule-only macro-F1 0.62 vs neural gate 0.91: the neural stage earns its compute. Realistic-inbox neural wake-up is ~54%, not the directive's estimated 8-12%: Devanagari + natural-language coercion scams are not regex-capturable. Documented as a directive assumption correction with evidence."
+  }
+}

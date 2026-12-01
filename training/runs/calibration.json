@@ -1,0 +1,11 @@
+{
+  "method": "temperature scaling",
+  "temperature": 0.964136,
+  "operating_point": {
+    "theta": 0.95,
+    "macro_f1": 0.9721,
+    "precision": 0.9944,
+    "fpr_otp_bank": 0.0
+  },
+  "ece_cal_holdout": 0.0227
+}

@@ -1,0 +1,23 @@
+{
+  "stage1_reference_run": {
+    "n": 1000,
+    "latency_ms_per_msg_python": 0.055,
+    "traffic_share_benign_dropped": 0.313,
+    "traffic_share_malicious_direct": 0.108,
+    "traffic_share_to_neural": 0.579
+  },
+  "deterministic_non_ai_baseline": {
+    "description": "rule-only verdict (Malicious=1, everything else=0)",
+    "accuracy": 0.722,
+    "macro_f1": 0.6232,
+    "scam_recall_direct": 0.2763,
+    "scam_share_needing_neural": 0.6711
+  },
+  "cascade_conditionals": {
+    "benign_dropped_at_stage1": 0.4726,
+    "benign_reaching_neural": 0.5226,
+    "scam_reaching_neural": 0.6711,
+    "realistic_mix_neural_share_90_10": 0.5374,
+    "note": "gold suite is 62/38 benign/scam; realistic Indian inbox is ~90/10, so thereal-world neural wake-up rate is the 90/10-weighted figure above"
+  }
+}

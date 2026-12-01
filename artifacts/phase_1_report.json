@@ -1,0 +1,24 @@
+{
+  "phase": 1,
+  "title": "Internet research & architecture audit",
+  "completed": "2026-11-30",
+  "verification_method": "live HF REST API + raw repo file inspection + Maven Central / Google Maven / PyPI metadata",
+  "checks": {
+    "all_model_ids_resolved": {"pass": true, "ids_checked": ["vllm-sr/Decision-2.0-Kai-0.6B", "vllm-sr/d3-edge", "vllm-sr/d3-lite", "Qwen/Qwen3-0.6B-Base", "Qwen/Qwen3-0.6B", "google/functiongemma-270m-it"]},
+    "all_dataset_ids_resolved": {"pass": true, "ids_checked": ["bolewara/hinglish-scam-text-dataset", "DatasetNewUser/Indian_Cyber_Scam_PhoneCall_Hinglish_Dataset", "sahil456838/india-spam-sms", "CloveAI/india-spam-sms", "dbarbedillo/SMS_Spam_Multilingual_Collection_Dataset", "carnageiron/scam-ham-india"]},
+    "runtime_versions": {"onnxruntime-android": "1.32.0", "litert_google_maven": "2.4.1", "onnxruntime_pypi": "1.32.0", "onnxslim": "0.1.99", "executorch": "unverified-api-returned-no-release"},
+    "custom_code_inspected": true
+  },
+  "decision": {
+    "primary_model": "Qwen/Qwen3-0.6B-Base + custom multi-head pooling classifier [scam_prob(1), category_logits(6), risk_score(1)]",
+    "rejected": {
+      "vllm-sr/Decision-2.0-Kai-0.6B": ["string API not tensors", "train() raises RuntimeError(inference-only)", "dtype casts raise TypeError", "save_pretrained raises NotImplementedError", "downloads python package at load time", "SDPA-only custom bilinear-mlp head"],
+      "vllm-sr/d3-edge": ["1.19GB fp32 checkpoint", "0.10B vision encoder dead weight for SMS", "flash-linear-attention==0.5.2 GPU-only kernels", "custom d3_kernels.py has no ONNX mapping"],
+      "vllm-sr/d3-lite": ["1.71GB checkpoint", "same d3 runtime stack"]
+    },
+    "runtime": "ONNX Runtime Mobile 1.32.0 (XNNPACK EP, INT4 MatMulNBits) primary; LiteRT 2.4.1 secondary",
+    "backbone_config_verified": {"layers": 28, "hidden": 1024, "q_heads": 16, "kv_heads": 8, "head_dim": 128, "vocab": 151936, "params": 596049920, "max_seq_len_for_export": 256}
+  },
+  "artifacts": ["research/model_audit.md"],
+  "gate": {"status": "PASS", "next": "phase2"}
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 100% offline: the app holds NO INTERNET permission at all. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions"
+        xmlns:tools="http://schemas.android.com/tools" />
+
+    <application
+        android:label="FrugalShield"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FrugalShield">
+
+        <!-- Stage 1+2 pipeline entry: local-only notification inspection (no READ_SMS). -->
+        <service
+            android:name=".service.ScamNotificationGuard"
+            android:label="Scam Notification Guard"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- On-device benchmark entry (ADB farm; see benchmark_harness/adb_farm/). -->
+        <receiver
+            android:name=".benchmark.BenchReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.frugalshield.BENCH" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Receiver for the one-tap alert actions (block, family alert). -->
+        <receiver
+            android:name=".service.AlertActionReceiver"
+            android:exported="false" />
+
+        <!-- Minimal setup UI: permission walkthrough + family contact. -->
+        <activity
+            android:name=".ui.SetupActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
