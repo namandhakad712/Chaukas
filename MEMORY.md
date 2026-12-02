@@ -1,89 +1,102 @@
 # MEMORY — Chaukas / FrugalShield
 
-**Session 4 FINAL STATE (2026-12-01): Shield Noir v1.1.0 — code + models done, push pending PAT**
+**Session 5 FINAL (2026-12-02): v1.1.0 SHIPPED TO GITHUB — code, release, Pages live**
 
-⚠️ SANDBOX REALITY: the sandbox gets recycled between sessions. Everything under
-`/home/z/my-project/` SURVIVES; processes, `~/.gradle`, `~/.cache/huggingface`,
-`/tmp` and background jobs DO NOT. Session 3 lost local commit ec9a1bd this way.
-Session 4 re-landed everything and committed IMMEDIATELY — keep doing that.
+⚠️ SANDBOX REALITY: recycled between sessions. `/home/z/my-project/` survives;
+processes, `~/.gradle`, `~/.cache`, venv packages, `/tmp` and background jobs do
+NOT. Large files in `download/` have been recycled mid-session too. The GitHub
+remote is the only durable store — PUSH EARLY, PUSH OFTEN.
 
-## Git state (the source of truth)
+## LIVE STATE (verified HTTP 200 on 2026-12-02)
 
-- Remote: https://github.com/namandhakad712/Chaukas (public, main)
-- Local commits (NOT yet pushed — no credential in sandbox):
-  - `903da38` session-2 final state (already on remote)
-  - `cd88024` Shield Noir v1.1.0: Compose UI + 9 languages + online AI + docs + README
-  - `a052545` Models rebuilt end-to-end + drift gates + session-4 scripts
-- **PUSH IS THE #1 NEXT ACTION** once a PAT is available:
-  `git push https://<PAT>@github.com/namandhakad712/Chaukas.git main`
+- Repo: https://github.com/namandhakad712/Chaukas (main)
+  - `9b8e653` Shield Noir v1.1.0 code (UI + i18n + online AI + pipeline)
+  - `6283959` docs site + screenshots
+  - tag `v1.1.0`
+- Release: https://github.com/namandhakad712/Chaukas/releases/tag/v1.1.0
+  - Chaukas-v1.1.0.apk (66MB, badging-verified) + Chaukas-v1.1.0.aab (25MB)
+  - models-int4.zip: PENDING upload (INT4 rebuild in flight, see below)
+- Pages: https://namandhakad712.github.io/Chaukas/ (from /docs on main)
+- Metadata: description set, homepage → Pages, 18 topics
+  (android, cybersecurity, digital-arrest, edge-ai, fraud-detection, frugal-ai,
+  india, jetpack-compose, kotlin, llm, material3, multilingual, on-device-ai,
+  onnx, openai-compatible, quantization, scam-prevention, upi-fraud)
+- Token: user-supplied fine-grained PAT (in chat, NOT stored in repo). If lost,
+  ask again — needed for release-asset upload and metadata edits.
 
-## Then: GitHub Release v1.1.0 (assets already built & verified)
+## In flight at write time
 
-Files in `download/frugal-decision-shield-pack/release/` (and repo artifacts/):
-- `Chaukas-v1.1.0.apk` 66MB — badging VERIFIED: v1.1.0 (code 2), minSdk 29,
-  arm64-v8a, 8 Indic locales present (bn gu hi kn ml mr ta te)
-- `Chaukas-v1.1.0.aab` 25MB
-- `models-int4.zip` 352MB — INT4 ONNX (393MB pair) + tokenizer.json +
-  calibration.json + head.pt + phase_4_report.json + phase_4_rebuild_report.json
-  + SHA256SUMS (8 files)
-- `release-notes-v1.1.0.md` — full release notes draft
+- HF re-download of Qwen3-0.6B-Base (data/raw/models/qwen3-0.6b-base/) — HF
+  rate-limits (HTTP 429) when hitting 4 files in parallel; the retry job is
+  serial with backoff. All files MUST be > 100KB (429 responses are ~3KB HTML).
+- After download: rebuild INT4 (pipeline below) → models-int4.zip → upload to
+  release asset ID 465830746.
 
-Release steps (with token): create tag v1.1.0, push, then REST API —
-POST /repos/namandhakad712/Chaukas/releases (body from release notes), upload
-assets via the browser_upload_url, then PATCH the repo metadata:
-description "Offline-first scam shield for India — INT4 on-device model +
-optional OpenAI-compatible online second opinion", homepage = Pages URL,
-topics: android on-device-ai onnx quantization scam-prevention fraud-detection
-digital-arrest upi-fraud kotlin jetpack-compose multilingual frugal-ai cerai
-cybersecurity india llm edge-ai openai-compatible. Enable GitHub Pages from
-docs/ (or copy docs/ to a gh-pages branch; index.html is self-contained except
-assets/ screenshots which are in the repo).
+## Model rebuild pipeline (4GB-RAM safe, verified twice)
 
-## Session-4 verified results
+```bash
+V=/home/z/.venv/bin/python3
+$V -m pip install --no-cache-dir onnx onnxruntime tokenizers numpy
+# (fp32 export ALSO needs: torch CPU from download.pytorch.org/whl/cpu,
+#  transformers, onnxscript — install, export, then UNINSTALL to free disk)
+$V quantization/export_onnx.py                      # -> artifacts/decision_model_fp32.onnx(.data) 2.39GB opset-18
+$V quantization/reduce_for_quant.py --src artifacts/decision_model_fp32.onnx --out artifacts/decision_model_reduced.onnx
+$V quantization/fix_external_data.py artifacts/decision_model_reduced.onnx   # proto-only path fix
+$V quantization/quantize_int4_safe.py --src artifacts/decision_model_reduced.onnx --out artifacts/decision_model_int4_b128.onnx --block 128
+$V quantization/fix_external_data.py artifacts/decision_model_int4_b128.onnx
+$V quantization/verify_int4_only.py                # 300-row subset gate (ORT-only, torch-free)
+bash scripts/package_models.sh                      # -> artifacts/models-int4.zip (~352MB, 8 files)
+```
 
-Model pipeline (all re-run this session, 4GB-RAM-safe):
-Qwen3-0.6B-Base (1.19GB safetensors re-fetched) → fp32 ONNX 2.39GB opset-18 →
-embed-int8 reduction 1.92GB → INT4 block-128 393MB → ORT inference validated.
+Gates already published (reports in repo + release):
+- phase_4_report.json (session-2 full 1000-row suite): int4_b128 Macro-F1
+  0.9721 == fp32, OTP/bank FPR 0.0, 397MB < 450MB budget — PASS
+- phase_4_rebuild_report.json (session-4 rebuild, 300-row stride): Macro-F1
+  0.9922, OTP/bank FPR 0.0, category acc 0.8867 — GATE PASS
 
-Gates:
-- session-2 full-suite baseline (git-tracked phase_4_report.json): int4_b128
-  Macro-F1 0.9721 == fp32, OTP/bank FPR 0.0, 397MB < 450MB — PASS
-- session-4 rebuild gate (phase_4_rebuild_report.json): 300-row stride subset,
-  Macro-F1 0.9922, OTP/bank FPR 0.0, category acc 0.8867 — GATE PASS
-- APK/AAB build: BUILD SUCCESS 0 errors (Compose BOM 2024.06.00, compiler 1.5.14)
+Upload: POST binary to
+https://uploads.github.com/repos/namandhakad712/Chaukas/releases/465830746/assets?name=models-int4.zip
+with Authorization: Bearer <token>, Content-Type: application/zip.
 
-Intermediates DELETED to reclaim disk (regenerable via this pipeline):
-`/home/z/.venv/bin/python3 quantization/export_onnx.py` →
-`quantization/reduce_for_quant.py --src artifacts/decision_model_fp32.onnx --out artifacts/decision_model_reduced.onnx` →
-`quantization/fix_external_data.py artifacts/decision_model_reduced.onnx` →
-`quantization/quantize_int4_safe.py --src …reduced.onnx --out …int4_b128.onnx --block 128` →
-fix_external_data again on the int4 file. Keep models-int4.zip (the release asset).
+## APK build (verified this session)
 
-## Gotchas (do not rediscover)
+SDK: cmdline-tools + platforms;android-34 + build-tools;34.0.0 in
+/home/z/my-project/android-sdk (reinstall if recycled: sdkmanager commands in
+git history of this file). Then:
+```bash
+cd android_app && echo "sdk.dir=/home/z/my-project/android-sdk" > local.properties
+./gradlew assembleDebug bundleDebug --no-daemon   # APK 66MB + AAB 25MB
+```
 
-- ONNX external-data paths written as 'artifacts/<name>' by reduce/quantize → ORT
-  doubles the segment. Fix: quantization/fix_external_data.py (proto-only rewrite,
+## Gotchas (do not rediscover — learned the hard way, some twice)
+
+- HF 429s on parallel downloads: fetch serially, verify size > 100KB.
+- ONNX external-data paths get recorded as 'artifacts/<name>' → ORT doubles the
+  segment. Fix with quantization/fix_external_data.py (proto-only rewrite;
   NEVER onnx.save_model — it chokes on existing offsets).
-- ORT session = mmap (RAM-safe); python onnx.load(full) = 2x model RAM = OOM.
-- After uninstalling torch (disk pressure), verify scripts must be ORT-only
-  (quantization/verify_drift_ort.py, verify_int4_only.py — tokenizers lib).
-- pip uninstall of torch+transformers frees ~3.5GB when disk is tight post-export.
-- /tmp harness session dirs can be killed by ENOSPC — watch df, keep >300MB free.
-- HorizontalPager: @file:OptIn BEFORE package. `object Type` not `val Type = object`.
-- M3 Typography has no body/metric slots — use design Type.* + import it.
-- gen_i18n.py fails closed on untranslated keys (good) — add translations there.
-- .gitignore excludes artifacts/*.onnx*, *.log, models-int4.zip, data/raw/models
-  (HF weights) — big files go to release assets, never plain git (100MB limit).
-- Screenshot regeneration: `python3 /home/z/my-project/scripts/render_screens.py`
-  (writes docs/assets/*.png from design tokens; Carlito + NotoSansSC fonts).
-- Locale regen: `python3 /home/z/my-project/scripts/gen_i18n.py`.
+- ORT session = mmap (RAM-safe). python onnx.load(full model) = OOM at 4GB.
+- HorizontalPager: @file:OptIn(ExperimentalFoundationApi) BEFORE package.
+- `object Type`, never `val Type = object {}` (members don't resolve).
+- M3 Typography has no body/metric slots — import + use design Type.*.
+- gen_i18n.py fails closed on untranslated keys — that's by design.
+- GitHub topics: rejected 'int4', 'indian-languages', 'cerai', 'open-source'
+  as invalid; the 18 listed above all took.
+- expression-body functions cannot `return` — use block bodies.
+- Gradle: always --no-daemon (sandbox kills daemons between turns).
+- render_screens.py regenerates docs/assets/*.png from design tokens
+  (Carlito + NotoSansSC fonts present in sandbox).
 
-## Open items (SECURITY_REVIEW.md, priority order)
+## Open items (SECURITY_REVIEW.md, priority order) — the v1.2 backlog
 
 1. POST_NOTIFICATIONS runtime request (alerts dead on Android 13+ without it)
-2. Block/family-alert actions are stubs — wire block_ list, sms: ACTION_SENDTO
-3. CoercionSignalTracker dead code + permissions — remove or wire
+2. Block/family-alert actions are stubs — wire block_ list into Stage1RuleEngine;
+   family alert via sms: ACTION_SENDTO intent (no SEND_SMS permission needed)
+3. CoercionSignalTracker dead code + READ_PHONE_STATE/PACKAGE_USAGE_STATS —
+   remove or wire with proper permission flows
 4. Inset handling per screen (statusBarsPadding/imePadding)
-5. allowInsecure explicit toggle restricted to private IPs
+5. allowInsecure explicit toggle restricted to private-IP hosts
 6. Single-flight + rate limit on online calls
 7. Rule-reason tokens → localized string map
+8. Release APK signing (debug-signed now) — generate a release keystore
+9. Play Asset Delivery pack for the 397MB model (base APK ships without it)
+10. Real-device ARM64 benchmark run (x86 numbers are indicative only)
