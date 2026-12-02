@@ -1,5 +1,47 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 10 (2026-12-02): v2.1.0 SHIPPED — system layer + launch film + light-mode site**
+
+- v2.1.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.1.0
+  (APK 42.2MB / AAB 20.2MB / debug 67.5MB / **launch-v2.1.0.mp4 10.3MB**;
+  code 7). HEAD: 466fe25+.
+- **CERT ROTATION**: pre-v2.1 keystore lost in a sandbox recycle → NEW keystore
+  (same DN), documented in keystore pack CREDENTIALS. v2.0.x installs need one
+  uninstall. LESSON: keystore lives ONLY in download/ pack — recycle wiped it;
+  consider an encrypted backup path OUTSIDE the sandbox for the next rotation.
+- v2.1.0 SYSTEMS: ChaukasApp (crash handler+channels+auto-update),
+  sys/CrashLog (redacted, share-sheet send), sys/UpdateManager (releases
+  check, semver-safe), sys/ModelTransfer (SYSTEM DownloadManager OTA brain:
+  streamed SHA-256 gate, atomic install, fail-closed pin → honest
+  UNPUBLISHED state until the model asset is real — publishing the asset +
+  real SHA pin is the next repo action), sys/VllmSr (System One
+  /v1/systemone decision verdicts + strict norn-1 explainer + ping; PII
+  redaction HARD-WIRED into OnlineScamAi too), ProviderSheet (B3 fix —
+  config entry UI), DebugScreen (route 'debug', lifecycle-gated poll),
+  session last-tab restore, paytm/PhonePe/GPay in WATCHED_PACKAGES.
+- REVIEW SWARM (2 agents) verdict was FAIL with 4 blockers — all closed in
+  466fe25: staging-path mismatch, 397MB readBytes OOM, unreachable provider
+  config, raw-PII egress under a "PII redacted" label. SITE bug: toggle
+  showed sun+moon together (CSS specificity) — fixed. FILM: generator now
+  committed (scripts/make_launch_video.py), drone audio bed added.
+- vLLM-SR API (app.vllm-sr.ai): OpenAI-compatible /v1 + System One typed
+  decisions (/v1/systemone, no text gen, probabilities+confidence — ideal
+  scam verdicts); free sk-vsr- key via PoW (user pastes; in-app PoW key
+  creation = future); 429 Retry-After + daily UTC quotas; EVERYTHING is
+  logged for training — redaction before egress is non-negotiable.
+- FILM PIPELINE: scripts/make_launch_video.py (numpy Bayer 8×8 offscreen
+  320px → NEAREST upscale; law-true scrims; 7 scenes) → ffmpeg h264+aac.
+  Stream indices: video=0, lavfi sines=1/2 ([1:a][2:a] — [0:a] is the VIDEO).
+- SITE: docs/index.html = dual polarity (CSS vars + [data-theme]), GSAP +
+  fallbacks, 11 components, browser-verified 375px. live: Pages redeploys
+  on push.
+- ROADMAP at docs/ROADMAP.md (3 horizons + kill list; debts: paytm NOW
+  watched, CoercionSignalTracker still unwired, runStage2 dead).
+- PACK sync: download/frugal-decision-shield-pack/{release,keystore,docs,
+  MEMORY,README}. Pack lost non-release dirs in the recycle (keystore had
+  to be regenerated) — pack is NOT recycle-safe.
+
+
 **Session 9 (2026-12-02): v2.0.1 SHIPPED — kit v2.0 (showcase-faithful) + review swarm**
 
 - User sent UPDATED kit zip (v2.0, "showcase-faithful"). v2.0.1 LIVE:
