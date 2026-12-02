@@ -668,6 +668,15 @@ drawable notify_panel_notification_icon_bg
 drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light
+font instrumentserif_italic
+font instrumentserif_regular
+font inter_regular
+font inter_semibold
+font notodevanagari_bold
+font notodevanagari_medium
+font plexmono_medium
+font plexmono_regular
+font plexmono_semibold
 id ALT
 id CTRL
 id FUNCTION

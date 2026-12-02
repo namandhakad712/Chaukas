@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* Dither system extensions */
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-bright: var(--cobalt-bright);
+  --color-periwinkle: var(--periwinkle);
+  --color-indigo-deep: var(--indigo-deep);
+  --color-amber-signal: var(--amber-signal);
+  --color-signal-green: var(--signal-green);
+  --color-signal-red: var(--signal-red);
+  --color-cream: var(--cream);
+}
+
+/* ============ LIGHT MODE — the T2 / T5 editorial ground ============ */
+:root {
+  --radius: 1rem;
+  --background: #f2f1ec;
+  --foreground: #101018;
+  --card: #fbfaf7;
+  --card-foreground: #101018;
+  --popover: #fbfaf7;
+  --popover-foreground: #101018;
+  --primary: #101018;
+  --primary-foreground: #fbfaf7;
+  --secondary: #e8e6df;
+  --secondary-foreground: #101018;
+  --muted: #e8e6df;
+  --muted-foreground: #5c5f70;
+  --accent: #e8e6df;
+  --accent-foreground: #101018;
+  --destructive: #d6214f;
+  --border: rgba(16, 16, 24, 0.14);
+  --input: rgba(16, 16, 24, 0.16);
+  --ring: #2b3fff;
+  --chart-1: #2b3fff;
+  --chart-2: #b97e1f;
+  --chart-3: #0e9f5d;
+  --chart-4: #8e9af7;
+  --chart-5: #d6214f;
+  --sidebar: #fbfaf7;
+  --sidebar-foreground: #101018;
+  --sidebar-primary: #101018;
+  --sidebar-primary-foreground: #fbfaf7;
+  --sidebar-accent: #e8e6df;
+  --sidebar-accent-foreground: #101018;
+  --sidebar-border: rgba(16, 16, 24, 0.14);
+  --sidebar-ring: #2b3fff;
+  /* Dither palette */
+  --cobalt: #2b3fff;
+  --cobalt-bright: #5560ff;
+  --periwinkle: #8e9af7;
+  --indigo-deep: #131a3a;
+  --amber-signal: #b97e1f;
+  --signal-green: #0e9f5d;
+  --signal-red: #d6214f;
+  --cream: #101018;
+}
+
+/* ============ DARK MODE — the T1 / T4 monumental ground ============ */
+.dark {
+  --background: #06070c;
+  --foreground: #e9e7de;
+  --card: #0c0e16;
+  --card-foreground: #e9e7de;
+  --popover: #0c0e16;
+  --popover-foreground: #e9e7de;
+  --primary: #e9e7de;
+  --primary-foreground: #06070c;
+  --secondary: #14161f;
+  --secondary-foreground: #e9e7de;
+  --muted: #14161f;
+  --muted-foreground: #8b8fa3;
+  --accent: #14161f;
+  --accent-foreground: #e9e7de;
+  --destructive: #ff5470;
+  --border: rgba(233, 231, 222, 0.12);
+  --input: rgba(233, 231, 222, 0.14);
+  --ring: #6b7bff;
+  --chart-1: #3a4eff;
+  --chart-2: #d9a441;
+  --chart-3: #4ade80;
+  --chart-4: #a6b0fa;
+  --chart-5: #ff5470;
+  --sidebar: #0c0e16;
+  --sidebar-foreground: #e9e7de;
+  --sidebar-primary: #e9e7de;
+  --sidebar-primary-foreground: #06070c;
+  --sidebar-accent: #14161f;
+  --sidebar-accent-foreground: #e9e7de;
+  --sidebar-border: rgba(233, 231, 222, 0.12);
+  --sidebar-ring: #6b7bff;
+  /* Dither palette */
+  --cobalt: #3a4eff;
+  --cobalt-bright: #6b7bff;
+  --periwinkle: #a6b0fa;
+  --indigo-deep: #10173c;
+  --amber-signal: #d9a441;
+  --signal-green: #4ade80;
+  --signal-red: #ff5470;
+  --cream: #e9e7de;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01" on;
+  }
+  ::selection {
+    background: var(--cobalt);
+    color: #fbfaf7;
+  }
+}
+
+/* ============ Dither system utilities ============ */
+.hairline {
+  border: 1px solid var(--border);
+}
+.mono-label {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
+}
+.serif-display {
+  font-family: var(--font-instrument), ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.pixelated {
+  image-rendering: pixelated;
+}
+.dither-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+.dark .dither-noise::after {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  mix-blend-mode: screen;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 36s linear infinite;
+}
+@keyframes blink-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret-blink {
+  animation: blink-caret 1s step-end infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+/* Thin elegant scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--foreground) 22%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--foreground) 36%, transparent);
+}

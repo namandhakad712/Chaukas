@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.frugalshield"
-4    android:versionCode="4"
-5    android:versionName="1.3.0" >
+4    android:versionCode="5"
+5    android:versionName="2.0.0" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="29"
@@ -41,7 +41,7 @@
 30-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:7:22-76
 31
 32    <application
-32-->/home/z/my-project/frugal-decision-shield/android_app/app/src/main/AndroidManifest.xml:16:5-66:19
+32-->/home/z/my-project/frugal-decision-shield/android_app/app/src/main/AndroidManifest.xml:16:5-62:19
 33        android:allowBackup="false"
 33-->/home/z/my-project/frugal-decision-shield/android_app/app/src/main/AndroidManifest.xml:19:9-36
 34        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
@@ -102,7 +102,7 @@
 66            android:exported="false" />
 66-->/home/z/my-project/frugal-decision-shield/android_app/app/src/main/AndroidManifest.xml:48:13-37
 67
-68        <!-- Compose UI: onboarding, home, scan, settings, about. -->
+68        <!-- Compose UI: MONUMENT/DITHER screen set (S01-S18) + verdict/panic grounds. -->
 69        <activity
 69-->/home/z/my-project/frugal-decision-shield/android_app/app/src/main/AndroidManifest.xml:51:9-60:20
 70            android:name="com.frugalshield.ui.MainActivity"
@@ -125,90 +125,82 @@
 78            </intent-filter>
 79        </activity>
 80
-81        <!-- Legacy view-based setup walkthrough kept for direct-permission flows. -->
-82        <activity
-82-->/home/z/my-project/frugal-decision-shield/android_app/app/src/main/AndroidManifest.xml:63:9-65:40
-83            android:name="com.frugalshield.ui.SetupActivity"
-83-->/home/z/my-project/frugal-decision-shield/android_app/app/src/main/AndroidManifest.xml:64:13-45
-84            android:exported="false" />
-84-->/home/z/my-project/frugal-decision-shield/android_app/app/src/main/AndroidManifest.xml:65:13-37
-85
-86        <provider
-86-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:24:9-32:20
-87            android:name="androidx.startup.InitializationProvider"
-87-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:25:13-67
-88            android:authorities="com.frugalshield.androidx-startup"
-88-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:26:13-68
-89            android:exported="false" >
-89-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:27:13-37
-90            <meta-data
-90-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:29:13-31:52
-91                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-91-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:30:17-78
-92                android:value="androidx.startup" />
-92-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:31:17-49
-93            <meta-data
-93-->[androidx.emoji2:emoji2:1.3.0] /home/z/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
-94                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-94-->[androidx.emoji2:emoji2:1.3.0] /home/z/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
-95                android:value="androidx.startup" />
-95-->[androidx.emoji2:emoji2:1.3.0] /home/z/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
-96            <meta-data
-96-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
-97                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-97-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
-98                android:value="androidx.startup" />
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
-99        </provider>
-100
-101        <receiver
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
-102            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-102-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
-103            android:directBootAware="false"
-103-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
-104            android:enabled="true"
-104-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
-105            android:exported="true"
-105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
-106            android:permission="android.permission.DUMP" >
-106-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
-107            <intent-filter>
-107-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
-108                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-108-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
-108-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
-109            </intent-filter>
-110            <intent-filter>
-110-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
-111                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-111-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
-111-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
-112            </intent-filter>
-113            <intent-filter>
-113-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
-114                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-114-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
-114-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
-115            </intent-filter>
-116            <intent-filter>
-116-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
-117                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-117-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
-117-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
-118            </intent-filter>
-119        </receiver>
-120
-121        <provider
-121-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:11:9-15:39
-122            android:name="ai.onnxruntime.TelemetryInitializer"
-122-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:12:13-63
-123            android:authorities="com.frugalshield.onnxruntime_telemetry_initializer"
-123-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:13:13-85
-124            android:exported="false"
-124-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:14:13-37
-125            android:initOrder="100" />
-125-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:15:13-36
-126    </application>
-127
-128</manifest>
+81        <provider
+81-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:24:9-32:20
+82            android:name="androidx.startup.InitializationProvider"
+82-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:25:13-67
+83            android:authorities="com.frugalshield.androidx-startup"
+83-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:26:13-68
+84            android:exported="false" >
+84-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:27:13-37
+85            <meta-data
+85-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:29:13-31:52
+86                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+86-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:30:17-78
+87                android:value="androidx.startup" />
+87-->[androidx.lifecycle:lifecycle-process:2.8.2] /home/z/.gradle/caches/transforms-4/beb62f81045527377a744f98caf4532e/transformed/lifecycle-process-2.8.2/AndroidManifest.xml:31:17-49
+88            <meta-data
+88-->[androidx.emoji2:emoji2:1.3.0] /home/z/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+89                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+89-->[androidx.emoji2:emoji2:1.3.0] /home/z/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+90                android:value="androidx.startup" />
+90-->[androidx.emoji2:emoji2:1.3.0] /home/z/.gradle/caches/transforms-4/192474c036ec43764acdf6f3e34ae042/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+91            <meta-data
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+92                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+92-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+93                android:value="androidx.startup" />
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+94        </provider>
+95
+96        <receiver
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+97            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+98            android:directBootAware="false"
+98-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+99            android:enabled="true"
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+100            android:exported="true"
+100-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+101            android:permission="android.permission.DUMP" >
+101-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+102            <intent-filter>
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+103                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+103-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+103-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+104            </intent-filter>
+105            <intent-filter>
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+106                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+107            </intent-filter>
+108            <intent-filter>
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+109                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+109-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+110            </intent-filter>
+111            <intent-filter>
+111-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+112                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+112-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+112-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/z/.gradle/caches/transforms-4/4e16cc280eaa0a1f5277c41379c36ea2/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+113            </intent-filter>
+114        </receiver>
+115
+116        <provider
+116-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:11:9-15:39
+117            android:name="ai.onnxruntime.TelemetryInitializer"
+117-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:12:13-63
+118            android:authorities="com.frugalshield.onnxruntime_telemetry_initializer"
+118-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:13:13-85
+119            android:exported="false"
+119-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:14:13-37
+120            android:initOrder="100" />
+120-->[com.microsoft.onnxruntime:onnxruntime-android:1.32.0] /home/z/.gradle/caches/transforms-4/8d42db50a87b8787cc96fee0a3995e85/transformed/onnxruntime-android-1.32.0/AndroidManifest.xml:15:13-36
+121    </application>
+122
+123</manifest>

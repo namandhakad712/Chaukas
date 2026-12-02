@@ -5,6 +5,15 @@ array app_languages_native
 array app_languages_tags
 color ic_bg
 color ic_fg
+font instrumentserif_italic
+font instrumentserif_regular
+font inter_regular
+font inter_semibold
+font notodevanagari_bold
+font notodevanagari_medium
+font plexmono_medium
+font plexmono_regular
+font plexmono_semibold
 mipmap ic_launcher
 string about_credits_body
 string about_credits_title

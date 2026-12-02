@@ -1,0 +1,11 @@
+Inter-400.woff2	48256
+Inter-600.woff2	48256
+SpaceGrotesk-500.woff2	22288
+SpaceGrotesk-700.woff2	22288
+NotoSansDevanagari-500.woff2	120056
+NotoSansDevanagari-700.woff2	120056
+IBMPlexMono-400.woff2	14648
+IBMPlexMono-500.woff2	14904
+IBMPlexMono-600.woff2	15588
+InstrumentSerif-400-italic.woff2	22128
+InstrumentSerif-400.woff2	21032
