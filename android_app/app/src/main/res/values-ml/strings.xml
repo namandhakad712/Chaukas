@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield അറിയിപ്പുകൾ തട്ടിപ്പ് പരിശോധനയ്ക്കായി മാത്രം വായിക്കുന്നു. ഇത് ഒരിക്കലും ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല.</string>
     <string name="perm_notif_action">സെറ്റിംഗ്സ് തുറക്കുക</string>
     <string name="perm_notif_done">ആക്സസ് ലഭിച്ചു ✓</string>
+    <string name="reason_apk_link">ആപ്പ്-ഇൻസ്റ്റാൾ ലിങ്ക് (APK)</string>
+    <string name="reason_blacklisted_domain">അറിയപ്പെടുന്ന തട്ടിപ്പ് വെബ്സൈറ്റ്</string>
+    <string name="reason_raw_ip_host">അസംസ്കൃത IP-വിലാസ ലിങ്ക്</string>
+    <string name="reason_brand_lookalike">വ്യാജ ബ്രാൻഡ് സൈറ്റ്</string>
+    <string name="reason_url_shortener">മറച്ചുവെച്ച ചെറു ലിങ്ക്</string>
+    <string name="reason_sender_blocked">തടഞ്ഞ അയച്ചയാൾ</string>
+    <string name="reason_malicious_link">അപകടകരമായ ലിങ്ക്</string>
+    <string name="time_just_now">ഇപ്പോൾ തന്നെ</string>
+    <string name="time_min_ago">%1$d മിനിറ്റ് മുമ്പ്</string>
+    <string name="time_hour_ago">%1$d മണിക്കൂർ മുമ്പ്</string>
+    <string name="time_day_ago">%1$d ദിവസം മുമ്പ്</string>
+    <string name="notif_title_prefix">തട്ടിപ്പ് മുന്നറിയിപ്പ്</string>
+    <string name="notif_channel_desc">ഓൺ-ഡിവൈസ് തട്ടിപ്പ് / ഡിജിറ്റൽ അറസ്റ്റ് മുന്നറിയിപ്പ് (ഓഫ്‌ലൈൻ)</string>
 </resources>

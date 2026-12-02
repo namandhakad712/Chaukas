@@ -64,7 +64,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 Column {
                     Text("FrugalShield", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "v1.2.0 · ${stringResource(R.string.settings_about_oss)}",
+                        "v1.3.0 · ${stringResource(R.string.settings_about_oss)}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

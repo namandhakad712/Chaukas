@@ -219,14 +219,77 @@ fun HomeScreen(onSettings: () -> Unit, onScan: () -> Unit) {
                     style = MaterialTheme.typography.titleMedium,
                 )
                 Spacer(Modifier.height(10.dp))
-                Text(
-                    stringResource(R.string.home_recent_empty),
-                    style = Type.body,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                val activity = remember {
+                    com.frugalshield.context.RecentActivityStore.readAll(ctx)
+                }.asReversed().take(6)   // newest first, cap the card
+                if (activity.isEmpty()) {
+                    Text(
+                        stringResource(R.string.home_recent_empty),
+                        style = Type.body,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    activity.forEach { e ->
+                        RecentRow(e)
+                        Spacer(Modifier.height(8.dp))
+                    }
+                }
             }
         }
         Spacer(Modifier.height(28.dp))
+    }
+}
+
+/** One verdict line in the recent-activity card (no content, judgment only). */
+@Composable
+private fun RecentRow(e: com.frugalshield.context.RecentActivityStore.Entry) {
+    val label = reasonLabel(e.category)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            if (e.isScam) "🚨" else "✓",
+            style = Type.body,
+        )
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(label, style = Type.body)
+            Text(
+                "${relativeTime(e.timestampMs)} · ${e.source}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/** Map a rule reason / category token to a localized human label. */
+@Composable
+private fun reasonLabel(token: String): String = when (token) {
+    "apk-link" -> stringResource(R.string.reason_apk_link)
+    "blacklisted-domain" -> stringResource(R.string.reason_blacklisted_domain)
+    "raw-ip-host" -> stringResource(R.string.reason_raw_ip_host)
+    "brand-lookalike-domain" -> stringResource(R.string.reason_brand_lookalike)
+    "url-shortener" -> stringResource(R.string.reason_url_shortener)
+    "sender-blocked-by-user" -> stringResource(R.string.reason_sender_blocked)
+    "DIGITAL_ARREST_COERCION" -> stringResource(R.string.cat_digital_arrest)
+    "UPI_COLLECT_AND_QR_TRAP" -> stringResource(R.string.cat_upi_qr)
+    "FAKE_KYC_AND_UTILITY_CUT" -> stringResource(R.string.cat_kyc_impersonation)
+    "INVESTMENT_TASK_AND_LOAN_SCAM" -> stringResource(R.string.cat_investment_lure)
+    "IMPERSONATION_URGENCY" -> stringResource(R.string.cat_parcel_customs)
+    "MALICIOUS_LINK" -> stringResource(R.string.reason_malicious_link)
+    "RULE_FALLBACK" -> stringResource(R.string.verdict_suspicious)
+    "BENIGN" -> stringResource(R.string.verdict_safe)
+    else -> token
+}
+
+/** "2 min ago"-style relative time, computed at composition. */
+@Composable
+private fun relativeTime(ts: Long): String {
+    val mins = ((System.currentTimeMillis() - ts) / 60000L).coerceAtLeast(0)
+    return when {
+        mins < 1 -> stringResource(R.string.time_just_now)
+        mins < 60 -> stringResource(R.string.time_min_ago, mins)
+        mins < 1440 -> stringResource(R.string.time_hour_ago, mins / 60)
+        else -> stringResource(R.string.time_day_ago, mins / 1440)
     }
 }
 

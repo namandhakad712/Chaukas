@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield नोटिफिकेशन फक्त घोटाळा तपासणीसाठी वाचते. ते कधीही काहीही अपलोड करत नाही.</string>
     <string name="perm_notif_action">सेटिंग्ज उघडा</string>
     <string name="perm_notif_done">ऍक्सेस मिळाला ✓</string>
+    <string name="reason_apk_link">अ‍ॅप-इंस्टॉल लिंक (APK)</string>
+    <string name="reason_blacklisted_domain">ज्ञात स्कॅम वेबसाइट</string>
+    <string name="reason_raw_ip_host">कच्चा IP-पत्ता लिंक</string>
+    <string name="reason_brand_lookalike">नकली ब्रँड साइट</string>
+    <string name="reason_url_shortener">लपवलेला लहान लिंक</string>
+    <string name="reason_sender_blocked">ब्लॉक केलेला पाठवणारा</string>
+    <string name="reason_malicious_link">धोकादायक लिंक</string>
+    <string name="time_just_now">आत्ताच</string>
+    <string name="time_min_ago">%1$d मिनिटांपूर्वी</string>
+    <string name="time_hour_ago">%1$d तासांपूर्वी</string>
+    <string name="time_day_ago">%1$d दिवसांपूर्वी</string>
+    <string name="notif_title_prefix">घोटाळा इशारा</string>
+    <string name="notif_channel_desc">ऑन-डिव्हाइस घोटाळा / डिजिटल अरेस्ट इशारा (ऑफलाइन)</string>
 </resources>

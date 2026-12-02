@@ -13,8 +13,8 @@ android {
         applicationId = "com.frugalshield"
         minSdk = 29            // Android 10 (target envelope: Android 10-15)
         targetSdk = 34         // Android 14; 15 (API 35) compatible
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 4
+        versionName = "1.3.0"
         // Base APK stays small: the INT4 ONNX model ships via Play Asset Delivery
         // (install-time asset pack 'models', ~400 MB) — not inside the APK.
         // ORT native libs: arm64-v8a only (target class is 4GB LPDDR4X phones; keeps APK < 15MB base)
@@ -31,6 +31,20 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Release signing: reads keystore.properties (NOT committed; lives in
+            // the delivery pack + local). CI/users without it get an unsigned
+            // release build — assembleRelease still works, signing just skipped.
+            val ksProps = java.util.Properties()
+            val ksFile = rootProject.file("keystore.properties")
+            if (ksFile.exists()) {
+                ksProps.load(ksFile.inputStream())
+                signingConfig = signingConfigs.create("release") {
+                    storeFile = rootProject.file(ksProps.getProperty("storeFile"))
+                    storePassword = ksProps.getProperty("storePassword")
+                    keyAlias = ksProps.getProperty("keyAlias")
+                    keyPassword = ksProps.getProperty("keyPassword")
+                }
+            }
         }
         debug {
             isMinifyEnabled = false

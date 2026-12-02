@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield नोटिफिकेशन सिर्फ़ घोटाला जाँच के लिए पढ़ता है। यह कभी कुछ अपलोड नहीं करता।</string>
     <string name="perm_notif_action">सेटिंग्स खोलें</string>
     <string name="perm_notif_done">एक्सेस मिला ✓</string>
+    <string name="reason_apk_link">ऐप-इंस्टॉल लिंक (APK)</string>
+    <string name="reason_blacklisted_domain">ज्ञात घोटाला वेबसाइट</string>
+    <string name="reason_raw_ip_host">कच्चा IP-पता लिंक</string>
+    <string name="reason_brand_lookalike">नकली ब्रांड साइट</string>
+    <string name="reason_url_shortener">छिपा हुआ छोटा लिंक</string>
+    <string name="reason_sender_blocked">ब्लॉक किया गया भेजने वाला</string>
+    <string name="reason_malicious_link">खतरनाक लिंक</string>
+    <string name="time_just_now">अभी-अभी</string>
+    <string name="time_min_ago">%1$d मिनट पहले</string>
+    <string name="time_hour_ago">%1$d घंटे पहले</string>
+    <string name="time_day_ago">%1$d दिन पहले</string>
+    <string name="notif_title_prefix">घोटाला चेतावनी</string>
+    <string name="notif_channel_desc">ऑन-डिवाइस घोटाला / डिजिटल अरेस्ट चेतावनी (ऑफ़लाइन)</string>
 </resources>

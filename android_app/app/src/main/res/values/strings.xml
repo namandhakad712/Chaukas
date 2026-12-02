@@ -10,7 +10,7 @@
     <string name="onb_title_2">Catches digital-arrest scams</string>
     <string name="onb_body_2">Trained on real Indian scam patterns — fake KYC, UPI collect traps, parcel customs, digital arrest, investment lures.</string>
     <string name="onb_title_3">Built for every Indian</string>
-    <string name="onb_body_3">Speaks 12 languages. Works offline. Runs fast even on budget phones.</string>
+    <string name="onb_body_3">Speaks 14 languages. Works offline. Runs fast even on budget phones.</string>
     <string name="onb_grant_access">Grant notification access</string>
     <string name="onb_skip">Skip</string>
     <string name="onb_next">Next</string>
@@ -95,4 +95,17 @@
     <string name="perm_notif_body">FrugalShield reads notifications only to check them for scams. It never uploads anything.</string>
     <string name="perm_notif_action">Open settings</string>
     <string name="perm_notif_done">Access granted ✓</string>
+    <string name="reason_apk_link">App-install link (APK)</string>
+    <string name="reason_blacklisted_domain">Known scam website</string>
+    <string name="reason_raw_ip_host">Raw IP-address link</string>
+    <string name="reason_brand_lookalike">Fake brand lookalike site</string>
+    <string name="reason_url_shortener">Disguised shortened link</string>
+    <string name="reason_sender_blocked">Blocked sender</string>
+    <string name="reason_malicious_link">Dangerous link</string>
+    <string name="time_just_now">just now</string>
+    <string name="time_min_ago">%1$d min ago</string>
+    <string name="time_hour_ago">%1$d hr ago</string>
+    <string name="time_day_ago">%1$d d ago</string>
+    <string name="notif_title_prefix">Scam alert</string>
+    <string name="notif_channel_desc">On-device scam / digital-arrest warnings (offline)</string>
 </resources>

@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield ಅಧಿಸೂಚನೆಗಳನ್ನು ವಂಚನೆ ಪರಿಶೀಲನೆಗಾಗಿ ಮಾತ್ರ ಓದುತ್ತದೆ. ಇದು ಎಂದಿಗೂ ಏನನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ.</string>
     <string name="perm_notif_action">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
     <string name="perm_notif_done">ಪ್ರವೇಶ ಸಿಕ್ಕಿತು ✓</string>
+    <string name="reason_apk_link">ಆಪ್-ಇನ್‌ಸ್ಟಾಲ್ ಲಿಂಕ್ (APK)</string>
+    <string name="reason_blacklisted_domain">ಪರಿಚಿತ ವಂಚನೆ ಜಾಲತಾಣ</string>
+    <string name="reason_raw_ip_host">ಕಚ್ಚಾ IP-ವಿಳಾಸ ಲಿಂಕ್</string>
+    <string name="reason_brand_lookalike">ನಕಲಿ ಬ್ರಾಂಡ್ ಸೈಟ್</string>
+    <string name="reason_url_shortener">ಮರೆಮಾಡಿದ ಸಣ್ಣ ಲಿಂಕ್</string>
+    <string name="reason_sender_blocked">ತಡೆಹಿಡಿದ ಕಳುಹಿಸಿದವರು</string>
+    <string name="reason_malicious_link">ಅಪಾಯಕಾರಿ ಲಿಂಕ್</string>
+    <string name="time_just_now">ಈಗಷ್ಟೇ</string>
+    <string name="time_min_ago">%1$d ನಿಮಿಷದ ಹಿಂದೆ</string>
+    <string name="time_hour_ago">%1$d ಗಂಟೆಯ ಹಿಂದೆ</string>
+    <string name="time_day_ago">%1$d ದಿನಗಳ ಹಿಂದೆ</string>
+    <string name="notif_title_prefix">ವಂಚನೆ ಎಚ್ಚರಿಕೆ</string>
+    <string name="notif_channel_desc">ಆನ್-ಡಿವೈಸ್ ವಂಚನೆ / ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಎಚ್ಚರಿಕೆ (ಆಫ್‌ಲೈನ್)</string>
 </resources>

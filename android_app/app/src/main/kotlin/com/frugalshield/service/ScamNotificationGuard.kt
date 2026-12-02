@@ -9,6 +9,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
 import com.frugalshield.context.CoercionSignalTracker
+import com.frugalshield.context.RecentActivityStore
 import com.frugalshield.filter.BlockSenderStore
 import com.frugalshield.filter.Stage1RuleEngine
 import com.frugalshield.filter.Stage1Verdict
@@ -76,6 +77,7 @@ class ScamNotificationGuard : NotificationListenerService() {
             }
             is Stage1Verdict.Malicious -> {
                 Log.i(TAG, "S1 malicious: ${verdict.reason}")
+                RecentActivityStore.append(this, verdict.reason, "rules", true)
                 alertOverlay.show(
                     DecisionResult(
                         scamProbability = 0.99f, scamCategory = "MALICIOUS_LINK",
@@ -91,6 +93,7 @@ class ScamNotificationGuard : NotificationListenerService() {
                     val v = withContext(Dispatchers.Default) {
                         com.frugalshield.online.HybridRouter.evaluate(this@ScamNotificationGuard, body, pkg)
                     }
+                    RecentActivityStore.append(this@ScamNotificationGuard, v.category, v.source, v.isScam)
                     if (v.isScam) {
                         alertOverlay.show(
                             DecisionResult(

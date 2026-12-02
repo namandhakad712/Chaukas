@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield నోటిఫికేషన్‌లను మోసం తనిఖీ కోసం మాత్రమే చదువుతుంది. ఇది ఎప్పుడూ ఏదైనా అప్‌లోడ్ చేయదు.</string>
     <string name="perm_notif_action">సెట్టింగ్‌లను తెరవండి</string>
     <string name="perm_notif_done">యాక్సెస్ లభించింది ✓</string>
+    <string name="reason_apk_link">యాప్-ఇన్‌స్టాల్ లింక్ (APK)</string>
+    <string name="reason_blacklisted_domain">తెలిసిన మోసం వెబ్‌సైట్</string>
+    <string name="reason_raw_ip_host">రా మ IP-చిరునామా లింక్</string>
+    <string name="reason_brand_lookalike">నకిలీ బ్రాండ్ సైట్</string>
+    <string name="reason_url_shortener">దాగిన కుదించిన లింక్</string>
+    <string name="reason_sender_blocked">నిరోధించిన పంపినవారు</string>
+    <string name="reason_malicious_link">ప్రమాదకరమైన లింక్</string>
+    <string name="time_just_now">ఇప్పుడే</string>
+    <string name="time_min_ago">%1$d నిమిషంల క్రితం</string>
+    <string name="time_hour_ago">%1$d గంట క్రితం</string>
+    <string name="time_day_ago">%1$d రోజుల క్రితం</string>
+    <string name="notif_title_prefix">మోసం హెచ్చరిక</string>
+    <string name="notif_channel_desc">ఆన్-డివైస్ మోసం / డిజిటల్ అరెస్ట్ హెచ్చరిక (ఆఫ్‌లైన్)</string>
 </resources>

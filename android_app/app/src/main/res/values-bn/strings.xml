@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield নোটিফিকেশন শুধুমাত্র প্রতারণা পরীক্ষার জন্য পড়ে। এটি কখনো কিছু আপলোড করে না।</string>
     <string name="perm_notif_action">সেটিংস খুলুন</string>
     <string name="perm_notif_done">অ্যাক্সেস পাওয়া গেছে ✓</string>
+    <string name="reason_apk_link">অ্যাপ-ইনস্টল লিংক (APK)</string>
+    <string name="reason_blacklisted_domain">পরিচিত প্রতারণা ওয়েবসাইট</string>
+    <string name="reason_raw_ip_host">কাঁচা IP-ঠিকানা লিংক</string>
+    <string name="reason_brand_lookalike">নকল ব্র্যান্ড সাইট</string>
+    <string name="reason_url_shortener">ছদ্মবেশী সংক্ষিপ্ত লিংক</string>
+    <string name="reason_sender_blocked">ব্লক করা প্রেরক</string>
+    <string name="reason_malicious_link">বিপজ্জনক লিংক</string>
+    <string name="time_just_now">এইমাত্র</string>
+    <string name="time_min_ago">%1$d মিনিট আগে</string>
+    <string name="time_hour_ago">%1$d ঘণ্টা আগে</string>
+    <string name="time_day_ago">%1$d দিন আগে</string>
+    <string name="notif_title_prefix">প্রতারণা সতর্কতা</string>
+    <string name="notif_channel_desc">অন-ডিভাইস প্রতারণা / ডিজিটাল অ্যারেস্ট সতর্কতা (অফলাইন)</string>
 </resources>

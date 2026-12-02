@@ -10,6 +10,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import com.frugalshield.ml.DecisionResult
+import com.frugalshield.R
 
 class VernacularAlertOverlay(private val context: Context) {
 
@@ -91,11 +92,14 @@ class VernacularAlertOverlay(private val context: Context) {
         // High-priority heads-up notification with one-tap actions; overlay-style card
         // rendered as a heads-up notification keeps us Play-compliant (no SYSTEM_ALERT_WINDOW).
         val nm = context.getSystemService(NotificationManager::class.java)
+        // Localized channel description + alert title prefix (app language)
+        val res = context.resources
+        val channelDesc = res.getString(R.string.notif_channel_desc)
         if (Build.VERSION.SDK_INT >= 26) {
             val channel = NotificationChannel(
                 CHANNEL_ID, "Scam Alerts", NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "On-device scam / digital-arrest warnings (offline)"
+                description = channelDesc
                 enableVibration(true)
             }
             nm.createNotificationChannel(channel)
@@ -122,7 +126,7 @@ class VernacularAlertOverlay(private val context: Context) {
 
         val notif = androidx.core.app.NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_alert)
-            .setContentTitle(copy.title)
+            .setContentTitle(res.getString(R.string.notif_title_prefix) + " · " + copy.title)
             .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText(copy.body))
             .setContentText(if (result.riskScore > 0) "Risk score: ${result.riskScore.toInt()}/100" else "")
             .setPriority(androidx.core.app.NotificationCompat.PRIORITY_MAX)

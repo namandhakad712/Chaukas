@@ -7,7 +7,7 @@
     <string name="onb_title_2">ডিজিটেল এৰেষ্ট প্ৰতাৰণা ধৰে</string>
     <string name="onb_body_2">প্ৰকৃত ভাৰতীয় প্ৰতাৰণা পেটাৰ্নত প্ৰশিক্ষিত — নকল KYC, UPI collect ফান্দ, পাৰ্চল কাষ্টমছ, ডিজিটেল এৰেষ্ট, বিনিয়োগৰ প্ৰলোভন।</string>
     <string name="onb_title_3">প্ৰতিজন ভাৰতীয়ৰ বাবে নিৰ্মিত</string>
-    <string name="onb_body_3">12 টা ভাষা কয়। অফলাইনত চলে। বাজেট ফোনতো দ্ৰুত।</string>
+    <string name="onb_body_3">14 টা ভাষা কয়। অফলাইনত চলে। বাজেট ফোনতো দ্ৰুত।</string>
     <string name="onb_grant_access">জাননী প্ৰবেশ দিয়ক</string>
     <string name="onb_skip">এৰক</string>
     <string name="onb_next">পৰৱৰ্তী</string>
@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield জাননী কেৱল প্ৰতাৰণা পৰীক্ষাৰ বাবে পঢ়ে। ই একো আপলোড নকৰে।</string>
     <string name="perm_notif_action">ছেটিংছ খোলক</string>
     <string name="perm_notif_done">প্ৰবেশ পোৱা গ\'ল ✓</string>
+    <string name="reason_apk_link">এপ্-ইনষ্টল লিংক (APK)</string>
+    <string name="reason_blacklisted_domain">জনাজাত প্ৰতাৰণা ৱেবচাইট</string>
+    <string name="reason_raw_ip_host">কেঁচা IP-ঠিকনা লিংক</string>
+    <string name="reason_brand_lookalike">নকল ব্ৰেণ্ড চাইট</string>
+    <string name="reason_url_shortener">লুকুৱাই থোৱা চমু লিংক</string>
+    <string name="reason_sender_blocked">আৱদ্ধ কৰা প্ৰেৰক</string>
+    <string name="reason_malicious_link">বিপজ্জনক লিংক</string>
+    <string name="time_just_now">এইমাত্ৰ</string>
+    <string name="time_min_ago">%1$d মিনিট আগতে</string>
+    <string name="time_hour_ago">%1$d ঘণ্টা আগতে</string>
+    <string name="time_day_ago">%1$d দিন আগতে</string>
+    <string name="notif_title_prefix">প্ৰতাৰণা সতৰ্কবাণী</string>
+    <string name="notif_channel_desc">অন-ডিভাইচ প্ৰতাৰণা / ডিজিটেল এৰেষ্ট সতৰ্কবাণী (অফলাইন)</string>
 </resources>

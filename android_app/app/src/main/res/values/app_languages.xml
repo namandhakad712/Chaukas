@@ -15,6 +15,8 @@
         <item>ਪੰਜਾਬੀ</item>
         <item>ଓଡ଼ିଆ</item>
         <item>অসমীয়া</item>
+        <item>اردو</item>
+        <item>नेपाली</item>
     </string-array>
     <string-array name="app_languages_latin">
         <item>English</item>
@@ -29,6 +31,8 @@
         <item>Punjabi</item>
         <item>Odia</item>
         <item>Assamese</item>
+        <item>Urdu</item>
+        <item>Nepali</item>
     </string-array>
     <string-array name="app_languages_tags">
         <item>en</item>
@@ -43,5 +47,7 @@
         <item>pa</item>
         <item>or</item>
         <item>as</item>
+        <item>ur</item>
+        <item>ne</item>
     </string-array>
 </resources>

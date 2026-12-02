@@ -7,7 +7,7 @@
     <string name="onb_title_2">ਡਿਜੀਟਲ ਅਰੈਸਟ ਠੱਗੀਆਂ ਫੜਦਾ ਹੈ</string>
     <string name="onb_body_2">ਅਸਲ ਭਾਰਤੀ ਠੱਗੀ ਪੈਟਰਨਾਂ \'ਤੇ ਸਿਖਲਾਈ ਪ੍ਰਾਪਤ — ਨਕਲੀ KYC, UPI collect ਜਾਲ, ਪਾਰਸਲ ਕਸਟਮਸ, ਡਿਜੀਟਲ ਅਰੈਸਟ, ਨਿਵੇਸ਼ ਦੇ ਲਾਲਚ।</string>
     <string name="onb_title_3">ਹਰ ਭਾਰਤੀ ਲਈ ਬਣਿਆ</string>
-    <string name="onb_body_3">12 ਭਾਸ਼ਾਵਾਂ ਬੋਲਦਾ ਹੈ। ਆਫ਼ਲਾਈਨ ਚੱਲਦਾ ਹੈ। ਬਜਟ ਫ਼ੋਨ \'ਤੇ ਵੀ ਤੇਜ਼।</string>
+    <string name="onb_body_3">14 ਭਾਸ਼ਾਵਾਂ ਬੋਲਦਾ ਹੈ। ਆਫ਼ਲਾਈਨ ਚੱਲਦਾ ਹੈ। ਬਜਟ ਫ਼ੋਨ \'ਤੇ ਵੀ ਤੇਜ਼।</string>
     <string name="onb_grant_access">ਨੋਟੀਫਿਕੇਸ਼ਨ ਪਹੁੰਚ ਦਿਓ</string>
     <string name="onb_skip">ਛੱਡੋ</string>
     <string name="onb_next">ਅੱਗੇ</string>
@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield ਨੋਟੀਫਿਕੇਸ਼ਨ ਸਿਰਫ਼ ਠੱਗੀ ਜਾਂਚ ਲਈ ਪੜ੍ਹਦਾ ਹੈ। ਇਹ ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਕਰਦਾ।</string>
     <string name="perm_notif_action">ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
     <string name="perm_notif_done">ਪਹੁੰਚ ਮਿਲ ਗਈ ✓</string>
+    <string name="reason_apk_link">ਐਪ-ਇੰਸਟਾਲ ਲਿੰਕ (APK)</string>
+    <string name="reason_blacklisted_domain">ਜਾਣਿਆ-ਪਛਾਣਿਆ ਠੱਗੀ ਵੈੱਬਸਾਈਟ</string>
+    <string name="reason_raw_ip_host">ਕੱਚਾ IP-ਪਤਾ ਲਿੰਕ</string>
+    <string name="reason_brand_lookalike">ਨਕਲੀ ਬ੍ਰਾਂਡ ਸਾਈਟ</string>
+    <string name="reason_url_shortener">ਲੁਕਿਆ ਛੋਟਾ ਲਿੰਕ</string>
+    <string name="reason_sender_blocked">ਬਲੌਕ ਕੀਤਾ ਭੇਜਣ ਵਾਲਾ</string>
+    <string name="reason_malicious_link">ਖ਼ਤਰਨਾਕ ਲਿੰਕ</string>
+    <string name="time_just_now">ਹੁਣੇ ਹੀ</string>
+    <string name="time_min_ago">%1$d ਮਿੰਟ ਪਹਿਲਾਂ</string>
+    <string name="time_hour_ago">%1$d ਘੰਟੇ ਪਹਿਲਾਂ</string>
+    <string name="time_day_ago">%1$d ਦਿਨ ਪਹਿਲਾਂ</string>
+    <string name="notif_title_prefix">ਠੱਗੀ ਚੇਤਾਵਨੀ</string>
+    <string name="notif_channel_desc">ਆਨ-ਡਿਵਾਈਸ ਠੱਗੀ / ਡਿਜੀਟਲ ਅਰੈਸਟ ਚੇਤਾਵਨੀ (ਆਫ਼ਲਾਈਨ)</string>
 </resources>

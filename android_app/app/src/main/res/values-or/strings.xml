@@ -7,7 +7,7 @@
     <string name="onb_title_2">ଡିଜିଟାଲ ଆରେଷ୍ଟ ଠକଚାଳି ଧରେ</string>
     <string name="onb_body_2">ପ୍ରକୃତ ଭାରତୀୟ ଠକଚାଳି ପ୍ୟାଟର୍ନରେ ପ୍ରଶିକ୍ଷିତ — ନକଲି KYC, UPI collect ଯନ୍ତ୍ର, ପାର୍ସେଲ କଷ୍ଟମସ୍, ଡିଜିଟାଲ ଆରେଷ୍ଟ, ଲଗାଣ ପ୍ରଲୋଭନ।</string>
     <string name="onb_title_3">ପ୍ରତ୍ୟେକ ଭାରତୀୟ ପାଇଁ ନିର୍ମିତ</string>
-    <string name="onb_body_3">12 ଭାଷା କୁହନ୍ତି। ଅଫଲାଇନ୍ ଚାଲେ। ବଜେଟ୍ ଫୋନରେ ମଧ୍ୟ ଦ୍ରୁତ।</string>
+    <string name="onb_body_3">14 ଭାଷା କୁହନ୍ତି। ଅଫଲାଇନ୍ ଚାଲେ। ବଜେଟ୍ ଫୋନରେ ମଧ୍ୟ ଦ୍ରୁତ।</string>
     <string name="onb_grant_access">ବିଜ୍ଞପ୍ତି ପ୍ରବେଶ ଦିଅନ୍ତୁ</string>
     <string name="onb_skip">ଏଡ଼ାନ୍ତୁ</string>
     <string name="onb_next">ପରବର୍ତ୍ତୀ</string>
@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield ବିଜ୍ଞପ୍ତି କେବଳ ଠକଚାଳି ଯାଞ୍ଚ ପାଇଁ ପଢ଼େ। ଏହା କିଛି ଅପଲୋଡ୍ କରେ ନାହିଁ।</string>
     <string name="perm_notif_action">ସେଟିଂସ ଖୋଲନ୍ତୁ</string>
     <string name="perm_notif_done">ପ୍ରବେଶ ମିଳିଗଲା ✓</string>
+    <string name="reason_apk_link">ଆପ୍-ଇନଷ୍ଟଲ୍ ଲିଙ୍କ୍ (APK)</string>
+    <string name="reason_blacklisted_domain">ପରିଚିତ ଠକଚାଳି ୱେବସାଇଟ୍</string>
+    <string name="reason_raw_ip_host">କଞ୍ଚା IP-ଠିକଣା ଲିଙ୍କ୍</string>
+    <string name="reason_brand_lookalike">ନକଲି ବ୍ରାଣ୍ଡ ସାଇଟ୍</string>
+    <string name="reason_url_shortener">ଲୁଚାଯାଇଥିବା ଛୋଟ ଲିଙ୍କ୍</string>
+    <string name="reason_sender_blocked">ଅବରୋଧିତ ପ୍ରେରକ</string>
+    <string name="reason_malicious_link">ବିପଜ୍ଜନକ ଲିଙ୍କ୍</string>
+    <string name="time_just_now">ଏବେବେଳେ</string>
+    <string name="time_min_ago">%1$d ମିନିଟ୍ ପୂର୍ବେ</string>
+    <string name="time_hour_ago">%1$d ଘଣ୍ଟା ପୂର୍ବେ</string>
+    <string name="time_day_ago">%1$d ଦିନ ପୂର୍ବେ</string>
+    <string name="notif_title_prefix">ଠକଚାଳି ଚେତାବନୀ</string>
+    <string name="notif_channel_desc">ଅନ୍-ଡିଭାଇସ୍ ଠକଚାଳି / ଡିଜିଟାଲ ଆରେଷ୍ଟ ଚେତାବନୀ (ଅଫଲାଇନ୍)</string>
 </resources>

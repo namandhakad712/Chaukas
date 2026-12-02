@@ -80,4 +80,17 @@
     <string name="perm_notif_body">FrugalShield નોટિફિકેશન ફક્ત છેતરપિંડી તપાસ માટે વાંચે છે. તે ક્યારેય કંઈપણ અપલોડ કરતું નથી.</string>
     <string name="perm_notif_action">સેટિંગ્સ ખોલો</string>
     <string name="perm_notif_done">ઍક્સેસ મળ્યો ✓</string>
+    <string name="reason_apk_link">એપ-ઇન્સ્ટોલ લિંક (APK)</string>
+    <string name="reason_blacklisted_domain">જાણીતી છેતરપિંડી વેબસાઇટ</string>
+    <string name="reason_raw_ip_host">કાચું IP-સરનામું લિંક</string>
+    <string name="reason_brand_lookalike">નકલી બ્રાન્ડ સાઇટ</string>
+    <string name="reason_url_shortener">છુપાવેલી ટૂંકી લિંક</string>
+    <string name="reason_sender_blocked">બ્લોક કરેલો મોકલનાર</string>
+    <string name="reason_malicious_link">ભયંકર લિંક</string>
+    <string name="time_just_now">હમણાં જ</string>
+    <string name="time_min_ago">%1$d મિનિટ પહેલાં</string>
+    <string name="time_hour_ago">%1$d કલાક પહેલાં</string>
+    <string name="time_day_ago">%1$d દિવસ પહેલાં</string>
+    <string name="notif_title_prefix">છેતરપિંડી ચેતવણી</string>
+    <string name="notif_channel_desc">ઓન-ડિવાઇસ છેતરપિંડી / ડિજિટલ અરેસ્ટ ચેતવણી (ઑફલાઇન)</string>
 </resources>
