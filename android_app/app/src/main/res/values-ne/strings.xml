@@ -94,4 +94,6 @@
     <string name="notif_title_prefix">ठगी चेतावनी</string>
     <string name="notif_channel_desc">अन-डिभाइस ठगी / डिजिटल अरेस्ट चेतावनी (अफलाइन)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
+    <string name="notif_channel_transfer">Model download</string>
 </resources>

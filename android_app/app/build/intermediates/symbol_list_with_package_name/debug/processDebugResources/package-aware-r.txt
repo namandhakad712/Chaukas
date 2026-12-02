@@ -1054,8 +1054,10 @@ string m3c_tooltip_long_press_label
 string m3c_tooltip_pane_description
 string navigation_menu
 string not_selected
+string notif_channel_critical
 string notif_channel_desc
 string notif_channel_name
+string notif_channel_transfer
 string notif_title_prefix
 string off
 string on

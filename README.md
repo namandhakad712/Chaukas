@@ -16,6 +16,15 @@
   <img alt="CHAUKAS app section, screens S01–S18 — MONUMENT/DITHER kit v2.0, dark ground" src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/app-section-dark.png" width="900">
 </p>
 
+<p align="center">
+  <a href="docs/assets/launch.mp4"><img alt="▶ WATCH THE LAUNCH FILM — 32s, MONUMENT/DITHER, 16:9" src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/showcase-cover.png" width="640"></a>
+</p>
+
+<p align="center">
+  <a href="docs/assets/launch.mp4"><code>▶ LAUNCH FILM · 32s · 16:9 · MONUMENT/DITHER — every feature, the app UI, in-theme</code></a><br>
+  <a href="docs/assets/launch.mp4"><sub>docs/assets/launch.mp4 — cold open → shield home → verdict → panic → light ground → quant engine → end card</sub></a>
+</p>
+
 `S01–S18 · THE APP SECTION · MONUMENT/DITHER KIT V2.0 · DARK GROUND`
 
 **चौकस** (Hindi/Marathi: *alert, vigilant*) — a 100%-offline, on-device scam / smishing / "digital arrest" shield for entry-level 4 GB-RAM Android phones, plus the reality-testbed harness that proves it under hostile conditions. Built per the CeRAI IIT Madras "Responsible Frugal AI" principles: fixed functional thresholds, minimal sufficient compute, full-lifecycle telemetry, and non-AI fallbacks.

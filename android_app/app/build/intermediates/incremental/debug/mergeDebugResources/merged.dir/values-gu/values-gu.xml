@@ -132,8 +132,10 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"ટૂલટિપ"</string>
     <string msgid="542007171693138492" name="navigation_menu">"નૅવિગેશન મેનૂ"</string>
     <string msgid="6610465462668679431" name="not_selected">"પસંદગી કરી નથી"</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ઓન-ડિવાઇસ છેતરપિંડી / ડિજિટલ અરેસ્ટ ચેતવણી (ઑફલાઇન)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">છેતરપિંડી ચેતવણી</string>
     <string msgid="875452955155264703" name="off">"બંધ છે"</string>
     <string msgid="8655164131929253426" name="on">"ચાલુ છે"</string>

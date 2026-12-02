@@ -33,8 +33,10 @@
     <string name="home_test_btn">বাৰ্তা পৰীক্ষা কৰক</string>
     <string name="home_test_hint">যিকোনো সন্দেহজনক বাৰ্তা পেষ্ট কৰক</string>
     <string name="home_test_title">নিজে চেষ্টা কৰক</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">অন-ডিভাইচ প্ৰতাৰণা / ডিজিটেল এৰেষ্ট সতৰ্কবাণী (অফলাইন)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">প্ৰতাৰণা সতৰ্কবাণী</string>
     <string name="onb_body_1">FrugalShield প্ৰতিটো SMS, WhatsApp আৰু Telegram জাননী স্থানীয়ভাৱে পৰীক্ষা কৰে। একো কেতিয়াও আপোনাৰ ডিভাইচৰ পৰা বাহিৰলৈ নাযায়।</string>
     <string name="onb_body_2">প্ৰকৃত ভাৰতীয় প্ৰতাৰণা পেটাৰ্নত প্ৰশিক্ষিত — নকল KYC, UPI collect ফান্দ, পাৰ্চল কাষ্টমছ, ডিজিটেল এৰেষ্ট, বিনিয়োগৰ প্ৰলোভন।</string>

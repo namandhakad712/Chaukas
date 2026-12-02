@@ -94,4 +94,6 @@
     <string name="notif_title_prefix">ವಂಚನೆ ಎಚ್ಚರಿಕೆ</string>
     <string name="notif_channel_desc">ಆನ್-ಡಿವೈಸ್ ವಂಚನೆ / ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಎಚ್ಚರಿಕೆ (ಆಫ್‌ಲೈನ್)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
+    <string name="notif_channel_transfer">Model download</string>
 </resources>

@@ -33,8 +33,10 @@
     <string name="home_test_btn">సందేశాన్ని తనిఖీ చేయండి</string>
     <string name="home_test_hint">ఏదైనా అనుమానాస్పద సందేశాన్ని అంటించండి</string>
     <string name="home_test_title">మీరే ప్రయత్నించండి</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ఆన్-డివైస్ మోసం / డిజిటల్ అరెస్ట్ హెచ్చరిక (ఆఫ్‌లైన్)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">మోసం హెచ్చరిక</string>
     <string name="onb_body_1">FrugalShield ప్రతి SMS, WhatsApp, Telegram నోటిఫికేషన్‌ను స్థానికంగా తనిఖీ చేస్తుంది. ఏదీ ఎప్పుడూ మీ పరికరం నుండి బయటకు వెళ్ళదు.</string>
     <string name="onb_body_2">నిజమైన భారతీయ మోసం ప్యాటర్న్‌లపై శిక్షణ పొందింది — నకిలీ KYC, UPI collect గొలుసు, పార్సల్ కస్టమ్స్, డిజిటల్ అరెస్ట్, పెట్టుబడి మోహం.</string>

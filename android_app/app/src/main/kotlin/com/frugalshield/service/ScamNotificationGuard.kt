@@ -161,7 +161,10 @@ class ScamNotificationGuard : NotificationListenerService() {
         private const val TAG = "ScamGuard"
         val WATCHED_PACKAGES = setOf(
             "com.android.mms", "com.google.android.apps.messaging", "com.samsung.android.messaging",
-            "com.whatsapp", "org.telegram.messenger", "com.truecaller", "com.facebook.orca"
+            "com.whatsapp", "org.telegram.messenger", "com.truecaller", "com.facebook.orca",
+            // fintech wallets — the UPI-collect trap surface (roadmap H1.2)
+            "net.one97.paytm", "com.phonepe.app", "com.google.android.apps.nbu.paisa.user",
+            "com.paytm.self", "com.olacabs.paytm", "net.one97.paytm.jobs",
         )
     }
 }

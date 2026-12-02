@@ -94,4 +94,6 @@
     <string name="notif_title_prefix">തട്ടിപ്പ് മുന്നറിയിപ്പ്</string>
     <string name="notif_channel_desc">ഓൺ-ഡിവൈസ് തട്ടിപ്പ് / ഡിജിറ്റൽ അറസ്റ്റ് മുന്നറിയിപ്പ് (ഓഫ്‌ലൈൻ)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
+    <string name="notif_channel_transfer">Model download</string>
 </resources>

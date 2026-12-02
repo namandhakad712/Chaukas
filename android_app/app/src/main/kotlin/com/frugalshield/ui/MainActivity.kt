@@ -109,7 +109,11 @@ fun ChaukasGraph(startOnHome: Boolean) {
         Surface(modifier = Modifier.fillMaxSize()) {
             NavHost(
                 navController = nav,
-                startDestination = if (startOnHome) "home" else "splash",
+                startDestination = when {
+                    !startOnHome -> "splash"
+                    else -> ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+                        .getString("session_last_tab", "home") ?: "home"
+                },
                 enterTransition = {
                     slideIntoContainer(
                         AnimatedContentTransitionScope.SlideDirection.Start,
@@ -139,6 +143,7 @@ fun ChaukasGraph(startOnHome: Boolean) {
                 composable("trusted") { TrustedScreen { nav.navigate(it) } }
                 composable("privacy") { PrivacyScreen { nav.navigate(it) } }
                 composable("about") { AboutScreen { nav.navigate(it) } }
+                composable("debug") { com.frugalshield.ui.screens.DebugScreen { nav.navigate(it) } }
                 composable("verdict/arrest") { VerdictDemoScreen("arrest") { nav.navigate(it) } }
                 composable("verdict/upi") { VerdictDemoScreen("upi") { nav.navigate(it) } }
                 composable("verdict/otp") { VerdictDemoScreen("otp") { nav.navigate(it) } }
@@ -154,11 +159,16 @@ fun ChaukasGraph(startOnHome: Boolean) {
                 }
             }
         }
-        // Honest first-run marker: reaching home means the setup flow ran once.
+        // Honest first-run marker + SESSION persistence: reaching home means
+        // the setup flow ran once; afterwards every tab visit is remembered
+        // so a cold start lands back where the user was (v2.1.0).
         LaunchedEffect(currentRoute) {
+            val prefs = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
             if (currentRoute == "home" && !startOnHome) {
-                ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
-                    .edit().putBoolean("onboarding_done", true).apply()
+                prefs.edit().putBoolean("onboarding_done", true).apply()
+            }
+            if (currentRoute in setOf("home", "feed", "family", "more")) {
+                prefs.edit().putString("session_last_tab", currentRoute).apply()
             }
         }
     }

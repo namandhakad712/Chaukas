@@ -33,8 +33,10 @@
     <string name="home_test_btn">বার্তা পরীক্ষা করুন</string>
     <string name="home_test_hint">যেকোনো সন্দেহজনক বার্তা পেস্ট করুন</string>
     <string name="home_test_title">নিজে চেষ্টা করুন</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">অন-ডিভাইস প্রতারণা / ডিজিটাল অ্যারেস্ট সতর্কতা (অফলাইন)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">প্রতারণা সতর্কতা</string>
     <string name="onb_body_1">FrugalShield প্রতিটি SMS, WhatsApp ও Telegram নোটিফিকেশন স্থানীয়ভাবে পরীক্ষা করে। কিছুই কখনো আপনার ডিভাইস থেকে বাইরে যায় না।</string>
     <string name="onb_body_2">প্রকৃত ভারতীয় প্রতারণা প্যাটার্নে প্রশিক্ষিত — নকল KYC, UPI collect ফাঁদ, পার্সেল কাস্টমস, ডিজিটাল অ্যারেস্ট, বিনিয়োগের লোভ।</string>

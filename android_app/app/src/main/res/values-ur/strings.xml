@@ -94,4 +94,6 @@
     <string name="notif_title_prefix">فراڈ الرٹ</string>
     <string name="notif_channel_desc">آن-ڈیوائز فراڈ / ڈیجیٹل گرفتاری وارننگز (آف لائن)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
+    <string name="notif_channel_transfer">Model download</string>
 </resources>

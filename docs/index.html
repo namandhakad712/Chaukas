@@ -5,17 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>चौकस · Chaukas — the offline scam shield for India</title>
 <meta name="description" content="Chaukas (चौकस) is a 100% offline scam shield for Bharat: a 0.6B INT4 on-device engine, 61 ms verdicts, 397 MB weights, 14 languages, zero uploads — by architecture.">
-<meta name="theme-color" content="#0A0C11">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#06070C">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F1EC">
 <meta property="og:title" content="चौकस · Chaukas — offline scam shield for India">
 <meta property="og:description" content="0.6B INT4 · 61 ms · 397 MB · 14 languages · zero uploads — by architecture.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230A0C11'/%3E%3Crect x='2' y='2' width='4' height='4' fill='%233A4EFF'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%233ECF8E'/%3E%3Crect x='6' y='10' width='4' height='4' fill='%23A6B0FA'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2306070C'/%3E%3Crect x='2' y='2' width='4' height='4' fill='%233A4EFF'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%234ADE80'/%3E%3Crect x='6' y='10' width='4' height='4' fill='%23A6B0FA'/%3E%3C/svg%3E">
+<script>
+/* Theme bootstrap — runs before first paint. Default DARK; honours
+   prefers-color-scheme when nothing is stored. Key: "chaukas-theme". */
+(function () {
+  var t = 'dark';
+  try {
+    var s = localStorage.getItem('chaukas-theme');
+    if (s === 'light' || s === 'dark') t = s;
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) t = 'light';
+  } catch (e) { /* storage blocked — stay dark */ }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
    CHAUKAS (चौकस) — marketing/docs site
    Design language: MONUMENT/DITHER — spec v2.0 (design/CHAUKAS-DESIGN-KIT)
-   Dark ground only · Monumental-night tokens (DESIGN_SPEC v2 §2.1)
+   Dual polarity: Monumental night (dark, default) · Editorial paper (light)
    Laws: 0 blur · 0 shadow · hairline grid · mono = machine truth · serif = human truth
+   Every colour below comes from the token vars in :root / [data-theme].
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ─── Fonts (kit: 02-FONTS/files, OFL-1.1) ─────────────────────────────── */
@@ -28,32 +43,71 @@
 @font-face{font-family:'Instrument Serif';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/InstrumentSerif-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'Noto Sans Devanagari';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/NotoSansDevanagari-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
 
-/* ─── Tokens — Monumental night dark ground (DESIGN_SPEC v2 §2.1, §2.4) ── */
-:root{
-  --bg:#0A0C11;
-  --srf:#10131A;
-  --srf2:#151923;
-  --ink:#F2EFE6;
-  --ink2:#A7ACB8;
-  --ink3:#626877;
-  --line:#252B37;
-  --line2:#39404E;
-  --safe:#3ECF8E;
-  --warn:#F0B24A;
-  --dan:#FF5D5D;
-  --cobalt:#3A4EFF;          /* dark-side brand */
-  --cobalt-bright:#6B7BFF;   /* small-text-safe cobalt */
+/* ─── Tokens — Monumental night, dark ground (DESIGN_SPEC v2 §2.1, §2.4) ── */
+:root,
+[data-theme="dark"]{
+  --bg:#06070C;               /* screen ground · monumental night */
+  --card:#0C0E16;             /* card surface */
+  --srf:#0C0E16;              /* alias: the only card fill */
+  --srf2:#14161F;             /* wells / segmented track */
+  --ink:#E9E7DE;              /* primary text */
+  --ink2:#8B8FA3;             /* muted text */
+  --ink3:#626877;             /* tertiary only */
+  --line:rgba(233,231,222,.12);   /* hairline */
+  --line2:rgba(233,231,222,.26);  /* strong hairline (wells) */
+  --safe:#4ADE80;             /* signal-green · SAFE verdict, switch ON */
+  --warn:#D9A441;             /* amber-signal · SUSPECT verdict, quant cells */
+  --dan:#FF5470;              /* signal-red · CRITICAL verdict, alarm */
+  --cobalt:#3A4EFF;           /* dark-side brand · kickers, ramps */
+  --cobalt-bright:#6B7BFF;    /* small-text-safe cobalt */
+  --ring:#6B7BFF;             /* focus ring */
   --periwinkle:#A6B0FA;
   --indigo-deep:#10173C;
-  --inv-bg:#F2EFE6;          /* inverted chip (primary CTA) */
-  --inv-ink:#0A0C11;
+  --inv-bg:#E9E7DE;           /* inverted chip (primary CTA) */
+  --inv-ink:#06070C;
+  --link:#A6B0FA;
+  --link-hover:#6B7BFF;
+  --sel-ink:#FBFAF7;          /* text on cobalt fills */
+  --scrim:6,7,12;             /* directional scrim over dither art (bg triplet) */
+  --sw-on-thumb:#04120A;      /* switch thumb when ON (spec §4 constant) */
+  --wrap:1200px;
   --font-body:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --font-mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
   --font-serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   --font-dev:'Noto Sans Devanagari','Noto Sans',sans-serif;
-  --wrap:1200px;
   color-scheme:dark;
 }
+
+/* ─── Tokens — Editorial paper, light ground (DESIGN_SPEC v2 §2.2) ──────── */
+[data-theme="light"]{
+  --bg:#F2F1EC;               /* screen ground · editorial paper */
+  --card:#FBFAF7;             /* card surface */
+  --srf:#FBFAF7;
+  --srf2:#E8E6DF;             /* wells */
+  --ink:#101018;              /* primary text */
+  --ink2:#5C5F70;             /* muted text */
+  --ink3:#6E7280;             /* tertiary only */
+  --line:rgba(16,16,24,.14);  /* hairline */
+  --line2:rgba(16,16,24,.30); /* strong hairline */
+  --safe:#0E9F5D;             /* signal-green, ink-weighted for paper */
+  --warn:#B97E1F;             /* amber-signal on paper */
+  --dan:#D6214F;              /* signal-red on paper */
+  --cobalt:#2B3FFF;           /* light-side brand */
+  --cobalt-bright:#5560FF;    /* small-text-safe cobalt */
+  --ring:#2B3FFF;             /* focus ring */
+  --periwinkle:#8E9AF7;
+  --indigo-deep:#131A3A;
+  --inv-bg:#101018;           /* inverted chip */
+  --inv-ink:#FBFAF7;
+  --link:#2B3FFF;
+  --link-hover:#5560FF;
+  --sel-ink:#F2F1EC;
+  --scrim:242,241,236;
+  color-scheme:light;
+}
+/* --quant-well: the T4 quant-matrix art panel keeps its fixed dark well in
+   BOTH grounds — kit-faithful (quant-matrix.tsx hardcodes the well hex). */
+:root{--quant-well:#0C1512}
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -69,10 +123,10 @@ body{
   overflow-x:hidden;
 }
 img{max-width:100%;height:auto;display:block}
-a{color:var(--periwinkle);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--cobalt-bright)}
-::selection{background:var(--cobalt);color:#FBFAF7}
-:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+a{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--link-hover)}
+::selection{background:var(--cobalt);color:var(--sel-ink)}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:999px}
@@ -114,8 +168,34 @@ a:hover{color:var(--cobalt-bright)}
 .pill--ghost:hover{background:var(--srf2);border-color:var(--line2);color:var(--ink)}
 .pill--sm{height:36px;padding:0 16px}
 
+/* ─── Theme toggle (kit taste: theme-toggle.tsx — hairline pill, mono label,
+       sun/moon glyph + pulse dot; CSS/SVG only) ──────────────────────────── */
+.theme-toggle{
+  display:inline-flex;align-items:center;gap:8px;
+  height:34px;padding:0 13px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink2);
+  font-family:var(--font-mono);font-size:9px;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;cursor:pointer;flex:none;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.theme-toggle:hover{background:var(--srf2);border-color:var(--line2);color:var(--ink)}
+.theme-toggle:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.tt-ic{display:inline-flex;width:13px;height:13px;flex:none}
+.tt-ic svg{width:100%;height:100%;display:block}
+.ic-moon{color:var(--periwinkle)}
+.ic-sun{color:var(--warn);display:none}
+html[data-theme="light"] .ic-moon{display:none}
+html[data-theme="light"] .ic-sun{display:block}
+.tt-lbl-l{display:none}
+html[data-theme="light"] .tt-lbl-d{display:none}
+html[data-theme="light"] .tt-lbl-l{display:inline}
+.tt-dot{width:6px;height:6px;border-radius:999px;background:var(--periwinkle);flex:none}
+html[data-theme="light"] .tt-dot{background:var(--cobalt)}
+@media(max-width:420px){.tt-lbl{display:none}}
+
 /* ─── Section scaffold ──────────────────────────────────────────────────── */
-section{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,116px)}
+section{padding-block:clamp(60px,9vw,116px)}
+.rule{height:1px;background:var(--line);transform-origin:0 50%}
 .kicker{display:flex;align-items:center;gap:12px;color:var(--ink3)}
 .kicker .idx{color:var(--cobalt-bright)}
 .h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.08;margin-top:16px;max-width:30ch}
@@ -130,9 +210,9 @@ section{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,116px)}
 }
 /* Directional scrims — the ONLY gradients allowed (over dither art, never over body copy) */
 .scrim{position:absolute;z-index:1;pointer-events:none}
-.scrim-top{left:0;right:0;top:0;height:clamp(110px,20vh,176px);background:linear-gradient(to bottom,rgba(10,12,17,.95),rgba(10,12,17,.6) 55%,rgba(10,12,17,0))}
-.scrim-bottom{left:0;right:0;bottom:0;height:clamp(220px,36vh,288px);background:linear-gradient(to top,rgba(10,12,17,1),rgba(10,12,17,.7) 45%,rgba(10,12,17,0))}
-.scrim-left{top:96px;bottom:96px;left:0;width:100%;background:linear-gradient(to right,rgba(10,12,17,.85),rgba(10,12,17,.45) 55%,rgba(10,12,17,0))}
+.scrim-top{left:0;right:0;top:0;height:clamp(110px,20vh,176px);background:linear-gradient(to bottom,rgba(var(--scrim),.95),rgba(var(--scrim),.6) 55%,rgba(var(--scrim),0))}
+.scrim-bottom{left:0;right:0;bottom:0;height:clamp(220px,36vh,288px);background:linear-gradient(to top,rgba(var(--scrim),1),rgba(var(--scrim),.7) 45%,rgba(var(--scrim),0))}
+.scrim-left{top:96px;bottom:96px;left:0;width:100%;background:linear-gradient(to right,rgba(var(--scrim),.85),rgba(var(--scrim),.45) 55%,rgba(var(--scrim),0))}
 @media(min-width:768px){.scrim-left{width:75%}}
 .hero-inner{
   position:relative;z-index:2;flex:1;
@@ -141,6 +221,7 @@ section{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,116px)}
   padding-bottom:clamp(26px,5vh,54px);
 }
 .mast{display:flex;align-items:center;gap:14px}
+.mast .theme-toggle{margin-left:auto}
 .mast-dev{font-size:clamp(1.5rem,3vw,2rem);line-height:1;color:var(--ink)}
 .mast-rule{width:clamp(32px,6vw,72px);height:1px;background:var(--line2)}
 .mast-v{color:var(--ink2)}
@@ -153,6 +234,9 @@ section{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,116px)}
   color:var(--ink);
 }
 .hero-h1 em{font-style:italic;color:var(--cobalt)}
+/* clip-reveal lines (base state visible; GSAP animates only when loaded) */
+.hl{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hl-in{display:block}
 .hero-foot{margin-top:clamp(22px,4vh,42px);display:flex;flex-direction:column;gap:24px}
 @media(min-width:860px){.hero-foot{flex-direction:row;justify-content:space-between;align-items:flex-end}}
 .hero-sub{max-width:56ch;color:var(--ink2);font-size:clamp(.95rem,1.15vw,1.05rem)}
@@ -160,7 +244,7 @@ section{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,116px)}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;flex:none}
 
 /* Mono ticker (globals.css animate-ticker) */
-.ticker{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(10,12,17,.82);overflow:hidden}
+.ticker{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(var(--scrim),.82);overflow:hidden}
 .ticker-track{display:flex;width:max-content;animation:ticker 36s linear infinite}
 .ticker-run{display:flex;align-items:center;gap:clamp(28px,4vw,44px);padding:12px 0;padding-right:clamp(28px,4vw,44px)}
 .tk{color:var(--ink2);flex:none}
@@ -202,8 +286,7 @@ section{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,116px)}
 .rail-head{color:var(--ink3);padding-bottom:2px}
 .note{padding:clamp(16px,2.5vw,22px)}
 .note h3{color:var(--ink)}
-.nlbl{margin-top:12px;color:var(--cobalt-bright)}
-.note p{margin-top:4px;color:var(--ink2);font-size:13.5px;line-height:1.6}
+.note p{margin-top:8px;color:var(--ink2);font-size:13.5px;line-height:1.6}
 
 /* ─── 03 · HOW IT WORKS ─────────────────────────────────────────────────── */
 .pillars{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -235,17 +318,138 @@ section{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,116px)}
 }
 @keyframes blink-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 
-/* ─── 04 · PRIVACY PROOF ────────────────────────────────────────────────── */
+/* ─── 04 · COMPONENTS (kit showcase demos) ──────────────────────────────── */
+.comp-grid{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+@media(max-width:640px){.comp-grid{grid-template-columns:1fr}}
+.comp-card{padding:clamp(16px,2.5vw,20px);display:flex;flex-direction:column;gap:12px;min-width:0;align-items:flex-start}
+.comp-kicker{font-size:8px;letter-spacing:.16em;color:var(--cobalt-bright)}
+
+/* Risk badges — verdict law: pill, tinted border .40, tinted bg .10, dot */
+.rb-row{display:flex;flex-wrap:wrap;gap:8px}
+.rbadge{
+  display:inline-flex;align-items:center;gap:6px;
+  height:24px;padding:0 10px;border-radius:999px;border:1px solid;
+  font-family:var(--font-mono);font-size:8px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.rb-dot{width:5px;height:5px;border-radius:999px;background:currentColor;flex:none}
+.rbadge--safe{color:var(--safe);border-color:color-mix(in srgb,var(--safe) 40%,transparent);background:color-mix(in srgb,var(--safe) 10%,transparent)}
+.rbadge--warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.rbadge--dan{color:var(--dan);border-color:color-mix(in srgb,var(--dan) 40%,transparent);background:color-mix(in srgb,var(--dan) 10%,transparent)}
+
+/* Pills h-32 — small pill law (spec §2.6: small pill 32px) */
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.spill{
+  display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;
+  font-family:var(--font-mono);font-size:8px;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
+}
+.spill--primary{background:var(--inv-bg);color:var(--inv-ink)}
+.spill--ghost{background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+.spill--danger{color:var(--dan);border:1px solid color-mix(in srgb,var(--dan) 40%,transparent);background:color-mix(in srgb,var(--dan) 10%,transparent)}
+.spill--success{color:var(--safe);border:1px solid color-mix(in srgb,var(--safe) 40%,transparent);background:color-mix(in srgb,var(--safe) 10%,transparent)}
+.spill--odanger{color:var(--dan);border:1px solid color-mix(in srgb,var(--dan) 40%,transparent);background:transparent}
+
+/* Switch — spec §4: 36×20 track, 14px hard thumb, 150ms transform max */
+.sw-row{display:flex;align-items:center;gap:14px}
+.sw{position:relative;width:36px;height:20px;border-radius:999px;background:var(--srf2);border:1px solid var(--line2);flex:none}
+.sw-thumb{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:999px;background:var(--ink);transition:transform .15s ease}
+.sw--on{background:var(--safe);border-color:var(--safe)}
+.sw--on .sw-thumb{transform:translateX(16px);background:var(--sw-on-thumb)}
+
+/* Segmented control — pill container on --srf2, active = inverted chip */
+.seg{display:inline-flex;max-width:100%;background:var(--srf2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg-opt{position:relative;display:inline-flex}
+.seg-opt input{position:absolute;opacity:0;pointer-events:none}
+.seg-opt span{
+  display:inline-flex;align-items:center;height:24px;padding:0 12px;border-radius:999px;
+  font-family:var(--font-mono);font-size:8px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink2);cursor:pointer;white-space:nowrap;
+  transition:background-color .15s ease,color .15s ease;
+}
+.seg-opt input:checked + span{background:var(--inv-bg);color:var(--inv-ink)}
+.seg-opt input:focus-visible + span{outline:2px solid var(--ring);outline-offset:2px}
+
+/* Status bar — phone chrome law: time left, shield centre, carrier right */
+.statusbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  background:var(--srf2);border:1px solid var(--line);border-radius:8px;padding:11px 12px;
+  font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink2);
+}
+.sb-mid{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.sb-mid .dot{width:6px;height:6px}
+
+/* Terminal block with hairline footer */
+.term-block{display:grid;width:100%}
+.term-block .term{border-radius:8px 8px 0 0}
+.term-foot{
+  border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;
+  background:var(--srf);padding:9px 14px;
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:8px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink3);
+}
+.term-foot .dot{width:5px;height:5px}
+
+/* Notification card — S13 taste: chip, clamp, cobalt tag, 2dp accent strip */
+.notif{
+  position:relative;overflow:hidden;width:100%;
+  display:flex;gap:10px;
+  background:var(--srf2);border:1px solid var(--line);border-radius:12px;
+  padding:12px 12px 12px 16px;
+}
+.notif::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cobalt)}
+.notif-chip{
+  width:32px;height:32px;flex:none;border-radius:8px;
+  background:var(--cobalt);color:var(--sel-ink);
+  display:grid;place-items:center;
+  font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:.08em;
+}
+.notif-title{font-size:11px;font-weight:600;color:var(--ink);line-height:1.35}
+.notif-text{
+  margin-top:3px;font-size:11px;line-height:1.5;color:var(--ink2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.notif-tag{margin-top:6px;font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt-bright)}
+
+/* Download progress — new v2.1.0 feature demo */
+.dlprog{display:grid;gap:10px;width:100%}
+.dlprog-track{height:10px;border:1px solid var(--line);border-radius:999px;background:var(--srf2);overflow:hidden}
+.dlprog-fill{display:block;height:100%;width:62%;background:var(--safe)}
+.dlprog-lbl{font-family:var(--font-mono);font-size:8.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+/* Update row — new v2.1.0 in-app updater demo */
+.updrow{
+  display:flex;align-items:center;gap:10px;width:100%;
+  border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+  color:var(--ink);text-decoration:none;
+  font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.updrow:hover{background:var(--srf2);border-color:var(--line2);color:var(--ink)}
+.upd-dot{width:6px;height:6px;border-radius:999px;background:var(--cobalt);flex:none}
+.upd-arrow{margin-left:auto;color:var(--cobalt-bright)}
+
+/* Verdict trace mini */
+.trace{font-family:var(--font-mono);font-size:9.5px;line-height:1.8;letter-spacing:.02em;width:100%}
+.tr-ok{color:var(--safe)}
+.tr-no{color:var(--dan)}
+
+/* Theme toggle demo container */
+.comp-toggle-demo{display:flex}
+
+/* ─── 05 · PRIVACY PROOF ────────────────────────────────────────────────── */
 .privacy-grid{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,3vw,32px);align-items:start}
 @media(max-width:900px){.privacy-grid{grid-template-columns:1fr}}
 .quant-seal{
   position:relative;max-width:480px;
   aspect-ratio:10/8;
-  background:#0C1512;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:var(--quant-well);border:1px solid var(--line);border-radius:12px;overflow:hidden;
   display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(8,1fr);
   gap:1px;padding:4px;
 }
-.quant-seal::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:rgba(233,231,222,.7);pointer-events:none}
+.quant-seal::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--ink);opacity:.7;pointer-events:none}
 .qc{
   display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;
   transition:background-color .7s ease,color .7s ease;
@@ -258,13 +462,15 @@ section{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,116px)}
 .audit .a-no{color:var(--cobalt-bright)}
 .audit p{color:var(--ink2);font-size:13.5px}
 .audit .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:2px}
+.audit .links a{color:var(--link);text-decoration:none}
+.audit .links a:hover{color:var(--link-hover)}
 .hash-note{
   font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;
   color:var(--warn);text-transform:uppercase;
   border-top:1px solid var(--line);padding-top:10px;
 }
 
-/* ─── 05 · DOWNLOAD ─────────────────────────────────────────────────────── */
+/* ─── 06 · DOWNLOAD ─────────────────────────────────────────────────────── */
 .dl-card{margin-top:clamp(26px,4vw,44px);overflow:hidden}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .dl-card table{width:100%;min-width:620px;border-collapse:collapse;font-family:var(--font-mono)}
@@ -302,6 +508,10 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   .pulse-dot{animation:none}
   .qc{transition:none}
   .pill{transition:none}
+  .sw-thumb{transition:none}
+  .seg-opt span{transition:none}
+  .theme-toggle{transition:none}
+  .updrow{transition:none}
 }
 </style>
 </head>
@@ -319,20 +529,31 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
     <div class="mast">
       <span class="dev mast-dev" lang="hi">चौकस</span>
       <span class="mast-rule" aria-hidden="true"></span>
-      <span class="mono-label mast-v">CHAUKAS · 2.0.1</span>
+      <span class="mono-label mast-v">CHAUKAS · 2.1.0</span>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <span class="tt-ic" aria-hidden="true">
+          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </span>
+        <span class="tt-lbl tt-lbl-d">DARK</span>
+        <span class="tt-lbl tt-lbl-l">LIGHT</span>
+        <span class="tt-dot pulse-dot" aria-hidden="true"></span>
+      </button>
     </div>
     <p class="mono-label kicker-line">
       <span class="dot pulse-dot" aria-hidden="true"></span>
       ON-DEVICE SCAM SHIELD · BHARAT · 100% OFFLINE
     </p>
-    <h1 class="serif-display hero-h1">Scam call aaya?<br>Chaukas <em>pehle</em> bolega.</h1>
+    <h1 class="serif-display hero-h1">
+      <span class="hl"><span class="hl-in">Scam call aaya?</span></span>
+      <span class="hl"><span class="hl-in">Chaukas <em>pehle</em> bolega.</span></span>
+    </h1>
     <div class="hero-foot">
       <p class="hero-sub">
-        Gradients rebuilt from ordered dots. The shield, the engine, the proof — all on your
-        phone: a <span class="m">0.6B INT4</span> model judging every suspicious message
-        <span class="m">61 ms</span> per verdict, <span class="m">397 MB</span> of weights,
-        <span class="m">14 languages</span>, <span class="m">zero uploads</span>.
-        Mono states the truth; serif carries the feeling.
+        The shield, the engine, the proof — all on your phone: a <span class="m">0.6B INT4</span> model
+        judging every suspicious message <span class="m">61 ms</span> per verdict,
+        <span class="m">397 MB</span> of weights, <span class="m">14 languages</span>,
+        <span class="m">zero uploads</span>.
       </p>
       <div class="hero-ctas">
         <a class="pill pill--primary" href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">GET THE APK →</a>
@@ -367,15 +588,11 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
 
 <!-- ═══ 01 · RECEIPTS STRIP ═════════════════════════════════════════════ -->
 <section id="system" aria-label="System receipts">
+  <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
     <p class="mono-label kicker"><span class="idx">01</span> SYSTEM RECEIPTS</p>
     <h2 class="serif-display h2">Hard numbers, not promises.</h2>
-    <p class="sub">
-      These four numbers are the whole pitch. The app prints them itself — on-device — and the
-      <a href="design/CHAUKAS-DESIGN-KIT/04-COMPONENTS/showcase/">SHOWCASE SOURCE — THE REAL CODE</a>
-      renders every one of the 18 screens they come from
-      (<a href="design/CHAUKAS-DESIGN-KIT/07-RUN/RUN-SHOWCASE.md">RUN IT LOCALLY</a>).
-    </p>
+    <p class="sub">Printed by the app itself — on-device, no server in the loop.</p>
     <div class="receipts">
       <div class="rc">
         <div class="num serif-display">0<span class="unit">BYTES</span></div>
@@ -399,14 +616,14 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
 
 <!-- ═══ 02 · THE APP ════════════════════════════════════════════════════ -->
 <section id="app" aria-label="The app — screen gallery and field notes">
+  <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
     <p class="mono-label kicker"><span class="idx">02</span> THE APP</p>
     <h2 class="serif-display h2">Eighteen screens. One law: receipts over promises.</h2>
 
     <div class="spec-row">
       <p class="honesty">
-        UI system renders from the v2.0 MONUMENT/DITHER design kit — the Compose app implements
-        these laws.
+        The Compose app implements the MONUMENT/DITHER v2.0 laws — the showcase is the real source.
       </p>
       <a class="pill pill--ghost pill--sm" href="design/CHAUKAS-DESIGN-KIT/04-COMPONENTS/showcase/">SHOWCASE SOURCE — THE REAL CODE ↗</a>
     </div>
@@ -430,66 +647,37 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
         </figure>
       </div>
 
-      <aside class="rail" aria-label="Flagship screen rationale">
-        <p class="mono-label rail-head">FLAGSHIP SCREENS · FIELD NOTES</p>
+      <aside class="rail" aria-label="Flagship screens">
+        <p class="mono-label rail-head">FLAGSHIP SCREENS</p>
 
         <div class="note hairline-card">
           <h3 class="mono-label">S06 · SHIELD HOME — SAFE STATE</h3>
-          <p class="mono-label nlbl">PURPOSE</p>
-          <p>Answer “kya chal raha hai?” in one glance — risk index up top, badge stream below,
-             then get out of the way.</p>
-          <p class="mono-label nlbl">KEY DECISION</p>
-          <p>Scanning never blocks the inbox; rows open full verdicts on tap. Orb scene: green
-             steady pulse.</p>
-          <p class="mono-label nlbl">WATCH</p>
-          <p>Tap any message → its real verdict screen (S09 / S10 / S11).</p>
+          <p>Risk index up top, badge stream below — “kya chal raha hai?” answered in one glance,
+             then it gets out of the way.</p>
         </div>
 
         <div class="note hairline-card">
           <h3 class="mono-label">S09 · VERDICT — DIGITAL ARREST</h3>
-          <p class="mono-label nlbl">PURPOSE</p>
-          <p>Explain a CRITICAL verdict plus evidence, and put action two taps deep.</p>
-          <p class="mono-label nlbl">KEY DECISION</p>
-          <p>The headline names the exact trick; a rule trace lists every trigger; the report
+          <p>The headline names the exact trick, a rule trace lists every trigger, and the report
              flows to the real 1930 cybercrime helpline.</p>
-          <p class="mono-label nlbl">WATCH</p>
-          <p>The model line reads <code>conf 0.97 · 58 ms</code> — inference happened on this
-             phone.</p>
         </div>
 
         <div class="note hairline-card">
           <h3 class="mono-label">S12 · PANIC LOCK</h3>
-          <p class="mono-label nlbl">PURPOSE</p>
-          <p>A live digital-arrest call needs actions, not information.</p>
-          <p class="mono-label nlbl">KEY DECISION</p>
-          <p>The only full-red screen — alarm-ramp red on the same grounds (v2 §2.3). Dismiss needs a 2-second hold-fill —
-             scammers coach victims to “tap the white button”.</p>
-          <p class="mono-label nlbl">WATCH</p>
-          <p>Hold the pill — it fills for real. End call → alert family → dial 1930, each with
-             feedback.</p>
+          <p>The only full-red screen — dismiss needs a 2-second hold-fill, because scammers coach
+             victims to “tap the white button”.</p>
         </div>
 
         <div class="note hairline-card">
           <h3 class="mono-label">S17 · BHAROSA LIST</h3>
-          <p class="mono-label nlbl">PURPOSE</p>
-          <p>A scam shield must itself be trustable — zero false positives on bank OTPs.</p>
-          <p class="mono-label nlbl">KEY DECISION</p>
-          <p>Verified 140px bank sender IDs bypass the model entirely — 0 ms, zero OTP false
-             positives. Contacts and delivery apps share the list.</p>
-          <p class="mono-label nlbl">WATCH</p>
-          <p>HDFC-BNK mirrors the action taken on S11 — the list and the verdicts share
-             state.</p>
+          <p>Verified bank sender IDs bypass the model entirely — 0 ms, zero false positives on
+             bank OTPs.</p>
         </div>
 
         <div class="note hairline-card">
           <h3 class="mono-label">S18 · PRIVACY PROOF</h3>
-          <p class="mono-label nlbl">PURPOSE</p>
-          <p>The proof section — zero network, zero logs, zero export.</p>
-          <p class="mono-label nlbl">KEY DECISION</p>
-          <p>The terminal shows hard numbers (0 packets) instead of promises; the amber quant
-             matrix seals it — “organic | quantized” as a signature.</p>
-          <p class="mono-label nlbl">WATCH</p>
-          <p>EXPORT PROOF — the JSON receipt is the marketing.</p>
+          <p>The terminal prints hard numbers (0 packets) instead of promises; the amber quant
+             matrix seals it.</p>
         </div>
       </aside>
     </div>
@@ -498,35 +686,31 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
 
 <!-- ═══ 03 · HOW IT WORKS ═══════════════════════════════════════════════ -->
 <section id="how" aria-label="How it works — the three pillars">
+  <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
     <p class="mono-label kicker"><span class="idx">03</span> HOW IT WORKS</p>
     <h2 class="serif-display h2">Listen. Judge. Protect.</h2>
-    <p class="sub">
-      Three layers, one verdict you can act on. Everything below happens between your lock
-      screen and the CPU — the network is never touched.
-    </p>
+    <p class="sub">Three layers, one verdict — and the network is never touched.</p>
 
     <div class="pillars">
       <div class="pillar hairline-card">
         <p class="mono-label no">01 · LISTEN</p>
         <h3 class="serif-display">The ear, not the vault</h3>
         <p><code>NotificationListenerService</code> reads message notifications as they arrive —
-           on-device, nothing stored. Never <code>READ_SMS</code>: no message-database access,
-           the Play-policy-safe path.</p>
+           on-device, nothing stored. Never <code>READ_SMS</code>: the Play-policy-safe path.</p>
       </div>
       <div class="pillar hairline-card">
         <p class="mono-label no">02 · JUDGE</p>
         <h3 class="serif-display">Rules first, brain second</h3>
         <p>60+ deterministic rules settle the obvious in &lt;2 ms — DLT sender IDs, OTP shapes,
            collect-request traps. Hard cases go to the <code>0.6B INT4</code> model:
-           <code>61 ms on-device</code>. No datacenter, no queue.</p>
+           <code>61 ms on-device</code>.</p>
       </div>
       <div class="pillar hairline-card">
         <p class="mono-label no">03 · PROTECT</p>
         <h3 class="serif-display">Action, with receipts</h3>
         <p>Block the sender, file the <code>1930</code> cybercrime report with a reference
-           number, alert family. Panic lock puts the actions one thumb away when a call turns
-           coercive.</p>
+           number, alert family. Panic lock keeps the actions one thumb away.</p>
       </div>
     </div>
 
@@ -546,15 +730,142 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   </div>
 </section>
 
-<!-- ═══ 04 · PRIVACY PROOF ══════════════════════════════════════════════ -->
-<section id="privacy" aria-label="Privacy proof — zero uploads by architecture">
+<!-- ═══ 04 · COMPONENTS ═════════════════════════════════════════════════ -->
+<section id="components" aria-label="UI components — kit showcase demos">
+  <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="mono-label kicker"><span class="idx">04</span> PRIVACY PROOF</p>
+    <p class="mono-label kicker"><span class="idx">04</span> COMPONENTS</p>
+    <h2 class="serif-display h2">The working parts.</h2>
+    <p class="sub">Live demos of the kit’s components — both grounds, zero chrome.</p>
+
+    <div class="comp-grid">
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">RISK BADGES — ONE VERDICT, ONE COLOUR</p>
+        <div class="rb-row">
+          <span class="rbadge rbadge--safe"><i class="rb-dot" aria-hidden="true"></i>SAFE</span>
+          <span class="rbadge rbadge--warn"><i class="rb-dot" aria-hidden="true"></i>SUSPECT</span>
+          <span class="rbadge rbadge--dan"><i class="rb-dot" aria-hidden="true"></i>CRITICAL</span>
+        </div>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">PILLS — H32 · MONO 8PX · 0.16EM</p>
+        <div class="pill-row">
+          <span class="spill spill--primary">PRIMARY</span>
+          <span class="spill spill--ghost">GHOST</span>
+          <span class="spill spill--danger">DANGER</span>
+          <span class="spill spill--success">SUCCESS</span>
+          <span class="spill spill--odanger">OUTLINE-DANGER</span>
+        </div>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">SWITCH — 36×20 TRACK · 14PX THUMB (SPEC §4)</p>
+        <div class="sw-row">
+          <span class="sw sw--on" role="switch" aria-checked="true" aria-label="Shield protection: on"><i class="sw-thumb" aria-hidden="true"></i></span>
+          <span class="sw" role="switch" aria-checked="false" aria-label="Shield protection: off"><i class="sw-thumb" aria-hidden="true"></i></span>
+        </div>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">SEGMENTED — SENSITIVITY</p>
+        <div class="seg" role="radiogroup" aria-label="Shield sensitivity demo">
+          <label class="seg-opt"><input type="radio" name="seg-demo" value="off"><span>OFF</span></label>
+          <label class="seg-opt"><input type="radio" name="seg-demo" value="balanced" checked><span>BALANCED</span></label>
+          <label class="seg-opt"><input type="radio" name="seg-demo" value="strict"><span>STRICT</span></label>
+        </div>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">STATUS BAR — PHONE CHROME</p>
+        <div class="statusbar" role="img" aria-label="Phone status bar: 9:41, shield active, Jio 4G, 87 percent battery">
+          <span>09:41</span>
+          <span class="sb-mid"><i class="dot pulse-dot" aria-hidden="true"></i>SHIELD</span>
+          <span>JIO 4G · 87%</span>
+        </div>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">TERMINAL — SYSTEM TRUTH LIVES HERE</p>
+        <div class="term-block">
+          <div class="term" role="log" aria-label="Shield terminal demo">
+            <p><span class="st">[ OK ]</span> LISTENER ARMED — NOTIFICATIONS ONLY</p>
+            <p><span class="st">[ OK ]</span> RULES 142/142 · STAGE-1 &lt;2 MS</p>
+            <p><span class="cmd">[ MODEL ]</span> 0.6B INT4 · 397 MB · LOCAL</p>
+            <p><span class="st">[ OK ]</span> VERDICT 61 MS · UPLOADS 0 B</p>
+            <span class="caret" aria-hidden="true"></span>
+          </div>
+          <div class="term-foot"><span class="dot pulse-dot" aria-hidden="true"></span>MODEL v2 INT4 · RULES ENGINE LIVE</div>
+        </div>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">NOTIFICATION — S13 ROW</p>
+        <div class="notif">
+          <span class="notif-chip" aria-hidden="true">CH</span>
+          <div class="notif-body">
+            <p class="notif-title">HDFC-BNK · Debit OTP requested</p>
+            <p class="notif-text">Bharosa-list sender — bypasses the model at 0 ms. Zero false
+               positives on bank OTPs.</p>
+            <p class="notif-tag">CH · VERDICT IN 61 MS</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">DOWNLOAD — NEW IN 2.1.0 · RESUMABLE</p>
+        <div class="dlprog">
+          <div class="dlprog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="Model download 62 percent complete">
+            <i class="dlprog-fill" aria-hidden="true"></i>
+          </div>
+          <p class="dlprog-lbl">MODEL INT4 · 397 MB · 246/397 MB · 12 MB/S · RESUMABLE</p>
+        </div>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">UPDATE ROW — NEW IN 2.1.0</p>
+        <a class="updrow" href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">
+          <i class="upd-dot" aria-hidden="true"></i>
+          <span>UPDATE v2.1.0 AVAILABLE</span>
+          <span class="upd-arrow" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">VERDICT TRACE — EVIDENCE, NOT CLAIMS</p>
+        <div class="trace" role="log" aria-label="Verdict rule trace demo">
+          <p class="tr-ok">├ RULES 14/14 PASS</p>
+          <p class="tr-no">└ CLOUD d3-flash · p=0.94</p>
+        </div>
+      </article>
+
+      <article class="comp-card hairline-card">
+        <p class="mono-label comp-kicker">THEME — DARK / LIGHT, BOTH GROUNDS</p>
+        <div class="comp-toggle-demo">
+          <button class="theme-toggle" type="button" aria-label="Switch theme">
+            <span class="tt-ic" aria-hidden="true">
+              <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+              <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </span>
+            <span class="tt-lbl tt-lbl-d">DARK</span>
+            <span class="tt-lbl tt-lbl-l">LIGHT</span>
+            <span class="tt-dot pulse-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 · PRIVACY PROOF ══════════════════════════════════════════════ -->
+<section id="privacy" aria-label="Privacy proof — zero uploads by architecture">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="mono-label kicker"><span class="idx">05</span> PRIVACY PROOF</p>
     <h2 class="serif-display h2">0 bytes sent — by architecture.</h2>
-    <p class="sub">
-      Privacy here is not a setting, it is the shape of the machine: the verdict engine has no
-      network stack to leak. The matrix re-rolls; the numbers never do.
-    </p>
+    <p class="sub">The verdict engine has no network stack to leak — the matrix re-rolls; the numbers never do.</p>
 
     <div class="privacy-grid">
       <div>
@@ -598,15 +909,13 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   </div>
 </section>
 
-<!-- ═══ 05 · DOWNLOAD ═══════════════════════════════════════════════════ -->
+<!-- ═══ 06 · DOWNLOAD ═══════════════════════════════════════════════════ -->
 <section id="download" aria-label="Download the shield">
+  <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="mono-label kicker"><span class="idx">05</span> DOWNLOAD</p>
+    <p class="mono-label kicker"><span class="idx">06</span> DOWNLOAD</p>
     <h2 class="serif-display h2">Get the shield.</h2>
-    <p class="sub">
-      Three artifacts, one release page. Everything signed, everything published with its
-      sha256.
-    </p>
+    <p class="sub">Three artifacts, one release page — each published with its sha256.</p>
 
     <div class="dl-card hairline-card">
       <div class="table-scroll">
@@ -651,7 +960,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   <div class="wrap foot">
     <p class="mono-label foot-line">
       <span class="dev foot-dev" lang="hi">चौकस</span>
-      <span>· CHAUKAS 2.0.1 · APACHE-2.0 · MADE FOR BHARAT</span>
+      <span>· CHAUKAS 2.1.0 (CODE 7) · APACHE-2.0 · MADE FOR BHARAT</span>
     </p>
     <p class="mono-label foot-line">
       UI SYSTEM: MONUMENT/DITHER — DESIGN LANGUAGE SPEC v2.0 (IN-REPO:
@@ -665,17 +974,23 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
     </nav>
   </div>
 </footer>
-
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-   INLINED JS PORT — 03-ENGINE/dither.ts (dark polarity only)
+   INLINED JS PORT — 03-ENGINE/dither.ts (dual polarity)
    BAYER8 + ditherToRamp + paintTemple, ported exactly:
-   same 8×8 threshold matrix, Rec.709 luminance, templeDark ramp hexes.
+   same 8×8 threshold matrix, Rec.709 luminance, tokens.json ditherRamps.temple
+   (dark + light arrays — ramps stay ordered dark→light per spec §3).
    Rendering law: offscreen ≤340px wide · upscale with smoothing OFF ·
    24 fps cap (12 on low-end) · paused offscreen via IntersectionObserver ·
-   no theme re-render (page is dark-only) · reduced-motion freezes frame 0.
+   re-renders on theme change (data-theme observer) · reduced-motion freezes
+   the first frame.
    ═══════════════════════════════════════════════════════════════════════════ */
 'use strict';
+
+/* Current ground polarity — reads the data-theme attribute set on <html>. */
+function chaukasTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
 
 function hexToRgb(hex) {
   var h = hex.replace('#', '');
@@ -729,7 +1044,7 @@ function ditherToRamp(src, ramp, out) {
   return dst;
 }
 
-/* Shared ramps — hexes verbatim from dither.ts RAMP.templeDark / templeLight */
+/* Shared ramps — hexes verbatim from tokens.json ditherRamps.temple (both polarities) */
 var RAMP_TEMPLE_DARK = ['#06070c', '#10173c', '#1b2a7a', '#2b3fff', '#6b7bff', '#a6b0fa', '#e9e7de'].map(hexToRgb);
 var RAMP_TEMPLE_LIGHT = ['#131a3a', '#1b2a7a', '#2b3fff', '#5560ff', '#8e9af7', '#b9bff2', '#f2f1ec'].map(hexToRgb);
 
@@ -821,7 +1136,7 @@ function paintTemple(ctx, w, h, t, mode) {
   ctx.putImageData(img, 0, 0);
 }
 
-/* ─── Hero scene runner (port of DitherCanvas discipline) ───────────────── */
+/* ─── Hero scene runner (port of DitherCanvas discipline, theme-aware) ──── */
 (function () {
   var canvas = document.getElementById('temple-canvas');
   if (!canvas || !canvas.getContext) return;
@@ -839,12 +1154,13 @@ function paintTemple(ctx, w, h, t, mode) {
   var FPS = LOW ? 12 : 24;
   var STEP = 1000 / FPS;
 
+  var mode = chaukasTheme();
   var running = false;
   var raf = 0;
   var lastT = -1;
 
   function render(now) {
-    paintTemple(offCtx, off.width, off.height, now / 1000, 'dark');
+    paintTemple(offCtx, off.width, off.height, now / 1000, mode);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
   }
@@ -870,6 +1186,17 @@ function paintTemple(ctx, w, h, t, mode) {
     render(performance.now());
   }
 
+  /* Theme polarity hook: re-render the dither with the right ramp on toggle.
+     Registered before the reduced-motion bail so a frozen page still repaints. */
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      var next = chaukasTheme();
+      if (next === mode) return;
+      mode = next;
+      render(performance.now());
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
   if ('ResizeObserver' in window) {
     new ResizeObserver(resize).observe(canvas);
   } else {
@@ -893,6 +1220,8 @@ function paintTemple(ctx, w, h, t, mode) {
 })();
 
 /* ─── Quant matrix — verbatim port of quant-matrix.tsx (10×8, 1400ms) ───── */
+/* T4 DNA art constants below are kit-verbatim (quant-matrix.tsx) and stay in
+   both grounds — the seal keeps its fixed dark well (--quant-well). */
 (function () {
   var seal = document.getElementById('quant');
   if (!seal) return;
@@ -934,6 +1263,121 @@ function paintTemple(ctx, w, h, t, mode) {
   var REDUCED = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!REDUCED) setInterval(roll, 1400);
+})();
+
+/* ─── Theme toggle wiring — every .theme-toggle flips the ground, persists
+       to localStorage("chaukas-theme"); the data-theme observer above makes
+       the dither canvas re-render with the matching ramp. ────────────────── */
+(function () {
+  var btns = document.querySelectorAll('.theme-toggle');
+  if (!btns.length) return;
+  function apply(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('chaukas-theme', t); } catch (e) { /* private mode */ }
+    btns.forEach(function (b) {
+      b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(chaukasTheme() === 'dark' ? 'light' : 'dark');
+    });
+  });
+  apply(chaukasTheme()); /* sync label + aria state with the bootstrapped ground */
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   GSAP interactions — fully guarded.
+   Law: base CSS keeps EVERYTHING visible (no opacity:0 anywhere); tweens are
+   from()-based and only registered when GSAP + ScrollTrigger actually loaded
+   and prefers-reduced-motion is not set. If the CDN fails, a tiny
+   IntersectionObserver toggles a .revealed class instead — no text ever
+   depends on JS to be readable.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  var REDUCED = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (REDUCED) return; /* skip all tweens — content stays in its visible base state */
+
+  var REVEALS = '.hairline-card, .rc, .term, .quant-seal';
+
+  /* Fallback: mark sections as they enter — content is already visible, this
+     only exists so nothing can ever be stuck hidden by a failed tween. */
+  function fallbackReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    var els = document.querySelectorAll('.kicker, .h2, .sub, .rule, ' + REVEALS);
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('revealed');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  try {
+    if (!(window.gsap && window.ScrollTrigger)) { fallbackReveal(); return; }
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Nav (mast) items — fade/rise, stagger 0.08 */
+    gsap.from('.mast > *', {
+      opacity: 0, y: -8, duration: 0.5, stagger: 0.08, delay: 0.1, ease: 'power2.out'
+    });
+    gsap.from('.mast-rule', { scaleX: 0, transformOrigin: '0 50%', duration: 0.5, delay: 0.25 });
+
+    /* Hero headline — clip-reveal per line */
+    gsap.from('.hero-h1 .hl-in', {
+      yPercent: 110, duration: 0.7, stagger: 0.12, delay: 0.18, ease: 'power3.out'
+    });
+    gsap.from('.kicker-line, .hero-sub, .hero-ctas', {
+      opacity: 0, y: 16, duration: 0.5, stagger: 0.08, delay: 0.4, ease: 'power2.out'
+    });
+
+    /* Per section: headers stagger-reveal (16px rise, 0.5s, 0.08 stagger) +
+       top hairline scaleX from 0 */
+    gsap.utils.toArray('main section').forEach(function (sec) {
+      var parts = sec.querySelectorAll('.kicker, .h2, .sub');
+      if (parts.length) {
+        gsap.from(parts, {
+          opacity: 0, y: 16, duration: 0.5, stagger: 0.08, ease: 'power2.out',
+          scrollTrigger: { trigger: sec, start: 'top 80%', once: true }
+        });
+      }
+      var rule = sec.querySelector('.rule');
+      if (rule) {
+        gsap.from(rule, {
+          scaleX: 0, transformOrigin: '0 50%', duration: 0.6, ease: 'power2.out',
+          scrollTrigger: { trigger: sec, start: 'top 85%', once: true }
+        });
+      }
+    });
+
+    /* Figures/cards reveal once at 80% viewport */
+    gsap.utils.toArray(REVEALS).forEach(function (el) {
+      gsap.from(el, {
+        opacity: 0, y: 16, duration: 0.5, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 80%', once: true }
+      });
+    });
+
+    /* Quant matrix cells — random stagger flicker, once */
+    var qcells = document.querySelectorAll('#quant .qc');
+    if (qcells.length) {
+      gsap.from(qcells, {
+        opacity: 0, duration: 0.25, ease: 'none',
+        stagger: { each: 0.004, from: 'random' },
+        scrollTrigger: { trigger: '#quant', start: 'top 85%', once: true }
+      });
+    }
+  } catch (err) {
+    fallbackReveal();
+  }
 })();
 </script>
 </body>

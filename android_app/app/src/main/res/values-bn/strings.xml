@@ -94,4 +94,6 @@
     <string name="notif_title_prefix">প্রতারণা সতর্কতা</string>
     <string name="notif_channel_desc">অন-ডিভাইস প্রতারণা / ডিজিটাল অ্যারেস্ট সতর্কতা (অফলাইন)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
+    <string name="notif_channel_transfer">Model download</string>
 </resources>

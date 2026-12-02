@@ -791,9 +791,33 @@ fun SettingsScreen(go: (String) -> Unit) {
             SettingRow("PRIVACY PROOF", "0 packets since install", trailing = {
                 Pill("SEE PROOF", tone = PillTone.GHOST, size = PillSize.SM) { go("privacy") }
             })
+            // ── SYSTEM · v2.1.0 — update / provider / debug bench ──
+            val upd = com.frugalshield.sys.UpdateManager.cached(ctx)
+            val apiCfg = KeyStoreHelper.loadOnlineConfig(ctx)
+            SettingRow(
+                "UPDATE",
+                if (upd.available) "v${upd.latest} available — tap to open release"
+                else "v${com.frugalshield.sys.UpdateManager.installedVersion(ctx)} · checked automatically every 6h",
+                trailing = {
+                    if (upd.available) Pill("OPEN RELEASE →", tone = PillTone.PRIMARY, size = PillSize.SM) {
+                        com.frugalshield.sys.UpdateManager.openRelease(ctx, upd.url)
+                    } else StatusOk("CURRENT ✓")
+                },
+            )
+            SettingRow(
+                "AI PROVIDER",
+                if (apiCfg != null) "vLLM-SR System One · ${apiCfg.model.ifBlank { "d3-flash" }} · PII redacted"
+                else "cloud verdicts opt-in · paste key to enable",
+                trailing = { Pill("TEST", tone = PillTone.GHOST, size = PillSize.SM) { go("debug") } },
+            )
+            SettingRow(
+                "DEBUG BENCH",
+                "crash ledger · model transfer · ping",
+                trailing = { Pill("OPEN", tone = PillTone.GHOST, size = PillSize.SM) { go("debug") } },
+            )
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
                 MonoText(
-                    "CHAUKAS 2.0.1 · MADE FOR BHARAT · APACHE-2.0", size = 8,
+                    "CHAUKAS 2.1.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
                     tracking = 0.18f, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

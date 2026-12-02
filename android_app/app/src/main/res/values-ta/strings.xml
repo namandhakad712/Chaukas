@@ -94,4 +94,6 @@
     <string name="notif_title_prefix">மோசடி எச்சரிக்கை</string>
     <string name="notif_channel_desc">ஆன்-டிவைஸ் மோசடி / டிஜிட்டல் அரெஸ்ட் எச்சரிக்கை (ஆஃப்லைன்)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
+    <string name="notif_channel_transfer">Model download</string>
 </resources>

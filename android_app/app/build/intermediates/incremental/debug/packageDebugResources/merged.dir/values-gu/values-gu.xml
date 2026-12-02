@@ -33,8 +33,10 @@
     <string name="home_test_btn">સંદેશ તપાસો</string>
     <string name="home_test_hint">કોઈપણ શંકાસ્પદ સંદેશ પેસ્ટ કરો</string>
     <string name="home_test_title">જાતે અજમાવો</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ઓન-ડિવાઇસ છેતરપિંડી / ડિજિટલ અરેસ્ટ ચેતવણી (ઑફલાઇન)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">છેતરપિંડી ચેતવણી</string>
     <string name="onb_body_1">FrugalShield દરેક SMS, WhatsApp અને Telegram નોટિફિકેશનને સ્થાનિક રીતે તપાસે છે. કંઈપણ ક્યારેય તમારા ડિવાઇસની બહાર જતું નથી.</string>
     <string name="onb_body_2">અસલી ભારતીય છેતરપિંડી પેટર્ન પર તાલીમ મેળવેલ — નકલી KYC, UPI collect જાળ, પાર્સલ કસ્ટમ્સ, ડિજિટલ અરેસ્ટ, રોકાણનું લાલચ.</string>

@@ -132,8 +132,10 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"உதவிக்குறிப்பு"</string>
     <string msgid="542007171693138492" name="navigation_menu">"வழிசெலுத்தல் மெனு"</string>
     <string msgid="6610465462668679431" name="not_selected">"தேர்ந்தெடுக்கப்படவில்லை"</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ஆன்-டிவைஸ் மோசடி / டிஜிட்டல் அரெஸ்ட் எச்சரிக்கை (ஆஃப்லைன்)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">மோசடி எச்சரிக்கை</string>
     <string msgid="875452955155264703" name="off">"முடக்கப்பட்டுள்ளது"</string>
     <string msgid="8655164131929253426" name="on">"இயக்கப்பட்டுள்ளது"</string>

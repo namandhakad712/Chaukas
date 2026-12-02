@@ -94,4 +94,6 @@
     <string name="notif_title_prefix">છેતરપિંડી ચેતવણી</string>
     <string name="notif_channel_desc">ઓન-ડિવાઇસ છેતરપિંડી / ડિજિટલ અરેસ્ટ ચેતવણી (ઑફલાઇન)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
+    <string name="notif_channel_transfer">Model download</string>
 </resources>

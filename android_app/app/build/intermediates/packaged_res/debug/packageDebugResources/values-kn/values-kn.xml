@@ -33,8 +33,10 @@
     <string name="home_test_btn">ಸಂದೇಶ ಪರಿಶೀಲಿಸಿ</string>
     <string name="home_test_hint">ಯಾವುದೇ ಅನುಮಾನಾಸ್ಪದ ಸಂದೇಶವನ್ನು ಅಂಟಿಸಿ</string>
     <string name="home_test_title">ನೀವೇ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ಆನ್-ಡಿವೈಸ್ ವಂಚನೆ / ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಎಚ್ಚರಿಕೆ (ಆಫ್‌ಲೈನ್)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">ವಂಚನೆ ಎಚ್ಚರಿಕೆ</string>
     <string name="onb_body_1">FrugalShield ಪ್ರತಿ SMS, WhatsApp ಮತ್ತು Telegram ಅಧಿಸೂಚನೆಯನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಯಾವುದೂ ಎಂದಿಗೂ ನಿಮ್ಮ ಸಾಧನದಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.</string>
     <string name="onb_body_2">ನಿಜವಾದ ಭಾರತೀಯ ವಂಚನೆ ಮಾದರಿಗಳ ಮೇಲೆ ತರಬೇತಿ ಪಡೆದಿದೆ — ನಕಲಿ KYC, UPI collect ಬಲೆ, ಪಾರ್ಸೆಲ್ ಕಸ್ಟಮ್ಸ್, ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್, ಹೂಡಿಕೆ ಎಳೆತ.</string>

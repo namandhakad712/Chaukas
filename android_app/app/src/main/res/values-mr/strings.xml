@@ -94,4 +94,6 @@
     <string name="notif_title_prefix">घोटाळा इशारा</string>
     <string name="notif_channel_desc">ऑन-डिव्हाइस घोटाळा / डिजिटल अरेस्ट इशारा (ऑफलाइन)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
+    <string name="notif_channel_transfer">Model download</string>
 </resources>

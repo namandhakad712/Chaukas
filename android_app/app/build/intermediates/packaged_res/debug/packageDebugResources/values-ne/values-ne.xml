@@ -33,8 +33,10 @@
     <string name="home_test_btn">सन्देश जाँच्नुहोस्</string>
     <string name="home_test_hint">कुनै शंकास्पद सन्देश पेस्ट गर्नुहोस्</string>
     <string name="home_test_title">आफै परीक्षण गर्नुहोस्</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">अन-डिभाइस ठगी / डिजिटल अरेस्ट चेतावनी (अफलाइन)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">ठगी चेतावनी</string>
     <string name="onb_body_1">FrugalShield हरेक SMS, WhatsApp र Telegram नोटिफिकेसन स्थानीय रूपमा जाँच्छ। कुनै पनि वस्तु कहिल्यै तपाईंको डिभाइसबाट बाहिर जाँदैन।</string>
     <string name="onb_body_2">वास्तविक भारतीय ठगी प्याटर्नमा तालिम प्राप्त — जाली KYC, UPI collect जाल, पार्सल कस्टम्स, डिजिटल अरेस्ट, लगानीको लोभ।</string>

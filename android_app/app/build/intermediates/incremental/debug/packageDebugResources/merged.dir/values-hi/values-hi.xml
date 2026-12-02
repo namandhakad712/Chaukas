@@ -33,8 +33,10 @@
     <string name="home_test_btn">संदेश जाँचें</string>
     <string name="home_test_hint">कोई भी संदिग्ध संदेश चिपकाएँ</string>
     <string name="home_test_title">खुद आज़माएँ</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ऑन-डिवाइस घोटाला / डिजिटल अरेस्ट चेतावनी (ऑफ़लाइन)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">घोटाला चेतावनी</string>
     <string name="onb_body_1">FrugalShield हर SMS, WhatsApp और Telegram नोटिफिकेशन को स्थानीय रूप से जाँचता है। कुछ भी कभी आपके डिवाइस से बाहर नहीं जाता।</string>
     <string name="onb_body_2">असली भारतीय घोटाला पैटर्न पर प्रशिक्षित — नकली KYC, UPI collect जाल, पार्सल कस्टम्स, डिजिटल अरेस्ट, निवेश के लालच।</string>

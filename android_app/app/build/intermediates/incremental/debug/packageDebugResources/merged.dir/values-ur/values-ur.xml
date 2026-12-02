@@ -33,8 +33,10 @@
     <string name="home_test_btn">پیغام جانچیں</string>
     <string name="home_test_hint">کوئی مشکوک پیغام پیسٹ کریں</string>
     <string name="home_test_title">خود آزمائیں</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">آن-ڈیوائز فراڈ / ڈیجیٹل گرفتاری وارننگز (آف لائن)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">فراڈ الرٹ</string>
     <string name="onb_body_1">FrugalShield ہر SMS، WhatsApp اور Telegram نوٹیفکیشن کو مقامی طور پر جانچتا ہے۔ کچھ بھی کبھی آپ کے ڈیوائس سے باہر نہیں جاتا۔</string>
     <string name="onb_body_2">حقیقی بھارتی فراڈ پیٹرن پر تربیت یافتہ — جعلی KYC، UPI collect جال، پارسل کسٹمز، ڈیجیٹل گرفتار، سرمایہ کاری کا لالچ۔</string>

@@ -132,8 +132,10 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"ടൂൾടിപ്പ്"</string>
     <string msgid="542007171693138492" name="navigation_menu">"നാവിഗേഷൻ മെനു"</string>
     <string msgid="6610465462668679431" name="not_selected">"തിരഞ്ഞെടുത്തില്ല"</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ഓൺ-ഡിവൈസ് തട്ടിപ്പ് / ഡിജിറ്റൽ അറസ്റ്റ് മുന്നറിയിപ്പ് (ഓഫ്‌ലൈൻ)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">തട്ടിപ്പ് മുന്നറിയിപ്പ്</string>
     <string msgid="875452955155264703" name="off">"ഓഫാണ്"</string>
     <string msgid="8655164131929253426" name="on">"ഓണാണ്"</string>

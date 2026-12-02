@@ -94,4 +94,6 @@
     <string name="notif_title_prefix">প্ৰতাৰণা সতৰ্কবাণী</string>
     <string name="notif_channel_desc">অন-ডিভাইচ প্ৰতাৰণা / ডিজিটেল এৰেষ্ট সতৰ্কবাণী (অফলাইন)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
+    <string name="notif_channel_transfer">Model download</string>
 </resources>

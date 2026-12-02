@@ -33,8 +33,10 @@
     <string name="home_test_btn">செய்தியைச் சரிபார்க்கவும்</string>
     <string name="home_test_hint">ஏதேனும் சந்தேகத்திற்குரிய செய்தியை ஒட்டவும்</string>
     <string name="home_test_title">நீங்களே முயற்சிக்கவும்</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ஆன்-டிவைஸ் மோசடி / டிஜிட்டல் அரெஸ்ட் எச்சரிக்கை (ஆஃப்லைன்)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">மோசடி எச்சரிக்கை</string>
     <string name="onb_body_1">FrugalShield ஒவ்வொரு SMS, WhatsApp மற்றும் Telegram அறிவிப்பையும் உள்ளூரில் சரிபார்க்கிறது. எதுவும் எப்போதும் உங்கள் சாதனத்தை விட்டு வெளியேறாது.</string>
     <string name="onb_body_2">உண்மையான இந்திய மோசடி வடிவங்களில் பயிற்சி பெற்றது — போலி KYC, UPI collect வலை, பார்சல் கஸ்டம்ஸ், டிஜிட்டல் அரெஸ்ட், முதலீட்டு இழுவை.</string>

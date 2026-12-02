@@ -33,8 +33,10 @@
     <string name="home_test_btn">संदेश तपासा</string>
     <string name="home_test_hint">कोणताही संशयास्पद संदेश चिटकवा</string>
     <string name="home_test_title">स्वतः ते बघा</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ऑन-डिव्हाइस घोटाळा / डिजिटल अरेस्ट इशारा (ऑफलाइन)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">घोटाळा इशारा</string>
     <string name="onb_body_1">FrugalShield प्रत्येक SMS, WhatsApp आणि Telegram नोटिफिकेशन स्थानिक पातळीवर तपासते. काहीही कधीच तुमच्या डिव्हाइसबाहेर जात नाही.</string>
     <string name="onb_body_2">खऱ्या भारतीय घोटाळा पॅटर्नवर प्रशिक्षित — नकली KYC, UPI collect सापळा, पार्सल कस्टम्स, डिजिटल अरेस्ट, गुंतवणूकचा मोह.</string>

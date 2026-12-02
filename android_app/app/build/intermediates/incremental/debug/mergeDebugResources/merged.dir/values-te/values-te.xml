@@ -132,8 +132,10 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"టూల్‌టిప్"</string>
     <string msgid="542007171693138492" name="navigation_menu">"నావిగేషన్ మెనూ"</string>
     <string msgid="6610465462668679431" name="not_selected">"ఎంచుకోబడలేదు"</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ఆన్-డివైస్ మోసం / డిజిటల్ అరెస్ట్ హెచ్చరిక (ఆఫ్‌లైన్)</string>
     <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">మోసం హెచ్చరిక</string>
     <string msgid="875452955155264703" name="off">"ఆఫ్‌లో ఉంది"</string>
     <string msgid="8655164131929253426" name="on">"ఆన్‌లో ఉంది"</string>
