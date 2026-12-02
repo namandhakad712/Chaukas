@@ -75,7 +75,7 @@
     <string name="about_privacy_title">গোপনীয়তা</string>
     <string name="about_privacy_body">অফলাইন মোড কখনো নেটওয়ার্ক সকেট খোলে না। অনলাইন মোড শুধুমাত্র বার্তার টেক্সট আপনার কনফিগার করা এন্ডপয়েন্টে পাঠায় — কন্টাক্ট নয়, ইতিহাস নয়, আইডেন্টিফায়ার নয়। API key Android Keystore-এ থাকে।</string>
     <string name="about_credits_title">কৃতজ্ঞতা</string>
-    <string name="about_credits_body">CeRAI frugal-AI চ্যালেঞ্জের জন্য তৈরি। ব্যাকবোন: Qwen3-0.6B-Base (Apache-2.0)। রানটাইম: ONNX Runtime Mobile। UI: Jetpack Compose, কাস্টম "Shield Noir" ডিজাইন সিস্টেম। ডেটাসেট ও অডিট ট্রেইল রিপোতে।</string>
+    <string name="about_credits_body">CeRAI frugal-AI চ্যালেঞ্জের জন্য তৈরি। ব্যাকবোন: Qwen3-0.6B-Base (Apache-2.0)। রানটাইম: ONNX Runtime Mobile। UI: Jetpack Compose, কাস্টম "MONUMENT/DITHER" ডিজাইন সিস্টেম। ডেটাসেট ও অডিট ট্রেইল রিপোতে।</string>
     <string name="perm_notif_title">নোটিফিকেশন অ্যাক্সেস প্রয়োজন</string>
     <string name="perm_notif_body">FrugalShield নোটিফিকেশন শুধুমাত্র প্রতারণা পরীক্ষার জন্য পড়ে। এটি কখনো কিছু আপলোড করে না।</string>
     <string name="perm_notif_action">সেটিংস খুলুন</string>
@@ -93,4 +93,5 @@
     <string name="time_day_ago">%1$d দিন আগে</string>
     <string name="notif_title_prefix">প্রতারণা সতর্কতা</string>
     <string name="notif_channel_desc">অন-ডিভাইস প্রতারণা / ডিজিটাল অ্যারেস্ট সতর্কতা (অফলাইন)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
 </resources>

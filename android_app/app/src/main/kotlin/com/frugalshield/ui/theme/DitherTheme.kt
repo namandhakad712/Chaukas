@@ -93,9 +93,9 @@ private fun darkSignals() = SignalColors(
 )
 
 private fun lightSignals() = SignalColors(
-    safe = BrandGround.greenLight, safeBg = BrandGround.greenLight.copy(alpha = 0.08f), safeLine = BrandGround.greenLight.copy(alpha = 0.36f),
-    warn = BrandGround.amberLight, warnBg = BrandGround.amberLight.copy(alpha = 0.08f), warnLine = BrandGround.amberLight.copy(alpha = 0.36f),
-    dan  = BrandGround.redLight,   danBg  = BrandGround.redLight.copy(alpha = 0.08f),   danLine  = BrandGround.redLight.copy(alpha = 0.36f),
+    safe = BrandGround.greenLight, safeBg = BrandGround.greenLight.copy(alpha = 0.10f), safeLine = BrandGround.greenLight.copy(alpha = 0.40f),
+    warn = BrandGround.amberLight, warnBg = BrandGround.amberLight.copy(alpha = 0.10f), warnLine = BrandGround.amberLight.copy(alpha = 0.40f),
+    dan  = BrandGround.redLight,   danBg  = BrandGround.redLight.copy(alpha = 0.10f),   danLine  = BrandGround.redLight.copy(alpha = 0.40f),
     cobalt = BrandGround.cobaltLight, ring = PaperRing,
 )
 

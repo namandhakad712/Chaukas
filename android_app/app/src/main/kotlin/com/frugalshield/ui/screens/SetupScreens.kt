@@ -96,7 +96,7 @@ private fun amberSignal(): Color =
 
 /**
  * Terminal dot-leader: pads the label out to a fixed status column,
- * per the kit boot lines ("MODEL v1.3 INT4 .... READY").
+ * per the kit boot lines ("MODEL v2 INT4 .... READY").
  */
 private fun bootLine(label: String, status: String, width: Int = 26): String {
     val dots = (width - label.length - status.length - 1).coerceAtLeast(3)
@@ -269,7 +269,7 @@ fun SplashScreen(go: (String) -> Unit) {
             Spacer(Modifier.height(20.dp))
             // Boot terminal — three real lines (S01 watch: every line a true state).
             val boot = listOf(
-                bootLine("MODEL v1.3 INT4", if (live.armed) "READY" else "RULES-ONLY"),
+                bootLine("MODEL v2 INT4", if (live.armed) "READY" else "RULES-ONLY"),
                 bootLine("RULES 60+", "LOADED"),
                 bootLine("LISTENER", if (live.listener) "ARMED" else "DISARMED"),
             )
@@ -401,7 +401,15 @@ private fun LangCell(lang: Lang, on: Boolean, onSelect: () -> Unit, modifier: Mo
         ) {
             Text(
                 lang.native,
-                style = TextStyle(fontFamily = PlexMono, fontSize = 10.sp, letterSpacing = 1.4.sp),
+                // law §2.5: Devanagari in Noto Sans Devanagari; other Indic
+                // scripts fall back to the platform's per-script Noto
+                style = TextStyle(
+                    fontFamily = when (lang.tag) {
+                        "hi", "mr", "ne" -> com.frugalshield.ui.theme.NotoDevanagari
+                        else -> null
+                    },
+                    fontSize = 10.sp, letterSpacing = 1.4.sp,
+                ),
                 color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (on) {
@@ -711,7 +719,7 @@ fun BrainScreen(go: (String) -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     StatCell("PARAMS", "0.6B", Modifier.weight(1f))
-                    StatCell("DISK", "380 MB", Modifier.weight(1f))
+                    StatCell("DISK", "397 MB", Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     StatCell("LATENCY", "61 ms", Modifier.weight(1f))

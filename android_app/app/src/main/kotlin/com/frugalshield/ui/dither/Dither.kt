@@ -247,7 +247,7 @@ private fun paintAlarm(buf: IntArray, w: Int, h: Int, t: Float, light: Boolean) 
 
 private fun paintOrb(canvas: android.graphics.Canvas, w: Int, h: Int, t: Float, light: Boolean) {
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    canvas.drawColor(if (light) 0xFFFBFAF7.toInt() else 0xFF0A0C11.toInt())
+    canvas.drawColor(if (light) 0xFFFBFAF7.toInt() else 0xFF0C0E16.toInt())  // --card, kit clearRect intent
     val N = 1100
     val R = min(w, h) * 0.36f
     val cx = w / 2f
@@ -283,6 +283,11 @@ private val COOL = listOf(0xFF8E9AF7, 0xFF5560FF)
 private fun paintFlow(bmp: Bitmap, w: Int, h: Int, t: Float) {
     val canvas = android.graphics.Canvas(bmp)
     val paint = Paint()
+    // kit frame-1 seed: solid #0c0e16 ground before the trail fade begins
+    if (t < 0.1f) {
+        paint.color = 0xFF0C0E16.toInt()
+        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
+    }
     paint.color = 0x0E0C0E16.toInt()  // rgba(12,14,22,0.055) trail fade
     canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
     val N = 520
@@ -410,6 +415,8 @@ fun DitherScene(
     }
     val effFps = if (lowRam) minOf(fps, 12) else fps
     val effWidth = if (lowRam) minOf(offscreenWidth, 220) else offscreenWidth
+    // direct scenes draw at display resolution, DPR ≤ 2 (DESIGN_SPEC §3)
+    val dpr = min(2f, androidx.compose.ui.platform.LocalDensity.current.density)
     var size by remember { mutableStateOf(IntSize.Zero) }
     var visible by remember { mutableStateOf(true) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -476,7 +483,7 @@ fun DitherScene(
             // orb / voxels / mosaic draw at display resolution via native canvas
             drawIntoCanvas { c ->
                 val ncv = c.nativeCanvas
-                val dpr = min(2f, 2f) // DPR-capped at 2 per spec
+                val dpr = min(2f, density) // DPR-capped at 2 per spec
                 ncv.save()
                 ncv.scale(dpr, dpr)
                 when (scene) {

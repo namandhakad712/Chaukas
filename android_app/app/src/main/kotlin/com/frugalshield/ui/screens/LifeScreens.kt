@@ -274,6 +274,14 @@ private data class NotifTpl(val tag: String, val title: String, val body: String
 // S13 · Notifs — heads-up alerts, alarm only when it matters
 // ------------------------------------------------------------------
 
+/** Content law §5: "₹1.4L saved beats 37 blocks" — Indian lakh formatting. */
+private fun formatRupeesLakh(n: Int): String = when {
+    n >= 10_000_000 -> "₹%.1fCr".format(n / 10_000_000.0)
+    n >= 100_000 -> "₹%.1fL".format(n / 100_000.0)
+    n >= 1_000 -> "₹%,d".format(n)
+    else -> "₹$n"
+}
+
 @Composable
 private fun TemplateCard(t: NotifTpl, accent: Color) {
     Box(Modifier.fillMaxWidth()) {
@@ -317,8 +325,9 @@ private fun TemplateCard(t: NotifTpl, accent: Color) {
                 }
             }
         }
-        // 2dp signal-colour left border (kit border-l-2)
-        Box(Modifier.matchParentSize()) {
+        // 2dp signal-colour left border (kit border-l-2) — clipped INSIDE the
+        // card radius so it never paints over the corner or the hairline
+        Box(Modifier.matchParentSize().clip(RoundedCornerShape(12.dp))) {
             Box(Modifier.fillMaxHeight().width(2.dp).background(accent))
         }
     }
@@ -339,7 +348,7 @@ fun NotifsScreen(go: (String) -> Unit) {
     Column(
         Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding(),
+
     ) {
         StatusBar()
         ScreenHead(
@@ -370,7 +379,7 @@ fun NotifsScreen(go: (String) -> Unit) {
                 on = ShieldStore.notifFamily,
             ) { ShieldStore.setNotif(family = it) }
         }
-        Box(Modifier.navigationBarsPadding()) {
+        Box {
             TabBar(active = Tab.MORE, go = { go(tabRoute(it)) })
         }
     }
@@ -412,7 +421,7 @@ fun FamilyScreen(go: (String) -> Unit) {
     Column(
         Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding(),
+
     ) {
         StatusBar()
         // bloom dither header (kit: 26% height, min 150px, bottom scrim)
@@ -522,8 +531,8 @@ fun FamilyScreen(go: (String) -> Unit) {
                         "> ${ledgerTime(e.timestampMs)} · ${ledgerLabel(e.category)} → BLOCKED"
                     }
                 },
-                highlight = if (ledger.isEmpty()) emptyMap()
-                else mapOf(0 to MaterialTheme.colorScheme.onBackground),
+                highlight = if (ledger.isEmpty()) mapOf(0 to com.frugalshield.ui.theme.BrandGround.greenDark)
+                else ledger.indices.associate { it to com.frugalshield.ui.theme.Signals.dan },
                 modifier = Modifier.fillMaxWidth(),
             )
 
@@ -559,7 +568,7 @@ fun FamilyScreen(go: (String) -> Unit) {
                 }
             }
         }
-        Box(Modifier.navigationBarsPadding()) {
+        Box {
             TabBar(active = Tab.FAMILY, go = { go(tabRoute(it)) })
         }
     }
@@ -602,7 +611,7 @@ fun WeeklyScreen(go: (String) -> Unit) {
     Column(
         Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding(),
+
     ) {
         StatusBar()
         ScreenHead(kicker = "REPORT · WEEK $wk", title = "Hafte ka hisaab.")
@@ -629,35 +638,22 @@ fun WeeklyScreen(go: (String) -> Unit) {
                 )
             }
 
-            // REAL stat tiles
+            // REAL stat tiles — the render's two-figure row (₹ in lakh format
+            // per content law: "₹1.4L beats 37 blocks"); false-alarm honesty
+            // note moves under the bars as a mono line
             Row(
                 Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                StatTile(Modifier.weight(1f).fillMaxHeight(), "₹${ShieldStore.rupeesFlagged}", "POTENTIAL LOSS FLAGGED")
-                StatTile(Modifier.weight(1f).fillMaxHeight(), "$scanned", "SMS SCANNED")
-            }
-            Row(
-                Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                StatTile(Modifier.weight(1f).fillMaxHeight(), "$blocked", "SCAMS BLOCKED")
-                // honesty: we track no false-alarm metric — static honest label
-                HairRow(Modifier.weight(1f).fillMaxHeight()) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        MonoText(
-                            "FALSE ALARMS · 0 REPORTED", size = 8, tracking = 0.14f,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+                StatTile(Modifier.weight(1f).fillMaxHeight(), formatRupeesLakh(ShieldStore.rupeesFlagged), "POTENTIAL LOSS FLAGGED")
+                StatTile(Modifier.weight(1f).fillMaxHeight(), "$blocked / $scanned", "BLOCKED · SCANNED")
             }
 
             // category quant bars — amber, T4 DNA
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (cats.isEmpty()) {
                     MonoText(
-                        "NO DATA YET — LEDGER ZAERO", size = 9,
+                        "NO DATA YET — LEDGER ZERO", size = 9,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 } else {
@@ -713,7 +709,7 @@ fun WeeklyScreen(go: (String) -> Unit) {
                 }
             }
         }
-        Box(Modifier.navigationBarsPadding()) {
+        Box {
             TabBar(active = Tab.FEED, go = { go(tabRoute(it)) })
         }
     }
@@ -736,7 +732,7 @@ fun SettingsScreen(go: (String) -> Unit) {
     Column(
         Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding(),
+
     ) {
         StatusBar()
         ScreenHead(kicker = "CONTROL", title = "Sab aapke\nhaath mein.")
@@ -797,12 +793,12 @@ fun SettingsScreen(go: (String) -> Unit) {
             })
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
                 MonoText(
-                    "CHAUKAS 2.0.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
+                    "CHAUKAS 2.0.1 · MADE FOR BHARAT · APACHE-2.0", size = 8,
                     tracking = 0.18f, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
-        Box(Modifier.navigationBarsPadding()) {
+        Box {
             TabBar(active = Tab.MORE, go = { go(tabRoute(it)) })
         }
     }
@@ -822,7 +818,7 @@ fun TrustedScreen(go: (String) -> Unit) {
     Column(
         Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding(),
+
     ) {
         StatusBar()
         ScreenHead(
@@ -899,10 +895,10 @@ fun TrustedScreen(go: (String) -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Box(Modifier.size(6.dp).clip(CircleShape).background(s.warn))
-                SubText("Spotted header? false 5% / false 16%", size = 10)
+                SubText("Sender header pehchana? Rules engine pehle pass hota hai — model skip. OTP false positive: 0.", size = 10)
             }
         }
-        Box(Modifier.navigationBarsPadding()) {
+        Box {
             TabBar(active = Tab.MORE, go = { go(tabRoute(it)) })
         }
     }
@@ -922,7 +918,7 @@ fun PrivacyScreen(go: (String) -> Unit) {
     Column(
         Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding(),
+
     ) {
         StatusBar()
         ScreenHead(kicker = "PROOF", title = "Aapka phone.\nAapka data. Bas.")
@@ -1001,7 +997,7 @@ fun PrivacyScreen(go: (String) -> Unit) {
                 }
             }
         }
-        Box(Modifier.navigationBarsPadding()) {
+        Box {
             TabBar(active = Tab.MORE, go = { go(tabRoute(it)) })
         }
     }

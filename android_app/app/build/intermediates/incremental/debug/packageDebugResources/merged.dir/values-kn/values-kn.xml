@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_credits_body">CeRAI frugal-AI ಸವಾಲಿಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. ಬೆನ್ನೆಲುಬು: Qwen3-0.6B-Base (Apache-2.0). ರನ್‌ಟೈಮ್: ONNX Runtime Mobile. UI: Jetpack Compose, ಕಸ್ಟಮ್ "Shield Noir" ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆ. ಡೇಟಾಸೆಟ್‌ಗಳು ಮತ್ತು ಆಡಿಟ್ ಟ್ರೇಲ್ ರೆಪೋದಲ್ಲಿ.</string>
+    <string name="about_credits_body">CeRAI frugal-AI ಸವಾಲಿಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. ಬೆನ್ನೆಲುಬು: Qwen3-0.6B-Base (Apache-2.0). ರನ್‌ಟೈಮ್: ONNX Runtime Mobile. UI: Jetpack Compose, ಕಸ್ಟಮ್ "MONUMENT/DITHER" ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆ. ಡೇಟಾಸೆಟ್‌ಗಳು ಮತ್ತು ಆಡಿಟ್ ಟ್ರೇಲ್ ರೆಪೋದಲ್ಲಿ.</string>
     <string name="about_credits_title">ಕೃತಜ್ಞತೆಗಳು</string>
     <string name="about_how_body">ನಿಯಮ ಎಂಜಿನ್ (DLT ಹೆಡರ್‌ಗಳು, OTP ಆಕಾರಗಳು, ತಿಳಿದಿರುವ ಕೆಟ್ಟ ಡೊಮೇನ್‌ಗಳು) 2 ms ಗಿಂತ ಕಡಿಮೆ ಸಮಯದಲ್ಲಿ ಸ್ಪಷ್ಟ ಪ್ರಕರಣಗಳನ್ನು ಪರಿಹರಿಸುತ್ತದೆ. ಅನುಮಾನಾಸ್ಪದ ಸಂದೇಶಗಳು INT4 Qwen3-0.6B ಮಾದರಿಗೆ (397 MB) ಹೋಗುತ್ತವೆ — ಸಂಪೂರ್ಣವಾಗಿ ಆನ್-ಡಿವೈಸ್ ONNX Runtime ಮೂಲಕ. ನೀವು ಬಯಸಿದರೆ, ಅನಿಶ್ಚಿತ ಪ್ರಕರಣಗಳನ್ನು ಯಾವುದೇ OpenAI-ಹೊಂದಾಣಿಕೆಯ ಕ್ಲೌಡ್ ಮಾದರಿಯೊಂದಿಗೆ ಪರಿಶೀಲಿಸಬಹುದು — ಕಠಿನ ತೀರ್ಪು ಗೆಲ್ಲುತ್ತದೆ.</string>
     <string name="about_how_title">ಇದು ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ</string>
@@ -34,6 +34,7 @@
     <string name="home_test_hint">ಯಾವುದೇ ಅನುಮಾನಾಸ್ಪದ ಸಂದೇಶವನ್ನು ಅಂಟಿಸಿ</string>
     <string name="home_test_title">ನೀವೇ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="notif_channel_desc">ಆನ್-ಡಿವೈಸ್ ವಂಚನೆ / ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಎಚ್ಚರಿಕೆ (ಆಫ್‌ಲೈನ್)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_title_prefix">ವಂಚನೆ ಎಚ್ಚರಿಕೆ</string>
     <string name="onb_body_1">FrugalShield ಪ್ರತಿ SMS, WhatsApp ಮತ್ತು Telegram ಅಧಿಸೂಚನೆಯನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಪರಿಶೀಲಿಸುತ್ತದೆ. ಯಾವುದೂ ಎಂದಿಗೂ ನಿಮ್ಮ ಸಾಧನದಿಂದ ಹೊರಗೆ ಹೋಗುವುದಿಲ್ಲ.</string>
     <string name="onb_body_2">ನಿಜವಾದ ಭಾರತೀಯ ವಂಚನೆ ಮಾದರಿಗಳ ಮೇಲೆ ತರಬೇತಿ ಪಡೆದಿದೆ — ನಕಲಿ KYC, UPI collect ಬಲೆ, ಪಾರ್ಸೆಲ್ ಕಸ್ಟಮ್ಸ್, ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್, ಹೂಡಿಕೆ ಎಳೆತ.</string>

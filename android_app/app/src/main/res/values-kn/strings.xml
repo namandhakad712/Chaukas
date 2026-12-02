@@ -75,7 +75,7 @@
     <string name="about_privacy_title">ಗೌಪ್ಯತೆ</string>
     <string name="about_privacy_body">ಆಫ್‌ಲೈನ್ ಮೋಡ್ ಎಂದಿಗೂ ನೆಟ್‌ವರ್ಕ್ ಸಾಕೆಟ್ ಅನ್ನು ತೆರೆಯುವುದಿಲ್ಲ. ಆನ್‌ಲೈನ್ ಮೋಡ್ ಸಂದೇಶ ಪಠ್ಯವನ್ನು ಮಾತ್ರ ನೀವು ಸಂರಚಿಸಿದ ಎಂಡ್‌ಪಾಯಿಂಟ್‌ಗೆ ಕಳುಹಿಸುತ್ತದೆ — ಸಂಪರ್ಕಗಳಿಲ್ಲ, ಇತಿಹಾಸವಿಲ್ಲ, ಗುರುತಿಸುವಿಕೆಗಳಿಲ್ಲ. API key Android Keystore ನಲ್ಲಿರುತ್ತದೆ.</string>
     <string name="about_credits_title">ಕೃತಜ್ಞತೆಗಳು</string>
-    <string name="about_credits_body">CeRAI frugal-AI ಸವಾಲಿಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. ಬೆನ್ನೆಲುಬು: Qwen3-0.6B-Base (Apache-2.0). ರನ್‌ಟೈಮ್: ONNX Runtime Mobile. UI: Jetpack Compose, ಕಸ್ಟಮ್ "Shield Noir" ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆ. ಡೇಟಾಸೆಟ್‌ಗಳು ಮತ್ತು ಆಡಿಟ್ ಟ್ರೇಲ್ ರೆಪೋದಲ್ಲಿ.</string>
+    <string name="about_credits_body">CeRAI frugal-AI ಸವಾಲಿಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. ಬೆನ್ನೆಲುಬು: Qwen3-0.6B-Base (Apache-2.0). ರನ್‌ಟೈಮ್: ONNX Runtime Mobile. UI: Jetpack Compose, ಕಸ್ಟಮ್ "MONUMENT/DITHER" ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆ. ಡೇಟಾಸೆಟ್‌ಗಳು ಮತ್ತು ಆಡಿಟ್ ಟ್ರೇಲ್ ರೆಪೋದಲ್ಲಿ.</string>
     <string name="perm_notif_title">ಅಧಿಸೂಚನೆ ಪ್ರವೇಶ ಅಗತ್ಯವಿದೆ</string>
     <string name="perm_notif_body">FrugalShield ಅಧಿಸೂಚನೆಗಳನ್ನು ವಂಚನೆ ಪರಿಶೀಲನೆಗಾಗಿ ಮಾತ್ರ ಓದುತ್ತದೆ. ಇದು ಎಂದಿಗೂ ಏನನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ.</string>
     <string name="perm_notif_action">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
@@ -93,4 +93,5 @@
     <string name="time_day_ago">%1$d ದಿನಗಳ ಹಿಂದೆ</string>
     <string name="notif_title_prefix">ವಂಚನೆ ಎಚ್ಚರಿಕೆ</string>
     <string name="notif_channel_desc">ಆನ್-ಡಿವೈಸ್ ವಂಚನೆ / ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಎಚ್ಚರಿಕೆ (ಆಫ್‌ಲೈನ್)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
 </resources>

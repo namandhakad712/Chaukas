@@ -75,7 +75,7 @@
     <string name="about_privacy_title">پرائیویسی</string>
     <string name="about_privacy_body">آف لائن موڈ کبھی نیٹ ورک ساکٹ نہیں کھولتا۔ آن لائن موڈ صرف پیغام کا متن آپ کے ترتیب شدہ اینڈپوائنٹ کو بھیجتا ہے — نہ رابطے، نہ ہسٹری، نہ شناخت۔ API کلید Android Keystore میں رہتی ہے۔</string>
     <string name="about_credits_title">کریڈٹ</string>
-    <string name="about_credits_body">CeRAI فراگل-AI چیلنج کے لیے بنایا گیا۔ بیک بون: Qwen3-0.6B-Base (Apache-2.0)۔ رن ٹائم: ONNX Runtime Mobile۔ UI: Jetpack Compose، کسٹم "Shield Noir" ڈیزائن سسٹم۔ ڈیٹا سیٹ اور آڈٹ ٹریل repo میں۔</string>
+    <string name="about_credits_body">CeRAI فراگل-AI چیلنج کے لیے بنایا گیا۔ بیک بون: Qwen3-0.6B-Base (Apache-2.0)۔ رن ٹائم: ONNX Runtime Mobile۔ UI: Jetpack Compose، کسٹم "MONUMENT/DITHER" ڈیزائن سسٹم۔ ڈیٹا سیٹ اور آڈٹ ٹریل repo میں۔</string>
     <string name="perm_notif_title">نوٹیفکیشن رسائی درکار</string>
     <string name="perm_notif_body">FrugalShield نوٹیفکیشن صرف فراڈ جانچ کے لیے پڑھتا ہے۔ یہ کچھ بھی اپ لوڈ نہیں کرتا۔</string>
     <string name="perm_notif_action">ترتیبات کھولیں</string>
@@ -93,4 +93,5 @@
     <string name="time_day_ago">%1$d دن پہلے</string>
     <string name="notif_title_prefix">فراڈ الرٹ</string>
     <string name="notif_channel_desc">آن-ڈیوائز فراڈ / ڈیجیٹل گرفتاری وارننگز (آف لائن)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_credits_body">CeRAI फ्रुगल-AI च्यालेन्जका लागि बनाइएको। ब्याकबोन: Qwen3-0.6B-Base (Apache-2.0)। रनटाइम: ONNX Runtime Mobile। UI: Jetpack Compose, कस्टम "Shield Noir" डिजाइन प्रणाली। डाटासेट र अडिट ट्रेल repo मा।</string>
+    <string name="about_credits_body">CeRAI फ्रुगल-AI च्यालेन्जका लागि बनाइएको। ब्याकबोन: Qwen3-0.6B-Base (Apache-2.0)। रनटाइम: ONNX Runtime Mobile। UI: Jetpack Compose, कस्टम "MONUMENT/DITHER" डिजाइन प्रणाली। डाटासेट र अडिट ट्रेल repo मा।</string>
     <string name="about_credits_title">श्रेय</string>
     <string name="about_how_body">एउटा नियम इन्जिन (DLT हेडर, OTP आकार, खतरनाक डोमेन) २ मिलिसेकेन्डभन्दा कममा स्पष्ट केस हल गर्छ। बाँकी अस्पष्ट सन्देशहरू क्वान्टाइज्ड Qwen3-0.6B निर्णय मोडेल (INT4, 397 MB) तर्फ जान्छन् जुन ONNX Runtime मार्फत पूर्ण रूपमा डिभाइसमा चल्छ। चाहेमा अनिश्चित केस कुनै पनि OpenAI-अनुकूल क्लाउड मोडेलबाट पनि जाँचाउन सकिन्छ — कठोर निर्णय जित्छ।</string>
     <string name="about_how_title">यो कसरी काम गर्छ</string>
@@ -34,6 +34,7 @@
     <string name="home_test_hint">कुनै शंकास्पद सन्देश पेस्ट गर्नुहोस्</string>
     <string name="home_test_title">आफै परीक्षण गर्नुहोस्</string>
     <string name="notif_channel_desc">अन-डिभाइस ठगी / डिजिटल अरेस्ट चेतावनी (अफलाइन)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_title_prefix">ठगी चेतावनी</string>
     <string name="onb_body_1">FrugalShield हरेक SMS, WhatsApp र Telegram नोटिफिकेसन स्थानीय रूपमा जाँच्छ। कुनै पनि वस्तु कहिल्यै तपाईंको डिभाइसबाट बाहिर जाँदैन।</string>
     <string name="onb_body_2">वास्तविक भारतीय ठगी प्याटर्नमा तालिम प्राप्त — जाली KYC, UPI collect जाल, पार्सल कस्टम्स, डिजिटल अरेस्ट, लगानीको लोभ।</string>

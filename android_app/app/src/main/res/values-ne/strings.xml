@@ -75,7 +75,7 @@
     <string name="about_privacy_title">गोपनीयता</string>
     <string name="about_privacy_body">अफलाइन मोडले कहिल्यै नेटवर्क सकेट खोल्दैन। अनलाइन मोडले सन्देशको पाठ मात्र तपाईंले कन्फिगर गरेको एन्डपोइन्टमा पठाउँछ — सम्पर्क छैन, इतिहास छैन, पहिचान छैन। API कुञ्जी Android Keystore मा बस्छ।</string>
     <string name="about_credits_title">श्रेय</string>
-    <string name="about_credits_body">CeRAI फ्रुगल-AI च्यालेन्जका लागि बनाइएको। ब्याकबोन: Qwen3-0.6B-Base (Apache-2.0)। रनटाइम: ONNX Runtime Mobile। UI: Jetpack Compose, कस्टम "Shield Noir" डिजाइन प्रणाली। डाटासेट र अडिट ट्रेल repo मा।</string>
+    <string name="about_credits_body">CeRAI फ्रुगल-AI च्यालेन्जका लागि बनाइएको। ब्याकबोन: Qwen3-0.6B-Base (Apache-2.0)। रनटाइम: ONNX Runtime Mobile। UI: Jetpack Compose, कस्टम "MONUMENT/DITHER" डिजाइन प्रणाली। डाटासेट र अडिट ट्रेल repo मा।</string>
     <string name="perm_notif_title">नोटिफिकेसन पहुँ आवश्यक</string>
     <string name="perm_notif_body">FrugalShield नोटिफिकेसन ठगी जाँचका लागि मात्र पढ्छ। यसले केही अपलोड गर्दैन।</string>
     <string name="perm_notif_action">सेटिङ खोल्नुहोस्</string>
@@ -93,4 +93,5 @@
     <string name="time_day_ago">%1$d दिन अघि</string>
     <string name="notif_title_prefix">ठगी चेतावनी</string>
     <string name="notif_channel_desc">अन-डिभाइस ठगी / डिजिटल अरेस्ट चेतावनी (अफलाइन)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
 </resources>

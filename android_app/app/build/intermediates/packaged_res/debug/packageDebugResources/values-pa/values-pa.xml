@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_credits_body">CeRAI ਫਰੂਗਲ-AI ਚੈਲੈਂਜ ਲਈ ਬਣਾਇਆ। ਬੈਕਬੋਨ: Qwen3-0.6B-Base (Apache-2.0)। ਰਨਟਾਈਮ: ONNX Runtime Mobile। UI: Jetpack Compose, ਕਸਟਮ "Shield Noir" ਡਿਜ਼ਾਈਨ ਸਿਸਟਮ। ਡੇਟਾਸੈੱਟ ਅਤੇ ਆਡਿਟ ਟ੍ਰੇਲ repo ਵਿੱਚ।</string>
+    <string name="about_credits_body">CeRAI ਫਰੂਗਲ-AI ਚੈਲੈਂਜ ਲਈ ਬਣਾਇਆ। ਬੈਕਬੋਨ: Qwen3-0.6B-Base (Apache-2.0)। ਰਨਟਾਈਮ: ONNX Runtime Mobile। UI: Jetpack Compose, ਕਸਟਮ "MONUMENT/DITHER" ਡਿਜ਼ਾਈਨ ਸਿਸਟਮ। ਡੇਟਾਸੈੱਟ ਅਤੇ ਆਡਿਟ ਟ੍ਰੇਲ repo ਵਿੱਚ।</string>
     <string name="about_credits_title">ਮਾਣ</string>
     <string name="about_how_body">ਇੱਕ ਨਿਯਮ ਇੰਜਣ (DLT ਹੈੱਡਰ, OTP ਸ਼ਕਲਾਂ, ਖ਼ਤਰਨਾਕ ਡੋਮੇਨ) 2 ਮਿਲੀਸਕਿੰਟ ਤੋਂ ਘੱਟ ਵਿੱਚ ਸਾਫ਼ ਕੇਸ ਸੁਲਝਾ ਦਿੰਦਾ ਹੈ। ਬਾਕੀ ਅਸਪਸ਼ਟ ਸੁਨੇਹੇ ਇੱਕ ਕੁਆਂਟਾਈਜ਼ਡ Qwen3-0.6B ਫ਼ੈਸਲਾ ਮਾਡਲ (INT4, 397 MB) ਕੋਲ ਜਾਂਦੇ ਹਨ ਜੋ ONNX Runtime ਰਾਹੀਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਡਿਵਾਈਸ ਉੱਤੇ ਚੱਲਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਚਾਹੋ ਤਾਂ ਅਨਿਸ਼ਚਿਤ ਕੇਸਾਂ ਦੀ ਜਾਂਚ ਕੋਈ ਵੀ OpenAI-ਅਨੁਕੂਲ ਕਲਾਉਡ ਮਾਡਲ ਤੋਂ ਵੀ ਕਰਾ ਸਕਦੇ ਹੋ — ਸਖ਼ਤ ਫ਼ੈਸਲਾ ਜਿੱਤਦਾ ਹੈ।</string>
     <string name="about_how_title">ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ</string>
@@ -34,6 +34,7 @@
     <string name="home_test_hint">ਕੋਈ ਸ਼ੱਕੀ ਸੁਨੇਹਾ ਪੇਸਟ ਕਰੋ</string>
     <string name="home_test_title">ਖ਼ੁਦ ਅਜ਼ਮਾਓ</string>
     <string name="notif_channel_desc">ਆਨ-ਡਿਵਾਈਸ ਠੱਗੀ / ਡਿਜੀਟਲ ਅਰੈਸਟ ਚੇਤਾਵਨੀ (ਆਫ਼ਲਾਈਨ)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_title_prefix">ਠੱਗੀ ਚੇਤਾਵਨੀ</string>
     <string name="onb_body_1">FrugalShield ਹਰ SMS, WhatsApp ਅਤੇ Telegram ਨੋਟੀਫਿਕੇਸ਼ਨ ਨੂੰ ਸਥਾਨਕ ਤੌਰ \'ਤੇ ਜਾਂਚਦਾ ਹੈ। ਕੁਝ ਵੀ ਕਦੇ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ।</string>
     <string name="onb_body_2">ਅਸਲ ਭਾਰਤੀ ਠੱਗੀ ਪੈਟਰਨਾਂ \'ਤੇ ਸਿਖਲਾਈ ਪ੍ਰਾਪਤ — ਨਕਲੀ KYC, UPI collect ਜਾਲ, ਪਾਰਸਲ ਕਸਟਮਸ, ਡਿਜੀਟਲ ਅਰੈਸਟ, ਨਿਵੇਸ਼ ਦੇ ਲਾਲਚ।</string>

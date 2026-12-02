@@ -75,7 +75,7 @@
     <string name="about_privacy_title">ગોપનીયતા</string>
     <string name="about_privacy_body">ઑફલાઇન મોડ ક્યારેય નેટવર્ક સોકેટ ખોલતો નથી. ઑનલાઇન મોડ ફક્ત સંદેશ ટેક્સ્ટ તમે રૂપરેખાંકિત કરેલા એન્ડપોઇન્ટ પર મોકલે છે — ના સંપર્ક, ના ઇતિહાસ, ના ઓળખ. API key Android Keystore માં રહે છે.</string>
     <string name="about_credits_title">શ્રેય</string>
-    <string name="about_credits_body">CeRAI frugal-AI ચમેલેન્જ માટે બનાવેલ. બેકબોન: Qwen3-0.6B-Base (Apache-2.0). રનટાઇમ: ONNX Runtime Mobile. UI: Jetpack Compose, કસ્ટમ "Shield Noir" ડિઝાઇન સિસ્ટમ. ડેટાસેટ અને ઑડિટ ટ્રેલ રેપોમાં.</string>
+    <string name="about_credits_body">CeRAI frugal-AI ચમેલેન્જ માટે બનાવેલ. બેકબોન: Qwen3-0.6B-Base (Apache-2.0). રનટાઇમ: ONNX Runtime Mobile. UI: Jetpack Compose, કસ્ટમ "MONUMENT/DITHER" ડિઝાઇન સિસ્ટમ. ડેટાસેટ અને ઑડિટ ટ્રેલ રેપોમાં.</string>
     <string name="perm_notif_title">નોટિફિકેશન ઍક્સેસ જોઈએ</string>
     <string name="perm_notif_body">FrugalShield નોટિફિકેશન ફક્ત છેતરપિંડી તપાસ માટે વાંચે છે. તે ક્યારેય કંઈપણ અપલોડ કરતું નથી.</string>
     <string name="perm_notif_action">સેટિંગ્સ ખોલો</string>
@@ -93,4 +93,5 @@
     <string name="time_day_ago">%1$d દિવસ પહેલાં</string>
     <string name="notif_title_prefix">છેતરપિંડી ચેતવણી</string>
     <string name="notif_channel_desc">ઓન-ડિવાઇસ છેતરપિંડી / ડિજિટલ અરેસ્ટ ચેતવણી (ઑફલાઇન)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
 </resources>

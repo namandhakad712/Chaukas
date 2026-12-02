@@ -27,7 +27,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"ইয়াৰ জৰিয়তে শ্বেয়াৰ কৰক"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g>ৰ জৰিয়তে শ্বেয়াৰ কৰক"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"সংকোচন কৰক"</string>
-    <string name="about_credits_body">CeRAI ফ্ৰুগেল-AI প্ৰতিযোগিতাৰ বাবে নিৰ্মিত। বেকব\'ন: Qwen3-0.6B-Base (Apache-2.0)। ৰাণটাইম: ONNX Runtime Mobile। UI: Jetpack Compose, কাষ্টম "Shield Noir" ডিজাইন চিছটেম। ডাটাছেট আৰু অডিট ট্ৰেইল repoত।</string>
+    <string name="about_credits_body">CeRAI ফ্ৰুগেল-AI প্ৰতিযোগিতাৰ বাবে নিৰ্মিত। বেকব\'ন: Qwen3-0.6B-Base (Apache-2.0)। ৰাণটাইম: ONNX Runtime Mobile। UI: Jetpack Compose, কাষ্টম "MONUMENT/DITHER" ডিজাইন চিছটেম। ডাটাছেট আৰু অডিট ট্ৰেইল repoত।</string>
     <string name="about_credits_title">কৃতজ্ঞতা</string>
     <string name="about_how_body">এটা নিয়ম ইঞ্জিনে (DLT হেডাৰ, OTP আকৃতি, বিপজ্জনক ডোমেইন) ২ মিলিছেকেণ্ডতকৈ কম সময়ত স্পষ্ট কেছবোৰ মীমাংসা কৰে। বাকী অস্পষ্ট বাৰ্তাবোৰ এটা কোৱাণ্টাইজড Qwen3-0.6B সিদ্ধান্ত মডেলৰ (INT4, 397 MB) ওচৰলৈ যায় যি ONNX Runtimeৰ জৰিয়তে সম্পূৰ্ণকৈ ডিভাইচত চলে। বিচাৰিলে অনিশ্চিত কেছ যিকোনো OpenAI-সংগত ক্লাউড মডেলৰ দ্বাৰাও পৰীক্ষা কৰাব পাৰি — কঠোৰ সিদ্ধান্তই জয়লাভ কৰে।</string>
     <string name="about_how_title">এইটো কেনেকৈ কাম কৰে</string>
@@ -133,6 +133,7 @@
     <string msgid="542007171693138492" name="navigation_menu">"নেভিগেশ্বন মেনু"</string>
     <string msgid="6610465462668679431" name="not_selected">"বাছনি কৰা হোৱা নাই"</string>
     <string name="notif_channel_desc">অন-ডিভাইচ প্ৰতাৰণা / ডিজিটেল এৰেষ্ট সতৰ্কবাণী (অফলাইন)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_title_prefix">প্ৰতাৰণা সতৰ্কবাণী</string>
     <string msgid="875452955155264703" name="off">"অফ আছে"</string>
     <string msgid="8655164131929253426" name="on">"অন কৰা আছে"</string>

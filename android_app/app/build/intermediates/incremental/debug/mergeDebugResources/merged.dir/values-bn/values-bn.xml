@@ -27,7 +27,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"শেয়ার করুন"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g>-এর সাথে শেয়ার করুন"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"সঙ্কুচিত করুন"</string>
-    <string name="about_credits_body">CeRAI frugal-AI চ্যালেঞ্জের জন্য তৈরি। ব্যাকবোন: Qwen3-0.6B-Base (Apache-2.0)। রানটাইম: ONNX Runtime Mobile। UI: Jetpack Compose, কাস্টম "Shield Noir" ডিজাইন সিস্টেম। ডেটাসেট ও অডিট ট্রেইল রিপোতে।</string>
+    <string name="about_credits_body">CeRAI frugal-AI চ্যালেঞ্জের জন্য তৈরি। ব্যাকবোন: Qwen3-0.6B-Base (Apache-2.0)। রানটাইম: ONNX Runtime Mobile। UI: Jetpack Compose, কাস্টম "MONUMENT/DITHER" ডিজাইন সিস্টেম। ডেটাসেট ও অডিট ট্রেইল রিপোতে।</string>
     <string name="about_credits_title">কৃতজ্ঞতা</string>
     <string name="about_how_body">রুল ইঞ্জিন (DLT হেডার, OTP শেপ, পরিচিত খারাপ ডোমেইন) 2 ms-এর কমে পরিষ্কার মামলা মীমাংসা করে। অস্পষ্ট বার্তাগুলি INT4 Qwen3-0.6B মডেলে (397 MB) যায় যা সম্পূর্ণ অন-ডিভাইস ONNX Runtime-এ চলে। আপনি চাইলে অনিশ্চিত মামলাগুলি যেকোনো OpenAI-সামঞ্জস্যপূর্ণ ক্লাউড মডেল দিয়েও পরীক্ষা করতে পারেন — কঠোরতর রায় জয়ী হয়।</string>
     <string name="about_how_title">এটি কীভাবে কাজ করে</string>
@@ -133,6 +133,7 @@
     <string msgid="542007171693138492" name="navigation_menu">"নেভিগেশন মেনু"</string>
     <string msgid="6610465462668679431" name="not_selected">"বেছে নেওয়া হয়নি"</string>
     <string name="notif_channel_desc">অন-ডিভাইস প্রতারণা / ডিজিটাল অ্যারেস্ট সতর্কতা (অফলাইন)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_title_prefix">প্রতারণা সতর্কতা</string>
     <string msgid="875452955155264703" name="off">"বন্ধ আছে"</string>
     <string msgid="8655164131929253426" name="on">"চালু আছে"</string>

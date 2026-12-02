@@ -27,7 +27,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"اس کے ساتھ اشتراک کریں"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g> کے ساتھ اشتراک کریں"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"سکیڑیں"</string>
-    <string name="about_credits_body">CeRAI فراگل-AI چیلنج کے لیے بنایا گیا۔ بیک بون: Qwen3-0.6B-Base (Apache-2.0)۔ رن ٹائم: ONNX Runtime Mobile۔ UI: Jetpack Compose، کسٹم "Shield Noir" ڈیزائن سسٹم۔ ڈیٹا سیٹ اور آڈٹ ٹریل repo میں۔</string>
+    <string name="about_credits_body">CeRAI فراگل-AI چیلنج کے لیے بنایا گیا۔ بیک بون: Qwen3-0.6B-Base (Apache-2.0)۔ رن ٹائم: ONNX Runtime Mobile۔ UI: Jetpack Compose، کسٹم "MONUMENT/DITHER" ڈیزائن سسٹم۔ ڈیٹا سیٹ اور آڈٹ ٹریل repo میں۔</string>
     <string name="about_credits_title">کریڈٹ</string>
     <string name="about_how_body">ایک رول انجن (DLT ہیڈر، OTP شکلیں، خطرناک ڈومین) 2 ملی سیکنڈ سے کم میں واضح کیس حل کرتا ہے۔ باقی غیر واضح پیغامات ایک کوانٹائزڈ Qwen3-0.6B فیصلہ ماڈل (INT4, 397 MB) کے پاس جاتے ہیں جو ONNX Runtime کے ذریعے مکمل طور پر ڈیوائس پر چلتا ہے۔ چاہیں تو غیر یقینی کیس کسی بھی OpenAI-موافق کلاؤڈ ماڈل سے بھی چیک کروا سکتے ہیں — سخت فیصلہ جیتتا ہے۔</string>
     <string name="about_how_title">یہ کیسے کام کرتا ہے</string>
@@ -133,6 +133,7 @@
     <string msgid="542007171693138492" name="navigation_menu">"نیویگیشن مینیو"</string>
     <string msgid="6610465462668679431" name="not_selected">"غیر منتخب کردہ"</string>
     <string name="notif_channel_desc">آن-ڈیوائز فراڈ / ڈیجیٹل گرفتاری وارننگز (آف لائن)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_title_prefix">فراڈ الرٹ</string>
     <string msgid="875452955155264703" name="off">"آف ہے"</string>
     <string msgid="8655164131929253426" name="on">"آن ہے"</string>

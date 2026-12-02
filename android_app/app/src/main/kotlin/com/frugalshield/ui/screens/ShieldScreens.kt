@@ -405,15 +405,23 @@ private fun PulseDot(color: Color, dotSize: Int = 4) {
     )
 }
 
-/** Kit MessageRow — v2 §4 law: rows are hairline-SEPARATED, never carded
- *  individually. Mono sender 9px (+ cobalt verified check), 2-line body,
- *  verdict badge; a live row keeps a red hairline. */
+/** Kit MessageRow — kit-exact card per row (screens.tsx:178-202: hairline
+ *  rounded-xl bg-card p-3, space-y-2; live row = full red border). Mono
+ *  sender 9px (+ cobalt verified check), 2-line body, verdict badge.
+ *  Note: the caller supplies the 20dp column padding + 8dp row gaps. */
 @Composable
 private fun MessageRow(m: RowMsg, live: Boolean = false, onOpen: () -> Unit) {
     Column(
         Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(
+                1.dp,
+                if (live) Signals.dan.copy(alpha = 0.6f) else Chrome.line,
+                RoundedCornerShape(12.dp),
+            )
             .clickable { onOpen() }
-            .padding(horizontal = 20.dp, vertical = 10.dp),
+            .padding(12.dp),
     ) {
         Row(
             Modifier.fillMaxWidth(),
@@ -452,12 +460,6 @@ private fun MessageRow(m: RowMsg, live: Boolean = false, onOpen: () -> Unit) {
             }
         }
     }
-    // hairline separator — the row grid, never a card
-    Box(
-        Modifier.padding(horizontal = 20.dp)
-            .fillMaxWidth().height(1.dp)
-            .background(if (live) Signals.dan.copy(alpha = 0.6f) else Chrome.line),
-    )
 }
 
 /** Kit FilterRow — h-7 rounded-full segs; selected inverted chip. */
@@ -555,7 +557,10 @@ fun HomeScreen(go: (String) -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("चौकस", style = Serif.Display(24, MaterialTheme.colorScheme.onBackground))
+            // kit S06 header: serif-display Latin wordmark ("Chaukas") — Instrument
+            // Serif has no Devanagari glyphs, so the चौकस lockup lives on Splash
+            // only (which uses the Noto Devanagari family, law §2.5)
+            Text("Chaukas", style = Serif.Display(24, MaterialTheme.colorScheme.onBackground))
             val sig = if (threat) Signals.dan else Signals.safe
             Row(
                 Modifier.clip(RoundedCornerShape(999.dp))
@@ -571,12 +576,35 @@ fun HomeScreen(go: (String) -> Unit) {
 
         // stats row — hard counters only (₹ labeled FLAGGED unless 0)
         val money = if (rupees == 0) "₹0 LOST" else "₹$rupees FLAGGED"
-        MonoText(
-            "TODAY · $scanned SCANNED · $blocked BLOCKED · $money",
-            size = 9, tracking = 0.12f,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 8.dp),
-        )
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            MonoText(
+                "TODAY · $scanned SCANNED · $blocked BLOCKED · $money",
+                size = 9, tracking = 0.12f,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            // kit meta right slot — live truth, never a fake simulate (§2.3:
+            // on a threat screen everything is an action)
+            if (liveScam != null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    modifier = Modifier.clickable { go("entry/${serializeEntry(liveScam)}") },
+                ) {
+                    PulseDot(Signals.dan, 4)
+                    MonoText("LIVE · ${liveScam.category}", size = 8, tracking = 0.14f, color = Signals.dan)
+                }
+            } else {
+                MonoText(
+                    "VIEW LEDGER →", size = 8, tracking = 0.14f,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.clickable { go("feed") },
+                )
+            }
+        }
 
         // risk index card — dither orb (safe) / alarm (threat)
         Row(
@@ -602,8 +630,10 @@ fun HomeScreen(go: (String) -> Unit) {
                 verticalArrangement = Arrangement.Center,
             ) {
                 MonoText("RISK INDEX", size = 8, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // honesty law: the SAME real ratio math in both polarities —
+                // threat just tints it red (never an invented constant)
                 Text(
-                    if (threat) "96" else safeIndex,
+                    safeIndex,
                     style = Serif.Display(
                         30,
                         if (threat) Signals.dan else MaterialTheme.colorScheme.onBackground,
@@ -612,8 +642,9 @@ fun HomeScreen(go: (String) -> Unit) {
                 )
                 MonoText(
                     if (threat) "CRITICAL — LIVE SCAM DETECTED · ${liveScam?.category ?: ""}"
-                    else if (scanned == 0) "NO SCANS YET — SHIELD ARMED"
-                    else "STEADY — $blocked/$scanned BLOCKED · NO LIVE THREAT",
+                    else if (scanned == 0) "ARMED — NO SCANS YET"
+                    else if (blocked > 0) "ELEVATED — $blocked/$scanned BLOCKED"
+                    else "STEADY — $scanned SCANNED · NO LIVE THREAT",
                     size = 8, tracking = 0.08f,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 6.dp),
@@ -1075,7 +1106,14 @@ private fun PanicStep(
     doneCta: String,
     onAction: () -> Unit,
 ) {
-    HairRow(Modifier.fillMaxWidth()) {
+    // kit panic cards: bg-card/90 — the alarm dither glows through (s12)
+    Column(
+        Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f))
+            .border(1.dp, Chrome.line, RoundedCornerShape(12.dp))
+            .padding(12.dp),
+    ) {
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -1136,7 +1174,8 @@ fun PanicScreen(go: (String) -> Unit) {
     }
 
     Column(Modifier.fillMaxSize()) {
-        StatusBar(threat = true)
+        // v2 render (s12): the ALARM dither is FULL-BLEED — status bar floats
+        // on the art, no flat band above it
         Box(Modifier.weight(1f).fillMaxWidth()) {
             DitherScene(
                 scene = SceneId.ALARM,
@@ -1145,6 +1184,7 @@ fun PanicScreen(go: (String) -> Unit) {
                 offscreenWidth = 190,
                 dark = isDarkPolarity(),
             )
+            StatusBar(threat = true)
             // directional scrims — the ONLY gradients allowed by the spec
             Box(
                 Modifier.fillMaxWidth().height(64.dp)

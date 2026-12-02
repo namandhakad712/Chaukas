@@ -27,7 +27,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"ਇਸ ਨਾਲ ਸਾਂਝਾ ਕਰੋ"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g> ਨਾਲ ਸਾਂਝਾ ਕਰੋ"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"ਸਮੇਟੋ"</string>
-    <string name="about_credits_body">CeRAI ਫਰੂਗਲ-AI ਚੈਲੈਂਜ ਲਈ ਬਣਾਇਆ। ਬੈਕਬੋਨ: Qwen3-0.6B-Base (Apache-2.0)। ਰਨਟਾਈਮ: ONNX Runtime Mobile। UI: Jetpack Compose, ਕਸਟਮ "Shield Noir" ਡਿਜ਼ਾਈਨ ਸਿਸਟਮ। ਡੇਟਾਸੈੱਟ ਅਤੇ ਆਡਿਟ ਟ੍ਰੇਲ repo ਵਿੱਚ।</string>
+    <string name="about_credits_body">CeRAI ਫਰੂਗਲ-AI ਚੈਲੈਂਜ ਲਈ ਬਣਾਇਆ। ਬੈਕਬੋਨ: Qwen3-0.6B-Base (Apache-2.0)। ਰਨਟਾਈਮ: ONNX Runtime Mobile। UI: Jetpack Compose, ਕਸਟਮ "MONUMENT/DITHER" ਡਿਜ਼ਾਈਨ ਸਿਸਟਮ। ਡੇਟਾਸੈੱਟ ਅਤੇ ਆਡਿਟ ਟ੍ਰੇਲ repo ਵਿੱਚ।</string>
     <string name="about_credits_title">ਮਾਣ</string>
     <string name="about_how_body">ਇੱਕ ਨਿਯਮ ਇੰਜਣ (DLT ਹੈੱਡਰ, OTP ਸ਼ਕਲਾਂ, ਖ਼ਤਰਨਾਕ ਡੋਮੇਨ) 2 ਮਿਲੀਸਕਿੰਟ ਤੋਂ ਘੱਟ ਵਿੱਚ ਸਾਫ਼ ਕੇਸ ਸੁਲਝਾ ਦਿੰਦਾ ਹੈ। ਬਾਕੀ ਅਸਪਸ਼ਟ ਸੁਨੇਹੇ ਇੱਕ ਕੁਆਂਟਾਈਜ਼ਡ Qwen3-0.6B ਫ਼ੈਸਲਾ ਮਾਡਲ (INT4, 397 MB) ਕੋਲ ਜਾਂਦੇ ਹਨ ਜੋ ONNX Runtime ਰਾਹੀਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਡਿਵਾਈਸ ਉੱਤੇ ਚੱਲਦਾ ਹੈ। ਜੇ ਤੁਸੀਂ ਚਾਹੋ ਤਾਂ ਅਨਿਸ਼ਚਿਤ ਕੇਸਾਂ ਦੀ ਜਾਂਚ ਕੋਈ ਵੀ OpenAI-ਅਨੁਕੂਲ ਕਲਾਉਡ ਮਾਡਲ ਤੋਂ ਵੀ ਕਰਾ ਸਕਦੇ ਹੋ — ਸਖ਼ਤ ਫ਼ੈਸਲਾ ਜਿੱਤਦਾ ਹੈ।</string>
     <string name="about_how_title">ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ</string>
@@ -133,6 +133,7 @@
     <string msgid="542007171693138492" name="navigation_menu">"ਨੈਵੀਗੇਸ਼ਨ ਮੀਨੂ"</string>
     <string msgid="6610465462668679431" name="not_selected">"ਚੁਣੀ ਨਹੀਂ ਗਈ"</string>
     <string name="notif_channel_desc">ਆਨ-ਡਿਵਾਈਸ ਠੱਗੀ / ਡਿਜੀਟਲ ਅਰੈਸਟ ਚੇਤਾਵਨੀ (ਆਫ਼ਲਾਈਨ)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_title_prefix">ਠੱਗੀ ਚੇਤਾਵਨੀ</string>
     <string msgid="875452955155264703" name="off">"ਬੰਦ ਹੈ"</string>
     <string msgid="8655164131929253426" name="on">"ਚਾਲੂ ਹੈ"</string>

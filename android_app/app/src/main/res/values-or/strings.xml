@@ -75,7 +75,7 @@
     <string name="about_privacy_title">ଗୋପନୀୟତା</string>
     <string name="about_privacy_body">ଅଫଲାଇନ୍ ମୋଡ୍ କେବେ ନେଟୱାର୍କ ସକେଟ୍ ଖୋଲେ ନାହିଁ। ଅନଲାଇନ୍ ମୋଡ୍ କେବଳ ସନ୍ଦେଶ ଲେଖା ଆପଣଙ୍କ ବିନ୍ୟାସିତ ଏଣ୍ଡପଏଣ୍ଟକୁ ପଠାଏ — ସମ୍ପର୍କ ନାହିଁ, ଇତିହାସ ନାହିଁ, ପରିଚୟ ନାହିଁ। API କି Android Keystoreରେ ରହେ।</string>
     <string name="about_credits_title">ଶ୍ରେୟ</string>
-    <string name="about_credits_body">CeRAI ଫ୍ରୁଗାଲ୍-AI ଚ୍ୟାଲେଞ୍ଜ ପାଇଁ ନିର୍ମିତ। ବ୍ୟାକବୋନ୍: Qwen3-0.6B-Base (Apache-2.0)। ରନଟାଇମ୍: ONNX Runtime Mobile। UI: Jetpack Compose, କଷ୍ଟମ୍ "Shield Noir" ଡିଜାଇନ୍ ସିଷ୍ଟମ୍। ଡାଟାସେଟ୍ ଓ ଅଡିଟ୍ ଟ୍ରେଲ୍ repoରେ।</string>
+    <string name="about_credits_body">CeRAI ଫ୍ରୁଗାଲ୍-AI ଚ୍ୟାଲେଞ୍ଜ ପାଇଁ ନିର୍ମିତ। ବ୍ୟାକବୋନ୍: Qwen3-0.6B-Base (Apache-2.0)। ରନଟାଇମ୍: ONNX Runtime Mobile। UI: Jetpack Compose, କଷ୍ଟମ୍ "MONUMENT/DITHER" ଡିଜାଇନ୍ ସିଷ୍ଟମ୍। ଡାଟାସେଟ୍ ଓ ଅଡିଟ୍ ଟ୍ରେଲ୍ repoରେ।</string>
     <string name="perm_notif_title">ବିଜ୍ଞପ୍ତି ପ୍ରବେଶ ଆବଶ୍ୟକ</string>
     <string name="perm_notif_body">FrugalShield ବିଜ୍ଞପ୍ତି କେବଳ ଠକଚାଳି ଯାଞ୍ଚ ପାଇଁ ପଢ଼େ। ଏହା କିଛି ଅପଲୋଡ୍ କରେ ନାହିଁ।</string>
     <string name="perm_notif_action">ସେଟିଂସ ଖୋଲନ୍ତୁ</string>
@@ -93,4 +93,5 @@
     <string name="time_day_ago">%1$d ଦିନ ପୂର୍ବେ</string>
     <string name="notif_title_prefix">ଠକଚାଳି ଚେତାବନୀ</string>
     <string name="notif_channel_desc">ଅନ୍-ଡିଭାଇସ୍ ଠକଚାଳି / ଡିଜିଟାଲ ଆରେଷ୍ଟ ଚେତାବନୀ (ଅଫଲାଇନ୍)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
 </resources>

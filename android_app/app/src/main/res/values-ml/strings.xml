@@ -75,7 +75,7 @@
     <string name="about_privacy_title">സ്വകാര്യത</string>
     <string name="about_privacy_body">ഓഫ്‌ലൈൻ മോഡ് ഒരിക്കലും നെറ്റ്‌വർക്ക് സോക്കറ്റ് തുറക്കില്ല. ഓൺലൈൻ മോഡ് സന്ദേശ ടെക്സ്റ്റ് മാത്രം നിങ്ങൾ കോൺഫിഗർ ചെയ്ത എൻഡ്പോയിന്റിലേക്ക് അയയ്ക്കുന്നു — കോൺടാക്റ്റുകളില്ല, ഹിസ്റ്ററിയില്ല, ഐഡന്റിഫയറുകളില്ല. API key Android Keystore-യിൽ ആണ്.</string>
     <string name="about_credits_title">ബഹുമതികൾ</string>
-    <string name="about_credits_body">CeRAI frugal-AI വെല്ലുവിളിക്കായി നിർമ്മിച്ചത്. ബാക്ക്ബോൺ: Qwen3-0.6B-Base (Apache-2.0). റൺടൈം: ONNX Runtime Mobile. UI: Jetpack Compose, കസ്റ്റം "Shield Noir" ഡിസൈൻ സിസ്റ്റം. ഡാറ്റാസെറ്റുകളും ഓഡിറ്റ് ട്രയലും റെപ്പോയിൽ.</string>
+    <string name="about_credits_body">CeRAI frugal-AI വെല്ലുവിളിക്കായി നിർമ്മിച്ചത്. ബാക്ക്ബോൺ: Qwen3-0.6B-Base (Apache-2.0). റൺടൈം: ONNX Runtime Mobile. UI: Jetpack Compose, കസ്റ്റം "MONUMENT/DITHER" ഡിസൈൻ സിസ്റ്റം. ഡാറ്റാസെറ്റുകളും ഓഡിറ്റ് ട്രയലും റെപ്പോയിൽ.</string>
     <string name="perm_notif_title">അറിയിപ്പ് ആക്സസ് ആവശ്യമാണ്</string>
     <string name="perm_notif_body">FrugalShield അറിയിപ്പുകൾ തട്ടിപ്പ് പരിശോധനയ്ക്കായി മാത്രം വായിക്കുന്നു. ഇത് ഒരിക്കലും ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല.</string>
     <string name="perm_notif_action">സെറ്റിംഗ്സ് തുറക്കുക</string>
@@ -93,4 +93,5 @@
     <string name="time_day_ago">%1$d ദിവസം മുമ്പ്</string>
     <string name="notif_title_prefix">തട്ടിപ്പ് മുന്നറിയിപ്പ്</string>
     <string name="notif_channel_desc">ഓൺ-ഡിവൈസ് തട്ടിപ്പ് / ഡിജിറ്റൽ അറസ്റ്റ് മുന്നറിയിപ്പ് (ഓഫ്‌ലൈൻ)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
 </resources>

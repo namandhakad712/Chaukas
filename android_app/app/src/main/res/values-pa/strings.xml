@@ -75,7 +75,7 @@
     <string name="about_privacy_title">ਪ੍ਰਾਈਵੇਸੀ</string>
     <string name="about_privacy_body">ਆਫ਼ਲਾਈਨ ਮੋਡ ਕਦੇ ਵੀ ਨੈੱਟਵਰਕ ਸਾਕਟ ਨਹੀਂ ਖੋਲ੍ਹਦੇ। ਆਨਲਾਈਨ ਮੋਡ ਸਿਰਫ਼ ਸੁਨੇਹਾ ਲਿਖਤ ਤੁਹਾਡੇ ਸੰਰਚਿਤ ਐਂਡਪੁਆਇੰਟ ਨੂੰ ਭੇਜਦਾ ਹੈ — ਨਾ ਸੰਪਰਕ, ਨਾ ਇਤਿਹਾਸ, ਨਾ ਪਛਾਣ। API ਕੁੰਜੀ Android Keystore ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।</string>
     <string name="about_credits_title">ਮਾਣ</string>
-    <string name="about_credits_body">CeRAI ਫਰੂਗਲ-AI ਚੈਲੈਂਜ ਲਈ ਬਣਾਇਆ। ਬੈਕਬੋਨ: Qwen3-0.6B-Base (Apache-2.0)। ਰਨਟਾਈਮ: ONNX Runtime Mobile। UI: Jetpack Compose, ਕਸਟਮ "Shield Noir" ਡਿਜ਼ਾਈਨ ਸਿਸਟਮ। ਡੇਟਾਸੈੱਟ ਅਤੇ ਆਡਿਟ ਟ੍ਰੇਲ repo ਵਿੱਚ।</string>
+    <string name="about_credits_body">CeRAI ਫਰੂਗਲ-AI ਚੈਲੈਂਜ ਲਈ ਬਣਾਇਆ। ਬੈਕਬੋਨ: Qwen3-0.6B-Base (Apache-2.0)। ਰਨਟਾਈਮ: ONNX Runtime Mobile। UI: Jetpack Compose, ਕਸਟਮ "MONUMENT/DITHER" ਡਿਜ਼ਾਈਨ ਸਿਸਟਮ। ਡੇਟਾਸੈੱਟ ਅਤੇ ਆਡਿਟ ਟ੍ਰੇਲ repo ਵਿੱਚ।</string>
     <string name="perm_notif_title">ਨੋਟੀਫਿਕੇਸ਼ਨ ਪਹੁੰਚ ਚਾਹੀਦੀ ਹੈ</string>
     <string name="perm_notif_body">FrugalShield ਨੋਟੀਫਿਕੇਸ਼ਨ ਸਿਰਫ਼ ਠੱਗੀ ਜਾਂਚ ਲਈ ਪੜ੍ਹਦਾ ਹੈ। ਇਹ ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਕਰਦਾ।</string>
     <string name="perm_notif_action">ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
@@ -93,4 +93,5 @@
     <string name="time_day_ago">%1$d ਦਿਨ ਪਹਿਲਾਂ</string>
     <string name="notif_title_prefix">ਠੱਗੀ ਚੇਤਾਵਨੀ</string>
     <string name="notif_channel_desc">ਆਨ-ਡਿਵਾਈਸ ਠੱਗੀ / ਡਿਜੀਟਲ ਅਰੈਸਟ ਚੇਤਾਵਨੀ (ਆਫ਼ਲਾਈਨ)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
 </resources>

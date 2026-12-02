@@ -21,6 +21,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -58,7 +61,8 @@ import kotlin.math.sin
 
 // ---------- phone chrome ----------
 
-/** Status bar: time left, pulse dot + SHIELD/THREAT centre, carrier right. 9px mono. */
+/** Status bar: time left, pulse dot + SHIELD/THREAT centre, carrier right. 9px mono.
+ *  Edge-to-edge: the status-bar inset is applied HERE so every screen is safe. */
 @Composable
 fun StatusBar(threat: Boolean = false) {
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
@@ -67,11 +71,13 @@ fun StatusBar(threat: Boolean = false) {
         label = "pulse",
     )
     Row(
-        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp),
+        Modifier.fillMaxWidth()
+            .statusBarsPadding()
+            .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        MonoText("9:41", size = 9, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.9f))
+        MonoText("09:41", size = 9, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.9f))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             Box(Modifier.size(6.dp).alpha(pulse).clip(CircleShape)
                 .background(if (threat) Signals.dan else Signals.safe))
@@ -85,28 +91,34 @@ fun StatusBar(threat: Boolean = false) {
 
 enum class Tab(val label: String) { SHIELD("SHIELD"), FEED("FEED"), FAMILY("FAMILY"), MORE("MORE") }
 
-/** Bottom tab bar — 48dp rows, 8px mono 0.18em, active dot cobalt. */
+/** Bottom tab bar — 48dp rows, 8px mono 0.18em, active dot cobalt.
+ *  Kit law: border-t ONLY (no side/bottom hairlines) + nav-bar inset built in. */
 @Composable
 fun TabBar(active: Tab, go: (Tab) -> Unit) {
     val cobalt = if (isDarkPolarity()) BrandGround.cobaltDark else BrandGround.cobaltLight
-    Row(
-        Modifier.fillMaxWidth()
-            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.95f))
-            .border(1.dp, Chrome.line)
-            .heightIn(min = 48.dp),
-    ) {
-        Tab.entries.forEach { t ->
-            val on = t == active
-            Column(
-                Modifier.weight(1f).height(48.dp).clickable { go(t) },
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Box(Modifier.size(4.dp).clip(CircleShape)
-                    .background(if (on) cobalt else Chrome.line))
-                Spacer(Modifier.height(4.dp))
-                MonoText(t.label, size = 8, tracking = 0.18f,
-                    color = if (on) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant)
+    Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
+        Box(
+            Modifier.fillMaxWidth().height(1.dp)
+                .background(Chrome.line),
+        )
+        Row(
+            Modifier.fillMaxWidth()
+                .background(MaterialTheme.colorScheme.background.copy(alpha = 0.95f))
+                .heightIn(min = 48.dp),
+        ) {
+            Tab.entries.forEach { t ->
+                val on = t == active
+                Column(
+                    Modifier.weight(1f).height(48.dp).clickable { go(t) },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Box(Modifier.size(4.dp).clip(CircleShape)
+                        .background(if (on) cobalt else Chrome.line))
+                    Spacer(Modifier.height(4.dp))
+                    MonoText(t.label, size = 8, tracking = 0.18f,
+                        color = if (on) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }
@@ -261,7 +273,12 @@ fun HairRow(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -
 
 /** Terminal block — mono 9.5px/1.8, cobalt blinking caret. System truth lives here. */
 @Composable
-fun Term(lines: List<String>, modifier: Modifier = Modifier, highlight: Map<Int, Color> = emptyMap()) {
+fun Term(
+    lines: List<String>,
+    modifier: Modifier = Modifier,
+    highlight: Map<Int, Color> = emptyMap(),
+    footer: String? = null,
+) {
     val caret by rememberInfiniteTransition(label = "caret").animateFloat(
         initialValue = 1f, targetValue = 0f,
         animationSpec = infiniteRepeatable(tween(500, easing = LinearEasing), RepeatMode.Reverse),
@@ -281,6 +298,19 @@ fun Term(lines: List<String>, modifier: Modifier = Modifier, highlight: Map<Int,
                 style = TextStyle(
                     fontFamily = PlexMono, fontSize = 9.5.sp, lineHeight = 9.5.sp * 1.8f,
                     color = highlight[i] ?: MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+            )
+        }
+        // kit verdict panel footer: hairline + smaller dim model line (screens.tsx:740)
+        if (footer != null) {
+            Spacer(Modifier.height(6.dp))
+            Box(Modifier.fillMaxWidth().height(1.dp).background(Chrome.line))
+            Spacer(Modifier.height(6.dp))
+            Text(
+                footer,
+                style = TextStyle(
+                    fontFamily = PlexMono, fontSize = 8.5.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
                 ),
             )
         }
@@ -315,22 +345,32 @@ fun QuantMatrix(compact: Boolean = false, modifier: Modifier = Modifier) {
             )
         }
     }
-    Column(modifier.background(Color(0xFF0C1512)).padding(1.dp)) {
-        repeat(rows) { r ->
-            Row(Modifier.weight(1f)) {
-                repeat(cols) { c ->
-                    val (v, bg, dim) = cells[r * cols + c]
-                    Box(Modifier.weight(1f).fillMaxHeight().padding(0.5.dp).background(
-                        if (dim) Color(0x2916A34A.toInt()) else Color(bg))) {
-                        Text(
-                            "%02d".format(v),
-                            style = TextStyle(fontFamily = PlexMono, fontSize = 8.sp, fontWeight = FontWeight.Medium),
-                            color = if (dim) Color(0xAA4ADE80) else Color(0xFF0C1512),
-                            modifier = Modifier.align(Alignment.Center),
-                        )
+    // kit quant-matrix.tsx: p-1 (4dp) frame + the 2dp ink spine on the left
+    // edge (border-[#e9e7de]/70) — the editorial signature
+    Box(modifier.background(Color(0xFF0C1512)).padding(4.dp)) {
+        Column(Modifier.fillMaxSize()) {
+            repeat(rows) { r ->
+                Row(Modifier.weight(1f)) {
+                    repeat(cols) { c ->
+                        val (v, bg, dim) = cells[r * cols + c]
+                        Box(Modifier.weight(1f).fillMaxHeight().padding(0.5.dp).background(
+                            if (dim) Color(0x2916A34A.toInt()) else Color(bg))) {
+                            Text(
+                                "%02d".format(v),
+                                style = TextStyle(fontFamily = PlexMono, fontSize = 8.sp, fontWeight = FontWeight.Medium),
+                                color = if (dim) Color(0xAA4ADE80) else Color(0xFF0C1512),
+                                modifier = Modifier.align(Alignment.Center),
+                            )
+                        }
                     }
                 }
             }
         }
+        // 2dp ink spine, 70% ink — left edge, inside the frame
+        Box(
+            Modifier.align(Alignment.CenterStart)
+                .fillMaxHeight().width(2.dp)
+                .background(Color(0xB3E9E7DE)),
+        )
     }
 }

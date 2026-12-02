@@ -75,7 +75,7 @@
     <string name="about_privacy_title">গোপনীয়তা</string>
     <string name="about_privacy_body">অফলাইন মোডে কেতিয়াও নেটৱৰ্ক ছকেট নুখুলে। অনলাইন মোডে কেৱল বাৰ্তাৰ লিখনি আপোনাৰ বিন্যাসিত এণ্ডপইণ্টলৈ পঠায় — সম্পৰ্ক নাই, ইতিহাস নাই, পৰিচয় নাই। API কী Android Keystoreত থাকে।</string>
     <string name="about_credits_title">কৃতজ্ঞতা</string>
-    <string name="about_credits_body">CeRAI ফ্ৰুগেল-AI প্ৰতিযোগিতাৰ বাবে নিৰ্মিত। বেকব\'ন: Qwen3-0.6B-Base (Apache-2.0)। ৰাণটাইম: ONNX Runtime Mobile। UI: Jetpack Compose, কাষ্টম "Shield Noir" ডিজাইন চিছটেম। ডাটাছেট আৰু অডিট ট্ৰেইল repoত।</string>
+    <string name="about_credits_body">CeRAI ফ্ৰুগেল-AI প্ৰতিযোগিতাৰ বাবে নিৰ্মিত। বেকব\'ন: Qwen3-0.6B-Base (Apache-2.0)। ৰাণটাইম: ONNX Runtime Mobile। UI: Jetpack Compose, কাষ্টম "MONUMENT/DITHER" ডিজাইন চিছটেম। ডাটাছেট আৰু অডিট ট্ৰেইল repoত।</string>
     <string name="perm_notif_title">জাননী প্ৰবেশ প্ৰয়োজন</string>
     <string name="perm_notif_body">FrugalShield জাননী কেৱল প্ৰতাৰণা পৰীক্ষাৰ বাবে পঢ়ে। ই একো আপলোড নকৰে।</string>
     <string name="perm_notif_action">ছেটিংছ খোলক</string>
@@ -93,4 +93,5 @@
     <string name="time_day_ago">%1$d দিন আগতে</string>
     <string name="notif_title_prefix">প্ৰতাৰণা সতৰ্কবাণী</string>
     <string name="notif_channel_desc">অন-ডিভাইচ প্ৰতাৰণা / ডিজিটেল এৰেষ্ট সতৰ্কবাণী (অফলাইন)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
 </resources>

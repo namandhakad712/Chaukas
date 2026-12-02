@@ -13,8 +13,8 @@
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
    CHAUKAS (चौकस) — marketing/docs site
-   Design language: MONUMENT/DITHER — spec v1.0 (design/CHAUKAS-DESIGN-KIT)
-   Dark ground only · Obsidian tokens (DESIGN_SPEC §2.1)
+   Design language: MONUMENT/DITHER — spec v2.0 (design/CHAUKAS-DESIGN-KIT)
+   Dark ground only · Monumental-night tokens (DESIGN_SPEC v2 §2.1)
    Laws: 0 blur · 0 shadow · hairline grid · mono = machine truth · serif = human truth
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -28,7 +28,7 @@
 @font-face{font-family:'Instrument Serif';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/InstrumentSerif-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:'Noto Sans Devanagari';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/NotoSansDevanagari-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
 
-/* ─── Tokens — Obsidian dark ground (DESIGN_SPEC §2.1, §2.4) ───────────── */
+/* ─── Tokens — Monumental night dark ground (DESIGN_SPEC v2 §2.1, §2.4) ── */
 :root{
   --bg:#0A0C11;
   --srf:#10131A;
@@ -319,7 +319,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
     <div class="mast">
       <span class="dev mast-dev" lang="hi">चौकस</span>
       <span class="mast-rule" aria-hidden="true"></span>
-      <span class="mono-label mast-v">CHAUKAS · 2.0.0</span>
+      <span class="mono-label mast-v">CHAUKAS · 2.0.1</span>
     </div>
     <p class="mono-label kicker-line">
       <span class="dot pulse-dot" aria-hidden="true"></span>
@@ -372,8 +372,9 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
     <h2 class="serif-display h2">Hard numbers, not promises.</h2>
     <p class="sub">
       These four numbers are the whole pitch. The app prints them itself — on-device — and the
-      <a href="design/CHAUKAS-DESIGN-KIT/06-LIVE-SPEC/chaukas-ui-system.html">LIVE SPEC</a>
-      renders every one of the 18 screens they come from, in code.
+      <a href="design/CHAUKAS-DESIGN-KIT/04-COMPONENTS/showcase/">SHOWCASE SOURCE — THE REAL CODE</a>
+      renders every one of the 18 screens they come from
+      (<a href="design/CHAUKAS-DESIGN-KIT/07-RUN/RUN-SHOWCASE.md">RUN IT LOCALLY</a>).
     </p>
     <div class="receipts">
       <div class="rc">
@@ -407,35 +408,25 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
         UI system renders from the v2.0 MONUMENT/DITHER design kit — the Compose app implements
         these laws.
       </p>
-      <a class="pill pill--ghost pill--sm" href="design/CHAUKAS-DESIGN-KIT/06-LIVE-SPEC/chaukas-ui-system.html">LIVE SPEC — 18 SCREENS INTERACTIVE ↗</a>
+      <a class="pill pill--ghost pill--sm" href="design/CHAUKAS-DESIGN-KIT/04-COMPONENTS/showcase/">SHOWCASE SOURCE — THE REAL CODE ↗</a>
     </div>
 
     <div class="app-grid">
       <div class="gallery">
         <figure class="shot hairline-card">
-          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-dark-S01-S09.png"
-               alt="Montage of screens S01 to S09 — splash, onboarding, language, permissions, brain download, shield home safe and alert, scan feed, digital-arrest verdict — on the dark Obsidian ground" loading="lazy" decoding="async">
-          <figcaption class="mono-label cap"><span>S01–S09 · SETUP + SHIELD</span><span>DARK · OBSIDIAN</span></figcaption>
+          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/app-section-dark.png"
+               alt="Wide render of the showcase app section — all eighteen Chaukas screens, S01 to S18, on the dark monumental-night ground" loading="lazy" decoding="async">
+          <figcaption class="mono-label cap"><span>UI SYSTEM RENDERS — MONUMENT/DITHER KIT V2.0</span><span>S01–S18 · DARK</span></figcaption>
         </figure>
         <figure class="shot hairline-card">
-          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-dark-S10-S18.png"
-               alt="Montage of screens S10 to S18 — UPI collect verdict, safe OTP, panic lock, heads-up alerts, family guard, weekly report, settings, bharosa list, privacy proof — on the dark Obsidian ground" loading="lazy" decoding="async">
-          <figcaption class="mono-label cap"><span>S10–S18 · VERDICTS + LIFE</span><span>DARK · OBSIDIAN</span></figcaption>
+          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/app-section-light.png"
+               alt="The same app section on the light editorial-paper ground — tuned for daylight, not inverted" loading="lazy" decoding="async">
+          <figcaption class="mono-label cap"><span>LIGHT GROUND · EDITORIAL PAPER</span><span>S01–S18</span></figcaption>
         </figure>
         <figure class="shot hairline-card">
-          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-key-verdicts-both-polarities.png"
-               alt="The three key verdict screens — digital arrest, UPI collect, safe OTP — rendered in both dark and light polarities" loading="lazy" decoding="async">
-          <figcaption class="mono-label cap"><span>VERDICTS · BOTH POLARITIES</span><span>DARK + LIGHT</span></figcaption>
-        </figure>
-        <figure class="shot hairline-card">
-          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-light-S01-S09.png"
-               alt="Montage of screens S01 to S09 on the light Alabaster ground — tuned for daylight, not inverted" loading="lazy" decoding="async">
-          <figcaption class="mono-label cap"><span>LIGHT GROUND · ALABASTER</span><span>S01–S09</span></figcaption>
-        </figure>
-        <figure class="shot hairline-card">
-          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-light-S10-S18.png"
-               alt="Montage of screens S10 to S18 on the light Alabaster ground — ink-weighted signal colours on paper" loading="lazy" decoding="async">
-          <figcaption class="mono-label cap"><span>LIGHT GROUND · ALABASTER</span><span>S10–S18</span></figcaption>
+          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/showcase-cover.png"
+               alt="Cover of the MONUMENT/DITHER v2.0 design kit showcase — dithered temple hero over the token grid and system sections" loading="lazy" decoding="async">
+          <figcaption class="mono-label cap"><span>SHOWCASE COVER — DESIGN KIT V2.0</span><span>SPEC + SYSTEM</span></figcaption>
         </figure>
       </div>
 
@@ -471,7 +462,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
           <p class="mono-label nlbl">PURPOSE</p>
           <p>A live digital-arrest call needs actions, not information.</p>
           <p class="mono-label nlbl">KEY DECISION</p>
-          <p>The only screen on the red panic ground. Dismiss needs a 2-second hold-fill —
+          <p>The only full-red screen — alarm-ramp red on the same grounds (v2 §2.3). Dismiss needs a 2-second hold-fill —
              scammers coach victims to “tap the white button”.</p>
           <p class="mono-label nlbl">WATCH</p>
           <p>Hold the pill — it fills for real. End call → alert family → dial 1930, each with
@@ -660,14 +651,15 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   <div class="wrap foot">
     <p class="mono-label foot-line">
       <span class="dev foot-dev" lang="hi">चौकस</span>
-      <span>· CHAUKAS 2.0.0 · APACHE-2.0 · MADE FOR BHARAT</span>
+      <span>· CHAUKAS 2.0.1 · APACHE-2.0 · MADE FOR BHARAT</span>
     </p>
     <p class="mono-label foot-line">
-      UI SYSTEM: MONUMENT/DITHER — DESIGN LANGUAGE SPEC v1.0 (IN-REPO:
+      UI SYSTEM: MONUMENT/DITHER — DESIGN LANGUAGE SPEC v2.0 (IN-REPO:
       design/CHAUKAS-DESIGN-KIT)
     </p>
     <nav class="foot-links" aria-label="Footer links">
-      <a href="design/CHAUKAS-DESIGN-KIT/06-LIVE-SPEC/chaukas-ui-system.html">LIVE SPEC — 18 SCREENS INTERACTIVE ↗</a>
+      <a href="design/CHAUKAS-DESIGN-KIT/04-COMPONENTS/showcase/">SHOWCASE SOURCE — THE REAL CODE ↗</a>
+      <a href="design/CHAUKAS-DESIGN-KIT/07-RUN/RUN-SHOWCASE.md">RUN IT LOCALLY ↗</a>
       <a href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">GITHUB ↗</a>
       <a href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">RELEASES ↗</a>
     </nav>
