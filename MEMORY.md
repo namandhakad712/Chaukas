@@ -1,6 +1,26 @@
 # MEMORY — Chaukas / FrugalShield
 
-**Session 5 FINAL (2026-12-02): v1.1.0 SHIPPED TO GITHUB — code, release, Pages live**
+**Session 6 (2026-12-02): v1.2.0 SHIPPED — 6 hardening fixes + 3 languages (12 total)**
+
+- v1.2.0 release LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v1.2.0
+  (APK 66MB + AAB 25MB uploaded; badging-verified v1.2.0/code 3, 11 Indic locales
+  + en, permissions now only INTERNET + POST_NOTIFICATIONS)
+- Commits: 02428d7 (v1.2.0 features) → 9f8e08d (key-name fix + docs 12 langs)
+- v1.2 contents: POST_NOTIFICATIONS runtime ask; BlockSenderStore wired into
+  Stage1RuleEngine (blocklist param, instant Malicious, refreshed on reconnect);
+  family alert via prefilled smsto: intent (SEND_SMS dropped); dead permissions
+  dropped; online single-flight + 10min/12call rate limit; http only to
+  loopback/RFC1918; insets on all screens; pa/or/as locales (79 keys each).
+- GOTCHA (new): regex sweeping values must NOT match the key attribute —
+  onb_body_3's key got rewritten to onb_body_12 / onb_body_১২ (Bengali digits!)
+  and broke the build. Fixed by restoring key names in all 12 locale files.
+- GOTCHA (new): SDK dirs survive recycling only partially — platforms/android-34
+  lost android.jar (empty shell) causing 'Cannot query the value of this
+  provider'. Reinstall platform via sdkmanager when this error appears.
+- gen_i18n.py now carries 12 locales inline (LANGS + T dict); inject/append
+  scripts in /home/z/my-project/scripts/ document how to add more.
+
+**Session 5 (2026-12-02): v1.1.0 SHIPPED — code, release, Pages live**
 
 ⚠️ SANDBOX REALITY: recycled between sessions. `/home/z/my-project/` survives;
 processes, `~/.gradle`, `~/.cache`, venv packages, `/tmp` and background jobs do
