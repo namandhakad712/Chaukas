@@ -1,5 +1,43 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 9 (2026-12-02): v2.0.1 SHIPPED — kit v2.0 (showcase-faithful) + review swarm**
+
+- User sent UPDATED kit zip (v2.0, "showcase-faithful"). v2.0.1 LIVE:
+  https://github.com/namandhakad712/Chaukas/releases/tag/v2.0.1 (APK 42.1MB /
+  AAB 20.1MB / debug 67.4MB; code 6, label Chaukas). HEAD: 5b4aace+.
+- SANDBOX RECYCLE GOTCHA: session-8 workspace was wiped — local repo reset to
+  "Initial commit" AND .git objects corrupted (refs alive, tree gone; ls-tree
+  HEAD empty). FIX: fresh `git clone` (remote has everything; remote URL
+  carries the PAT via clone then set-url). NEVER trust a half-materialized
+  checkout — `git ls-tree HEAD` is the corruption tell.
+- KIT v2.0 DELTAS (design/CHAUKAS-DESIGN-KIT, now also docs/design/ copy):
+  grounds renamed+re-valued (Monumental night #06070C / Editorial paper
+  #F2F1EC), alpha-ink hairlines, signal set per ground, PANIC GROUND RETIRED
+  (§2.3: alarm ramp + signal-red on the same grounds), RN primary target +
+  tokens.react-native.ts, montages/live-spec HTML retired → individual renders
+  (s01-s18×2 + app-section-* + showcase-*) + full showcase source tree +
+  07-RUN/RUN-SHOWCASE.md. Engine/screens.tsx/atoms.tsx/globals.css UNCHANGED.
+- SWARM (3 agents): vision reviewer (16 deviations incl. stale-spec-vs-source
+  conflict — kit source+renders WON for feed-row cards), law auditor (16:
+  FrugalShield brand leak in family SMS, garbled S17 banner, v1 design/
+  package dead code, DISK 380 vs 397, credits "Shield Noir" ×14 locales),
+  site fixer (montage/live-spec refs, docs/design flat-copy bug I made —
+  git mv'd to docs/design/CHAUKAS-DESIGN-KIT/). ALL fixed in 5b4aace.
+- Remaining known-good deviations: panic fps 26 (kit-exact), hold-fill ~1.14s
+  (kit-exact math vs "2s" copy — kit has same mismatch), demo corpus v1.3
+  strings (DEMO-labeled), Weekly dither visibility pause (lifecycle-only for
+  now — scroll-offscreen pause needs a LazyList/scrollState hook, deferred).
+- BUILD (4GB sandbox): ONE gradle task per invocation even with
+  `-Dkotlin.compiler.execution.strategy=in-process --max-workers=1` —
+  assembleRelease+bundleRelease+assembleDebug combined OOM-kills the daemon.
+  ALWAYS `rm -rf app/build/outputs` before rebuilds + aapt2-badging after —
+  stale artifacts masquerade (v2.0.0 fake caught twice).
+- Design-system knowledge now lives in-repo: agents should read
+  design/CHAUKAS-DESIGN-KIT/01-SPEC/DESIGN_SPEC.md (law) +
+  04-COMPONENTS/app-ui/atoms.tsx (primitive contracts) +
+  showcase/site/* (taste) before inventing new components.
+
+
 **Session 8 (2026-12-02): v2.0.0 SHIPPED — MONUMENT/DITHER applied end to end**
 
 - User directive: the uploaded CHAUKAS-DESIGN-KIT (made by another agent, user-confirmed)
