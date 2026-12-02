@@ -1,5 +1,42 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 7 (2026-12-02): v1.3.0 SHIPPED — release signing + activity log + 14 languages**
+
+- v1.3.0 release LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v1.3.0
+  (signed APK 41.6MB + AAB 19.5MB + debug APK 9.1MB uploaded; badging-verified
+  v1.3.0/code 4; apksigner cert SHA-256 == archived fingerprint)
+- Commits: af6f704 (v1.3.0 features) → 0cf9561 (build fixes + docs 14 langs)
+- v1.3 contents:
+  A) RELEASE SIGNING: RSA-4096 30-yr keystore at
+     download/frugal-decision-shield-pack/keystore/ (NEVER in git);
+     android_app/keystore.properties gitignored; build.gradle.kts imports
+     java.util.Properties (Kotlin DSL needs the top-level import, inline
+     java.util.* fails) and applies signingConfig only if the file exists.
+  B) RecentActivityStore (context/): SharedPreferences ring buffer, 20 rows
+     "ts,category,source,isScam" — NO message content. Guard appends on every
+     S1-Malicious + every neural verdict. HomeScreen renders real list with
+     reasonLabel() token->R.string mapping + relativeTime().
+  C) 13 new strings (reason_*/time_*/notif_*) in ALL locales; alert
+     notification title = localized "Scam alert" prefix + baked copy title;
+     channel description localized.
+  D) ur (Urdu) + ne (Nepali) full 92-key locales -> 14 languages; locales_config
+     + app_languages arrays; onboarding says 14. i18n generator REBUILT as
+     scripts/gen_i18n_v13.py (harvests v1.2 XML -> injects v1.3 keys; fail-closed).
+- R8 GOTCHA: security-crypto's Tink pulls errorprone/javax.annotation compile
+  annotations -> minifyReleaseWithR8 fails with "Missing class" unless
+  proguard-rules.pro carries the 6 -dontwarn lines (they match
+  build/outputs/mapping/release/missing_rules.txt exactly).
+- GOTCHA (repeat x2): recycles wiped cmdline-tools AND truncated
+  platforms/android-34 mid-session ("Failed to find target 'android-34'");
+  full sdkmanager reinstall (cmdline-tools + licenses + platform + tools)
+  is the fix. Pack release/ dir + docs also wiped once; repo is durable.
+- Gradle daemon may get OOM-killed AFTER packaging: artifacts on disk can be
+  complete+valid even when EXIT=1 with "daemon disappeared". ALWAYS verify
+  outputs (apksigner/aapt2) before rebuilding blindly.
+- Deferred to v1.4: ur RTL visual pass (Nastaliq), Play Asset Delivery model
+  pack, real-ARM64 bench, Room migration if activity needs >20 rows.
+
+
 **Session 6 (2026-12-02): v1.2.0 SHIPPED — 6 hardening fixes + 3 languages (12 total)**
 
 - v1.2.0 release LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v1.2.0
