@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.frugalshield"
+    android:versionCode="4"
+    android:versionName="1.3.0" >
+
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="34" />
+
+    <!--
+         Core promise: everything on-device by default. INTERNET is required ONLY
+         for the user-opted online-AI mode; it is never used in offline/hybrid
+         default flows (see HybridRouter: sockets open only for the chosen
+         endpoint after explicit user configuration).
+         Deliberately absent (Play policy + least privilege):
+           SEND_SMS          — family alert opens a prefilled SMS via smsto: intent
+           READ_PHONE_STATE  — no call-state dependency; CoercionSignalTracker not wired
+           PACKAGE_USAGE_STATS — foreground-app multiplier not wired; would need
+                                Settings opt-in, not a manifest grab
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <permission
+        android:name="com.frugalshield.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.frugalshield.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="false"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:debuggable="true"
+        android:extractNativeLibs="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FrugalShield" >
+
+        <!-- Stage 1+2 pipeline entry: local-first notification inspection. -->
+        <service
+            android:name="com.frugalshield.service.ScamNotificationGuard"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- On-device benchmark entry (ADB farm; see benchmark_harness/adb_farm/). -->
+        <receiver
+            android:name="com.frugalshield.benchmark.BenchReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" >
+            <intent-filter>
+                <action android:name="com.frugalshield.BENCH" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Receiver for the one-tap alert actions (block, family alert). -->
+        <receiver
+            android:name="com.frugalshield.service.AlertActionReceiver"
+            android:exported="false" />
+
+        <!-- Compose UI: onboarding, home, scan, settings, about. -->
+        <activity
+            android:name="com.frugalshield.ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.FrugalShield"
+            android:windowSoftInputMode="adjustResize" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Legacy view-based setup walkthrough kept for direct-permission flows. -->
+        <activity
+            android:name="com.frugalshield.ui.SetupActivity"
+            android:exported="false" />
+        <activity
+            android:name="androidx.compose.ui.tooling.PreviewActivity"
+            android:exported="true" />
+
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="com.frugalshield.androidx-startup"
+            android:exported="false" >
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                android:value="androidx.startup" />
+        </provider>
+
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:directBootAware="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP" >
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="ai.onnxruntime.TelemetryInitializer"
+            android:authorities="com.frugalshield.onnxruntime_telemetry_initializer"
+            android:exported="false"
+            android:initOrder="100" />
+    </application>
+
+</manifest>

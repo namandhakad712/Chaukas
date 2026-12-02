@@ -10,6 +10,8 @@ import android.service.notification.StatusBarNotification
 import android.util.Log
 import com.frugalshield.context.CoercionSignalTracker
 import com.frugalshield.context.RecentActivityStore
+import com.frugalshield.context.ShieldStore
+import com.frugalshield.context.TrustedSenderStore
 import com.frugalshield.filter.BlockSenderStore
 import com.frugalshield.filter.Stage1RuleEngine
 import com.frugalshield.filter.Stage1Verdict
@@ -65,6 +67,13 @@ class ScamNotificationGuard : NotificationListenerService() {
         val body = if (big.length > text.length) big else text
         if (body.isBlank()) return
 
+        // ---- Bharosa list first (design S17): trusted headers bypass
+        // engine + model entirely — 0 ms, zero OTP false positives ----
+        if (TrustedSenderStore.isTrusted(this, title)) {
+            Log.d(TAG, "bharosa bypass: $pkg (${body.length} chars)")
+            return
+        }
+
         // ---- Stage 1: deterministic pre-filter (sub-2ms, main thread safe) ----
         val t0 = System.nanoTime()
         val verdict = ruleEngine.classify(body, packageName = pkg, senderHeader = title)
@@ -77,13 +86,16 @@ class ScamNotificationGuard : NotificationListenerService() {
             }
             is Stage1Verdict.Malicious -> {
                 Log.i(TAG, "S1 malicious: ${verdict.reason}")
+                recordRupees(body)
                 RecentActivityStore.append(this, verdict.reason, "rules", true)
-                alertOverlay.show(
-                    DecisionResult(
-                        scamProbability = 0.99f, scamCategory = "MALICIOUS_LINK",
-                        riskScore = 96f, inferenceMs = stage1Ms.toLong(), stage = "rule"
-                    ), reason = verdict.reason, packageName = pkg, senderAddress = title
-                )
+                if (!ShieldStore.quietHoursActive()) {
+                    alertOverlay.show(
+                        DecisionResult(
+                            scamProbability = 0.99f, scamCategory = "MALICIOUS_LINK",
+                            riskScore = 96f, inferenceMs = stage1Ms.toLong(), stage = "rule"
+                        ), reason = verdict.reason, packageName = pkg, senderAddress = title
+                    )
+                }
             }
             is Stage1Verdict.NeedsNeural -> {
                 scope.launch {
@@ -93,8 +105,10 @@ class ScamNotificationGuard : NotificationListenerService() {
                     val v = withContext(Dispatchers.Default) {
                         com.frugalshield.online.HybridRouter.evaluate(this@ScamNotificationGuard, body, pkg)
                     }
+                    ShieldStore.bumpInferenceRuns()
+                    if (v.isScam) recordRupees(body)
                     RecentActivityStore.append(this@ScamNotificationGuard, v.category, v.source, v.isScam)
-                    if (v.isScam) {
+                    if (v.isScam && !ShieldStore.quietHoursActive()) {
                         alertOverlay.show(
                             DecisionResult(
                                 scamProbability = v.probability,
@@ -107,6 +121,16 @@ class ScamNotificationGuard : NotificationListenerService() {
                 }
             }
         }
+    }
+
+    /** Real receipt (S15): ₹ demanded by a flagged message, accumulated as a
+     *  counter — the amount itself is never stored with any content. */
+    private val rupeeAmount = Regex("""(?:₹|rs\.?)\s?([0-9][0-9,]{0,12})(?:\.[0-9]{1,2})?""", RegexOption.IGNORE_CASE)
+
+    private fun recordRupees(body: String) {
+        val m = rupeeAmount.find(body) ?: return
+        val amount = m.groupValues[1].replace(",", "").toIntOrNull() ?: return
+        if (amount in 1..100_000_000) ShieldStore.addRupees(amount)
     }
 
     /** Stage 2: lazy ONNX INT4 single forward pass (off main thread). */

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="urn:oasis:names:tc:xliff:document:1.2">
+    <string msgid="5976598919945601918" name="abc_action_bar_home_description">"ഹോമിലേക്ക് പോവുക"</string>
+    <string msgid="8388173803310557296" name="abc_action_bar_up_description">"മുകളിലേക്ക് പോവുക"</string>
+    <string msgid="3937310113216875497" name="abc_action_menu_overflow_description">"കൂടുതൽ ഓപ്ഷനുകൾ"</string>
+    <string msgid="4692188335987374352" name="abc_action_mode_done">"പൂർത്തിയായി"</string>
+    <string msgid="1189761859438369441" name="abc_activity_chooser_view_see_all">"എല്ലാം കാണുക"</string>
+    <string msgid="2165779757652331008" name="abc_activitychooserview_choose_application">"ആപ്പ് തിരഞ്ഞെടുക്കുക"</string>
+    <string msgid="4215997306490295099" name="abc_capital_off">"ഓഫ്"</string>
+    <string msgid="884982626291842264" name="abc_capital_on">"ഓൺ"</string>
+    <string msgid="8833365367933412986" name="abc_menu_alt_shortcut_label">"Alt+"</string>
+    <string msgid="2223301931652355242" name="abc_menu_ctrl_shortcut_label">"Ctrl+"</string>
+    <string msgid="838001238306846836" name="abc_menu_delete_shortcut_label">"ഇല്ലാതാക്കുക"</string>
+    <string msgid="7986526966204849475" name="abc_menu_enter_shortcut_label">"enter"</string>
+    <string msgid="375214403600139847" name="abc_menu_function_shortcut_label">"ഫംഗ്ഷന്‍+"</string>
+    <string msgid="4192209724446364286" name="abc_menu_meta_shortcut_label">"മെറ്റ+"</string>
+    <string msgid="4741552369836443843" name="abc_menu_shift_shortcut_label">"Shift+"</string>
+    <string msgid="5473865519181928982" name="abc_menu_space_shortcut_label">"സ്‌പെയ്‌സ്"</string>
+    <string msgid="6180552449598693998" name="abc_menu_sym_shortcut_label">"Sym+"</string>
+    <string msgid="5520303668377388990" name="abc_prepend_shortcut_label">"മെനു+"</string>
+    <string msgid="7208076849092622260" name="abc_search_hint">"തിരയുക…"</string>
+    <string msgid="3741173234950517107" name="abc_searchview_description_clear">"ചോദ്യം മായ്‌ക്കുക"</string>
+    <string msgid="693312494995508443" name="abc_searchview_description_query">"ചോദ്യം തിരയുക"</string>
+    <string msgid="3417662926640357176" name="abc_searchview_description_search">"തിരയുക"</string>
+    <string msgid="1486535517437947103" name="abc_searchview_description_submit">"ചോദ്യം സമർപ്പിക്കുക"</string>
+    <string msgid="2293578557972875415" name="abc_searchview_description_voice">"സംസാരത്തിലൂടെ തിരയുക"</string>
+    <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"ഇനിപ്പറയുന്നതുമായി പങ്കിടുക"</string>
+    <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g> എന്നതുമായി പങ്കിടുക"</string>
+    <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"ചുരുക്കുക"</string>
+    <string name="about_credits_body">CeRAI frugal-AI വെല്ലുവിളിക്കായി നിർമ്മിച്ചത്. ബാക്ക്ബോൺ: Qwen3-0.6B-Base (Apache-2.0). റൺടൈം: ONNX Runtime Mobile. UI: Jetpack Compose, കസ്റ്റം "Shield Noir" ഡിസൈൻ സിസ്റ്റം. ഡാറ്റാസെറ്റുകളും ഓഡിറ്റ് ട്രയലും റെപ്പോയിൽ.</string>
+    <string name="about_credits_title">ബഹുമതികൾ</string>
+    <string name="about_how_body">റൂൾ എഞ്ചിൻ (DLT ഹെഡറുകൾ, OTP ഷേപ്പുകൾ, അറിയപ്പെടുന്ന മോശം ഡൊമെയ്‌നുകൾ) 2 ms-നുള്ളിൽ വ്യക്തമായ കേസുകൾ പരിഹരിക്കുന്നു. സംശയാസ്പദമായ സന്ദേശങ്ങൾ INT4 Qwen3-0.6B മോഡലിലേക്ക് (397 MB) പോകുന്നു — പൂർണ്ണമായും ഓൺ-ഡിവൈസ് ONNX Runtime വഴി. നിങ്ങൾ ആഗ്രഹിച്ചാൽ, ഉറപ്പില്ലാത്ത കേസുകൾ ഏതെങ്കിലും OpenAI-അനുയോജ്യമായ ക്ലൗഡ് മോഡലുമായി പരിശോധിക്കാം — കർക്കശമായ വിധി വിജയിക്കും.</string>
+    <string name="about_how_title">ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു</string>
+    <string name="about_measured_body">ഗോൾഡ്-സ്യൂട്ട് Macro-F1 0.972 (INT4 ക്വാണ്ടൈസേഷന് ശേഷം fp32 പോലെ), OTP/ബാങ്ക് ഇടപാട് ഹാർഡ്-നെഗറ്റീവിൽ 0% തെറ്റായ മുന്നറിയിപ്പ്, 1.3 GB മെമ്മറി ജയിലിൽ 416 MB പീക്ക് RSS. ലേറ്റൻസി ലക്ഷ്യങ്ങൾ ARM64 ഫോണുകൾക്കുള്ളതാണ്; x86 സാൻഡ്‌ബോക്സ് സംഖ്യകൾ സത്യസന്ധമായി പ്രസിദ്ധീകരിക്കുന്നു.</string>
+    <string name="about_measured_title">അളക്കപ്പെട്ടത്, അവകാശവാദമല്ല</string>
+    <string name="about_privacy_body">ഓഫ്‌ലൈൻ മോഡ് ഒരിക്കലും നെറ്റ്‌വർക്ക് സോക്കറ്റ് തുറക്കില്ല. ഓൺലൈൻ മോഡ് സന്ദേശ ടെക്സ്റ്റ് മാത്രം നിങ്ങൾ കോൺഫിഗർ ചെയ്ത എൻഡ്പോയിന്റിലേക്ക് അയയ്ക്കുന്നു — കോൺടാക്റ്റുകളില്ല, ഹിസ്റ്ററിയില്ല, ഐഡന്റിഫയറുകളില്ല. API key Android Keystore-യിൽ ആണ്.</string>
+    <string name="about_privacy_title">സ്വകാര്യത</string>
+    <string msgid="881409763997275156" name="call_notification_answer_action">"മറുപടി നൽകുക"</string>
+    <string msgid="8793775615905189152" name="call_notification_answer_video_action">"വീഡിയോ"</string>
+    <string msgid="3229508546291798546" name="call_notification_decline_action">"നിരസിക്കുക"</string>
+    <string msgid="2659457946726154263" name="call_notification_hang_up_action">"കോൾ നിർത്തുക"</string>
+    <string msgid="6107532579223922871" name="call_notification_incoming_text">"ഇൻകമിംഗ് കോൾ"</string>
+    <string msgid="8623827134497363134" name="call_notification_ongoing_text">"സജീവമായ കോൾ"</string>
+    <string msgid="59049573811482460" name="call_notification_screening_text">"ഇൻകമിംഗ് കോൾ സ്‌ക്രീൻ ചെയ്യുന്നു"</string>
+    <string name="cat_benign">നിരുപദ്രവി</string>
+    <string name="cat_digital_arrest">ഡിജിറ്റൽ അറസ്റ്റ് സമ്മർദ്ദം</string>
+    <string name="cat_investment_lure">നിക്ഷേപം / ജോലി വലിച്ചിടൽ</string>
+    <string name="cat_kyc_impersonation">KYC / ബാങ്ക് വേഷം</string>
+    <string name="cat_parcel_customs">പാർസൽ, കസ്റ്റംസ് തട്ടിപ്പ്</string>
+    <string name="cat_upi_qr">UPI collect / QR കെണി</string>
+    <string msgid="406453423630273620" name="close_drawer">"നാവിഗേഷൻ മെനു അടയ്‌ക്കുക"</string>
+    <string msgid="7573152094250666567" name="close_sheet">"ഷീറ്റ് അടയ്ക്കുക"</string>
+    <string msgid="8038256446254964252" name="default_error_message">"ഇൻപുട്ട് അസാധുവാണ്"</string>
+    <string msgid="6312721426453364202" name="default_popup_window_title">"പോപ്പ്-അപ്പ് വിൻഡോ"</string>
+    <string msgid="1890207353314751437" name="dropdown_menu">"ഡ്രോപ്പ്‌ഡൗൺ മെനു"</string>
+    <string name="engine_mode_hybrid">ഹൈബ്രിഡ് (രണ്ടിന്റെയും ബെസ്റ്റ്)</string>
+    <string name="engine_mode_hybrid_desc">ആദ്യം ഓൺ-ഡിവൈസ്; ലോക്കൽ മോഡൽ ഉറപ്പില്ലാത്തപ്പോൾ ഓൺലൈൻ AI ചോദിക്കും.</string>
+    <string name="engine_mode_offline">ഓൺ-ഡിവൈസ് (ഓഫ്‌ലൈൻ)</string>
+    <string name="engine_mode_offline_desc">സ്വകാര്യവും തൽക്ഷണവും. ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കും. ശുപാർശ ചെയ്യപ്പെട്ടത്.</string>
+    <string name="engine_mode_online">ഓൺലൈൻ AI മാത്രം</string>
+    <string name="engine_mode_online_desc">സന്ദേശം നിങ്ങൾ തിരഞ്ഞെടുത്ത ക്ലൗഡ് AI-യിലേക്ക് അയയ്ക്കപ്പെടുന്നു. ഇന്റർനെറ്റും API key-യും ആവശ്യമാണ്.</string>
+    <string name="home_recent_empty">സംശയാസ്പദമായി ഒന്നുമില്ല. നിങ്ങൾ സുരക്ഷിതരാണ്.</string>
+    <string name="home_recent_title">സമീപകാല പ്രവർത്തനം</string>
+    <string name="home_scanning">പരിശോധിക്കുന്നു…</string>
+    <string name="home_stats_blocked">തട്ടിപ്പുകൾ പിടിക്കപ്പെട്ടു</string>
+    <string name="home_stats_latency">ശരാശരി പരിശോധന</string>
+    <string name="home_stats_online">ഓൺലൈൻ സഹായം</string>
+    <string name="home_stats_scanned">പരിശോധിച്ചവ</string>
+    <string name="home_status_active">കവചം സജീവം</string>
+    <string name="home_status_idle">സ്റ്റാൻഡ്ബൈ</string>
+    <string name="home_subtitle_on_device">ഓൺ-ഡിവൈസ് ന്യൂറൽ എഞ്ചിൻ · ഓഫ്‌ലൈൻ</string>
+    <string name="home_test_btn">സന്ദേശം പരിശോധിക്കുക</string>
+    <string name="home_test_hint">ഏതെങ്കിലും സംശയാസ്പദമായ സന്ദേശം ഒട്ടിക്കുക</string>
+    <string name="home_test_title">സ്വയം പരീക്ഷിക്കുക</string>
+    <string msgid="6827826412747255547" name="in_progress">"പുരോഗമിക്കുന്നു"</string>
+    <string msgid="7933458017204019916" name="indeterminate">"ഭാഗികമായി ചെക്ക് മാർക്കിട്ടു"</string>
+    <string msgid="2988463736136100848" name="m3c_bottom_sheet_collapse_description">"ബോട്ടം ഷീറ്റ് ചുരുക്കുക"</string>
+    <string msgid="1555567894577437024" name="m3c_bottom_sheet_dismiss_description">"ബോട്ടം ഷീറ്റ് ഡിസ്മിസ് ചെയ്യുക"</string>
+    <string msgid="8403354765404029791" name="m3c_bottom_sheet_drag_handle_description">"വലിച്ചിടുന്നതിനുള്ള ഹാൻഡിൽ"</string>
+    <string msgid="6670819569745899763" name="m3c_bottom_sheet_expand_description">"ബോട്ടം ഷീറ്റ് വികസിപ്പിക്കുക"</string>
+    <string msgid="3010635850035863127" name="m3c_bottom_sheet_pane_title">"ബോട്ടം ഷീറ്റ്"</string>
+    <string msgid="8166741421776570875" name="m3c_date_input_headline">"നൽകിയ തീയതി"</string>
+    <string msgid="229313757840775812" name="m3c_date_input_headline_description">"നൽകിയ തീയതി: %1$s"</string>
+    <string msgid="6116910750161463197" name="m3c_date_input_invalid_for_pattern">"പ്രതീക്ഷിച്ച പാറ്റേണുമായി തീയതി പൊരുത്തപ്പെടുന്നില്ല: %1$s"</string>
+    <string msgid="2521768508935305279" name="m3c_date_input_invalid_not_allowed">"തീയതി അനുവദനീയമല്ല: %1$s"</string>
+    <string msgid="7052898923934555305" name="m3c_date_input_invalid_year_range">"പ്രതീക്ഷിക്കുന്ന കാലയളവിലെ വർഷമല്ല നൽകിയ തീയതിയുടേത് %1$s - %2$s"</string>
+    <string msgid="2895559812010326913" name="m3c_date_input_label">"തീയതി"</string>
+    <string msgid="1237013946323089826" name="m3c_date_input_no_input_description">"ഒന്നുമില്ല"</string>
+    <string msgid="7306227249789210568" name="m3c_date_input_title">"തീയതി തിരഞ്ഞെടുക്കുക"</string>
+    <string msgid="7605002211875882969" name="m3c_date_picker_headline">"തിരഞ്ഞെടുത്ത തീയതി"</string>
+    <string msgid="3664277305226978227" name="m3c_date_picker_headline_description">"നിലവിലെ തിരഞ്ഞെടുപ്പ്: %1$s"</string>
+    <string msgid="8436650776581492840" name="m3c_date_picker_navigate_to_year_description">"%1$s എന്ന വർഷത്തിലേക്ക് പോകുക"</string>
+    <string msgid="5811000998184572395" name="m3c_date_picker_no_selection_description">"ഒന്നുമില്ല"</string>
+    <string msgid="7813882352367152251" name="m3c_date_picker_scroll_to_earlier_years">"മുൻ വർഷങ്ങൾ കാണിക്കാൻ സ്ക്രോൾ ചെയ്യുക"</string>
+    <string msgid="5727367015496556177" name="m3c_date_picker_scroll_to_later_years">"പിന്നീടുള്ള വർഷങ്ങൾ കാണിക്കാൻ സ്ക്രോൾ ചെയ്യുക"</string>
+    <string msgid="1804346892470238807" name="m3c_date_picker_switch_to_calendar_mode">"കലണ്ടർ ഇൻപുട്ട് മോഡിലേക്ക് മാറുക"</string>
+    <string msgid="395627960681594326" name="m3c_date_picker_switch_to_day_selection">"വർഷം തിരഞ്ഞെടുക്കാൻ സ്വൈപ്പ് ചെയ്യുക അല്ലെങ്കിൽ ദിവസം തിരഞ്ഞെടുക്കുന്നതിലേക്ക് തിരികെ പോകാൻ ടാപ്പ് ചെയ്യുക"</string>
+    <string msgid="2219746470065162704" name="m3c_date_picker_switch_to_input_mode">"ടെക്‌സ്‌റ്റ് ഇൻപുട്ട് മോഡിലേക്ക് മാറുക"</string>
+    <string msgid="7142101321095356500" name="m3c_date_picker_switch_to_next_month">"അടുത്ത മാസത്തിലേക്ക് മാറ്റുക"</string>
+    <string msgid="228438865139394590" name="m3c_date_picker_switch_to_previous_month">"മുമ്പത്തെ മാസത്തിലേക്ക് മാറ്റുക"</string>
+    <string msgid="791651718641787594" name="m3c_date_picker_switch_to_year_selection">"വർഷം തിരഞ്ഞെടുക്കുന്നതിലേക്ക് മാറുക"</string>
+    <string msgid="7430790972741451689" name="m3c_date_picker_title">"തീയതി തിരഞ്ഞെടുക്കുക"</string>
+    <string msgid="3199387177749801575" name="m3c_date_picker_today_description">"ഇന്ന്"</string>
+    <string msgid="2068382232816991922" name="m3c_date_picker_year_picker_pane_title">"വർഷ പിക്കർ ദൃശ്യമാണ്"</string>
+    <string msgid="3190049423327661366" name="m3c_date_range_input_invalid_range_input">"തീയതി ശ്രേണി ഇൻപുട്ട് അസാധുവാണ്"</string>
+    <string msgid="3148384720560189467" name="m3c_date_range_input_title">"തീയതികൾ നൽകുക"</string>
+    <string msgid="2138321128465719402" name="m3c_date_range_picker_day_in_range">"പരിധിയിൽ"</string>
+    <string msgid="4947636797751277713" name="m3c_date_range_picker_end_headline">"അവസാനിക്കുന്ന തീയതി"</string>
+    <string msgid="602077859540990149" name="m3c_date_range_picker_scroll_to_next_month">"അടുത്ത മാസം കാണിക്കാൻ സ്ക്രോൾ ചെയ്യുക"</string>
+    <string msgid="4592174524846109496" name="m3c_date_range_picker_scroll_to_previous_month">"മുമ്പത്തെ മാസം കാണിക്കാൻ സ്ക്രോൾ ചെയ്യുക"</string>
+    <string msgid="4665981448952749820" name="m3c_date_range_picker_start_headline">"ആരംഭിക്കുന്ന തീയതി"</string>
+    <string msgid="3134165431120340385" name="m3c_date_range_picker_title">"തീയതികൾ തിരഞ്ഞെടുക്കുക"</string>
+    <string msgid="7617233117134790350" name="m3c_dialog">"ഡയലോഗ്"</string>
+    <string msgid="3177828188723359358" name="m3c_dropdown_menu_collapsed">"ചുരുക്കിയത്"</string>
+    <string msgid="2360841780724299882" name="m3c_dropdown_menu_expanded">"വിപുലീകരിച്ചത്"</string>
+    <string msgid="6152806324422087846" name="m3c_search_bar_search">"തിരയുക"</string>
+    <string msgid="6152755701819882931" name="m3c_snackbar_dismiss">"ഡിസ്‌മിസ് ചെയ്യുക"</string>
+    <string msgid="7655536806087401899" name="m3c_suggestions_available">"നിദ്ദേശങ്ങൾ ചുവടെയുണ്ട്"</string>
+    <string msgid="2786685010796619560" name="m3c_time_picker_am">"AM"</string>
+    <string msgid="2349193472625211372" name="m3c_time_picker_hour">"മണിക്കൂർ"</string>
+    <string msgid="9179527532316922345" name="m3c_time_picker_hour_24h_suffix">"%1$d മ."</string>
+    <string msgid="8876759303332837035" name="m3c_time_picker_hour_selection">"മണിക്കൂർ തിരഞ്ഞെടുക്കുക"</string>
+    <string msgid="3458167507790628988" name="m3c_time_picker_hour_suffix">"%1$d മണി"</string>
+    <string msgid="6973808109666874069" name="m3c_time_picker_hour_text_field">"മണിക്കൂർ നേരത്തേക്ക്"</string>
+    <string msgid="4313071914266462005" name="m3c_time_picker_minute">"മിനിറ്റ്"</string>
+    <string msgid="4699133535056739733" name="m3c_time_picker_minute_selection">"മിനിറ്റ് തിരഞ്ഞെടുക്കുക"</string>
+    <string msgid="5064177921781937179" name="m3c_time_picker_minute_suffix">"%1$d മിനിറ്റ്"</string>
+    <string msgid="7661234488295443182" name="m3c_time_picker_minute_text_field">"മിനിറ്റ് നേരത്തേക്ക്"</string>
+    <string msgid="5865171949528594571" name="m3c_time_picker_period_toggle_description">"AM അല്ലെങ്കിൽ PM തിരഞ്ഞെടുക്കുക"</string>
+    <string msgid="6616362054113087709" name="m3c_time_picker_pm">"PM"</string>
+    <string msgid="1805687647081129904" name="m3c_tooltip_long_press_label">"ടൂൾടിപ്പ് കാണിക്കുക"</string>
+    <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"ടൂൾടിപ്പ്"</string>
+    <string msgid="542007171693138492" name="navigation_menu">"നാവിഗേഷൻ മെനു"</string>
+    <string msgid="6610465462668679431" name="not_selected">"തിരഞ്ഞെടുത്തില്ല"</string>
+    <string name="notif_channel_desc">ഓൺ-ഡിവൈസ് തട്ടിപ്പ് / ഡിജിറ്റൽ അറസ്റ്റ് മുന്നറിയിപ്പ് (ഓഫ്‌ലൈൻ)</string>
+    <string name="notif_title_prefix">തട്ടിപ്പ് മുന്നറിയിപ്പ്</string>
+    <string msgid="875452955155264703" name="off">"ഓഫാണ്"</string>
+    <string msgid="8655164131929253426" name="on">"ഓണാണ്"</string>
+    <string name="onb_body_1">FrugalShield ഓരോ SMS, WhatsApp, Telegram അറിയിപ്പും പ്രാദേശികമായി പരിശോധിക്കുന്നു. ഒന്നും ഒരിക്കലും നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് പുറത്തുപോകില്ല.</string>
+    <string name="onb_body_2">യഥാർത്ഥ ഇന്ത്യൻ തട്ടിപ്പ് പാറ്റേണുകളിൽ പരിശീലിപ്പിച്ചത് — വ്യാജ KYC, UPI collect കെണി, പാർസൽ കസ്റ്റംസ്, ഡിജിറ്റൽ അറസ്റ്റ്, നിക്ഷേപ വലിച്ചിടൽ.</string>
+    <string name="onb_body_3">9 ഭാഷകൾ സംസാരിക്കും. ഓഫ്‌ലൈനിൽ പ്രവർത്തിക്കും. ബജറ്റ് ഫോണിലും വേഗത്തിൽ.</string>
+    <string name="onb_get_started">ആരംഭിക്കുക</string>
+    <string name="onb_grant_access">അറിയിപ്പ് ആക്സസ് നൽകുക</string>
+    <string name="onb_next">അടുത്തത്</string>
+    <string name="onb_skip">ഒഴിവാക്കുക</string>
+    <string name="onb_title_1">സന്ദേശങ്ങൾ നിങ്ങളുടെ ഫോനിൽ തന്നെ നിൽക്കും</string>
+    <string name="onb_title_2">ഡിജിറ്റൽ അറസ്റ്റ് തട്ടിപ്പുകൾ പിടിക്കും</string>
+    <string name="onb_title_3">ഓരോ ഇന്ത്യക്കാരനും വേണ്ടി നിർമ്മിച്ചത്</string>
+    <string name="perm_notif_action">സെറ്റിംഗ്സ് തുറക്കുക</string>
+    <string name="perm_notif_body">FrugalShield അറിയിപ്പുകൾ തട്ടിപ്പ് പരിശോധനയ്ക്കായി മാത്രം വായിക്കുന്നു. ഇത് ഒരിക്കലും ഒന്നും അപ്‌ലോഡ് ചെയ്യുന്നില്ല.</string>
+    <string name="perm_notif_done">ആക്സസ് ലഭിച്ചു ✓</string>
+    <string name="perm_notif_title">അറിയിപ്പ് ആക്സസ് ആവശ്യമാണ്</string>
+    <string msgid="5941395253238309765" name="range_end">"ശ്രേണിയുടെ അവസാനം"</string>
+    <string msgid="7097486360902471446" name="range_start">"ശ്രേണിയുടെ ആരംഭം"</string>
+    <string name="reason_apk_link">ആപ്പ്-ഇൻസ്റ്റാൾ ലിങ്ക് (APK)</string>
+    <string name="reason_blacklisted_domain">അറിയപ്പെടുന്ന തട്ടിപ്പ് വെബ്സൈറ്റ്</string>
+    <string name="reason_brand_lookalike">വ്യാജ ബ്രാൻഡ് സൈറ്റ്</string>
+    <string name="reason_malicious_link">അപകടകരമായ ലിങ്ക്</string>
+    <string name="reason_raw_ip_host">അസംസ്കൃത IP-വിലാസ ലിങ്ക്</string>
+    <string name="reason_sender_blocked">തടഞ്ഞ അയച്ചയാൾ</string>
+    <string name="reason_url_shortener">മറച്ചുവെച്ച ചെറു ലിങ്ക്</string>
+    <string msgid="6264217191555673260" name="search_menu_title">"തിരയുക"</string>
+    <string msgid="6043586758067023" name="selected">"തിരഞ്ഞെടുത്തു"</string>
+    <string name="settings_about_oss">ഓപ്പൺ സോഴ്സ് · Apache-2.0</string>
+    <string name="settings_about_title">ആപ്പിനെക്കുറിച്ച്</string>
+    <string name="settings_about_version">പതിപ്പ്</string>
+    <string name="settings_engine_sub">സന്ദേശങ്ങൾ എങ്ങനെ പരിശോധിക്കുന്നു</string>
+    <string name="settings_engine_title">തട്ടിപ്പ് എഞ്ചിൻ</string>
+    <string name="settings_family_hint">ഫോൺ നമ്പർ</string>
+    <string name="settings_family_save">നമ്പർ സേവ് ചെയ്യുക</string>
+    <string name="settings_family_title">കുടുംബ എമർജൻസി നമ്പർ</string>
+    <string name="settings_lang_sub">ആപ്പിന്റെ ഭാഷ</string>
+    <string name="settings_lang_title">ഭാഷ</string>
+    <string name="settings_online_custom_hint">നിങ്ങളുടെ /v1 എൻഡ്പോയിന്റ്</string>
+    <string name="settings_online_custom_url">കസ്റ്റം എൻഡ്പോയിന്റ് URL</string>
+    <string name="settings_online_fail">കണക്ഷൻ പരാജയപ്പെട്ടു</string>
+    <string name="settings_online_key">API key</string>
+    <string name="settings_online_key_stored">Android Keystore-ൽ സുരക്ഷിതം — ഒരിക്കലും പുറത്തുപോകില്ല</string>
+    <string name="settings_online_model">മോഡലിന്റെ പേര്</string>
+    <string name="settings_online_ok">കണക്റ്റ് ചെയ്തു ✓</string>
+    <string name="settings_online_privacy">ഓൺലൈൻ AI ഉപയോഗിക്കുമ്പോൾ സന്ദേശ ടെക്സ്റ്റ് നിങ്ങൾ തിരഞ്ഞെടുത്ത പ്രൊവൈഡറിലേക്ക് പോകുന്നു. മറ്റൊന്നുമില്ല — കോൺടാക്റ്റുകളില്ല, ഹിസ്റ്ററിയില്ല.</string>
+    <string name="settings_online_provider">പ്രൊവൈഡർ</string>
+    <string name="settings_online_save">സേവ് ചെയ്ത് കണക്ഷൻ പരിശോധിക്കുക</string>
+    <string name="settings_online_testing">പരിശോധിക്കുന്നു…</string>
+    <string name="settings_online_title">ഓൺലൈൻ AI (ഓപ്ഷണൽ)</string>
+    <string name="settings_title">സെറ്റിംഗ്സ്</string>
+    <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
+    <string msgid="2561197295334830845" name="switch_role">"മാറുക"</string>
+    <string msgid="1672349317127674378" name="tab">"ടാബ്"</string>
+    <string name="tagline">നിങ്ങളുടെ ഓൺ-ഡിവൈസ് തട്ടിപ്പ്-കവചം</string>
+    <string msgid="5946805113151406391" name="template_percent">"<ns1:g id="PERCENTAGE">%1$d</ns1:g> ശതമാനം."</string>
+    <string name="time_day_ago">%1$d ദിവസം മുമ്പ്</string>
+    <string name="time_hour_ago">%1$d മണിക്കൂർ മുമ്പ്</string>
+    <string name="time_just_now">ഇപ്പോൾ തന്നെ</string>
+    <string name="time_min_ago">%1$d മിനിറ്റ് മുമ്പ്</string>
+    <string msgid="3765533235322692011" name="tooltip_description">"ടൂൾടിപ്പ്"</string>
+    <string msgid="3124740595719787496" name="tooltip_label">"ടൂൾടിപ്പ് കാണിക്കുക"</string>
+    <string name="verdict_action_block">അയച്ചയാളെ ബ്ലോക്ക് ചെയ്യുക</string>
+    <string name="verdict_action_report">റിപ്പോർട്ട് ചെയ്യുക (ചക്ഷു)</string>
+    <string name="verdict_action_warn_family">കുടുംബത്തെ മുന്നറിയിപ്പുനൽകുക</string>
+    <string name="verdict_crit_confidence">വിശ്വാസം</string>
+    <string name="verdict_safe">സുരക്ഷിതം</string>
+    <string name="verdict_scam">തട്ടിപ്പ്</string>
+    <string name="verdict_suspicious">സംശയാസ്പദം</string>
+    <string name="verdict_why_title">ഈ വിധി എന്തുകൊണ്ട്</string>
+</resources>
