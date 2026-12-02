@@ -125,7 +125,9 @@ class ScamNotificationGuard : NotificationListenerService() {
         // track dismissal for telemetry only (on-device, never uploaded)
     }
 
-    private fun Double.format(digits: Int) = "%.${digits}f".format(this)    companion object {
+    private fun Double.format(digits: Int) = "%.${digits}f".format(this)
+
+    companion object {
         private const val TAG = "ScamGuard"
         val WATCHED_PACKAGES = setOf(
             "com.android.mms", "com.google.android.apps.messaging", "com.samsung.android.messaging",
