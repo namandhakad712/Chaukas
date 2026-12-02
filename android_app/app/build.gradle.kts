@@ -1,5 +1,7 @@
 // Frugal Shield — app module. Pinned versions from the Phase-1 runtime audit
 // + Compose stack for the Shield Noir design system (session 3).
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -34,7 +36,7 @@ android {
             // Release signing: reads keystore.properties (NOT committed; lives in
             // the delivery pack + local). CI/users without it get an unsigned
             // release build — assembleRelease still works, signing just skipped.
-            val ksProps = java.util.Properties()
+            val ksProps = Properties()
             val ksFile = rootProject.file("keystore.properties")
             if (ksFile.exists()) {
                 ksProps.load(ksFile.inputStream())
