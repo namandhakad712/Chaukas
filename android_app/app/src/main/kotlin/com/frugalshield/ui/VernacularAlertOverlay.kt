@@ -9,14 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import android.telephony.SmsManager
-import android.view.Gravity
-import android.view.WindowManager
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.TextView
 import com.frugalshield.ml.DecisionResult
-import java.util.Locale
 
 class VernacularAlertOverlay(private val context: Context) {
 
@@ -84,6 +77,16 @@ class VernacularAlertOverlay(private val context: Context) {
     )
 
     fun show(result: DecisionResult, reason: String? = null, packageName: String? = null) {
+        show(result, reason, packageName, senderAddress = null)
+    }
+
+    /** Full entry: [senderAddress] is the notification title / SMS sender label. */
+    fun show(
+        result: DecisionResult,
+        reason: String? = null,
+        packageName: String?,
+        senderAddress: String?,
+    ) {
         val copy = copies[result.scamCategory] ?: fallback
         // High-priority heads-up notification with one-tap actions; overlay-style card
         // rendered as a heads-up notification keeps us Play-compliant (no SYSTEM_ALERT_WINDOW).
@@ -110,7 +113,10 @@ class VernacularAlertOverlay(private val context: Context) {
         )
         val block = PendingIntent.getBroadcast(
             context, 2,
-            Intent(ACTION_BLOCK_SENDER).putExtra(EXTRA_PKG, packageName).setPackage(context.packageName),
+            Intent(ACTION_BLOCK_SENDER)
+                .putExtra(EXTRA_PKG, packageName)
+                .putExtra(EXTRA_ADDR, senderAddress)
+                .setPackage(context.packageName),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
@@ -129,22 +135,6 @@ class VernacularAlertOverlay(private val context: Context) {
         nm.notify(NOTIF_ID, notif)
     }
 
-    /** One-tap family alert: send prefilled SMS to the emergency contact (offline). */
-    fun alertFamilyContact(body: String, contactNumber: String? = null) {
-        val number = contactNumber ?: loadFamilyContact() ?: return
-        try {
-            val sms = if (Build.VERSION.SDK_INT >= 31) context.getSystemService(SmsManager::class.java)
-            else @Suppress("DEPRECATION") SmsManager.getDefault()
-            sms?.sendTextMessage(number, null, FAMILY_ALERT_TEXT, null, null)
-        } catch (t: Throwable) {
-            android.util.Log.w("VernacularAlert", "family SMS failed (missing SMS permission?)", t)
-        }
-    }
-
-    private fun loadFamilyContact(): String? =
-        context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
-            .getString("family_contact", null)
-
     companion object {
         const val CHANNEL_ID = "scam_alerts"
         const val NOTIF_ID = 4001
@@ -152,8 +142,9 @@ class VernacularAlertOverlay(private val context: Context) {
         const val ACTION_BLOCK_SENDER = "com.frugalshield.ACTION_BLOCK_SENDER"
         const val EXTRA_BODY = "body"
         const val EXTRA_PKG = "pkg"
+        const val EXTRA_ADDR = "addr"
         const val FAMILY_ALERT_TEXT =
             "⚠️ FrugalShield Alert: I may be receiving scam messages (possible digital-arrest/fraud attempt). " +
-                "Please call me and stay alert. — auto-sent offline by FrugalShield"
+                "Please call me and stay alert. — drafted by FrugalShield"
     }
 }

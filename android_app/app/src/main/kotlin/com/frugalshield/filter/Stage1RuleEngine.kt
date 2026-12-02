@@ -22,9 +22,14 @@ sealed class Stage1Verdict {
  *
  * Contract: pure function of the input, allocation-light, no I/O — safe to call on
  * the main-thread notification path; all regexes precompiled at class init.
+ *
+ * [blocklist] is the user's personal blocklist (from BlockSenderStore.snapshot)
+ * — a blocked package/address is an instant Malicious verdict, checked before
+ * every other rule.
  */
 class Stage1RuleEngine(
-    private val maxTextLen: Int = 2000
+    private val maxTextLen: Int = 2000,
+    private val blocklist: Set<String> = emptySet(),
 ) {
 
     // ---- verified Indian DLT transactional sender headers (2-char DLT prefix + 6-char header) ----
@@ -79,6 +84,11 @@ class Stage1RuleEngine(
         if (text.isBlank()) return Stage1Verdict.Benign
         val t = if (text.length > maxTextLen) text.substring(0, maxTextLen) else text
 
+        // 0. User blocklist wins over everything: instant Malicious, no ML.
+        if (isBlocked(packageName, senderHeader)) {
+            return Stage1Verdict.Malicious("sender-blocked-by-user")
+        }
+
         // 1. Hard-malicious: always Malicious (highest priority, even from verified sender —
         //    verified senders never ship apk/shortened/lookalike links in legit traffic)
         if (apkLink.containsMatchIn(t)) return Stage1Verdict.Malicious("apk-link")
@@ -107,6 +117,15 @@ class Stage1RuleEngine(
 
     private fun hasUrl(t: String) = urlPattern.containsMatchIn(t)
     private val urlPattern = Regex("""(?i)\b(?:https?://|www\.)\S+""")
+
+    /** Blocklist keys: "block_pkg:<pkg>" / "block_addr:<address>" (address lowercase). */
+    private fun isBlocked(packageName: String?, senderHeader: String?): Boolean {
+        if (packageName != null && "block_pkg:$packageName" in blocklist) return true
+        if (!senderHeader.isNullOrBlank() &&
+            "block_addr:${senderHeader.lowercase()}" in blocklist
+        ) return true
+        return false
+    }
 
     companion object {
         /** Quick heuristic priors passed to Stage 2 as extra features (kept cheap). */

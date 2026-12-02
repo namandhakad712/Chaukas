@@ -13,7 +13,10 @@ package com.frugalshield.ui
  *  for per-app locales (works down to minSdk 29 via AppCompatDelegate).
  */
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -27,6 +30,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -40,12 +45,29 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         applyStoredLanguage()
+        requestAlertPermissionIfNeeded()
         setContent {
             FrugalShieldTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     AppGraph(firstRun = isFirstRun())
                 }
             }
+        }
+    }
+
+    /**
+     * Android 13+ gates ALL notifications (including our scam alerts) behind the
+     * POST_NOTIFICATIONS runtime permission. Without it the shield is silent —
+     * request once on launch; the user can also re-enable from Home's banner.
+     */
+    private fun requestAlertPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED
+        ) {
+            ActivityCompat.requestPermissions(
+                this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_POST_NOTIF
+            )
         }
     }
 
@@ -60,6 +82,10 @@ class MainActivity : AppCompatActivity() {
                 LocaleListCompat.forLanguageTags(tag)
             )
         }
+    }
+
+    private companion object {
+        const val REQ_POST_NOTIF = 4001
     }
 }
 

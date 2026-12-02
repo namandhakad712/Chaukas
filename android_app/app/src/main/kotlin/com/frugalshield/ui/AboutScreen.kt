@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -40,6 +43,9 @@ fun AboutScreen(onBack: () -> Unit) {
         Modifier
             .fillMaxSize()
             .background(Brush.verticalGradient(ext.gradientVoid))
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
     ) {
@@ -58,7 +64,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 Column {
                     Text("FrugalShield", style = MaterialTheme.typography.titleLarge)
                     Text(
-                        "v1.1.0 · ${stringResource(R.string.settings_about_oss)}",
+                        "v1.2.0 · ${stringResource(R.string.settings_about_oss)}",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

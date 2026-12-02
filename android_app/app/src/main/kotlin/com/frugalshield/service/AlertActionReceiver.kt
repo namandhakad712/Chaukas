@@ -3,7 +3,9 @@ package com.frugalshield.service
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.util.Log
+import com.frugalshield.filter.BlockSenderStore
 import com.frugalshield.ui.VernacularAlertOverlay
 
 /** Handles one-tap notification actions: Block & Alert Family. */
@@ -11,17 +13,27 @@ class AlertActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             VernacularAlertOverlay.ACTION_ALERT_FAMILY -> {
-                val body = intent.getStringExtra(VernacularAlertOverlay.EXTRA_BODY) ?: ""
-                VernacularAlertOverlay(context).alertFamilyContact(body)
-                Log.i(TAG, "family alert dispatched (offline SMS)")
+                // Opens the messaging app with a pre-filled alert SMS to the
+                // saved emergency contact — no SEND_SMS permission needed, the
+                // user just taps Send. Fail-safe: nothing is sent silently.
+                val number = context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+                    .getString("family_contact", null)
+                if (number.isNullOrBlank()) {
+                    Log.w(TAG, "family alert: no contact saved — opening app instead")
+                    return
+                }
+                val sms = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$number")).apply {
+                    putExtra("sms_body", VernacularAlertOverlay.FAMILY_ALERT_TEXT)
+                }
+                sms.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(sms)
+                Log.i(TAG, "family alert draft opened to $number")
             }
             VernacularAlertOverlay.ACTION_BLOCK_SENDER -> {
-                // Blocking via NotificationListener: cancel further posts are handled by
-                // the guard; we record the sender locally for the rule engine blacklist.
-                context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
-                    .edit().putBoolean("block_${intent.getStringExtra(VernacularAlertOverlay.EXTRA_PKG)}", true)
-                    .apply()
-                Log.i(TAG, "sender blocked locally")
+                val pkg = intent.getStringExtra(VernacularAlertOverlay.EXTRA_PKG)
+                val address = intent.getStringExtra(VernacularAlertOverlay.EXTRA_ADDR)
+                BlockSenderStore.block(context, pkg, address)
+                Log.i(TAG, "sender blocked locally (pkg=${pkg?.take(30)}, addr set=${address != null})")
             }
         }
     }

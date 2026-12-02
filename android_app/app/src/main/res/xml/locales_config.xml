@@ -9,4 +9,7 @@
     <locale android:name="gu" />
     <locale android:name="kn" />
     <locale android:name="ml" />
+    <locale android:name="pa" />
+    <locale android:name="or" />
+    <locale android:name="as" />
 </locale-config>

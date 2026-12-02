@@ -9,6 +9,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import android.util.Log
 import com.frugalshield.context.CoercionSignalTracker
+import com.frugalshield.filter.BlockSenderStore
 import com.frugalshield.filter.Stage1RuleEngine
 import com.frugalshield.filter.Stage1Verdict
 import com.frugalshield.ml.DecisionOnnxRunner
@@ -27,12 +28,26 @@ class ScamNotificationGuard : NotificationListenerService() {
     private lateinit var ruleEngine: Stage1RuleEngine
     private lateinit var coercionTracker: CoercionSignalTracker
     private lateinit var alertOverlay: VernacularAlertOverlay
+    private var blocklistSnapshot: Set<String> = emptySet()
 
     override fun onCreate() {
         super.onCreate()
-        ruleEngine = Stage1RuleEngine()
+        // Personal blocklist snapshot at service start; refreshed when the user
+        // blocks/unblocks (see AlertActionReceiver → notifies via same-process
+        // re-read; NotificationListenerService is long-lived so this is enough).
+        blocklistSnapshot = BlockSenderStore.snapshot(this)
+        ruleEngine = Stage1RuleEngine(blocklist = blocklistSnapshot)
         coercionTracker = CoercionSignalTracker(this)
         alertOverlay = VernacularAlertOverlay(this)
+    }
+
+    override fun onListenerConnected() {
+        super.onListenerConnected()
+        // re-read the blocklist on (re)connect: cheap, catches blocks made
+        // while the service was down
+        blocklistSnapshot = BlockSenderStore.snapshot(this)
+        ruleEngine = Stage1RuleEngine(blocklist = blocklistSnapshot)
+        Log.i(TAG, "notification guard connected; watching $WATCHED_PACKAGES")
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
@@ -65,7 +80,7 @@ class ScamNotificationGuard : NotificationListenerService() {
                     DecisionResult(
                         scamProbability = 0.99f, scamCategory = "MALICIOUS_LINK",
                         riskScore = 96f, inferenceMs = stage1Ms.toLong(), stage = "rule"
-                    ), reason = verdict.reason, packageName = pkg
+                    ), reason = verdict.reason, packageName = pkg, senderAddress = title
                 )
             }
             is Stage1Verdict.NeedsNeural -> {
@@ -83,7 +98,7 @@ class ScamNotificationGuard : NotificationListenerService() {
                                 scamCategory = v.category,
                                 riskScore = (v.probability * 100f).coerceIn(20f, 99f),
                                 inferenceMs = v.latencyMs, stage = v.source,
-                            ), reason = v.explanation, packageName = pkg
+                            ), reason = v.explanation, packageName = pkg, senderAddress = title
                         )
                     }
                 }
@@ -106,24 +121,11 @@ class ScamNotificationGuard : NotificationListenerService() {
         }
     }
 
-    override fun onListenerConnected() {
-        super.onListenerConnected()
-        Log.i(TAG, "notification guard connected; watching $WATCHED_PACKAGES")
-    }
-
-    override fun onDestroy() {
-        scope.cancel()
-        DecisionOnnxRunner.get(this).unloadSession()
-        super.onDestroy()
-    }
-
     override fun onNotificationRemoved(sbn: StatusBarNotification?) {
         // track dismissal for telemetry only (on-device, never uploaded)
     }
 
-    private fun Double.format(digits: Int) = "%.${digits}f".format(this)
-
-    companion object {
+    private fun Double.format(digits: Int) = "%.${digits}f".format(this)    companion object {
         private const val TAG = "ScamGuard"
         val WATCHED_PACKAGES = setOf(
             "com.android.mms", "com.google.android.apps.messaging", "com.samsung.android.messaging",

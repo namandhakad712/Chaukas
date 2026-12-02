@@ -46,6 +46,47 @@ object HybridRouter {
 
     private val rules = Stage1RuleEngine()
 
+    // ── Online call hygiene ───────────────────────────────────────────────────
+    // Rate limit: max 12 online calls per rolling 10 minutes. The uncertainty
+    // band should be rare (<10% of traffic); a flood means either a spam storm
+    // or a bug — either way the local model handles it alone.
+    private const val RATE_WINDOW_MS = 10 * 60 * 1000L
+    private const val RATE_MAX_CALLS = 12
+
+    // Single-flight: identical texts evaluated concurrently share one online
+    // call (notification burst -> one judgment). Key = text hash.
+    private val inFlight = java.util.concurrent.ConcurrentHashMap<String, Any>()
+    private val callTimes = java.util.concurrent.ConcurrentLinkedDeque<Long>()
+
+    private fun allowOnlineCall(): Boolean {
+        val now = System.currentTimeMillis()
+        while (true) {
+            val oldest = callTimes.peekFirst() ?: break
+            if (now - oldest > RATE_WINDOW_MS) callTimes.pollFirst() else break
+        }
+        return callTimes.size < RATE_MAX_CALLS
+    }
+
+    private fun noteOnlineCall() { callTimes.add(System.currentTimeMillis()) }
+
+    /**
+     * Single-flight + rate-limit wrapper. Leader runs the call (if under the
+     * budget); a follower evaluating the same text concurrently gets null and
+     * keeps the local verdict — the leader's fused verdict covers it.
+     */
+    private fun onlineCall(text: String, cfg: AiEndpointConfig, senderLabel: String?): OnlineVerdict? {
+        val key = Integer.toHexString(text.hashCode())
+        val sentinel = Any()
+        if (inFlight.putIfAbsent(key, sentinel) != null) return null  // follower
+        return try {
+            if (!allowOnlineCall()) return null
+            noteOnlineCall()
+            OnlineScamAi.classify(cfg, text, senderLabel)
+        } finally {
+            inFlight.remove(key, sentinel)
+        }
+    }
+
     fun evaluate(
         context: Context,
         text: String,
@@ -82,7 +123,7 @@ object HybridRouter {
         // if online fails (offline network, bad key) the local verdict stands.
         if (mode == EngineMode.ONLINE && onlineCfg != null) {
             val local = runLocal(context, text, t0)
-            val online = onlinePool { OnlineScamAi.classify(onlineCfg, text, senderLabel) }
+            val online = onlineCall(text, onlineCfg, senderLabel)
             if (online != null) {
                 KeyStoreHelper.bumpCounter(context, "stat_online_used")
                 return Verdict(
@@ -106,7 +147,7 @@ object HybridRouter {
         if (mode == EngineMode.HYBRID && onlineCfg != null &&
             local.probability in UNCERTAIN_LOW..UNCERTAIN_HIGH
         ) {
-            val online = onlinePool { OnlineScamAi.classify(onlineCfg, text, senderLabel) }
+            val online = onlineCall(text, onlineCfg, senderLabel)
             if (online != null) {
                 KeyStoreHelper.bumpCounter(context, "stat_online_used")
                 // fail-safe fusion: the more-suspicious reading wins
@@ -147,6 +188,4 @@ object HybridRouter {
         latencyMs = System.currentTimeMillis() - t0, source = "none",
     )
 
-    /** All online calls run off the calling thread; caller is already background. */
-    private fun <T> onlinePool(block: () -> T): T = block()
 }

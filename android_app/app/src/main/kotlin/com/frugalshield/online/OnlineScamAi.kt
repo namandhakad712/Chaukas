@@ -62,6 +62,10 @@ object OnlineScamAi {
         var conn: HttpURLConnection? = null
         return try {
             val url = URL(config.baseUrl.trimEnd('/') + "/chat/completions")
+            if (!transportOk(url, config.allowInsecure)) {
+                Log.w(TAG, "endpoint rejected: non-https public host")
+                return null
+            }
             conn = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"
                 connectTimeout = TIMEOUT_CONNECT_MS
@@ -72,20 +76,15 @@ object OnlineScamAi {
                 // security: no redirect hopping to arbitrary hosts
                 instanceFollowRedirects = false
             }
-            if (conn !is HttpsURLConnection && !config.allowInsecure) {
-                Log.w(TAG, "non-https endpoint rejected (allowInsecure=false)")
+            conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+
+            val code = conn.responseCode
+            if (code != 200) {
+                Log.w(TAG, "endpoint returned HTTP $code")
                 null
             } else {
-                conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
-
-                val code = conn.responseCode
-                if (code != 200) {
-                    Log.w(TAG, "endpoint returned HTTP $code")
-                    null
-                } else {
-                    val text = readCapped(conn) ?: return null
-                    parseVerdict(text, config.model)
-                }
+                val text = readCapped(conn) ?: return null
+                parseVerdict(text, config.model)
             }
         } catch (t: Throwable) {
             Log.w(TAG, "online classify failed: ${t.javaClass.simpleName}")
@@ -100,12 +99,12 @@ object OnlineScamAi {
         var conn: HttpURLConnection? = null
         return try {
             val url = URL(config.baseUrl.trimEnd('/') + "/models")
+            if (!transportOk(url, config.allowInsecure)) return false
             conn = url.openConnection() as HttpURLConnection
             conn.connectTimeout = TIMEOUT_CONNECT_MS
             conn.readTimeout = TIMEOUT_READ_MS
             conn.instanceFollowRedirects = false   // same no-redirect contract as classify
             conn.setRequestProperty("Authorization", "Bearer ${config.apiKey}")
-            if (conn !is HttpsURLConnection && !config.allowInsecure) return false
             conn.responseCode == 200
         } catch (t: Throwable) {
             Log.w(TAG, "ping failed: ${t.javaClass.simpleName}"); false
@@ -182,4 +181,30 @@ object OnlineScamAi {
     } catch (t: Throwable) {
         null
     }
+
+    /**
+     * Non-TLS endpoints are allowed ONLY for loopback / RFC1918 private hosts
+     * (your own PC or LAN server). Plaintext to a public host is always
+     * rejected: an API key must never cross the internet unencrypted.
+     */
+    private fun isPrivateHost(url: URL): Boolean {
+        val host = url.host ?: return false
+        if (host == "localhost") return true
+        val addr = try { java.net.InetAddress.getByName(host).address } catch (t: Throwable) { return false }
+        if (addr.size == 4) {
+            val o0 = addr[0].toInt() and 0xFF; val o1 = addr[1].toInt() and 0xFF
+            return o0 == 127 || o0 == 10 ||
+                (o0 == 192 && o1 == 168) || (o0 == 172 && o1 in 16..31)
+        }
+        if (addr.size == 16) {
+            // ::1
+            return addr.copyOfRange(0, 15).all { it == 0.toByte() } && addr[15] == 1.toByte()
+        }
+        return false
+    }
+
+    /** Guard shared by classify/ping: reject unsafe transport. */
+    private fun transportOk(url: URL, allowInsecure: Boolean): Boolean =
+        url.protocol.equals("https", ignoreCase = true) ||
+            (allowInsecure && url.protocol.equals("http", ignoreCase = true) && isPrivateHost(url))
 }
