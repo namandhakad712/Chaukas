@@ -49,22 +49,30 @@ import com.frugalshield.ui.kit.ScreenHead
 import com.frugalshield.ui.kit.StatusBar
 import com.frugalshield.ui.kit.TabBar
 import com.frugalshield.ui.kit.Term
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun DebugScreen(go: (String) -> Unit) {
     val ctx = LocalContext.current
     var tick by remember { mutableStateOf(0) }
     var ping by remember { mutableStateOf<Pair<Boolean, String>?>(null) }
+    val ioScope = androidx.compose.runtime.rememberCoroutineScope()
     var crashes by remember { mutableStateOf(CrashLog.list(ctx)) }
 
-    LaunchedEffect(Unit) {
-        while (true) {
-            ModelTransfer.poll(ctx)
-            crashes = CrashLog.list(ctx)
-            tick++
-            delay(2_000)
+    // M6 (audit): poll only while the bench is VISIBLE — no background ticks
+    val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    LaunchedEffect(owner) {
+        owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                ModelTransfer.poll(ctx)
+                crashes = CrashLog.list(ctx)
+                tick++
+                delay(2_000)
+            }
         }
     }
 
@@ -83,7 +91,7 @@ fun DebugScreen(go: (String) -> Unit) {
             // ── env dump ──
             Term(
                 lines = listOf(
-                    "> app      ${UpdateManager.installedVersion(ctx)} · compose · dither v2.0",
+                    "> app      ${UpdateManager.installedVersion(ctx)} · compose · dither v2.1",
                     "> device   ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} · API ${android.os.Build.VERSION.SDK_INT}",
                     "> ram      ${ramClass(ctx)}",
                     "> brain    ${if (ModelTransfer.isInstalled(ctx)) "INSTALLED ${ModelTransfer.installedFile(ctx).length() / (1024 * 1024)}MB" else "rules-only — side-load or download"}",
@@ -110,6 +118,7 @@ fun DebugScreen(go: (String) -> Unit) {
                         ModelTransfer.State.DOWNLOADING -> "DOWNLOADING · ${tp.bytesSoFar / (1024 * 1024)}/${tp.bytesTotal / (1024 * 1024)} MB · RESUMABLE"
                         ModelTransfer.State.VERIFYING -> "VERIFYING SHA-256…"
                         ModelTransfer.State.FAILED -> "FAILED · ${tp.reason ?: "unknown"}"
+                        ModelTransfer.State.UNPUBLISHED -> "MODEL NOT PUBLISHED — SHA-256 pin pending · rules engine active"
                         ModelTransfer.State.IDLE -> "IDLE · system DownloadManager · Wi-Fi first"
                     },
                     size = 9, tracking = 0.1f,
@@ -129,7 +138,8 @@ fun DebugScreen(go: (String) -> Unit) {
                     Pill(
                         if (ModelTransfer.isInstalled(ctx)) "RE-DOWNLOAD" else "DOWNLOAD 397 MB",
                         tone = PillTone.PRIMARY, size = PillSize.SM,
-                    ) { ModelTransfer.start(ctx, allowMetered = false) }
+                        enabled = ModelTransfer.isPublished || !ModelTransfer.isInstalled(ctx),
+                    ) { ModelTransfer.start(ctx, allowMetered = false, force = ModelTransfer.isInstalled(ctx)) }
                     if (tp.state == ModelTransfer.State.DOWNLOADING || tp.state == ModelTransfer.State.FAILED) {
                         Pill("CANCEL + CLEAN", tone = PillTone.GHOST, size = PillSize.SM) {
                             ModelTransfer.cancel(ctx)
@@ -165,9 +175,7 @@ fun DebugScreen(go: (String) -> Unit) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Pill("PING /v1/models", tone = PillTone.GHOST, size = PillSize.SM) {
                         if (cfg != null) {
-                            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
-                                ping = VllmSr.ping(cfg)
-                            }
+                            ioScope.launch { ping = withContext(kotlinx.coroutines.Dispatchers.IO) { VllmSr.ping(cfg) } }
                         } else {
                             ping = false to "no key configured"
                         }
@@ -220,8 +228,7 @@ fun DebugScreen(go: (String) -> Unit) {
 
 private fun ramClass(ctx: android.content.Context): String = runCatching {
     val am = ctx.getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager
-    val mb = am.memoryClass * 16 / 10 // rough heap class → MB scale marker
-    "${if (am.isLowRamDevice) "LOW-RAM" else "STANDARD"} · heap class ${am.memoryClass} (~${mb}MB dither budget)"
+    "${if (am.isLowRamDevice) "LOW-RAM" else "STANDARD"} · heap class ${am.memoryClass}MB · dither degrades to 220px/12fps on low-ram"
 }.getOrDefault("unknown")
 
 private fun updateLine(ctx: android.content.Context): String {

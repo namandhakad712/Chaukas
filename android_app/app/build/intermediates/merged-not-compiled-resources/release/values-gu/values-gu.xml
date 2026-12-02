@@ -27,7 +27,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"આની સાથે શેર કરો"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g>ની સાથે શેર કરો"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"સંકુચિત કરો"</string>
-    <string name="about_credits_body">CeRAI frugal-AI ચમેલેન્જ માટે બનાવેલ. બેકબોન: Qwen3-0.6B-Base (Apache-2.0). રનટાઇમ: ONNX Runtime Mobile. UI: Jetpack Compose, કસ્ટમ "Shield Noir" ડિઝાઇન સિસ્ટમ. ડેટાસેટ અને ઑડિટ ટ્રેલ રેપોમાં.</string>
+    <string name="about_credits_body">CeRAI frugal-AI ચમેલેન્જ માટે બનાવેલ. બેકબોન: Qwen3-0.6B-Base (Apache-2.0). રનટાઇમ: ONNX Runtime Mobile. UI: Jetpack Compose, કસ્ટમ "MONUMENT/DITHER" ડિઝાઇન સિસ્ટમ. ડેટાસેટ અને ઑડિટ ટ્રેલ રેપોમાં.</string>
     <string name="about_credits_title">શ્રેય</string>
     <string name="about_how_body">રૂલ એન્જિન (DLT હેડર, OTP શેપ, જાણીતા ખરાબ ડોમેઇન) 2 ms થી ઓછામાં સ્પષ્ટ કેસ ઉકેલે છે. શંકાસ્પદ સંદેશા INT4 Qwen3-0.6B મોડેલ (397 MB) પાસે જાય છે — સંપૂર્ણપણે ઓન-ડિવાઇસ ONNX Runtime પર. તમે ઇચ્છો તો, અનિશ્ચિત કેસ કોઈપણ OpenAI-સુસંગત ક્લાઉડ મોડેલ પાસેથી તપાસી શકાય — સખત નિર્ણય જીતે છે.</string>
     <string name="about_how_title">તે કેવી રીતે કામ કરે છે</string>
@@ -132,7 +132,10 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"ટૂલટિપ"</string>
     <string msgid="542007171693138492" name="navigation_menu">"નૅવિગેશન મેનૂ"</string>
     <string msgid="6610465462668679431" name="not_selected">"પસંદગી કરી નથી"</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ઓન-ડિવાઇસ છેતરપિંડી / ડિજિટલ અરેસ્ટ ચેતવણી (ઑફલાઇન)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">છેતરપિંડી ચેતવણી</string>
     <string msgid="875452955155264703" name="off">"બંધ છે"</string>
     <string msgid="8655164131929253426" name="on">"ચાલુ છે"</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_credits_body">CeRAI ଫ୍ରୁଗାଲ୍-AI ଚ୍ୟାଲେଞ୍ଜ ପାଇଁ ନିର୍ମିତ। ବ୍ୟାକବୋନ୍: Qwen3-0.6B-Base (Apache-2.0)। ରନଟାଇମ୍: ONNX Runtime Mobile। UI: Jetpack Compose, କଷ୍ଟମ୍ "Shield Noir" ଡିଜାଇନ୍ ସିଷ୍ଟମ୍। ଡାଟାସେଟ୍ ଓ ଅଡିଟ୍ ଟ୍ରେଲ୍ repoରେ।</string>
+    <string name="about_credits_body">CeRAI ଫ୍ରୁଗାଲ୍-AI ଚ୍ୟାଲେଞ୍ଜ ପାଇଁ ନିର୍ମିତ। ବ୍ୟାକବୋନ୍: Qwen3-0.6B-Base (Apache-2.0)। ରନଟାଇମ୍: ONNX Runtime Mobile। UI: Jetpack Compose, କଷ୍ଟମ୍ "MONUMENT/DITHER" ଡିଜାଇନ୍ ସିଷ୍ଟମ୍। ଡାଟାସେଟ୍ ଓ ଅଡିଟ୍ ଟ୍ରେଲ୍ repoରେ।</string>
     <string name="about_credits_title">ଶ୍ରେୟ</string>
     <string name="about_how_body">ଏକ ନିୟମ ଇଞ୍ଜିନ୍ (DLT ହେଡର, OTP ଆକାର, ବିପଜ୍ଜନକ ଡୋମେନ୍) 2 ମିଲିସେକେଣ୍ଡରୁ କମ୍ ସମୟରେ ସ୍ପଷ୍ଟ ମାମଲା ସମାଧାନ କରେ। ବାକି ଅସ୍ପଷ୍ଟ ସନ୍ଦେଶଗୁଡ଼ିକ ଏକ କ୍ୱାଣ୍ଟାଇଜ୍ଡ Qwen3-0.6B ନିଷ୍ପତ୍ତି ମଡେଲ (INT4, 397 MB) ପାଖକୁ ଯାଏ ଯାହା ONNX Runtime ମାଧ୍ୟମରେ ସମ୍ପୂର୍ଣ୍ଣ ଡିଭାଇସରେ ଚାଲେ। ଇଚ୍ଛା ହେଲେ ଅନିଶ୍ଚିତ ମାମଲା ଯେକୌଣସି OpenAI-ସୁସଙ୍ଗତ କ୍ଲାଉଡ୍ ମଡେଲଦ୍ୱାରା ମଧ୍ୟ ଯାଞ୍ଚ କରାଯାଇପାରେ — କଠୋର ନିଷ୍ପତ୍ତି ଜିତେ।</string>
     <string name="about_how_title">ଏହା କିପରି କାମ କରେ</string>
@@ -33,7 +33,10 @@
     <string name="home_test_btn">ସନ୍ଦେଶ ଯାଞ୍ଚ କରନ୍ତୁ</string>
     <string name="home_test_hint">ଯେକୌଣସି ସନ୍ଦେହଜନକ ସନ୍ଦେଶ ପେଷ୍ଟ କରନ୍ତୁ</string>
     <string name="home_test_title">ନିଜେ ଚେଷ୍ଟା କରନ୍ତୁ</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ଅନ୍-ଡିଭାଇସ୍ ଠକଚାଳି / ଡିଜିଟାଲ ଆରେଷ୍ଟ ଚେତାବନୀ (ଅଫଲାଇନ୍)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">ଠକଚାଳି ଚେତାବନୀ</string>
     <string name="onb_body_1">FrugalShield ପ୍ରତ୍ୟେକ SMS, WhatsApp ଓ Telegram ବିଜ୍ଞପ୍ତିକୁ ସ୍ଥାନୀୟ ଭାବରେ ଯାଞ୍ଚ କରେ। କୌଣସି ଜିନିଷ କେବେ ଆପଣଙ୍କ ଡିଭାଇସରୁ ବାହାରକୁ ଯାଏ ନାହିଁ।</string>
     <string name="onb_body_2">ପ୍ରକୃତ ଭାରତୀୟ ଠକଚାଳି ପ୍ୟାଟର୍ନରେ ପ୍ରଶିକ୍ଷିତ — ନକଲି KYC, UPI collect ଯନ୍ତ୍ର, ପାର୍ସେଲ କଷ୍ଟମସ୍, ଡିଜିଟାଲ ଆରେଷ୍ଟ, ଲଗାଣ ପ୍ରଲୋଭନ।</string>

@@ -182,10 +182,10 @@ a:hover{color:var(--link-hover)}
 .theme-toggle:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .tt-ic{display:inline-flex;width:13px;height:13px;flex:none}
 .tt-ic svg{width:100%;height:100%;display:block}
-.ic-moon{color:var(--periwinkle)}
-.ic-sun{color:var(--warn);display:none}
-html[data-theme="light"] .ic-moon{display:none}
-html[data-theme="light"] .ic-sun{display:block}
+.tt-ic .ic-moon{color:var(--periwinkle);display:block}
+.tt-ic .ic-sun{color:var(--warn);display:none}   /* specificity beats .tt-ic svg */
+html[data-theme="light"] .tt-ic .ic-moon{display:none}
+html[data-theme="light"] .tt-ic .ic-sun{display:block}
 .tt-lbl-l{display:none}
 html[data-theme="light"] .tt-lbl-d{display:none}
 html[data-theme="light"] .tt-lbl-l{display:inline}
@@ -209,11 +209,14 @@ section{padding-block:clamp(60px,9vw,116px)}
   image-rendering:pixelated;
 }
 /* Directional scrims — the ONLY gradients allowed (over dither art, never over body copy) */
+html[data-theme="light"] .scrim-top{background:linear-gradient(to bottom,rgba(var(--scrim),.82),rgba(var(--scrim),.4) 55%,rgba(var(--scrim),0))}
+html[data-theme="light"] .scrim-bottom{background:linear-gradient(to top,rgba(var(--scrim),.85),rgba(var(--scrim),.5) 45%,rgba(var(--scrim),0))}
 .scrim{position:absolute;z-index:1;pointer-events:none}
+.revealed{opacity:1 !important} /* CDN-failure fallback target */
 .scrim-top{left:0;right:0;top:0;height:clamp(110px,20vh,176px);background:linear-gradient(to bottom,rgba(var(--scrim),.95),rgba(var(--scrim),.6) 55%,rgba(var(--scrim),0))}
 .scrim-bottom{left:0;right:0;bottom:0;height:clamp(220px,36vh,288px);background:linear-gradient(to top,rgba(var(--scrim),1),rgba(var(--scrim),.7) 45%,rgba(var(--scrim),0))}
 .scrim-left{top:96px;bottom:96px;left:0;width:100%;background:linear-gradient(to right,rgba(var(--scrim),.85),rgba(var(--scrim),.45) 55%,rgba(var(--scrim),0))}
-@media(min-width:768px){.scrim-left{width:75%}}
+@media(min-width:768px){.scrim-left{width:88%;background:linear-gradient(to right,rgba(var(--scrim),.92),rgba(var(--scrim),.6) 62%,rgba(var(--scrim),0))}}
 .hero-inner{
   position:relative;z-index:2;flex:1;
   display:flex;flex-direction:column;justify-content:flex-end;
@@ -449,7 +452,7 @@ section{padding-block:clamp(60px,9vw,116px)}
   display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(8,1fr);
   gap:1px;padding:4px;
 }
-.quant-seal::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--ink);opacity:.7;pointer-events:none}
+.quant-seal::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:rgba(233,231,222,.7);pointer-events:none} /* kit quant-matrix.tsx border-[#e9e7de]/70 */
 .qc{
   display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;
   transition:background-color .7s ease,color .7s ease;
@@ -836,7 +839,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
         <p class="mono-label comp-kicker">VERDICT TRACE — EVIDENCE, NOT CLAIMS</p>
         <div class="trace" role="log" aria-label="Verdict rule trace demo">
           <p class="tr-ok">├ RULES 14/14 PASS</p>
-          <p class="tr-no">└ CLOUD d3-flash · p=0.94</p>
+          <p class="tr-ok">└ CLOUD d3-flash · p=0.94 · opt-in</p>
         </div>
       </article>
 
@@ -1276,6 +1279,10 @@ function paintTemple(ctx, w, h, t, mode) {
     try { localStorage.setItem('chaukas-theme', t); } catch (e) { /* private mode */ }
     btns.forEach(function (b) {
       b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+    /* browser chrome follows the toggle, not only the OS */
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+      m.setAttribute('content', t === 'dark' ? '#06070C' : '#F2F1EC');
     });
   }
   btns.forEach(function (b) {

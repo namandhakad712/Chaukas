@@ -27,7 +27,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"వీరితో షేర్ చేస్తుంది"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g>తో షేర్ చేస్తుంది"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"కుదిస్తుంది"</string>
-    <string name="about_credits_body">CeRAI frugal-AI సవాలు కోసం రూపొందించబడింది. వెన్నెముక: Qwen3-0.6B-Base (Apache-2.0). రన్‌టైమ్: ONNX Runtime Mobile. UI: Jetpack Compose, కస్టమ్ "Shield Noir" డిజైన్ సిస్టమ్. డేటాసెట్‌లు మరియు ఆడిట్ ట్రయల్ రెపోలో.</string>
+    <string name="about_credits_body">CeRAI frugal-AI సవాలు కోసం రూపొందించబడింది. వెన్నెముక: Qwen3-0.6B-Base (Apache-2.0). రన్‌టైమ్: ONNX Runtime Mobile. UI: Jetpack Compose, కస్టమ్ "MONUMENT/DITHER" డిజైన్ సిస్టమ్. డేటాసెట్‌లు మరియు ఆడిట్ ట్రయల్ రెపోలో.</string>
     <string name="about_credits_title">కృతజ్ఞతలు</string>
     <string name="about_how_body">రూల్ ఇంజిన్ (DLT హెడర్లు, OTP ఆకారాలు, తెలిసిన చెడు డొమైన్‌లు) 2 ms లోపు స్పష్టమైన కేసులను సాల్వ్ చేస్తుంది. అస్పష్టమైన సందేశాలు INT4 Qwen3-0.6B మోడల్‌కు (397 MB) వెళ్తాయి — పూర్తిగా ఆన్-డివైస్ ONNX Runtime ద్వారా. మీరు కోరుకుంటే, అనిశ్చిత కేసులను ఏదైనా OpenAI-అనుకూల క్లౌడ్ మోడల్‌తో కూడా తనిఖీ చేయవచ్చు — కఠినమైన తీర్పు గెలుస్తుంది.</string>
     <string name="about_how_title">ఇది ఎలా పనిచేస్తుంది</string>
@@ -132,7 +132,10 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"టూల్‌టిప్"</string>
     <string msgid="542007171693138492" name="navigation_menu">"నావిగేషన్ మెనూ"</string>
     <string msgid="6610465462668679431" name="not_selected">"ఎంచుకోబడలేదు"</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ఆన్-డివైస్ మోసం / డిజిటల్ అరెస్ట్ హెచ్చరిక (ఆఫ్‌లైన్)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">మోసం హెచ్చరిక</string>
     <string msgid="875452955155264703" name="off">"ఆఫ్‌లో ఉంది"</string>
     <string msgid="8655164131929253426" name="on">"ఆన్‌లో ఉంది"</string>

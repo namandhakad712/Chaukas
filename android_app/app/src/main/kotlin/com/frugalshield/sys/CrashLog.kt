@@ -35,7 +35,8 @@ object CrashLog {
     fun write(context: Context, thread: Thread, throwable: Throwable) {
         val dir = dir(context)
         prune(dir)
-        val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())
+        val stamp = SimpleDateFormat("yyyyMMdd-HHmmss-SSS", Locale.US).format(Date()) +
+            "-" + (System.nanoTime() % 1000)  // m3: no same-second collisions
         val json = JSONObject().apply {
             put("ts", System.currentTimeMillis())
             put("app", try {
@@ -50,9 +51,9 @@ object CrashLog {
             }.getOrDefault(false))
             put("thread", thread.name)
             put("type", throwable.javaClass.name)
-            put("message", throwable.message ?: "")
+            put("message", com.frugalshield.sys.VllmSr.redact(throwable.message ?: ""))  // m4 defense-in-depth
             put("stack", throwable.stackTraceToString().take(16_000))
-            throwable.cause?.let { c -> put("cause", "${c.javaClass.name}: ${c.message}") }
+            throwable.cause?.let { c -> put("cause", "${c.javaClass.name}: ${com.frugalshield.sys.VllmSr.redact(c.message ?: "")}") }
         }
         File(dir, "crash-$stamp.json").writeText(json.toString(2))
     }
@@ -74,8 +75,8 @@ object CrashLog {
     /** Share sheet — the user decides where a crash report goes (send = explicit). */
     fun share(context: Context, file: File) {
         val text = buildString {
-            append("[CHaukas crash report]\n")
-            append(file.readText())
+            append("[Chaukas crash report]\n")
+            append(runCatching { file.readText() }.getOrElse { "(report pruned — ${it.javaClass.simpleName})" }) // m3
         }
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"

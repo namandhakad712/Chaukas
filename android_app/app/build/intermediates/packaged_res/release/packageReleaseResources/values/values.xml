@@ -50,7 +50,7 @@
     </string-array>
     <color name="ic_bg">#B3261E</color>
     <color name="ic_fg">#FFFFFF</color>
-    <string name="about_credits_body">Built for the CeRAI frugal-AI challenge. Backbone: Qwen3-0.6B-Base (Apache-2.0). Runtime: ONNX Runtime Mobile. UI: Jetpack Compose, custom \"Shield Noir\" design system. Datasets and audit trail in the repo.</string>
+    <string name="about_credits_body">Built for the CeRAI frugal-AI challenge. Backbone: Qwen3-0.6B-Base (Apache-2.0). Runtime: ONNX Runtime Mobile. UI: Jetpack Compose, custom \"MONUMENT/DITHER\" design system. Datasets and audit trail in the repo.</string>
     <string name="about_credits_title">Credits</string>
     <string name="about_how_body">A rule engine (DLT headers, OTP shapes, known-bad domains) settles clear cases in under 2 ms. Everything ambiguous goes to a quantized Qwen3-0.6B decision model (INT4, 397 MB) running fully on-device via ONNX Runtime. If you opt in, uncertain cases can also be checked by any OpenAI-compatible cloud model — the stricter verdict wins.</string>
     <string name="about_how_title">How it works</string>
@@ -84,7 +84,10 @@
     <string name="home_test_btn">Check message</string>
     <string name="home_test_hint">Paste any suspicious message</string>
     <string name="home_test_title">Try it yourself</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">On-device scam / digital-arrest warnings (offline)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">Scam alert</string>
     <string name="onb_body_1">FrugalShield checks every SMS, WhatsApp and Telegram notification locally. Nothing ever leaves your device.</string>
     <string name="onb_body_2">Trained on real Indian scam patterns — fake KYC, UPI collect traps, parcel customs, digital arrest, investment lures.</string>

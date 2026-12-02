@@ -56,6 +56,13 @@ class ScamNotificationGuard : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         sbn ?: return
+        // M5 (audit): blocks made from an alert must reach the RUNNING engine —
+        // re-read the snapshot per post (one prefs read) and rebuild on change.
+        val current = BlockSenderStore.snapshot(this)
+        if (current != blocklistSnapshot) {
+            blocklistSnapshot = current
+            ruleEngine = Stage1RuleEngine(blocklist = current)
+        }
         // Only messaging channels we care about; skip ongoing/foreground noise
         if (sbn.isOngoing) return
         val pkg = sbn.packageName ?: return

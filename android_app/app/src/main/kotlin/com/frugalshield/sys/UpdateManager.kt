@@ -25,7 +25,7 @@ object UpdateManager {
     private const val K_CHECKED_AT = "update_checked_at"
     private const val CHECK_INTERVAL_MS = 6L * 3600 * 1000 // 6h backoff
 
-    data class UpdateInfo(val available: Boolean, val latest: String, val url: String)
+    data class UpdateInfo(val available: Boolean, val latest: String, val url: String, val checkedEver: Boolean = true)
 
     fun installedVersion(context: Context): String = try {
         context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "?"
@@ -37,8 +37,8 @@ object UpdateManager {
         val latest = p.getString(K_LATEST, null)
         val url = p.getString(K_URL, "https://github.com/namandhakad712/Chaukas/releases/latest")!!
         val installed = installedVersion(context)
-        val available = latest != null && isNewer(installed, latest)
-        return UpdateInfo(available, latest ?: installed, url)
+        val available = latest != null && installed != "?" && isNewer(installed, latest)
+        return UpdateInfo(available, latest ?: installed, url, checkedEver = latest != null)
     }
 
     /** Blocking network call — call from a background thread / coroutine IO. */
@@ -84,14 +84,16 @@ object UpdateManager {
         }
     }
 
-    /** Semver-ish compare: 2.1.0 > 2.0.11. Non-numeric suffixes compare lexically. */
+    /** Semver-ish compare: 2.1.0 > 2.0.11. Pre-release suffixes (-rc1/-beta)
+     *  never count as newer than their numeric base (m2). */
     fun isNewer(installed: String, latest: String): Boolean {
-        val a = installed.split('.').map { it.toIntOrNull() ?: 0 }
-        val b = latest.split('.').map { it.toIntOrNull() ?: 0 }
+        fun nums(v: String): List<Int> = v.substringBefore('-')
+            .split('.').map { it.toIntOrNull() ?: 0 }
+        val a = nums(installed); val b = nums(latest)
         for (i in 0 until maxOf(a.size, b.size)) {
             val x = a.getOrElse(i) { 0 }; val y = b.getOrElse(i) { 0 }
             if (x != y) return y > x
         }
-        return false
+        return false // equal numeric base — pre-release or same
     }
 }

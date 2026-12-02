@@ -29,8 +29,9 @@ object VllmSr {
     private const val TIMEOUT_DECISION_MS = 6_000   // decision models are fast
     private const val TIMEOUT_EXPLAIN_MS = 15_000
     private const val MAX_RESPONSE_BYTES = 1 shl 20
+    private val backoffUntil = java.util.concurrent.atomic.AtomicLong(0L)
 
-    const val BASE_URL = "https://app.vllm-sr.ai"
+    const val BASE_URL = "https://app.vllm-sr.ai/v1" // presets use the /v1 root
     val DECISION_MODELS = listOf("vllm-sr/d3-flash", "vllm-sr/d3-ultra", "vllm-sr/auto")
     const val EXPLAIN_MODEL = "vllm-sr/norn-1"
 
@@ -59,11 +60,14 @@ object VllmSr {
 
     // ── PII redaction — privacy law before any egress ──
     private val REDACTORS = listOf(
-        Regex("(?<![\\w])\\+?91[\\s-]?[6-9]\\d{9}"),                 // Indian mobiles
+        Regex("(?<![\\w])\\+?91[\\s-]?[6-9]\\d{9}"),                 // +91/91 mobiles (incl. spaced)
+        Regex("\\b[6-9]\\d{9}\\b"),                                   // bare 10-digit mobiles (M7)
         Regex("\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b"),             // OTP-shaped groups
         Regex("\\b\\d{6}\\b"),                                        // 6-digit OTPs
-        Regex("[\\w.\\-]{2,}@(?:ybl|okaxis|paytm|oksbi|okhdfcbank|okicici|upi|axl|ibl)"), // UPI VPAs
+        Regex("\\b(?:\\d[ -]?){13,19}\\b"),                            // card-shaped runs (13-19 digits)
+        Regex("[\\w.\\-]{2,}@[\\w]{2,}(?:\\.[\\w]{2,})?"),            // VPAs + emails, generalized (M7)
         Regex("upi://pay\\?[^\\s]+"),                                 // UPI deep links
+        Regex("https?://[^\\s]+"),                                    // raw URLs (host may be PII)
     )
 
     fun redact(messageText: String): String =
@@ -147,7 +151,7 @@ object VllmSr {
         }
     }
 
-    private fun String.redactIfNeeded(): String = if (length > 24) "[LONG_ID]" else this
+    private fun String.redactIfNeeded(): String = redact(this).take(24).ifBlank { "unknown" }
 
     // ── Chat explain path (strict prompt, short output) ──
     fun explain(config: AiEndpointConfig, messageText: String, rulesVerdict: String): ExplainResult? {
@@ -216,6 +220,10 @@ object VllmSr {
                 setRequestProperty("Authorization", "Bearer ${config.apiKey}")
             }
             conn.outputStream.use { it.write(body.toString().toByteArray()) }
+            if (System.currentTimeMillis() < backoffUntil.get()) {
+                Log.w(TAG, "backoff window active — call short-circuited")
+                return null
+            }
             when (conn.responseCode) {
                 200 -> {
                     val raw = conn.inputStream.use { it.readNBytes(MAX_RESPONSE_BYTES).decodeToString() }
@@ -223,6 +231,7 @@ object VllmSr {
                 }
                 429 -> {
                     val retryAfter = conn.getHeaderField("Retry-After")?.toLongOrNull() ?: 60L
+                    backoffUntil.set(System.currentTimeMillis() + retryAfter * 1000)
                     Log.w(TAG, "rate limited — backing off ${retryAfter}s (quota resets daily 00:00 UTC)")
                     null
                 }

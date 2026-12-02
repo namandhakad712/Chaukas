@@ -27,7 +27,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"ଏହାଙ୍କ ସହ ସେୟାର୍‌ କରନ୍ତୁ"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g> ସହ ସେୟାର୍‍ କରନ୍ତୁ"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"ସଂକୁଚିତ କରନ୍ତୁ"</string>
-    <string name="about_credits_body">CeRAI ଫ୍ରୁଗାଲ୍-AI ଚ୍ୟାଲେଞ୍ଜ ପାଇଁ ନିର୍ମିତ। ବ୍ୟାକବୋନ୍: Qwen3-0.6B-Base (Apache-2.0)। ରନଟାଇମ୍: ONNX Runtime Mobile। UI: Jetpack Compose, କଷ୍ଟମ୍ "Shield Noir" ଡିଜାଇନ୍ ସିଷ୍ଟମ୍। ଡାଟାସେଟ୍ ଓ ଅଡିଟ୍ ଟ୍ରେଲ୍ repoରେ।</string>
+    <string name="about_credits_body">CeRAI ଫ୍ରୁଗାଲ୍-AI ଚ୍ୟାଲେଞ୍ଜ ପାଇଁ ନିର୍ମିତ। ବ୍ୟାକବୋନ୍: Qwen3-0.6B-Base (Apache-2.0)। ରନଟାଇମ୍: ONNX Runtime Mobile। UI: Jetpack Compose, କଷ୍ଟମ୍ "MONUMENT/DITHER" ଡିଜାଇନ୍ ସିଷ୍ଟମ୍। ଡାଟାସେଟ୍ ଓ ଅଡିଟ୍ ଟ୍ରେଲ୍ repoରେ।</string>
     <string name="about_credits_title">ଶ୍ରେୟ</string>
     <string name="about_how_body">ଏକ ନିୟମ ଇଞ୍ଜିନ୍ (DLT ହେଡର, OTP ଆକାର, ବିପଜ୍ଜନକ ଡୋମେନ୍) 2 ମିଲିସେକେଣ୍ଡରୁ କମ୍ ସମୟରେ ସ୍ପଷ୍ଟ ମାମଲା ସମାଧାନ କରେ। ବାକି ଅସ୍ପଷ୍ଟ ସନ୍ଦେଶଗୁଡ଼ିକ ଏକ କ୍ୱାଣ୍ଟାଇଜ୍ଡ Qwen3-0.6B ନିଷ୍ପତ୍ତି ମଡେଲ (INT4, 397 MB) ପାଖକୁ ଯାଏ ଯାହା ONNX Runtime ମାଧ୍ୟମରେ ସମ୍ପୂର୍ଣ୍ଣ ଡିଭାଇସରେ ଚାଲେ। ଇଚ୍ଛା ହେଲେ ଅନିଶ୍ଚିତ ମାମଲା ଯେକୌଣସି OpenAI-ସୁସଙ୍ଗତ କ୍ଲାଉଡ୍ ମଡେଲଦ୍ୱାରା ମଧ୍ୟ ଯାଞ୍ଚ କରାଯାଇପାରେ — କଠୋର ନିଷ୍ପତ୍ତି ଜିତେ।</string>
     <string name="about_how_title">ଏହା କିପରି କାମ କରେ</string>
@@ -132,7 +132,10 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"ଟୁଲଟିପ"</string>
     <string msgid="542007171693138492" name="navigation_menu">"ନାଭିଗେସନ୍ ମେନୁ"</string>
     <string msgid="6610465462668679431" name="not_selected">"ଚୟନ କରାଯାଇନାହିଁ"</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ଅନ୍-ଡିଭାଇସ୍ ଠକଚାଳି / ଡିଜିଟାଲ ଆରେଷ୍ଟ ଚେତାବନୀ (ଅଫଲାଇନ୍)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">ଠକଚାଳି ଚେତାବନୀ</string>
     <string msgid="875452955155264703" name="off">"ବନ୍ଦ ଅଛି"</string>
     <string msgid="8655164131929253426" name="on">"ଚାଲୁ ଅଛି"</string>

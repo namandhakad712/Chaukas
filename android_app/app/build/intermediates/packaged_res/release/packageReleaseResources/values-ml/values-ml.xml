@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_credits_body">CeRAI frugal-AI വെല്ലുവിളിക്കായി നിർമ്മിച്ചത്. ബാക്ക്ബോൺ: Qwen3-0.6B-Base (Apache-2.0). റൺടൈം: ONNX Runtime Mobile. UI: Jetpack Compose, കസ്റ്റം "Shield Noir" ഡിസൈൻ സിസ്റ്റം. ഡാറ്റാസെറ്റുകളും ഓഡിറ്റ് ട്രയലും റെപ്പോയിൽ.</string>
+    <string name="about_credits_body">CeRAI frugal-AI വെല്ലുവിളിക്കായി നിർമ്മിച്ചത്. ബാക്ക്ബോൺ: Qwen3-0.6B-Base (Apache-2.0). റൺടൈം: ONNX Runtime Mobile. UI: Jetpack Compose, കസ്റ്റം "MONUMENT/DITHER" ഡിസൈൻ സിസ്റ്റം. ഡാറ്റാസെറ്റുകളും ഓഡിറ്റ് ട്രയലും റെപ്പോയിൽ.</string>
     <string name="about_credits_title">ബഹുമതികൾ</string>
     <string name="about_how_body">റൂൾ എഞ്ചിൻ (DLT ഹെഡറുകൾ, OTP ഷേപ്പുകൾ, അറിയപ്പെടുന്ന മോശം ഡൊമെയ്‌നുകൾ) 2 ms-നുള്ളിൽ വ്യക്തമായ കേസുകൾ പരിഹരിക്കുന്നു. സംശയാസ്പദമായ സന്ദേശങ്ങൾ INT4 Qwen3-0.6B മോഡലിലേക്ക് (397 MB) പോകുന്നു — പൂർണ്ണമായും ഓൺ-ഡിവൈസ് ONNX Runtime വഴി. നിങ്ങൾ ആഗ്രഹിച്ചാൽ, ഉറപ്പില്ലാത്ത കേസുകൾ ഏതെങ്കിലും OpenAI-അനുയോജ്യമായ ക്ലൗഡ് മോഡലുമായി പരിശോധിക്കാം — കർക്കശമായ വിധി വിജയിക്കും.</string>
     <string name="about_how_title">ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു</string>
@@ -33,7 +33,10 @@
     <string name="home_test_btn">സന്ദേശം പരിശോധിക്കുക</string>
     <string name="home_test_hint">ഏതെങ്കിലും സംശയാസ്പദമായ സന്ദേശം ഒട്ടിക്കുക</string>
     <string name="home_test_title">സ്വയം പരീക്ഷിക്കുക</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ഓൺ-ഡിവൈസ് തട്ടിപ്പ് / ഡിജിറ്റൽ അറസ്റ്റ് മുന്നറിയിപ്പ് (ഓഫ്‌ലൈൻ)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">തട്ടിപ്പ് മുന്നറിയിപ്പ്</string>
     <string name="onb_body_1">FrugalShield ഓരോ SMS, WhatsApp, Telegram അറിയിപ്പും പ്രാദേശികമായി പരിശോധിക്കുന്നു. ഒന്നും ഒരിക്കലും നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് പുറത്തുപോകില്ല.</string>
     <string name="onb_body_2">യഥാർത്ഥ ഇന്ത്യൻ തട്ടിപ്പ് പാറ്റേണുകളിൽ പരിശീലിപ്പിച്ചത് — വ്യാജ KYC, UPI collect കെണി, പാർസൽ കസ്റ്റംസ്, ഡിജിറ്റൽ അറസ്റ്റ്, നിക്ഷേപ വലിച്ചിടൽ.</string>

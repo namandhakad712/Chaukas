@@ -27,6 +27,7 @@ object AiProviders {
     data class Preset(val id: String, val label: String, val baseUrl: String, val defaultModel: String)
 
     val ALL = listOf(
+        Preset("vllm-sr", "vLLM-SR System One (generous free limits)", "https://app.vllm-sr.ai/v1", "vllm-sr/d3-flash"),
         Preset("openai", "OpenAI", "https://api.openai.com/v1", "gpt-4o-mini"),
         Preset("groq", "Groq (fast + free tier)", "https://api.groq.com/openai/v1", "llama-3.3-70b-versatile"),
         Preset("openrouter", "OpenRouter (300+ models)", "https://openrouter.ai/api/v1", "openai/gpt-4o-mini"),

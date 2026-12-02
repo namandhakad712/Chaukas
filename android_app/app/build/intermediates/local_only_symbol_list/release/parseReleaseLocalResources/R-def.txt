@@ -49,7 +49,10 @@ string home_subtitle_on_device
 string home_test_btn
 string home_test_hint
 string home_test_title
+string notif_channel_critical
 string notif_channel_desc
+string notif_channel_name
+string notif_channel_transfer
 string notif_title_prefix
 string onb_body_1
 string onb_body_2

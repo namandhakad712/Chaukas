@@ -4176,6 +4176,7 @@ androidx.compose.foundation.BorderCache:
     public final androidx.compose.ui.graphics.ImageBitmap drawBorderCache-EMwLDEs(androidx.compose.ui.draw.CacheDrawScope,long,int,kotlin.jvm.functions.Function1)
 androidx.compose.foundation.BorderKt:
     public static synthetic androidx.compose.ui.Modifier border$default(androidx.compose.ui.Modifier,androidx.compose.foundation.BorderStroke,androidx.compose.ui.graphics.Shape,int,java.lang.Object)
+    public static synthetic androidx.compose.ui.Modifier border-xT4_qwU$default(androidx.compose.ui.Modifier,float,long,androidx.compose.ui.graphics.Shape,int,java.lang.Object)
 androidx.compose.foundation.BorderModifierNodeElement:
     public static final int $stable
     public final float component1-D9Ej5fM()
@@ -21097,6 +21098,15 @@ androidx.viewpager.widget.ViewPager$SavedState
 androidx.viewpager.widget.ViewPager$SimpleOnPageChangeListener
 androidx.viewpager.widget.ViewPager$ViewPositionComparator
 androidx.viewpager.widget.ViewPager
+com.frugalshield.ChaukasApp$Companion:
+    public final android.app.Application getInstance()
+com.frugalshield.ChaukasApp:
+    public static final int $stable
+    public static final java.lang.String CHANNEL_ALERTS
+    public static final java.lang.String CHANNEL_CRITICAL
+    public static final java.lang.String CHANNEL_TRANSFER
+    private static final java.lang.String TAG
+    public static final synthetic android.app.Application access$getInstance$cp()
 com.frugalshield.R$array
 com.frugalshield.R$color
 com.frugalshield.R$font:
@@ -21220,33 +21230,6 @@ com.frugalshield.context.TrustedSenderStore:
     private static final java.lang.String KEY
     private static final java.lang.String PREFS
     public final java.util.Set getDEFAULTS()
-com.frugalshield.design.Motion
-com.frugalshield.design.Severity
-com.frugalshield.design.ShieldComponentsKt$GradientButton$1
-com.frugalshield.design.ShieldComponentsKt$GradientButton$3
-com.frugalshield.design.ShieldComponentsKt$HairlineDivider$1
-com.frugalshield.design.ShieldComponentsKt$HeroCard$1
-com.frugalshield.design.ShieldComponentsKt$HeroCard$2$1$1
-com.frugalshield.design.ShieldComponentsKt$HeroCard$3
-com.frugalshield.design.ShieldComponentsKt$LanguageChip$2
-com.frugalshield.design.ShieldComponentsKt$MetaRow$2
-com.frugalshield.design.ShieldComponentsKt$ScanShield$1$1
-com.frugalshield.design.ShieldComponentsKt$ScanShield$2
-com.frugalshield.design.ShieldComponentsKt$SeverityBadge$2
-com.frugalshield.design.ShieldComponentsKt$SeverityMeter$1$1$1
-com.frugalshield.design.ShieldComponentsKt$SeverityMeter$2
-com.frugalshield.design.ShieldComponentsKt$ShieldCard$2
-com.frugalshield.design.ShieldComponentsKt$WhenMappings
-com.frugalshield.design.ShieldComponentsKt
-com.frugalshield.design.ShieldExtendedColors
-com.frugalshield.design.ShieldMotionKt
-com.frugalshield.design.ShieldPaletteKt$LocalExtendedColors$1
-com.frugalshield.design.ShieldPaletteKt
-com.frugalshield.design.ShieldThemeKt$FrugalShieldTheme$1
-com.frugalshield.design.ShieldThemeKt$FrugalShieldTheme$2
-com.frugalshield.design.ShieldThemeKt
-com.frugalshield.design.ShieldTypographyKt
-com.frugalshield.design.Type
 com.frugalshield.filter.BlockSenderStore:
     public static final int $stable
     private static final java.lang.String PREFS
@@ -21363,6 +21346,69 @@ com.frugalshield.service.ScamNotificationGuard:
     private static final java.lang.String TAG
     public static final synthetic java.util.Set access$getWATCHED_PACKAGES$cp()
     private final com.frugalshield.ml.DecisionResult runStage2(java.lang.String)
+com.frugalshield.sys.CrashLog:
+    public static final int $stable
+    private static final long MAX_AGE_MS
+    private static final int MAX_FILES
+    public final int unreadCount(android.content.Context)
+com.frugalshield.sys.ModelTransfer$Progress:
+    public static final int $stable
+    public void <init>()
+    public final com.frugalshield.sys.ModelTransfer$State component1()
+    public final long component2()
+    public final long component3()
+    public final java.lang.String component4()
+    public final com.frugalshield.sys.ModelTransfer$Progress copy(com.frugalshield.sys.ModelTransfer$State,long,long,java.lang.String)
+    public static synthetic com.frugalshield.sys.ModelTransfer$Progress copy$default(com.frugalshield.sys.ModelTransfer$Progress,com.frugalshield.sys.ModelTransfer$State,long,long,java.lang.String,int,java.lang.Object)
+com.frugalshield.sys.ModelTransfer$State:
+    public static kotlin.enums.EnumEntries getEntries()
+com.frugalshield.sys.ModelTransfer:
+    public static final int $stable
+    public static final java.lang.String EXPECTED_SHA256
+    private static final java.lang.String FINAL_DIR
+    private static final java.lang.String FINAL_NAME
+    private static final java.lang.String K_EXPECTED_SHA
+    private static final java.lang.String K_JOB_ID
+    public static final long MODEL_BYTES
+    public static final java.lang.String MODEL_URL
+    private static final java.lang.String PREFS
+    private static final java.lang.String STAGE_DIR
+    private static final java.lang.String TAG
+com.frugalshield.sys.UpdateManager$UpdateInfo:
+    public static final int $stable
+    public final boolean component1()
+    public final java.lang.String component2()
+    public final java.lang.String component3()
+    public final com.frugalshield.sys.UpdateManager$UpdateInfo copy(boolean,java.lang.String,java.lang.String)
+    public static synthetic com.frugalshield.sys.UpdateManager$UpdateInfo copy$default(com.frugalshield.sys.UpdateManager$UpdateInfo,boolean,java.lang.String,java.lang.String,int,java.lang.Object)
+com.frugalshield.sys.UpdateManager:
+    public static final int $stable
+    private static final long CHECK_INTERVAL_MS
+    private static final java.lang.String K_CHECKED_AT
+    private static final java.lang.String K_LATEST
+    private static final java.lang.String K_URL
+    private static final java.lang.String PREFS
+    private static final java.lang.String RELEASES_URL
+    private static final java.lang.String TAG
+com.frugalshield.sys.VllmSr$DecisionVerdict
+com.frugalshield.sys.VllmSr$ExplainResult
+com.frugalshield.sys.VllmSr:
+    public static final java.lang.String BASE_URL
+    public static final java.lang.String EXPLAIN_MODEL
+    private static final int MAX_RESPONSE_BYTES
+    private static final java.lang.String TAG
+    private static final int TIMEOUT_CONNECT_MS
+    private static final int TIMEOUT_DECISION_MS
+    private static final int TIMEOUT_EXPLAIN_MS
+    public final com.frugalshield.sys.VllmSr$DecisionVerdict decide(com.frugalshield.online.AiEndpointConfig,java.lang.String,java.lang.String)
+    public final com.frugalshield.sys.VllmSr$ExplainResult explain(com.frugalshield.online.AiEndpointConfig,java.lang.String,java.lang.String)
+    public final java.util.List getDECISION_MODELS()
+    public final java.lang.String getSTRICT_SYSTEM_PROMPT()
+    private final org.json.JSONObject newJson()
+    private final java.lang.String pickChoice(org.json.JSONObject)
+    private final org.json.JSONObject post(com.frugalshield.online.AiEndpointConfig,java.lang.String,org.json.JSONObject,int)
+    public final java.lang.String redact(java.lang.String)
+    private final java.lang.String redactIfNeeded(java.lang.String)
 com.frugalshield.ui.MainActivity:
     public static final int $stable
     public static final int REQ_POST_NOTIF
@@ -21439,8 +21485,9 @@ com.frugalshield.ui.screens.RowMsg:
     public final com.frugalshield.ui.kit.RiskLevel component3()
     public final java.lang.String component4()
     public final java.lang.String component5()
-    public final com.frugalshield.ui.screens.RowMsg copy(java.lang.String,java.lang.String,com.frugalshield.ui.kit.RiskLevel,java.lang.String,java.lang.String)
-    public static synthetic com.frugalshield.ui.screens.RowMsg copy$default(com.frugalshield.ui.screens.RowMsg,java.lang.String,java.lang.String,com.frugalshield.ui.kit.RiskLevel,java.lang.String,java.lang.String,int,java.lang.Object)
+    public final boolean component6()
+    public final com.frugalshield.ui.screens.RowMsg copy(java.lang.String,java.lang.String,com.frugalshield.ui.kit.RiskLevel,java.lang.String,java.lang.String,boolean)
+    public static synthetic com.frugalshield.ui.screens.RowMsg copy$default(com.frugalshield.ui.screens.RowMsg,java.lang.String,java.lang.String,com.frugalshield.ui.kit.RiskLevel,java.lang.String,java.lang.String,boolean,int,java.lang.Object)
 com.frugalshield.ui.screens.SetupScreensKt:
     private static final java.lang.String BENCH_NOTE
     private static final java.lang.String DEFAULT_LANG_TAG
@@ -21471,14 +21518,10 @@ com.frugalshield.ui.theme.BrandGround:
     public static final int $stable
     public final long getCobaltBrightDark-0d7_KjU()
     public final long getCobaltBrightLight-0d7_KjU()
-    public final long getGreenDark-0d7_KjU()
-    public final long getGreenLight-0d7_KjU()
     public final long getIndigoDeepDark-0d7_KjU()
     public final long getIndigoDeepLight-0d7_KjU()
     public final long getPeriwinkleDark-0d7_KjU()
     public final long getPeriwinkleLight-0d7_KjU()
-    public final long getRedDark-0d7_KjU()
-    public final long getRedLight-0d7_KjU()
 com.frugalshield.ui.theme.DitherChrome:
     public static final int $stable
     public final long component1-0d7_KjU()
@@ -21504,6 +21547,8 @@ com.frugalshield.ui.theme.Serif:
 com.frugalshield.ui.theme.SignalColors:
     public static final int $stable
     public final long component1-0d7_KjU()
+    public final long component10-0d7_KjU()
+    public final long component11-0d7_KjU()
     public final long component2-0d7_KjU()
     public final long component3-0d7_KjU()
     public final long component4-0d7_KjU()
@@ -21512,8 +21557,9 @@ com.frugalshield.ui.theme.SignalColors:
     public final long component7-0d7_KjU()
     public final long component8-0d7_KjU()
     public final long component9-0d7_KjU()
-    public final com.frugalshield.ui.theme.SignalColors copy-5r9EGqc(long,long,long,long,long,long,long,long,long)
-    public static synthetic com.frugalshield.ui.theme.SignalColors copy-5r9EGqc$default(com.frugalshield.ui.theme.SignalColors,long,long,long,long,long,long,long,long,long,int,java.lang.Object)
+    public final com.frugalshield.ui.theme.SignalColors copy-KpyCeHw(long,long,long,long,long,long,long,long,long,long,long)
+    public static synthetic com.frugalshield.ui.theme.SignalColors copy-KpyCeHw$default(com.frugalshield.ui.theme.SignalColors,long,long,long,long,long,long,long,long,long,long,long,int,java.lang.Object)
+    public final long getRing-0d7_KjU()
 com.google.common.util.concurrent.ListenableFuture:
     public abstract void addListener(java.lang.Runnable,java.util.concurrent.Executor)
 com.google.crypto.tink.AccessesPartialKey
@@ -26080,7 +26126,6 @@ kotlin.ExceptionsKt__ExceptionsKt:
     private static final void printStackTrace(java.lang.Throwable)
     private static final void printStackTrace(java.lang.Throwable,java.io.PrintStream)
     private static final void printStackTrace(java.lang.Throwable,java.io.PrintWriter)
-    public static final java.lang.String stackTraceToString(java.lang.Throwable)
 kotlin.ExperimentalMultiplatform
 kotlin.ExperimentalStdlibApi
 kotlin.ExperimentalSubclassOptIn
@@ -26442,7 +26487,6 @@ kotlin.collections.ArraysKt___ArraysJvmKt:
     private static final java.lang.String contentToString(java.lang.Object[])
     private static final java.lang.String contentToString(short[])
     private static final java.lang.String contentToString(boolean[])
-    public static final byte[] copyInto(byte[],byte[],int,int,int)
     public static final double[] copyInto(double[],double[],int,int,int)
     public static final short[] copyInto(short[],short[],int,int,int)
     public static final boolean[] copyInto(boolean[],boolean[],int,int,int)
@@ -27275,7 +27319,6 @@ kotlin.collections.ArraysKt___ArraysKt:
     private static final boolean isNotEmpty(java.lang.Object[])
     private static final boolean isNotEmpty(short[])
     private static final boolean isNotEmpty(boolean[])
-    public static final java.lang.Appendable joinTo(byte[],java.lang.Appendable,java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
     public static final java.lang.Appendable joinTo(char[],java.lang.Appendable,java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
     public static final java.lang.Appendable joinTo(double[],java.lang.Appendable,java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
     public static final java.lang.Appendable joinTo(float[],java.lang.Appendable,java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
@@ -27293,7 +27336,6 @@ kotlin.collections.ArraysKt___ArraysKt:
     public static synthetic java.lang.Appendable joinTo$default(java.lang.Object[],java.lang.Appendable,java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1,int,java.lang.Object)
     public static synthetic java.lang.Appendable joinTo$default(short[],java.lang.Appendable,java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1,int,java.lang.Object)
     public static synthetic java.lang.Appendable joinTo$default(boolean[],java.lang.Appendable,java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1,int,java.lang.Object)
-    public static final java.lang.String joinToString(byte[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
     public static final java.lang.String joinToString(char[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
     public static final java.lang.String joinToString(double[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
     public static final java.lang.String joinToString(float[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
@@ -27302,7 +27344,6 @@ kotlin.collections.ArraysKt___ArraysKt:
     public static final java.lang.String joinToString(java.lang.Object[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
     public static final java.lang.String joinToString(short[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
     public static final java.lang.String joinToString(boolean[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1)
-    public static synthetic java.lang.String joinToString$default(byte[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1,int,java.lang.Object)
     public static synthetic java.lang.String joinToString$default(char[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1,int,java.lang.Object)
     public static synthetic java.lang.String joinToString$default(double[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1,int,java.lang.Object)
     public static synthetic java.lang.String joinToString$default(float[],java.lang.CharSequence,java.lang.CharSequence,java.lang.CharSequence,int,java.lang.CharSequence,kotlin.jvm.functions.Function1,int,java.lang.Object)
@@ -28455,7 +28496,6 @@ kotlin.collections.CollectionsKt___CollectionsKt:
     private static final int count(java.util.Collection)
     public static final java.util.List distinct(java.lang.Iterable)
     public static final java.util.List distinctBy(java.lang.Iterable,kotlin.jvm.functions.Function1)
-    public static final java.util.List drop(java.lang.Iterable,int)
     public static final java.util.List dropLast(java.util.List,int)
     public static final java.util.List dropLastWhile(java.util.List,kotlin.jvm.functions.Function1)
     public static final java.util.List dropWhile(java.lang.Iterable,kotlin.jvm.functions.Function1)
@@ -28508,7 +28548,6 @@ kotlin.collections.CollectionsKt___CollectionsKt:
     public static final int indexOfFirst(java.util.List,kotlin.jvm.functions.Function1)
     public static final int indexOfLast(java.lang.Iterable,kotlin.jvm.functions.Function1)
     public static final int indexOfLast(java.util.List,kotlin.jvm.functions.Function1)
-    public static final java.lang.Object last(java.lang.Iterable)
     public static final java.lang.Object last(java.lang.Iterable,kotlin.jvm.functions.Function1)
     public static final java.lang.Object last(java.util.List,kotlin.jvm.functions.Function1)
     public static final int lastIndexOf(java.lang.Iterable,java.lang.Object)
@@ -29137,13 +29176,31 @@ kotlin.internal.jdk8.JDK8PlatformImplementations:
     public kotlin.text.MatchGroup getMatchResultNamedGroup(java.util.regex.MatchResult,java.lang.String)
 kotlin.io.AccessDeniedException
 kotlin.io.ByteStreamsKt$iterator$1
-kotlin.io.ByteStreamsKt
+kotlin.io.ByteStreamsKt:
+    private static final java.io.BufferedInputStream buffered(java.io.InputStream,int)
+    private static final java.io.BufferedOutputStream buffered(java.io.OutputStream,int)
+    static synthetic java.io.BufferedInputStream buffered$default(java.io.InputStream,int,int,java.lang.Object)
+    static synthetic java.io.BufferedOutputStream buffered$default(java.io.OutputStream,int,int,java.lang.Object)
+    private static final java.io.BufferedReader bufferedReader(java.io.InputStream,java.nio.charset.Charset)
+    static synthetic java.io.BufferedReader bufferedReader$default(java.io.InputStream,java.nio.charset.Charset,int,java.lang.Object)
+    private static final java.io.BufferedWriter bufferedWriter(java.io.OutputStream,java.nio.charset.Charset)
+    static synthetic java.io.BufferedWriter bufferedWriter$default(java.io.OutputStream,java.nio.charset.Charset,int,java.lang.Object)
+    private static final java.io.ByteArrayInputStream byteInputStream(java.lang.String,java.nio.charset.Charset)
+    static synthetic java.io.ByteArrayInputStream byteInputStream$default(java.lang.String,java.nio.charset.Charset,int,java.lang.Object)
+    private static final java.io.ByteArrayInputStream inputStream(byte[])
+    private static final java.io.ByteArrayInputStream inputStream(byte[],int,int)
+    public static final kotlin.collections.ByteIterator iterator(java.io.BufferedInputStream)
+    public static final byte[] readBytes(java.io.InputStream,int)
+    public static synthetic byte[] readBytes$default(java.io.InputStream,int,int,java.lang.Object)
+    private static final java.io.InputStreamReader reader(java.io.InputStream,java.nio.charset.Charset)
+    static synthetic java.io.InputStreamReader reader$default(java.io.InputStream,java.nio.charset.Charset,int,java.lang.Object)
+    private static final java.io.OutputStreamWriter writer(java.io.OutputStream,java.nio.charset.Charset)
+    static synthetic java.io.OutputStreamWriter writer$default(java.io.OutputStream,java.nio.charset.Charset,int,java.lang.Object)
 kotlin.io.CloseableKt:
     private static final java.lang.Object use(java.io.Closeable,kotlin.jvm.functions.Function1)
 kotlin.io.ConsoleKt
 kotlin.io.ConstantsKt
 kotlin.io.ExceptionsKt
-kotlin.io.ExposingBufferByteArrayOutputStream
 kotlin.io.FileAlreadyExistsException
 kotlin.io.FilePathComponents
 kotlin.io.FileSystemException
@@ -29182,9 +29239,6 @@ kotlin.io.FilesKt__FileReadWriteKt:
     private static final java.io.FileOutputStream outputStream(java.io.File)
     private static final java.io.PrintWriter printWriter(java.io.File,java.nio.charset.Charset)
     static synthetic java.io.PrintWriter printWriter$default(java.io.File,java.nio.charset.Charset,int,java.lang.Object)
-    public static final byte[] readBytes(java.io.File)
-    public static final java.lang.String readText(java.io.File,java.nio.charset.Charset)
-    public static synthetic java.lang.String readText$default(java.io.File,java.nio.charset.Charset,int,java.lang.Object)
     private static final java.io.InputStreamReader reader(java.io.File,java.nio.charset.Charset)
     static synthetic java.io.InputStreamReader reader$default(java.io.File,java.nio.charset.Charset,int,java.lang.Object)
     public static final java.lang.Object useLines(java.io.File,java.nio.charset.Charset,kotlin.jvm.functions.Function1)
@@ -29240,10 +29294,7 @@ kotlin.io.TextStreamsKt:
     private static final java.io.BufferedWriter buffered(java.io.Writer,int)
     static synthetic java.io.BufferedReader buffered$default(java.io.Reader,int,int,java.lang.Object)
     static synthetic java.io.BufferedWriter buffered$default(java.io.Writer,int,int,java.lang.Object)
-    public static final long copyTo(java.io.Reader,java.io.Writer,int)
-    public static synthetic long copyTo$default(java.io.Reader,java.io.Writer,int,int,java.lang.Object)
     public static final byte[] readBytes(java.net.URL)
-    public static final java.lang.String readText(java.io.Reader)
     private static final java.lang.String readText(java.net.URL,java.nio.charset.Charset)
     static synthetic java.lang.String readText$default(java.net.URL,java.nio.charset.Charset,int,java.lang.Object)
     private static final java.io.StringReader reader(java.lang.String)
@@ -30793,7 +30844,6 @@ kotlin.text.StringsKt__StringsJVMKt:
     private static final boolean contentEquals(java.lang.String,java.lang.StringBuffer)
     public static final java.lang.String decapitalize(java.lang.String)
     public static final java.lang.String decapitalize(java.lang.String,java.util.Locale)
-    public static final java.lang.String decodeToString(byte[])
     public static final java.lang.String decodeToString(byte[],int,int,boolean)
     public static synthetic java.lang.String decodeToString$default(byte[],int,int,boolean,int,java.lang.Object)
     public static final byte[] encodeToByteArray(java.lang.String)
@@ -30842,7 +30892,6 @@ kotlin.text.StringsKt__StringsJVMKt:
     private static final java.lang.String uppercase(java.lang.String)
     private static final java.lang.String uppercase(java.lang.String,java.util.Locale)
 kotlin.text.StringsKt__StringsKt$iterator$1
-kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$1
 kotlin.text.StringsKt__StringsKt$splitToSequence$2
 kotlin.text.StringsKt__StringsKt:
     public void <init>()
@@ -30879,8 +30928,6 @@ kotlin.text.StringsKt__StringsKt:
     public static synthetic java.lang.CharSequence padEnd$default(java.lang.CharSequence,int,char,int,java.lang.Object)
     public static synthetic java.lang.CharSequence padStart$default(java.lang.CharSequence,int,char,int,java.lang.Object)
     public static synthetic java.lang.String padStart$default(java.lang.String,int,char,int,java.lang.Object)
-    private static final kotlin.sequences.Sequence rangesDelimitedBy$StringsKt__StringsKt(java.lang.CharSequence,char[],int,boolean,int)
-    static synthetic kotlin.sequences.Sequence rangesDelimitedBy$StringsKt__StringsKt$default(java.lang.CharSequence,char[],int,boolean,int,int,java.lang.Object)
     public static final java.lang.CharSequence removePrefix(java.lang.CharSequence,java.lang.CharSequence)
     public static final java.lang.CharSequence removeRange(java.lang.CharSequence,int,int)
     public static final java.lang.CharSequence removeRange(java.lang.CharSequence,kotlin.ranges.IntRange)
@@ -30916,9 +30963,7 @@ kotlin.text.StringsKt__StringsKt:
     private static final java.lang.String replaceRange(java.lang.String,int,int,java.lang.CharSequence)
     private static final java.lang.String replaceRange(java.lang.String,kotlin.ranges.IntRange,java.lang.CharSequence)
     private static final java.util.List split(java.lang.CharSequence,kotlin.text.Regex,int)
-    public static final java.util.List split(java.lang.CharSequence,char[],boolean,int)
     static synthetic java.util.List split$default(java.lang.CharSequence,kotlin.text.Regex,int,int,java.lang.Object)
-    public static synthetic java.util.List split$default(java.lang.CharSequence,char[],boolean,int,int,java.lang.Object)
     private static final kotlin.sequences.Sequence splitToSequence(java.lang.CharSequence,kotlin.text.Regex,int)
     public static final kotlin.sequences.Sequence splitToSequence(java.lang.CharSequence,char[],boolean,int)
     static synthetic kotlin.sequences.Sequence splitToSequence$default(java.lang.CharSequence,kotlin.text.Regex,int,int,java.lang.Object)
@@ -34938,7 +34983,7 @@ androidx.collection.MutableIntObjectMap:
     public static void initializeMetadata()
     public static boolean isEmpty()
     public static void set()
-androidx.collection.MutableIntSet$$InternalSyntheticThrowCCEIfNotNull$278$995dfe35f0e5505f678e43458fbb44859b6e0f405b57eec5d76e20ed363f27dd$0
+androidx.collection.MutableIntSet$$InternalSyntheticThrowCCEIfNotNull$279$995dfe35f0e5505f678e43458fbb44859b6e0f405b57eec5d76e20ed363f27dd$0
 androidx.collection.MutableIntSet
 androidx.collection.MutableLongSet:
     public static void adjustStorage()
@@ -35815,8 +35860,6 @@ androidx.compose.foundation.BackgroundKt$background$$inlined$debugInspectorInfo$
 androidx.compose.foundation.BackgroundKt$background$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.BackgroundKt$background-bw27NRU$$inlined$debugInspectorInfo$1$$InternalSyntheticThrowCCEIfNotNull$46$c9c3c5b1b86ea217e3356ad06dbce618aded832ee31ba436111a1453d967d754$0
 androidx.compose.foundation.BackgroundKt$background-bw27NRU$$inlined$debugInspectorInfo$1
-androidx.compose.foundation.BackgroundKt:
-    public static synthetic androidx.compose.ui.Modifier background-bw27NRU$default(androidx.compose.ui.Modifier,long)
 androidx.compose.foundation.BackgroundNode:
     public static void drawOutline()
     public static void drawRect()
@@ -36490,10 +36533,8 @@ androidx.compose.foundation.layout.Arrangement:
     public static final androidx.compose.foundation.layout.Arrangement$HorizontalOrVertical SpaceEvenly
     public static androidx.compose.foundation.layout.Arrangement$Center$1 getCenter()
     public static androidx.compose.foundation.layout.Arrangement$Horizontal getEnd()
-    public static androidx.compose.foundation.layout.Arrangement$SpaceBetween$1 getSpaceBetween()
     public static androidx.compose.foundation.layout.Arrangement$Horizontal getStart()
     public static androidx.compose.foundation.layout.Arrangement$Vertical getTop()
-    public static androidx.compose.foundation.layout.Arrangement$SpacedAligned spacedBy-0680j_4(float)
 androidx.compose.foundation.layout.BoxChildDataElement:
     public final kotlin.jvm.functions.Function1 inspectorInfo
     public static androidx.compose.foundation.layout.BoxChildDataNode create()
@@ -36676,7 +36717,6 @@ androidx.compose.foundation.layout.PaddingKt$padding$4
 androidx.compose.foundation.layout.PaddingKt:
     public static final androidx.compose.foundation.layout.PaddingValuesImpl PaddingValues-a9UjIt4(float,float,float,float)
     public static final float calculateEndPadding(androidx.compose.foundation.layout.PaddingValues,androidx.compose.ui.unit.LayoutDirection)
-    public static androidx.compose.ui.Modifier padding-VpY3zN4$default(androidx.compose.ui.Modifier,float)
 androidx.compose.foundation.layout.PaddingNode$measure$1:
     public final void invoke$3()
 androidx.compose.foundation.layout.PaddingNode:
@@ -36766,10 +36806,6 @@ androidx.compose.foundation.layout.SizeKt:
     public static final androidx.compose.foundation.layout.WrapContentElement WrapContentSizeTopStart
     public static final androidx.compose.foundation.layout.WrapContentElement WrapContentWidthCenter
     public static final androidx.compose.foundation.layout.WrapContentElement WrapContentWidthStart
-    public static synthetic androidx.compose.ui.Modifier fillMaxHeight$default(androidx.compose.ui.Modifier)
-    public static androidx.compose.ui.Modifier fillMaxSize$default()
-    public static synthetic androidx.compose.ui.Modifier fillMaxWidth$default(androidx.compose.ui.Modifier)
-    public static synthetic androidx.compose.ui.Modifier heightIn-VpY3zN4$default(androidx.compose.ui.Modifier,float)
 androidx.compose.foundation.layout.SizeMode$EnumUnboxingLocalUtility
 androidx.compose.foundation.layout.SizeMode
 androidx.compose.foundation.layout.SizeNode$measure$1:
@@ -36824,6 +36860,7 @@ androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$statusBarsPaddi
 androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$statusBarsPadding$$inlined$debugInspectorInfo$1
 androidx.compose.foundation.layout.WindowInsetsPadding_androidKt$statusBarsPadding$$inlined$windowInsetsPadding$1:
     public final androidx.compose.ui.Modifier invoke()
+androidx.compose.foundation.layout.WindowInsetsPadding_androidKt
 androidx.compose.foundation.layout.WrapContentElement$Companion$height$1:
     public final long invoke-5SAbXVA()
 androidx.compose.foundation.layout.WrapContentElement$Companion$size$1
@@ -37934,7 +37971,12 @@ androidx.compose.material3.ColorSchemeKt$LocalTonalElevationEnabled$1:
 androidx.compose.material3.ColorSchemeKt$WhenMappings
 androidx.compose.material3.ContentColorKt$LocalContentColor$1:
     public static long invoke-0d7_KjU()
-androidx.compose.material3.MaterialTheme
+androidx.compose.material3.MaterialTheme:
+    public static final int $stable
+    public static final androidx.compose.material3.MaterialTheme INSTANCE
+    static void <clinit>()
+    public static androidx.compose.material3.Shapes getShapes()
+    public static androidx.compose.material3.Typography getTypography()
 androidx.compose.material3.MaterialThemeKt$MaterialTheme$1:
     public final void invoke$2()
 androidx.compose.material3.MaterialThemeKt$MaterialTheme$2:
@@ -38256,10 +38298,12 @@ androidx.compose.material3.tokens.PaletteTokens:
     public static final long NeutralVariant100
     public static final long NeutralVariant20
     public static final long NeutralVariant40
+    public static final long NeutralVariant60
     public static final long NeutralVariant70
     public static final long NeutralVariant95
     public static final long NeutralVariant99
     public static final long Primary0
+    public static final long Primary20
     public static final long Primary50
     public static final long Primary60
     public static final long Primary70
@@ -38501,8 +38545,6 @@ androidx.compose.runtime.ComposableSingletons$CompositionKt:
     public static androidx.compose.runtime.internal.ComposableLambdaImpl lambda-2
     public static kotlin.jvm.functions.Function2 getLambda-1$runtime_release()
     public static kotlin.jvm.functions.Function2 getLambda-2$runtime_release()
-androidx.compose.runtime.ComposablesKt:
-    public static final int getCurrentCompositeKeyHash(androidx.compose.runtime.Composer)
 androidx.compose.runtime.ComposeNodeLifecycleCallback:
     public abstract void onDeactivate()
     public abstract void onRelease()
@@ -38560,7 +38602,7 @@ androidx.compose.runtime.Composer:
     public abstract void startReusableNode()
     public abstract void updateRememberedValue(java.lang.Object)
     public abstract void useNode()
-androidx.compose.runtime.ComposerImpl$$InternalSyntheticThrowCCEIfNotNull$146$063a0a8cadbfa8d63e10930c0b04c2427b8214f8ac50581fc7ccbadab9fc87ea$0
+androidx.compose.runtime.ComposerImpl$$InternalSyntheticThrowCCEIfNotNull$147$063a0a8cadbfa8d63e10930c0b04c2427b8214f8ac50581fc7ccbadab9fc87ea$0
 androidx.compose.runtime.ComposerImpl$CompositionContextHolder:
     public static androidx.compose.runtime.ComposerImpl$CompositionContextImpl getRef()
 androidx.compose.runtime.ComposerImpl$CompositionContextImpl:
@@ -38604,15 +38646,12 @@ androidx.compose.runtime.ComposerImpl:
     public static void ensureWriter()
     public static void exitGroup()
     public static void finalizeCompose()
-    public final androidx.compose.runtime.Applier getApplier()
     public final kotlin.coroutines.CoroutineContext getApplyCoroutineContext()
     public static boolean getAreChildrenComposing$runtime_release()
     public static androidx.compose.runtime.ControlledComposition getComposition()
     public final androidx.compose.runtime.tooling.CompositionData getCompositionData()
     public final int getCompoundKeyHash()
-    public final androidx.compose.runtime.PersistentCompositionLocalMap getCurrentCompositionLocalMap()
     public static androidx.compose.runtime.changelist.ChangeList getDeferredChanges$runtime_release()
-    public final boolean getInserting()
     public static java.lang.Object getNode()
     public static androidx.compose.runtime.SlotReader getReader$runtime_release()
     public final androidx.compose.runtime.RecomposeScope getRecomposeScope()
@@ -39086,7 +39125,6 @@ androidx.compose.runtime.ScopeUpdateScope
 androidx.compose.runtime.SdkStubsFallbackFrameClock$withFrameNanos$2:
     public final java.lang.Object invoke$3()
 androidx.compose.runtime.SkippableUpdater:
-    public static final synthetic androidx.compose.runtime.SkippableUpdater box-impl(androidx.compose.runtime.Composer)
     public static synthetic androidx.compose.runtime.Composer unbox-impl()
 androidx.compose.runtime.SlotReader:
     public static final int $stable
@@ -40397,10 +40435,10 @@ androidx.compose.ui.focus.FocusableChildrenComparator:
     public static int compare()
     public static androidx.compose.runtime.collection.MutableVector pathFromRoot(androidx.compose.ui.node.LayoutNode)
 androidx.compose.ui.focus.OneDimensionalFocusSearchKt$WhenMappings
-androidx.compose.ui.focus.OneDimensionalFocusSearchKt$generateAndSearchChildren$1$$InternalSyntheticThrowCCEIfNotNull$103$ea2f380c81e9e56d0b8489cd4bba05a75e91b1f13cdf5815902807d3cd2aa362$0
+androidx.compose.ui.focus.OneDimensionalFocusSearchKt$generateAndSearchChildren$1$$InternalSyntheticThrowCCEIfNotNull$104$ea2f380c81e9e56d0b8489cd4bba05a75e91b1f13cdf5815902807d3cd2aa362$0
 androidx.compose.ui.focus.OneDimensionalFocusSearchKt$generateAndSearchChildren$1
 androidx.compose.ui.focus.TwoDimensionalFocusSearchKt$WhenMappings
-androidx.compose.ui.focus.TwoDimensionalFocusSearchKt$generateAndSearchChildren$1$$InternalSyntheticThrowCCEIfNotNull$168$04f0c2f7cb39e8d8bd9247df823c51d342e6e4d17b2b8814cdfc22288eb5b0bb$0
+androidx.compose.ui.focus.TwoDimensionalFocusSearchKt$generateAndSearchChildren$1$$InternalSyntheticThrowCCEIfNotNull$169$04f0c2f7cb39e8d8bd9247df823c51d342e6e4d17b2b8814cdfc22288eb5b0bb$0
 androidx.compose.ui.focus.TwoDimensionalFocusSearchKt$generateAndSearchChildren$1
 androidx.compose.ui.geometry.CornerRadius$Companion
 androidx.compose.ui.geometry.CornerRadius:
@@ -41843,13 +41881,13 @@ androidx.compose.ui.node.AlignmentLines:
     public abstract void setUsedDuringParentMeasurement$ui_release()
 androidx.compose.ui.node.AlignmentLinesOwner:
     public abstract java.util.HashMap calculateAlignmentLines()
-androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$155$6e0e3aa2ed280a3d49d3bbcc500b2b3ddb88cc774afd0ad6d0d6e0f23aef2b2b$0
-androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$155$6e0e3aa2ed280a3d49d3bbcc500b2b3ddb88cc774afd0ad6d0d6e0f23aef2b2b$1
-androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$155$6e0e3aa2ed280a3d49d3bbcc500b2b3ddb88cc774afd0ad6d0d6e0f23aef2b2b$2
+androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$156$6e0e3aa2ed280a3d49d3bbcc500b2b3ddb88cc774afd0ad6d0d6e0f23aef2b2b$0
+androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$156$6e0e3aa2ed280a3d49d3bbcc500b2b3ddb88cc774afd0ad6d0d6e0f23aef2b2b$1
+androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$156$6e0e3aa2ed280a3d49d3bbcc500b2b3ddb88cc774afd0ad6d0d6e0f23aef2b2b$2
 androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$7$3e260ccdb2c62e0fa7052269f322ebc39114f92dab6192c0103e9ce37415b129$0
 androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$7$e32183bba448871fc58a1bc1fa949ef05f96cf21d57e4acded7ba05d151c58ca$0
 androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$9$960aa321f39fe54effb9db94d7d8aa5ecac48931e4df04ad2884efda5987534e$0
-androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$96$f333280ab3c2d798595492ec47c101aaac12127903b2bafb42c3b40243004989$0
+androidx.compose.ui.node.BackwardsCompatNode$$InternalSyntheticThrowCCEIfNotNull$98$f333280ab3c2d798595492ec47c101aaac12127903b2bafb42c3b40243004989$0
 androidx.compose.ui.node.BackwardsCompatNode$initializeModifier$2:
     public final void invoke()
 androidx.compose.ui.node.BackwardsCompatNode$initializeModifier$3
@@ -41899,11 +41937,7 @@ androidx.compose.ui.node.ComposeUiNode$Companion:
     public static final kotlin.jvm.functions.Function2 SetLayoutDirection
     public static final kotlin.jvm.functions.Function2 SetViewConfiguration
     public static final kotlin.jvm.functions.Function0 VirtualConstructor
-    public static androidx.compose.ui.node.LayoutNode$Companion$Constructor$1 getConstructor()
-    public static androidx.compose.ui.node.ComposeUiNode$Companion$SetCompositeKeyHash$1 getSetCompositeKeyHash()
-    public static androidx.compose.ui.node.ComposeUiNode$Companion$SetMeasurePolicy$1 getSetMeasurePolicy()
     public static kotlin.jvm.functions.Function2 getSetModifier()
-    public static androidx.compose.ui.node.ComposeUiNode$Companion$SetResolvedCompositionLocals$1 getSetResolvedCompositionLocals()
 androidx.compose.ui.node.ComposeUiNode:
     public abstract void setCompositeKeyHash()
     public abstract void setCompositionLocalMap()
@@ -42008,11 +42042,11 @@ androidx.compose.ui.node.LayoutModifierNode$maxIntrinsicHeight$1
 androidx.compose.ui.node.LayoutModifierNode$maxIntrinsicWidth$1
 androidx.compose.ui.node.LayoutModifierNode$minIntrinsicHeight$1
 androidx.compose.ui.node.LayoutModifierNode$minIntrinsicWidth$1
-androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$201$06b184e785257c42f39f923a93a4e78575b78525ef8875ded2364f0f1d8f0ede$0
-androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$218$03a6d961604b374ac0910d8983169a94be5d99ff45e5f28c8ed4f17fe6443148$0
-androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$230$f17a37c4453f2c487f8ab0384feca43af26837eb0767a0aef375e140da6eaae7$0
-androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$247$cc3cd699e603d6edc4919236911ab2d79809112d96dfa3ae11e11993a312afeb$0
-androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$260$0440129b1e99bb2677cc6ae36f243d2a24705657b5751c2621915102fe37b9f9$0
+androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$202$06b184e785257c42f39f923a93a4e78575b78525ef8875ded2364f0f1d8f0ede$0
+androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$219$03a6d961604b374ac0910d8983169a94be5d99ff45e5f28c8ed4f17fe6443148$0
+androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$231$f17a37c4453f2c487f8ab0384feca43af26837eb0767a0aef375e140da6eaae7$0
+androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$248$cc3cd699e603d6edc4919236911ab2d79809112d96dfa3ae11e11993a312afeb$0
+androidx.compose.ui.node.LayoutModifierNodeCoordinator$$InternalSyntheticThrowCCEIfNotNull$261$0440129b1e99bb2677cc6ae36f243d2a24705657b5751c2621915102fe37b9f9$0
 androidx.compose.ui.node.LayoutModifierNodeCoordinator$Companion
 androidx.compose.ui.node.LayoutModifierNodeCoordinator:
     public static final androidx.compose.ui.node.LayoutModifierNodeCoordinator$Companion Companion
@@ -44057,10 +44091,10 @@ androidx.compose.ui.text.caches.SimpleArrayMap:
     public final java.lang.Object valueAt(int)
 androidx.compose.ui.text.font.AndroidFont$TypefaceLoader
 androidx.compose.ui.text.font.AndroidFont
-androidx.compose.ui.text.font.AndroidFontLoader$$InternalSyntheticThrowCCEIfNotNull$140$b663a48dbef432d01d36ffc53a124fef7a5f1d78703ba8b6e80c67c77751099b$0
-androidx.compose.ui.text.font.AndroidFontLoader$$InternalSyntheticThrowCCEIfNotNull$140$b663a48dbef432d01d36ffc53a124fef7a5f1d78703ba8b6e80c67c77751099b$1
-androidx.compose.ui.text.font.AndroidFontLoader$$InternalSyntheticThrowCCEIfNotNull$94$5fb84b31842a528f59822ccc7c97b00af4f45ea8b1cf80e2d8f01a7ee8812bca$0
-androidx.compose.ui.text.font.AndroidFontLoader$$InternalSyntheticThrowCCEIfNotNull$94$5fb84b31842a528f59822ccc7c97b00af4f45ea8b1cf80e2d8f01a7ee8812bca$1
+androidx.compose.ui.text.font.AndroidFontLoader$$InternalSyntheticThrowCCEIfNotNull$141$b663a48dbef432d01d36ffc53a124fef7a5f1d78703ba8b6e80c67c77751099b$0
+androidx.compose.ui.text.font.AndroidFontLoader$$InternalSyntheticThrowCCEIfNotNull$141$b663a48dbef432d01d36ffc53a124fef7a5f1d78703ba8b6e80c67c77751099b$1
+androidx.compose.ui.text.font.AndroidFontLoader$$InternalSyntheticThrowCCEIfNotNull$96$5fb84b31842a528f59822ccc7c97b00af4f45ea8b1cf80e2d8f01a7ee8812bca$0
+androidx.compose.ui.text.font.AndroidFontLoader$$InternalSyntheticThrowCCEIfNotNull$96$5fb84b31842a528f59822ccc7c97b00af4f45ea8b1cf80e2d8f01a7ee8812bca$1
 androidx.compose.ui.text.font.AndroidFontLoader:
     public static final int $stable
     public final java.lang.Object cacheKey
@@ -45426,7 +45460,7 @@ androidx.core.os.LocaleListCompat:
     public final int size()
     public final java.lang.String toLanguageTags()
     public static androidx.core.os.LocaleListCompat wrap(android.os.LocaleList)
-androidx.core.os.LocaleListCompatWrapper$$InternalSyntheticThrowCCEIfNotNull$278$eabde584e09f5dbef5e5c77b987ffae1119ec566c4556bde1e78e256d6ae9d7b$0
+androidx.core.os.LocaleListCompatWrapper$$InternalSyntheticThrowCCEIfNotNull$279$eabde584e09f5dbef5e5c77b987ffae1119ec566c4556bde1e78e256d6ae9d7b$0
 androidx.core.os.LocaleListCompatWrapper
 androidx.core.os.LocaleListInterface:
     public abstract java.util.Locale get()
@@ -46281,8 +46315,8 @@ androidx.fragment.app.BackStackRecordState:
 androidx.fragment.app.BackStackState$1:
     public static androidx.fragment.app.BackStackState createFromParcel()
     public static androidx.fragment.app.BackStackState[] newArray()
-androidx.fragment.app.DefaultSpecialEffectsController$$InternalSyntheticThrowCCEIfNotNull$278$add49128f53f01358ca62896ddedc38a5b4eeb0320142d0a267f52d4303a9fc8$0
-androidx.fragment.app.DefaultSpecialEffectsController$$InternalSyntheticThrowCCEIfNotNull$278$add49128f53f01358ca62896ddedc38a5b4eeb0320142d0a267f52d4303a9fc8$1
+androidx.fragment.app.DefaultSpecialEffectsController$$InternalSyntheticThrowCCEIfNotNull$279$add49128f53f01358ca62896ddedc38a5b4eeb0320142d0a267f52d4303a9fc8$0
+androidx.fragment.app.DefaultSpecialEffectsController$$InternalSyntheticThrowCCEIfNotNull$279$add49128f53f01358ca62896ddedc38a5b4eeb0320142d0a267f52d4303a9fc8$1
 androidx.fragment.app.DefaultSpecialEffectsController$10
 androidx.fragment.app.DefaultSpecialEffectsController$1
 androidx.fragment.app.DefaultSpecialEffectsController$2
@@ -46484,7 +46518,7 @@ androidx.fragment.app.FragmentLifecycleCallbacksDispatcher$$InternalSyntheticThr
 androidx.fragment.app.FragmentLifecycleCallbacksDispatcher$$InternalSyntheticThrowCCEIfNotNull$25$b6a8bf1d588f70892eec2d6fb98480ada178a57c3a45fd5a7d30227d1b1d8e5e$0
 androidx.fragment.app.FragmentLifecycleCallbacksDispatcher$FragmentLifecycleCallbacksHolder
 androidx.fragment.app.FragmentLifecycleCallbacksDispatcher
-androidx.fragment.app.FragmentManager$$InternalSyntheticThrowCCEIfNotNull$151$752d6b77b4cce0fc1fdff4f6290787b31bb3f81d3e4a4582aaac42e10019ba32$1
+androidx.fragment.app.FragmentManager$$InternalSyntheticThrowCCEIfNotNull$152$752d6b77b4cce0fc1fdff4f6290787b31bb3f81d3e4a4582aaac42e10019ba32$1
 androidx.fragment.app.FragmentManager$$InternalSyntheticThrowCCEIfNotNull$19$187e75057636605c28a235a70d996cf45e0be1d472587347d441f96885001de6$1
 androidx.fragment.app.FragmentManager$$InternalSyntheticThrowCCEIfNotNull$19$5e87ddcc7448f4aefa33de19a2ffde18c838b7acfb637be31a0f3c08ddf49a76$0
 androidx.fragment.app.FragmentManager$$InternalSyntheticThrowCCEIfNotNull$19$f2c43a88894f1bfa3dcb81a8cb0f5a118cf2e565c88e093250a771d2b756a8f4$0
@@ -46637,7 +46671,7 @@ androidx.fragment.app.FragmentStateManager$2
 androidx.fragment.app.FragmentStateManager
 androidx.fragment.app.FragmentStore$$InternalSyntheticThrowCCEIfNotNull$25$d496759365a697ed1ebe2498b8973aa46dc491caf41d81458ac9657516b66ec9$0
 androidx.fragment.app.FragmentStore$$InternalSyntheticThrowCCEIfNotNull$25$d496759365a697ed1ebe2498b8973aa46dc491caf41d81458ac9657516b66ec9$1
-androidx.fragment.app.FragmentStore$$InternalSyntheticThrowCCEIfNotNull$278$b9733a607829c4a180fdd2ad0ddfccf6059ba077bae6d9f92143a33c762bcf92$0
+androidx.fragment.app.FragmentStore$$InternalSyntheticThrowCCEIfNotNull$279$b9733a607829c4a180fdd2ad0ddfccf6059ba077bae6d9f92143a33c762bcf92$0
 androidx.fragment.app.FragmentStore:
     public static void addFragment()
     public final void burpActive()
@@ -46793,7 +46827,7 @@ androidx.lifecycle.ProcessLifecycleOwner:
     public static void dispatchPauseIfNeeded$lifecycle_process_release()
     public final void dispatchStopIfNeeded$lifecycle_process_release()
 androidx.lifecycle.ReportFragment$ActivityInitializationListener
-androidx.lifecycle.ReportFragment$Companion$$InternalSyntheticThrowCCEIfNotNull$131$6606f6a9d6c00feabd13f693204c7c685bcfd577a1c056fdbb01af5d22a24ba7$0
+androidx.lifecycle.ReportFragment$Companion$$InternalSyntheticThrowCCEIfNotNull$132$6606f6a9d6c00feabd13f693204c7c685bcfd577a1c056fdbb01af5d22a24ba7$0
 androidx.lifecycle.ReportFragment$Companion:
     public static androidx.lifecycle.ReportFragment get()
 androidx.lifecycle.ReportFragment$LifecycleCallbacks$Companion:
@@ -46807,7 +46841,7 @@ androidx.lifecycle.ReportFragment:
     public static void dispatchResume()
     public static void dispatchStart()
     public static void setProcessListener()
-androidx.lifecycle.SavedStateHandle$$InternalSyntheticThrowCCEIfNotNull$127$ba21a8e220df1d9e83937e71e2efe8470d16b8e2c75b3f79b3625ca0a163a78d$0
+androidx.lifecycle.SavedStateHandle$$InternalSyntheticThrowCCEIfNotNull$128$ba21a8e220df1d9e83937e71e2efe8470d16b8e2c75b3f79b3625ca0a163a78d$0
 androidx.lifecycle.SavedStateHandle$Companion:
     public static boolean validateValue()
 androidx.lifecycle.SavedStateHandle$SavingStateLiveData
@@ -47053,7 +47087,7 @@ androidx.navigation.NavControllerViewModel:
 androidx.navigation.NavDeepLink$Builder$Companion
 androidx.navigation.NavDeepLink$Builder
 androidx.navigation.NavDeepLink$Companion
-androidx.navigation.NavDeepLink$MimeType$$InternalSyntheticThrowCCEIfNotNull$278$07cbdf7f8d66286e60ed3c6c38c341e678307fb03d9a7537a089498cfde1511f$0
+androidx.navigation.NavDeepLink$MimeType$$InternalSyntheticThrowCCEIfNotNull$279$07cbdf7f8d66286e60ed3c6c38c341e678307fb03d9a7537a089498cfde1511f$0
 androidx.navigation.NavDeepLink$MimeType
 androidx.navigation.NavDeepLink$ParamQuery:
     public static void addArgumentName()
@@ -47692,6 +47726,15 @@ androidx.versionedparcelable.VersionedParcelParcel:
     public final void writeInt(int)
     public final void writeParcelable()
     public final void writeString(java.lang.String)
+com.frugalshield.ChaukasApp$Companion
+com.frugalshield.ChaukasApp$onCreate$1:
+    public int label
+    public final java.lang.Object invoke$3()
+com.frugalshield.ChaukasApp:
+    public static final com.frugalshield.ChaukasApp$Companion Companion
+    public static android.app.Application instance
+    static void <clinit>()
+    public static void createChannels()
 com.frugalshield.R$font
 com.frugalshield.R$string
 com.frugalshield.benchmark.BenchReceiver$Companion
@@ -47714,7 +47757,6 @@ com.frugalshield.context.CoercionSignalTracker:
     public static void listenCallState()
 com.frugalshield.context.RecentActivityStore$Entry:
     static void <clinit>()
-    public final java.lang.String getCategory()
     public final java.lang.String getSource()
     public final long getTimestampMs()
     public final boolean isScam()
@@ -47790,8 +47832,8 @@ com.frugalshield.online.AiEndpointConfig:
     static void <clinit>()
     public static boolean getAllowInsecure()
     public static java.lang.String getApiKey()
-    public static java.lang.String getBaseUrl()
-    public static java.lang.String getModel()
+    public final java.lang.String getBaseUrl()
+    public final java.lang.String getModel()
 com.frugalshield.online.EngineMode:
     public static final synthetic kotlin.enums.EnumEntries $ENTRIES
 com.frugalshield.online.HybridRouter$Path:
@@ -47816,9 +47858,8 @@ com.frugalshield.online.KeyStoreHelper:
     public static final com.frugalshield.online.KeyStoreHelper INSTANCE
     static void <clinit>()
     public static int counter()
-    public static com.frugalshield.online.EngineMode engineMode()
+    public static com.frugalshield.online.EngineMode engineMode(android.content.Context)
     public static java.lang.String languageTag()
-    public static com.frugalshield.online.AiEndpointConfig loadOnlineConfig()
     public static android.content.SharedPreferences plain()
     public static android.content.SharedPreferences prefs()
     public static void setEngineMode()
@@ -47851,6 +47892,48 @@ com.frugalshield.service.ScamNotificationGuard:
     public static final com.frugalshield.service.ScamNotificationGuard$Companion Companion
     public com.frugalshield.context.CoercionSignalTracker coercionTracker
     public static java.lang.String format()
+com.frugalshield.sys.CrashLog:
+    public static final com.frugalshield.sys.CrashLog INSTANCE
+    static void <clinit>()
+    public static void clear()
+    public static void install()
+    public static void markAllSeen()
+    public static void prune()
+    public static void share()
+com.frugalshield.sys.ModelTransfer$Progress:
+    static void <clinit>()
+    public final long getBytesSoFar()
+    public final long getBytesTotal()
+    public final java.lang.String getReason()
+    public final com.frugalshield.sys.ModelTransfer$State getState()
+com.frugalshield.sys.ModelTransfer$State:
+    public static final synthetic kotlin.enums.EnumEntries $ENTRIES
+com.frugalshield.sys.ModelTransfer$queryProgress$col$1:
+    public static java.lang.Integer invoke$9()
+com.frugalshield.sys.ModelTransfer$verifyAndInstall$hex$1
+com.frugalshield.sys.ModelTransfer:
+    public static boolean isInstalled(android.content.Context)
+    public static void restore()
+    public static boolean start()
+com.frugalshield.sys.UpdateManager$UpdateInfo:
+    static void <clinit>()
+    public static boolean getAvailable()
+    public static java.lang.String getLatest()
+    public static java.lang.String getUrl()
+com.frugalshield.sys.UpdateManager:
+    public static final com.frugalshield.sys.UpdateManager INSTANCE
+    static void <clinit>()
+    public static boolean isNewer()
+    public static long lastCheckedAt()
+    public static void openRelease()
+    public static boolean shouldAutoCheck()
+com.frugalshield.sys.VllmSr:
+    public static final int $stable
+    public static final java.util.List DECISION_MODELS
+    public static final com.frugalshield.sys.VllmSr INSTANCE
+    public static final java.util.List REDACTORS
+    public static final java.lang.String STRICT_SYSTEM_PROMPT
+    public static kotlin.Pair ping()
 com.frugalshield.ui.AboutScreenKt$AboutScreen$1$1$1$1:
     public final void invoke()
 com.frugalshield.ui.AboutScreenKt$AboutScreen$2:
@@ -47926,14 +48009,18 @@ com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$18$1:
     public final void invoke$64()
 com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$18:
     public final void invoke$61()
-com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$19
+com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$19$1:
+    public final void invoke$64()
+com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$19:
+    public final void invoke$61()
 com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$1:
     public final void invoke$61()
 com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$2$1:
     public final void invoke$64()
-com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$20$1:
+com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$20
+com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$21$1:
     public final void invoke$64()
-com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$20:
+com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$21:
     public final void invoke$61()
 com.frugalshield.ui.MainActivityKt$ChaukasGraph$1$1$5$2:
     public final void invoke$61()
@@ -48038,7 +48125,7 @@ com.frugalshield.ui.kit.AtomsKt$Seg$2:
     public final void invoke$2()
 com.frugalshield.ui.kit.AtomsKt$StatusBar$2:
     public final void invoke$2()
-com.frugalshield.ui.kit.AtomsKt$TabBar$1$1$1$1:
+com.frugalshield.ui.kit.AtomsKt$TabBar$1$1$1$1$1:
     public final void invoke()
 com.frugalshield.ui.kit.AtomsKt$TabBar$2:
     public final void invoke$2()
@@ -48056,24 +48143,46 @@ com.frugalshield.ui.kit.Tab:
     public static java.lang.String getLabel()
 com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt$lambda-1$1:
     public final void invoke$2()
-com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt$lambda-2$1:
-    public final void invoke$63()
-com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt$lambda-3$1$1:
+com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt$lambda-2$1$1:
     public final void invoke$64()
-com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt$lambda-3$1:
+com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt$lambda-2$1:
     public final void invoke$67()
-com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt$lambda-4$1:
+com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt$lambda-3$1:
     public final void invoke$2()
 com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt:
     public static final com.frugalshield.ui.screens.ComposableSingletons$LifeScreensKt INSTANCE
     public static kotlin.jvm.functions.Function2 getLambda-1$app_release()
     public static kotlin.jvm.functions.Function3 getLambda-2$app_release()
-    public static kotlin.jvm.functions.Function3 getLambda-3$app_release()
-    public static kotlin.jvm.functions.Function2 getLambda-4$app_release()
+    public static kotlin.jvm.functions.Function2 getLambda-3$app_release()
 com.frugalshield.ui.screens.DayGroup:
     public final java.lang.String getCount()
     public final java.util.List getEntries()
     public final java.lang.String getLabel()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$1:
+    public final java.lang.Object invoke$3()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$2$1$1$2$1:
+    public final void invoke()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$2$1$1$2$2:
+    public final void invoke()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$2$1$2$2$1$1$1:
+    public int label
+    public final java.lang.Object invoke$3()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$2$1$2$2$1$1:
+    public final void invoke()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$2$1$3$1$1$1$1:
+    public final void invoke()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$2$1$3$2$1:
+    public final void invoke()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$2$1$3$2$2:
+    public final void invoke()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$2$1$4$1:
+    public final void invoke$68()
+com.frugalshield.ui.screens.DebugScreenKt$DebugScreen$3:
+    public final void invoke$2()
+com.frugalshield.ui.screens.DebugScreenKt$WhenMappings
+com.frugalshield.ui.screens.DebugScreenKt:
+    public static final kotlin.Pair DebugScreen$lambda$4(androidx.compose.runtime.MutableState)
+    public static final java.util.List DebugScreen$lambda$7(androidx.compose.runtime.MutableState)
 com.frugalshield.ui.screens.FeedDay:
     public final java.lang.String getCount()
     public final java.lang.String getDay()
@@ -48096,9 +48205,9 @@ com.frugalshield.ui.screens.LifeScreensKt$FamilyScreen$1$2$2$3$2$1:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$FamilyScreen$1$2$2:
     public final void invoke$63()
-com.frugalshield.ui.screens.LifeScreensKt$FamilyScreen$1$2$4:
+com.frugalshield.ui.screens.LifeScreensKt$FamilyScreen$1$2$5:
     public final void invoke$63()
-com.frugalshield.ui.screens.LifeScreensKt$FamilyScreen$1$2$5$1:
+com.frugalshield.ui.screens.LifeScreensKt$FamilyScreen$1$2$6$1:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$FamilyScreen$1$3$1$1:
     public final void invoke$68()
@@ -48135,6 +48244,14 @@ com.frugalshield.ui.screens.LifeScreensKt$SettingRow$2:
     public final void invoke$2()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$1$1:
     public final void invoke$64()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$10$1$1:
+    public final void invoke()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$10:
+    public final void invoke$67()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$11$1$1:
+    public final void invoke()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$11:
+    public final void invoke$67()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$1:
     public final void invoke$67()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$2$1$1:
@@ -48160,6 +48277,10 @@ com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$6:
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$7$1$1:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$7:
+    public final void invoke$67()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$8$1:
+    public final void invoke()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$8:
     public final void invoke$67()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$2$1$1:
     public final void invoke$68()
@@ -48192,24 +48313,24 @@ com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$2$1$1:
     public final void invoke$68()
 com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$2:
     public final void invoke$2()
-com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$1$1$5$text$1$1:
-    public static java.lang.CharSequence invoke$4()
-com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$1$1$5:
+com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$1$1$4$text$1$1:
+    public static java.lang.CharSequence invoke$5()
+com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$1$1$4:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$1$2$1$1:
     public final void invoke$68()
 com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$2:
     public final void invoke$2()
-com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$lambda$45$$inlined$groupingBy$1:
+com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$lambda$46$$inlined$groupingBy$1:
     public static java.lang.Object keyOf()
     public static java.util.Iterator sourceIterator()
-com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$lambda$45$$inlined$sortedByDescending$1:
+com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$lambda$46$$inlined$sortedByDescending$1:
     public void <init>()
 com.frugalshield.ui.screens.LifeScreensKt$WhenMappings
 com.frugalshield.ui.screens.LifeScreensKt$onResumeTick$1:
     public final androidx.compose.runtime.DisposableEffectResult invoke()
 com.frugalshield.ui.screens.LifeScreensKt:
-    public static final boolean PrivacyScreen$lambda$84(androidx.compose.runtime.MutableState)
+    public static final boolean PrivacyScreen$lambda$85(androidx.compose.runtime.MutableState)
     public static final void access$FamilyScreen$lambda$19(androidx.compose.runtime.MutableState,boolean)
     public static final void access$openListenerSettings(android.content.Context)
     public static final int onResumeTick$lambda$1(androidx.compose.runtime.MutableState)
@@ -48225,11 +48346,13 @@ com.frugalshield.ui.screens.PermStep:
     public static java.lang.String getN()
     public static java.lang.String getTitle()
 com.frugalshield.ui.screens.RowMsg:
+    public synthetic void <init>(java.lang.String,java.lang.String,com.frugalshield.ui.kit.RiskLevel,java.lang.String,java.lang.String)
     public static java.lang.String getFrom()
     public final com.frugalshield.ui.kit.RiskLevel getLevel()
     public final java.lang.String getRoute()
     public static java.lang.String getText()
     public static java.lang.String getTime()
+    public static boolean getVerified()
 com.frugalshield.ui.screens.SetupScreensKt$AnnotatedHead$2:
     public final void invoke$2()
 com.frugalshield.ui.screens.SetupScreensKt$BrainScreen$1$2$3$1:
@@ -48311,7 +48434,7 @@ com.frugalshield.ui.screens.ShieldScreensKt$FeedScreen$2$3$1:
     public final void invoke$68()
 com.frugalshield.ui.screens.ShieldScreensKt$FeedScreen$3:
     public final void invoke$2()
-com.frugalshield.ui.screens.ShieldScreensKt$FeedScreen$lambda$55$$inlined$sortedByDescending$1:
+com.frugalshield.ui.screens.ShieldScreensKt$FeedScreen$lambda$60$$inlined$sortedByDescending$1:
     public void <init>()
 com.frugalshield.ui.screens.ShieldScreensKt$FilterRow$1$1$1$1:
     public final void invoke()
@@ -48319,17 +48442,21 @@ com.frugalshield.ui.screens.ShieldScreensKt$FilterRow$2:
     public final void invoke$2()
 com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$1$1:
     public final java.lang.Object invoke$3()
-com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$3$1$1:
+com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$2$1$1:
+    public final void invoke()
+com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$2$3$1:
+    public final void invoke()
+com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$4$1$1:
     public final void invoke$64()
-com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$4$1$1$1:
+com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$5$1$1$1:
     public final void invoke()
-com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$4$2$1$1:
+com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$5$2$1$1:
     public final void invoke()
-com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$5$1:
+com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$2$6$1:
     public final void invoke$68()
 com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$3:
     public final void invoke$2()
-com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$lambda$16$$inlined$sortedByDescending$1:
+com.frugalshield.ui.screens.ShieldScreensKt$HomeScreen$lambda$17$$inlined$sortedByDescending$1:
     public void <init>()
 com.frugalshield.ui.screens.ShieldScreensKt$MessageRow$1$1:
     public final void invoke()
@@ -48351,8 +48478,6 @@ com.frugalshield.ui.screens.ShieldScreensKt$PanicScreen$3$1$1$3$1:
     public final java.lang.Object invoke$6()
 com.frugalshield.ui.screens.ShieldScreensKt$PanicScreen$4:
     public final void invoke$2()
-com.frugalshield.ui.screens.ShieldScreensKt$PanicStep$1:
-    public final void invoke$63()
 com.frugalshield.ui.screens.ShieldScreensKt$PanicStep$2:
     public final void invoke$2()
 com.frugalshield.ui.screens.ShieldScreensKt$PulseDot$1:
@@ -48401,16 +48526,16 @@ com.frugalshield.ui.screens.ShieldScreensKt$VerdictLayout$2:
     public final void invoke$2()
 com.frugalshield.ui.screens.ShieldScreensKt$WhenMappings
 com.frugalshield.ui.screens.ShieldScreensKt:
-    public static final int FeedScreen$lambda$50(androidx.compose.runtime.MutableState)
-    public static final java.lang.String FeedScreen$lambda$57(androidx.compose.runtime.MutableState)
-    public static final int HomeScreen$lambda$11(androidx.compose.runtime.MutableState)
-    public static final java.lang.String HomeScreen$lambda$19(androidx.compose.runtime.MutableState)
-    public static final void access$PanicScreen$lambda$114(androidx.compose.runtime.MutableState,boolean)
-    public static final boolean access$VerdictDemoScreen$lambda$86(androidx.compose.runtime.MutableState)
-    public static final boolean access$VerdictDemoScreen$lambda$89(androidx.compose.runtime.MutableState)
-    public static final boolean access$VerdictDemoScreen$lambda$92(androidx.compose.runtime.MutableState)
-    public static final boolean access$VerdictEntryScreen$lambda$101(androidx.compose.runtime.MutableState)
-    public static final boolean access$VerdictEntryScreen$lambda$104(androidx.compose.runtime.MutableState)
+    public static final int FeedScreen$lambda$55(androidx.compose.runtime.MutableState)
+    public static final java.lang.String FeedScreen$lambda$62(androidx.compose.runtime.MutableState)
+    public static final int HomeScreen$lambda$12(androidx.compose.runtime.MutableState)
+    public static final java.lang.String HomeScreen$lambda$20(androidx.compose.runtime.MutableState)
+    public static final void access$PanicScreen$lambda$122(androidx.compose.runtime.MutableState,boolean)
+    public static final boolean access$VerdictDemoScreen$lambda$91(androidx.compose.runtime.MutableState)
+    public static final boolean access$VerdictDemoScreen$lambda$94(androidx.compose.runtime.MutableState)
+    public static final boolean access$VerdictDemoScreen$lambda$97(androidx.compose.runtime.MutableState)
+    public static final boolean access$VerdictEntryScreen$lambda$106(androidx.compose.runtime.MutableState)
+    public static final boolean access$VerdictEntryScreen$lambda$109(androidx.compose.runtime.MutableState)
 com.frugalshield.ui.screens.VerdictData:
     public static java.lang.String getBody()
     public static java.lang.String getFrom()
@@ -48426,21 +48551,20 @@ com.frugalshield.ui.theme.BrandGround:
     public static final com.frugalshield.ui.theme.BrandGround INSTANCE
     public static final long cobaltBrightDark
     public static final long cobaltBrightLight
-    public static final long greenDark
-    public static final long greenLight
     public static final long indigoDeepDark
     public static final long indigoDeepLight
     public static final long periwinkleDark
     public static final long periwinkleLight
-    public static final long redDark
-    public static final long redLight
     public static long getAmberDark-0d7_KjU()
     public static long getAmberLight-0d7_KjU()
     public static long getCobaltDark-0d7_KjU()
     public static long getCobaltLight-0d7_KjU()
+    public static long getGreenDark-0d7_KjU()
+    public static long getGreenLight-0d7_KjU()
+    public static long getRedDark-0d7_KjU()
+    public static long getRedLight-0d7_KjU()
 com.frugalshield.ui.theme.DitherChrome:
     static void <clinit>()
-    public final long getLine-0d7_KjU()
 com.frugalshield.ui.theme.DitherThemeKt$DitherTheme$1:
     public final void invoke$2()
 com.frugalshield.ui.theme.DitherThemeKt$DitherTheme$2:
@@ -48457,10 +48581,9 @@ com.frugalshield.ui.theme.Serif:
     static void <clinit>()
 com.frugalshield.ui.theme.SignalColors:
     static void <clinit>()
-    public final long getDan-0d7_KjU()
+    public final long getCobalt-0d7_KjU()
     public static long getDanBg-0d7_KjU()
     public static long getDanLine-0d7_KjU()
-    public final long getSafe-0d7_KjU()
     public static long getSafeBg-0d7_KjU()
     public static long getSafeLine-0d7_KjU()
     public final long getWarn-0d7_KjU()
@@ -48559,6 +48682,7 @@ com.google.crypto.tink.Registry$KeyDeriverContainer
 com.google.crypto.tink.Registry:
     public static final java.util.concurrent.ConcurrentMap catalogueMap
     public static final java.util.logging.Logger logger
+    public static java.lang.Object getPrimitive(java.lang.String,byte[])
     public static com.google.crypto.tink.KeyManagerImpl getUntypedKeyManager(java.lang.String)
 com.google.crypto.tink.SecretKeyAccess
 com.google.crypto.tink.Util:
@@ -49802,9 +49926,9 @@ com.google.crypto.tink.shaded.protobuf.ExtensionRegistryLite:
 com.google.crypto.tink.shaded.protobuf.ExtensionSchema
 com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite$$InternalSyntheticThrowCCEIfNotNull$63$4462820cff5b803b0adf9f86637c2e1c2bb1199b92b60e5cd16e777cd53e3e14$0
 com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite$$InternalSyntheticThrowCCEIfNotNull$7$c5c155b2580c8bd45c9272fe49996665f87b5475a59cce43949e945b8e91d141$0
-com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite$$InternalSyntheticThrowCCEIfNotNull$72$cd429c4a18406d6bf36952ee0edbea02e70da0831e9e79b5dfe25ba6096910a4$0
-com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite$$InternalSyntheticThrowCCEIfNotNull$82$d989cdc6792e9b53de6715bcc3e36d46949edd89e0bd63f2f0085c62b3539a5c$0
-com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite$$InternalSyntheticThrowCCEIfNotNull$99$3647f2699aec409d688b229af9cd5a4ad844c86aff6ed1ce625011d6c7a200fe$0
+com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite$$InternalSyntheticThrowCCEIfNotNull$81$3647f2699aec409d688b229af9cd5a4ad844c86aff6ed1ce625011d6c7a200fe$0
+com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite$$InternalSyntheticThrowCCEIfNotNull$83$d989cdc6792e9b53de6715bcc3e36d46949edd89e0bd63f2f0085c62b3539a5c$0
+com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite$$InternalSyntheticThrowCCEIfNotNull$90$cd429c4a18406d6bf36952ee0edbea02e70da0831e9e79b5dfe25ba6096910a4$0
 com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite$1
 com.google.crypto.tink.shaded.protobuf.ExtensionSchemaLite:
     public static int extensionNumber()
@@ -50365,13 +50489,15 @@ kotlin.LazyThreadSafetyMode:
     public static final enum kotlin.LazyThreadSafetyMode NONE
     public static final enum kotlin.LazyThreadSafetyMode PUBLICATION
     public static final enum kotlin.LazyThreadSafetyMode SYNCHRONIZED
+kotlin.NoWhenBranchMatchedException:
+    public void <init>()
 kotlin.NotImplementedError:
     public void <init>(java.lang.String)
 kotlin.Pair:
     public final java.lang.Object component1()
     public final java.lang.Object component2()
-    public static java.lang.Object getFirst()
-    public static java.lang.Object getSecond()
+    public final java.lang.Object getFirst()
+    public final java.lang.Object getSecond()
 kotlin.Result$Companion
 kotlin.Result:
     public static final kotlin.Result$Companion Companion
@@ -50411,7 +50537,7 @@ kotlin.collections.AbstractList:
     static void <clinit>()
 kotlin.collections.AbstractMap$Companion
 kotlin.collections.AbstractMap$toString$1:
-    public static java.lang.CharSequence invoke$5()
+    public static java.lang.CharSequence invoke$6()
 kotlin.collections.AbstractMap:
     public static final kotlin.collections.AbstractMap$Companion Companion
     static void <clinit>()
@@ -50464,6 +50590,7 @@ kotlin.collections.CollectionsKt__CollectionsJVMKt:
     public static void terminateCollectionToArray(int,java.lang.Object[])
 kotlin.collections.CollectionsKt__CollectionsKt:
     public static java.util.List emptyList()
+    public static kotlin.ranges.IntRange getIndices(java.util.Collection)
     public static final java.util.List optimizeReadOnlyList(java.util.List)
     public static void throwCountOverflow()
 kotlin.collections.CollectionsKt___CollectionsKt
@@ -50703,7 +50830,7 @@ kotlin.ranges.LongProgressionIterator
 kotlin.ranges.LongRange$Companion
 kotlin.ranges.LongRange
 kotlin.ranges.RangesKt:
-    public static int coerceAtLeast(int)
+    public static int coerceAtLeast(int,int)
     public static long coerceAtMost(long,long)
     public static kotlin.ranges.IntProgression downTo(int,int)
 kotlin.ranges.RangesKt___RangesKt
@@ -50725,6 +50852,7 @@ kotlin.sequences.SequenceBuilderIterator:
     public static void setNextStep()
 kotlin.sequences.SequenceScope
 kotlin.sequences.SequencesKt:
+    public static kotlin.sequences.SequencesKt___SequencesKt$asIterable$$inlined$Iterable$1 asIterable(kotlin.text.DelimitedRangesSequence)
     public static kotlin.sequences.FilteringSequence filterNotNull(kotlin.sequences.TransformingSequence)
     public static kotlin.sequences.TransformingSequence map(kotlin.sequences.Sequence,kotlin.jvm.functions.Function1)
     public static kotlin.sequences.TakeWhileSequence takeWhile(kotlin.sequences.Sequence,kotlin.jvm.functions.Function1)
@@ -50770,21 +50898,23 @@ kotlin.text.Regex:
     public final java.util.List split(java.lang.String)
 kotlin.text.RegexKt
 kotlin.text.RegexOption
-kotlin.text.StringsKt
+kotlin.text.StringsKt:
+    public static char last(java.lang.CharSequence)
 kotlin.text.StringsKt__IndentKt$getIndentFunction$1
 kotlin.text.StringsKt__IndentKt$getIndentFunction$2
 kotlin.text.StringsKt__StringsJVMKt:
+    public static java.lang.String decodeToString(byte[])
     public static boolean endsWith$default(java.lang.String,java.lang.String)
     public static java.lang.String replace$default(java.lang.String,char,char)
+kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$1:
+    public final kotlin.Pair invoke$1()
 kotlin.text.StringsKt__StringsKt$rangesDelimitedBy$2:
-    public static kotlin.Pair invoke$1()
+    public final kotlin.Pair invoke$1()
 kotlin.text.StringsKt__StringsKt$splitToSequence$1:
     public static java.lang.String invoke$5()
 kotlin.text.StringsKt__StringsKt:
     public static synthetic int indexOf$StringsKt__StringsKt$default(java.lang.CharSequence,java.lang.CharSequence,int,int,boolean)
     public static int lastIndexOf$default(java.lang.String,java.lang.String,int)
-    public static final java.lang.String substring(java.lang.CharSequence,kotlin.ranges.IntRange)
-kotlin.text.StringsKt___StringsJvmKt
 kotlin.text.StringsKt___StringsKt
 kotlin.time.Duration$Companion
 kotlin.time.Duration
@@ -50887,7 +51017,7 @@ kotlinx.coroutines.CoroutineExceptionHandler:
     static void <clinit>()
 kotlinx.coroutines.CoroutineExceptionHandlerKt:
     public static final java.lang.Throwable handlerException(java.lang.Throwable,java.lang.Throwable)
-kotlinx.coroutines.CoroutineId$$InternalSyntheticThrowCCEIfNotNull$278$a7d8b984f14ef6811fc36f0d030a1c8a7f27075d192601697212118d266ca07a$0
+kotlinx.coroutines.CoroutineId$$InternalSyntheticThrowCCEIfNotNull$279$a7d8b984f14ef6811fc36f0d030a1c8a7f27075d192601697212118d266ca07a$0
 kotlinx.coroutines.CoroutineId$$InternalSyntheticThrowCCEIfNotNull$28$db4fcf294f73e0414b61d779f72a560fad56831e560e6b71def36fecaf64a8d1$0
 kotlinx.coroutines.CoroutineId$Key
 kotlinx.coroutines.CoroutineId
@@ -51246,7 +51376,7 @@ kotlinx.coroutines.flow.ReadonlyStateFlow:
     public final kotlinx.coroutines.Job job
 kotlinx.coroutines.flow.SafeFlow:
     public static java.lang.Object collectSafely()
-kotlinx.coroutines.flow.SharedFlowImpl$$InternalSyntheticThrowCCEIfNotNull$203$8a81ae7abf994ef8d5da0c3a1e1fcc00bff1251b789a1cb954e12c66d854807b$0
+kotlinx.coroutines.flow.SharedFlowImpl$$InternalSyntheticThrowCCEIfNotNull$204$8a81ae7abf994ef8d5da0c3a1e1fcc00bff1251b789a1cb954e12c66d854807b$0
 kotlinx.coroutines.flow.SharedFlowImpl$WhenMappings
 kotlinx.coroutines.flow.SharedFlowImpl:
     public static void cancelEmitter()
@@ -51285,7 +51415,7 @@ kotlinx.coroutines.flow.StartedWhileSubscribed$command$1:
 kotlinx.coroutines.flow.StartedWhileSubscribed$command$2:
     public int label
     public final java.lang.Object invoke$36()
-kotlinx.coroutines.flow.StateFlowImpl$$InternalSyntheticThrowCCEIfNotNull$203$f1d1f40a1c8fc04c0a8d71575b6c25dc238f9224ed939db2b509a92e2c81cbda$0
+kotlinx.coroutines.flow.StateFlowImpl$$InternalSyntheticThrowCCEIfNotNull$204$f1d1f40a1c8fc04c0a8d71575b6c25dc238f9224ed939db2b509a92e2c81cbda$0
 kotlinx.coroutines.flow.StateFlowImpl:
     public final boolean compareAndSet(androidx.compose.runtime.external.kotlinx.collections.immutable.PersistentSet,androidx.compose.runtime.external.kotlinx.collections.immutable.implementations.persistentOrderedSet.PersistentOrderedSet)
     public static kotlinx.coroutines.flow.StateFlowSlot createSlot()
@@ -51337,14 +51467,14 @@ kotlinx.coroutines.flow.internal.NullSurrogateKt:
     public static final kotlinx.coroutines.internal.Symbol DONE
     public static final kotlinx.coroutines.internal.Symbol UNINITIALIZED
 kotlinx.coroutines.flow.internal.SafeCollector$collectContextSize$1:
-    public final java.lang.Integer invoke$9()
+    public final java.lang.Integer invoke$10()
 kotlinx.coroutines.flow.internal.SafeCollector:
     public static void checkContext()
     public static void exceptionTransparencyViolated()
 kotlinx.coroutines.flow.internal.SafeCollectorKt$emitFun$1:
     public final java.lang.Object invoke$34()
 kotlinx.coroutines.flow.internal.SafeCollector_commonKt$checkContext$result$1:
-    public final java.lang.Integer invoke$9()
+    public final java.lang.Integer invoke$10()
 kotlinx.coroutines.flow.internal.SafeCollector_commonKt
 kotlinx.coroutines.flow.internal.StackFrameContinuation:
     public final java.lang.StackTraceElement getStackTraceElement()
@@ -51471,7 +51601,7 @@ kotlinx.coroutines.internal.ThreadContextKt$countAll$1:
     public static java.lang.Object invoke$40()
 kotlinx.coroutines.internal.ThreadContextKt$findOne$1:
     public static void invoke$70()
-kotlinx.coroutines.internal.ThreadContextKt$updateState$1$$InternalSyntheticThrowCCEIfNotNull$278$3ff7ef4e574584d34e294bf8ac548819e9de353a79a9bbbdd8ea1b7dd939fd97$0
+kotlinx.coroutines.internal.ThreadContextKt$updateState$1$$InternalSyntheticThrowCCEIfNotNull$279$3ff7ef4e574584d34e294bf8ac548819e9de353a79a9bbbdd8ea1b7dd939fd97$0
 kotlinx.coroutines.internal.ThreadContextKt$updateState$1:
     public static kotlinx.coroutines.internal.ThreadState invoke()
 kotlinx.coroutines.internal.ThreadContextKt:

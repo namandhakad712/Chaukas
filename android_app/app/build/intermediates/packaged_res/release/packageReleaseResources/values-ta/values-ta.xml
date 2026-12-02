@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_credits_body">CeRAI frugal-AI சவாலுக்காக உருவாக்கப்பட்டது. முதுகெலும்பு: Qwen3-0.6B-Base (Apache-2.0). இயக்க நேரம்: ONNX Runtime Mobile. UI: Jetpack Compose, தனிப்பயன் "Shield Noir" வடிவமைப்பு அமைப்பு. தரவுத்தளங்கள் மற்றும் தணிக்கை சுவடு ரெப்போவில்.</string>
+    <string name="about_credits_body">CeRAI frugal-AI சவாலுக்காக உருவாக்கப்பட்டது. முதுகெலும்பு: Qwen3-0.6B-Base (Apache-2.0). இயக்க நேரம்: ONNX Runtime Mobile. UI: Jetpack Compose, தனிப்பயன் "MONUMENT/DITHER" வடிவமைப்பு அமைப்பு. தரவுத்தளங்கள் மற்றும் தணிக்கை சுவடு ரெப்போவில்.</string>
     <string name="about_credits_title">நன்றிகள்</string>
     <string name="about_how_body">விதி இயந்திரம் (DLT தலைப்புகள், OTP வடிவங்கள், அறியப்பட்ட மோசமான டொமைன்கள்) 2 ms-க்கும் குறைவில் தெளிவான வழக்குகளை தீர்க்கிறது. சந்தேகத்திற்குரிய செய்திகள் INT4 Qwen3-0.6B மாதிரிக்கு (397 MB) செல்கின்றன — முழுவதும் சாதனத்தில் ONNX Runtime மூலம். நீங்கள் விரும்பினால், நிச்சயமற்ற வழக்குகளை எந்த OpenAI-இணக்கமான கிளவுட் மாதிரியுடனும் சரிபார்க்கலாம் — கடுமையான தீர்ப்பு வெல்லும்.</string>
     <string name="about_how_title">இது எவ்வாறு செயல்படுகிறது</string>
@@ -33,7 +33,10 @@
     <string name="home_test_btn">செய்தியைச் சரிபார்க்கவும்</string>
     <string name="home_test_hint">ஏதேனும் சந்தேகத்திற்குரிய செய்தியை ஒட்டவும்</string>
     <string name="home_test_title">நீங்களே முயற்சிக்கவும்</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ஆன்-டிவைஸ் மோசடி / டிஜிட்டல் அரெஸ்ட் எச்சரிக்கை (ஆஃப்லைன்)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">மோசடி எச்சரிக்கை</string>
     <string name="onb_body_1">FrugalShield ஒவ்வொரு SMS, WhatsApp மற்றும் Telegram அறிவிப்பையும் உள்ளூரில் சரிபார்க்கிறது. எதுவும் எப்போதும் உங்கள் சாதனத்தை விட்டு வெளியேறாது.</string>
     <string name="onb_body_2">உண்மையான இந்திய மோசடி வடிவங்களில் பயிற்சி பெற்றது — போலி KYC, UPI collect வலை, பார்சல் கஸ்டம்ஸ், டிஜிட்டல் அரெஸ்ட், முதலீட்டு இழுவை.</string>

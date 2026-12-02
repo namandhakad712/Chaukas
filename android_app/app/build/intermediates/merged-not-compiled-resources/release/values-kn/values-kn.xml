@@ -27,7 +27,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"ಇವರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g> ನೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"ಕುಗ್ಗಿಸಿ"</string>
-    <string name="about_credits_body">CeRAI frugal-AI ಸವಾಲಿಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. ಬೆನ್ನೆಲುಬು: Qwen3-0.6B-Base (Apache-2.0). ರನ್‌ಟೈಮ್: ONNX Runtime Mobile. UI: Jetpack Compose, ಕಸ್ಟಮ್ "Shield Noir" ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆ. ಡೇಟಾಸೆಟ್‌ಗಳು ಮತ್ತು ಆಡಿಟ್ ಟ್ರೇಲ್ ರೆಪೋದಲ್ಲಿ.</string>
+    <string name="about_credits_body">CeRAI frugal-AI ಸವಾಲಿಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ. ಬೆನ್ನೆಲುಬು: Qwen3-0.6B-Base (Apache-2.0). ರನ್‌ಟೈಮ್: ONNX Runtime Mobile. UI: Jetpack Compose, ಕಸ್ಟಮ್ "MONUMENT/DITHER" ವಿನ್ಯಾಸ ವ್ಯವಸ್ಥೆ. ಡೇಟಾಸೆಟ್‌ಗಳು ಮತ್ತು ಆಡಿಟ್ ಟ್ರೇಲ್ ರೆಪೋದಲ್ಲಿ.</string>
     <string name="about_credits_title">ಕೃತಜ್ಞತೆಗಳು</string>
     <string name="about_how_body">ನಿಯಮ ಎಂಜಿನ್ (DLT ಹೆಡರ್‌ಗಳು, OTP ಆಕಾರಗಳು, ತಿಳಿದಿರುವ ಕೆಟ್ಟ ಡೊಮೇನ್‌ಗಳು) 2 ms ಗಿಂತ ಕಡಿಮೆ ಸಮಯದಲ್ಲಿ ಸ್ಪಷ್ಟ ಪ್ರಕರಣಗಳನ್ನು ಪರಿಹರಿಸುತ್ತದೆ. ಅನುಮಾನಾಸ್ಪದ ಸಂದೇಶಗಳು INT4 Qwen3-0.6B ಮಾದರಿಗೆ (397 MB) ಹೋಗುತ್ತವೆ — ಸಂಪೂರ್ಣವಾಗಿ ಆನ್-ಡಿವೈಸ್ ONNX Runtime ಮೂಲಕ. ನೀವು ಬಯಸಿದರೆ, ಅನಿಶ್ಚಿತ ಪ್ರಕರಣಗಳನ್ನು ಯಾವುದೇ OpenAI-ಹೊಂದಾಣಿಕೆಯ ಕ್ಲೌಡ್ ಮಾದರಿಯೊಂದಿಗೆ ಪರಿಶೀಲಿಸಬಹುದು — ಕಠಿನ ತೀರ್ಪು ಗೆಲ್ಲುತ್ತದೆ.</string>
     <string name="about_how_title">ಇದು ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ</string>
@@ -132,7 +132,10 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"ಟೂಲ್‌ಟಿಪ್"</string>
     <string msgid="542007171693138492" name="navigation_menu">"ನ್ಯಾವಿಗೇಶನ್‌ ಮೆನು"</string>
     <string msgid="6610465462668679431" name="not_selected">"ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ"</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ಆನ್-ಡಿವೈಸ್ ವಂಚನೆ / ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಎಚ್ಚರಿಕೆ (ಆಫ್‌ಲೈನ್)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">ವಂಚನೆ ಎಚ್ಚರಿಕೆ</string>
     <string msgid="875452955155264703" name="off">"ಆಫ್ ಆಗಿದೆ"</string>
     <string msgid="8655164131929253426" name="on">"ಆನ್ ಆಗಿದೆ"</string>

@@ -27,7 +27,7 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"ഇനിപ്പറയുന്നതുമായി പങ്കിടുക"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g> എന്നതുമായി പങ്കിടുക"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"ചുരുക്കുക"</string>
-    <string name="about_credits_body">CeRAI frugal-AI വെല്ലുവിളിക്കായി നിർമ്മിച്ചത്. ബാക്ക്ബോൺ: Qwen3-0.6B-Base (Apache-2.0). റൺടൈം: ONNX Runtime Mobile. UI: Jetpack Compose, കസ്റ്റം "Shield Noir" ഡിസൈൻ സിസ്റ്റം. ഡാറ്റാസെറ്റുകളും ഓഡിറ്റ് ട്രയലും റെപ്പോയിൽ.</string>
+    <string name="about_credits_body">CeRAI frugal-AI വെല്ലുവിളിക്കായി നിർമ്മിച്ചത്. ബാക്ക്ബോൺ: Qwen3-0.6B-Base (Apache-2.0). റൺടൈം: ONNX Runtime Mobile. UI: Jetpack Compose, കസ്റ്റം "MONUMENT/DITHER" ഡിസൈൻ സിസ്റ്റം. ഡാറ്റാസെറ്റുകളും ഓഡിറ്റ് ട്രയലും റെപ്പോയിൽ.</string>
     <string name="about_credits_title">ബഹുമതികൾ</string>
     <string name="about_how_body">റൂൾ എഞ്ചിൻ (DLT ഹെഡറുകൾ, OTP ഷേപ്പുകൾ, അറിയപ്പെടുന്ന മോശം ഡൊമെയ്‌നുകൾ) 2 ms-നുള്ളിൽ വ്യക്തമായ കേസുകൾ പരിഹരിക്കുന്നു. സംശയാസ്പദമായ സന്ദേശങ്ങൾ INT4 Qwen3-0.6B മോഡലിലേക്ക് (397 MB) പോകുന്നു — പൂർണ്ണമായും ഓൺ-ഡിവൈസ് ONNX Runtime വഴി. നിങ്ങൾ ആഗ്രഹിച്ചാൽ, ഉറപ്പില്ലാത്ത കേസുകൾ ഏതെങ്കിലും OpenAI-അനുയോജ്യമായ ക്ലൗഡ് മോഡലുമായി പരിശോധിക്കാം — കർക്കശമായ വിധി വിജയിക്കും.</string>
     <string name="about_how_title">ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു</string>
@@ -132,7 +132,10 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"ടൂൾടിപ്പ്"</string>
     <string msgid="542007171693138492" name="navigation_menu">"നാവിഗേഷൻ മെനു"</string>
     <string msgid="6610465462668679431" name="not_selected">"തിരഞ്ഞെടുത്തില്ല"</string>
+    <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ഓൺ-ഡിവൈസ് തട്ടിപ്പ് / ഡിജിറ്റൽ അറസ്റ്റ് മുന്നറിയിപ്പ് (ഓഫ്‌ലൈൻ)</string>
+    <string name="notif_channel_name">Scam Alerts</string>
+    <string name="notif_channel_transfer">Model download</string>
     <string name="notif_title_prefix">തട്ടിപ്പ് മുന്നറിയിപ്പ്</string>
     <string msgid="875452955155264703" name="off">"ഓഫാണ്"</string>
     <string msgid="8655164131929253426" name="on">"ഓണാണ്"</string>

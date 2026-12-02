@@ -19,7 +19,12 @@ class AlertActionReceiver : BroadcastReceiver() {
                 val number = context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
                     .getString("family_contact", null)
                 if (number.isNullOrBlank()) {
-                    Log.w(TAG, "family alert: no contact saved — opening app instead")
+                    Log.w(TAG, "family alert: no contact saved — opening app")
+                    // m9 (audit): the branch used to no-op; actually open the app
+                    // so the user lands on FAMILY to save a contact
+                    val open = Intent(context, Class.forName("com.frugalshield.ui.MainActivity"))
+                    open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    context.startActivity(open)
                     return
                 }
                 val sms = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$number")).apply {
@@ -27,7 +32,7 @@ class AlertActionReceiver : BroadcastReceiver() {
                 }
                 sms.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 context.startActivity(sms)
-                Log.i(TAG, "family alert draft opened to $number")
+                Log.i(TAG, "family alert draft opened (contact stored, not logged)")  // m9: no PII in logcat
             }
             VernacularAlertOverlay.ACTION_BLOCK_SENDER -> {
                 val pkg = intent.getStringExtra(VernacularAlertOverlay.EXTRA_PKG)

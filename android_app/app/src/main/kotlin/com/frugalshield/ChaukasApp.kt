@@ -35,8 +35,9 @@ class ChaukasApp : Application() {
         instance = this
         CrashLog.install(this)
         createChannels()
-        ModelTransfer.restore(this)
         ModelTransfer.registerCompletionHook(this)
+        // M1: state restore is prefs-only; the 397MB digest path stays off-main
+        CoroutineScope(Dispatchers.IO).launch { ModelTransfer.restore(this@ChaukasApp) }
         // 6h backoff auto-check on IO; failure is logged and swallowed
         if (UpdateManager.shouldAutoCheck(this)) {
             CoroutineScope(Dispatchers.IO).launch {

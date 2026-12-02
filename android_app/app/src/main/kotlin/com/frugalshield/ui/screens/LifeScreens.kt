@@ -13,6 +13,8 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,6 +38,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -67,6 +70,7 @@ import com.frugalshield.context.RecentActivityStore
 import com.frugalshield.context.ShieldStore
 import com.frugalshield.context.TrustedSenderStore
 import com.frugalshield.online.EngineMode
+import com.frugalshield.online.AiEndpointConfig
 import com.frugalshield.online.KeyStoreHelper
 import com.frugalshield.ui.dither.DitherScene
 import com.frugalshield.ui.dither.SceneId
@@ -85,7 +89,9 @@ import com.frugalshield.ui.kit.Term
 import com.frugalshield.ui.theme.BrandGround
 import com.frugalshield.ui.theme.Chrome
 import com.frugalshield.ui.theme.Inter
+import com.frugalshield.ui.theme.BodyStyle
 import com.frugalshield.ui.theme.MonoText
+import com.frugalshield.ui.theme.PlexMono
 import com.frugalshield.ui.theme.Serif
 import com.frugalshield.ui.theme.Signals
 import com.frugalshield.ui.theme.isDarkPolarity
@@ -793,28 +799,45 @@ fun SettingsScreen(go: (String) -> Unit) {
             })
             // ── SYSTEM · v2.1.0 — update / provider / debug bench ──
             val upd = com.frugalshield.sys.UpdateManager.cached(ctx)
-            val apiCfg = KeyStoreHelper.loadOnlineConfig(ctx)
+            var apiCfg by remember(tick) { mutableStateOf(KeyStoreHelper.loadOnlineConfig(ctx)) }
+            var providerSheet by remember { mutableStateOf(false) }
             SettingRow(
                 "UPDATE",
                 if (upd.available) "v${upd.latest} available — tap to open release"
-                else "v${com.frugalshield.sys.UpdateManager.installedVersion(ctx)} · checked automatically every 6h",
+                else if (!upd.checkedEver) "no update info — first check runs at next cold start"
+                else "v${com.frugalshield.sys.UpdateManager.installedVersion(ctx)} · checked at cold start (6h backoff)",
                 trailing = {
                     if (upd.available) Pill("OPEN RELEASE →", tone = PillTone.PRIMARY, size = PillSize.SM) {
                         com.frugalshield.sys.UpdateManager.openRelease(ctx, upd.url)
-                    } else StatusOk("CURRENT ✓")
+                    } else if (upd.checkedEver) StatusOk("CURRENT ✓") else Pill("CHECK", tone = PillTone.GHOST, size = PillSize.SM) {
+                        Thread { com.frugalshield.sys.UpdateManager.refresh(ctx) }.start()
+                    }
                 },
             )
+            val cfgNow = apiCfg
             SettingRow(
                 "AI PROVIDER",
-                if (apiCfg != null) "vLLM-SR System One · ${apiCfg.model.ifBlank { "d3-flash" }} · PII redacted"
-                else "cloud verdicts opt-in · paste key to enable",
-                trailing = { Pill("TEST", tone = PillTone.GHOST, size = PillSize.SM) { go("debug") } },
+                if (cfgNow != null)
+                    "${providerLabel(cfgNow.baseUrl)} · ${cfgNow.model.ifBlank { "default" }} · PII redacted before send"
+                else "cloud verdicts opt-in · key stays in Keystore-backed prefs",
+                trailing = { Pill("CONFIGURE", tone = PillTone.PRIMARY, size = PillSize.SM) { providerSheet = true } },
             )
             SettingRow(
                 "DEBUG BENCH",
                 "crash ledger · model transfer · ping",
                 trailing = { Pill("OPEN", tone = PillTone.GHOST, size = PillSize.SM) { go("debug") } },
             )
+            if (providerSheet) {
+                ProviderSheet(
+                    initial = apiCfg,
+                    onDismiss = { providerSheet = false },
+                    onSave = { cfg: AiEndpointConfig ->
+                        KeyStoreHelper.saveOnlineConfig(ctx, cfg)
+                        apiCfg = cfg
+                        providerSheet = false
+                    },
+                )
+            }
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
                 MonoText(
                     "CHAUKAS 2.1.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
@@ -1025,4 +1048,96 @@ fun PrivacyScreen(go: (String) -> Unit) {
             TabBar(active = Tab.MORE, go = { go(tabRoute(it)) })
         }
     }
+}
+
+/** B3 (v2.1.0 audit): the AI-provider entry point — preset picker + masked key
+ *  field + save into Keystore-backed prefs. Zero-key default = rules-only. */
+@Composable
+private fun providerLabel(baseUrl: String): String = when {
+    baseUrl.contains("vllm-sr") -> "vLLM-SR System One"
+    baseUrl.contains("groq") -> "Groq"
+    baseUrl.contains("openai.com") -> "OpenAI"
+    baseUrl.contains("openrouter") -> "OpenRouter"
+    baseUrl.contains("localhost") -> "Ollama · LAN"
+    else -> "Custom endpoint"
+}
+
+@Composable
+private fun ProviderSheet(
+    initial: AiEndpointConfig?,
+    onDismiss: () -> Unit,
+    onSave: (AiEndpointConfig) -> Unit,
+) {
+    val presets = com.frugalshield.online.AiProviders.ALL
+    var presetId by remember {
+        mutableStateOf(
+            presets.firstOrNull { initial != null && it.baseUrl == initial.baseUrl }?.id ?: "vllm-sr"
+        )
+    }
+    var model by remember { mutableStateOf(initial?.model ?: "vllm-sr/d3-flash") }
+    var key by remember { mutableStateOf(initial?.apiKey ?: "") }
+    var insecure by remember { mutableStateOf(initial?.allowInsecure ?: false) }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { MonoText("AI PROVIDER", size = 10, tracking = 0.16f, weight = FontWeight.SemiBold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Cloud verdicts are OPT-IN. PII (phones, OTPs, VPAs, links) is redacted before anything leaves the device. No key = rules engine only.", style = BodyStyle(MaterialTheme.colorScheme.onSurfaceVariant))
+                Text("PRESET", style = TextStyle(fontFamily = PlexMono, fontSize = 8.sp, color = MaterialTheme.colorScheme.onSurfaceVariant))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                    presets.forEach { pr ->
+                        val on = pr.id == presetId
+                        Box(
+                            Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
+                                .clickable {
+                                    presetId = pr.id
+                                    if (pr.defaultModel.isNotBlank()) model = pr.defaultModel
+                                }
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                        ) {
+                            Text(pr.label.split(" (").first(), style = TextStyle(fontFamily = PlexMono, fontSize = 8.sp))
+                        }
+                    }
+                }
+                OutlinedTextField(
+                    value = model,
+                    onValueChange = { model = it },
+                    label = { Text("model id") },
+                    textStyle = TextStyle(fontFamily = PlexMono, fontSize = 10.sp),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = key,
+                    onValueChange = { key = it },
+                    label = { Text("API key (sk-vsr-… for vLLM-SR)") },
+                    textStyle = TextStyle(fontFamily = PlexMono, fontSize = 10.sp),
+                    singleLine = true,
+                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    KitSwitch(on = insecure, onChange = { insecure = it }, label = "allow http:// (LAN only)")
+                }
+            }
+        },
+        confirmButton = {
+            Pill("SAVE", tone = PillTone.PRIMARY, size = PillSize.SM) {
+                val preset = com.frugalshield.online.AiProviders.byId(presetId)
+                val base = if (preset.baseUrl.isNotBlank()) preset.baseUrl else "https://app.vllm-sr.ai/v1"
+                onSave(
+                    AiEndpointConfig(
+                        baseUrl = base.trimEnd('/'),
+                        model = model.trim(),
+                        apiKey = key.trim(),
+                        allowInsecure = insecure,
+                    )
+                )
+            }
+        },
+        dismissButton = { Pill("CANCEL", tone = PillTone.GHOST, size = PillSize.SM) { onDismiss() } },
+        containerColor = MaterialTheme.colorScheme.surface,
+    )
 }

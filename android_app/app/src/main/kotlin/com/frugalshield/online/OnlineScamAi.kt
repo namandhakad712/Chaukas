@@ -19,6 +19,7 @@ package com.frugalshield.online
 
 import android.util.Log
 import org.json.JSONArray
+import com.frugalshield.sys.VllmSr
 import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.InputStreamReader
@@ -58,7 +59,7 @@ object OnlineScamAi {
         senderLabel: String?,
     ): OnlineVerdict? {
         val started = System.currentTimeMillis()
-        val body = buildRequestJson(config, messageText, senderLabel)
+        val body = buildRequestJson(config, messageText, senderLabel) // content redacted inside buildRequestJson
         var conn: HttpURLConnection? = null
         return try {
             val url = URL(config.baseUrl.trimEnd('/') + "/chat/completions")
@@ -129,8 +130,10 @@ object OnlineScamAi {
             strangers, parcel-customs payment demands are scams.
         """.trimIndent()
         val user = buildString {
-            if (!sender.isNullOrBlank()) append("Sender: $sender\n")
-            append("Message: $text")
+            // privacy law: PII (phones/OTPs/VPAs/URLs) is redacted BEFORE egress —
+            // the model needs patterns, not identities (v2.1.0 audit B4)
+            if (!sender.isNullOrBlank()) append("Sender: ${VllmSr.redact(sender)}\n")
+            append("Message: ${VllmSr.redact(text)}")
         }
         return JSONObject().apply {
             put("model", config.model)

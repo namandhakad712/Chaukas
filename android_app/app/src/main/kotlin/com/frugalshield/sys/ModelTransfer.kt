@@ -1,13 +1,16 @@
 // ============================================================
 // CHAUKAS · MODEL TRANSFER — resumable, verified, fail-safe
-// v2.1.0: the 397MB INT4 brain can now be pulled over the air.
+// v2.1.0: the 397MB INT4 brain can be pulled over the air.
 // Method: the SYSTEM DownloadManager (Android's own aria2) —
 //   · resume across app death AND reboot (it is a system job)
 //   · retry/backoff built in · notification integration
 //   · metered-network consent honoured explicitly (Wi-Fi default)
-// After download: SHA-256 verify → atomic rename into filesDir/brain/.
-// Fail-safe law: ANY mismatch/interruption → partial file deleted,
-// download job removed, state FAILED with reason. Never a half-brain.
+// After download: STREAMED SHA-256 (never whole-file-in-RAM — 4GB
+// devices have 128-256MB heaps) → digest-while-copy into a .tmp →
+// ATOMIC rename into filesDir/brain/. Fail-closed: unpinned/placeholder
+// checksum refuses install; ANY mismatch → part deleted, job removed.
+// HONESTY LAW: until the model asset is actually published (pin set),
+// the downloader refuses to start and says so — no fake downloads.
 // ============================================================
 package com.frugalshield.sys
 
@@ -18,10 +21,12 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.database.Cursor
 import android.net.Uri
-import android.os.Environment
 import android.util.Log
+import androidx.core.content.ContextCompat
 import java.io.File
 import java.security.MessageDigest
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.launch
 
 object ModelTransfer {
 
@@ -33,17 +38,24 @@ object ModelTransfer {
     private const val FINAL_DIR = "brain"
     private const val FINAL_NAME = "brain-int4.tflite"
 
-    /**
-     * Where the brain ships. Signed GitHub release asset; SHA-256 is pinned
-     * from the release's SHA256SUMS and re-checked on-device before install.
-     */
+    /** Where the brain ships. Signed GitHub release asset; SHA-256 is pinned
+     *  from the release's SHA256SUMS and re-checked on-device before install. */
     const val MODEL_URL =
         "https://github.com/namandhakad712/Chaukas/releases/download/v2.1.0/chaukas-brain-int4.tflite"
-    const val EXPECTED_SHA256 =
-        "0000000000000000000000000000000000000000000000000000000000000000" // pinned at publish
+
+    /**
+     * Fail-closed pin: 64 zeros = PUBLISHED-PENDING. The downloader refuses to
+     * enqueue while the pin is not a real digest — no 397MB burn, no 404, and
+     * the UI states it honestly instead of failing after the fact.
+     */
+    const val SHA_PLACEHOLDER = "0000000000000000000000000000000000000000000000000000000000000000"
+    const val EXPECTED_SHA256 = SHA_PLACEHOLDER // pinned at publish (release SHA256SUMS)
+
+    val isPublished: Boolean get() = EXPECTED_SHA256.length == 64 && EXPECTED_SHA256 != SHA_PLACEHOLDER
+
     const val MODEL_BYTES = 397L * 1024 * 1024
 
-    enum class State { IDLE, DOWNLOADING, VERIFYING, INSTALLED, FAILED }
+    enum class State { IDLE, UNPUBLISHED, DOWNLOADING, VERIFYING, INSTALLED, FAILED }
     data class Progress(
         val state: State = State.IDLE,
         val bytesSoFar: Long = 0,
@@ -52,6 +64,7 @@ object ModelTransfer {
     )
 
     private val state = androidx.compose.runtime.mutableStateOf(Progress())
+    private val receiverHooked = AtomicBoolean(false)
 
     /** Compose-observable download state (survives process death via re-query). */
     val progress: Progress get() = state.value
@@ -61,34 +74,47 @@ object ModelTransfer {
 
     fun isInstalled(context: Context): Boolean = installedFile(context).exists()
 
+    /** ONE staging root for start/verify/cancel — internal-first (atomic rename). */
+    private fun stagingDir(context: Context): File =
+        File(context.filesDir, STAGE_DIR) // internal storage: same volume as final → atomic rename
+
     fun restore(context: Context) {
         state.value = when {
             isInstalled(context) -> Progress(State.INSTALLED, MODEL_BYTES, MODEL_BYTES)
             activeJobId(context) != null -> {
-                val p = queryProgress(context, activeJobId(context)!!)
+                // VERIFYING state marker only — the 397MB digest runs off-main (M1)
+                val p = queryProgress(context, activeJobId(context)!!, verifyInline = false)
                 if (p != null) p else Progress(State.FAILED, reason = "download job lost — tap to restart")
             }
-            else -> Progress(State.IDLE)
+            else -> if (isPublished) Progress(State.IDLE)
+                    else Progress(State.UNPUBLISHED, reason = "model asset pending publish — rules engine active")
         }
     }
 
     /** Enqueue (or re-enqueue after failure). Wi-Fi-first; metered needs explicit consent. */
-    fun start(context: Context, allowMetered: Boolean): Boolean {
-        if (isInstalled(context)) return true
-        cancel(context, quiet = true)
-        val dm = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
-        val staging = File(context.getExternalFilesDir(null) ?: context.filesDir, STAGE_DIR)
-        staging.mkdirs()
-        val req = DownloadManager.Request(Uri.parse(MODEL_URL)).apply {
-            setTitle("Chaukas brain · INT4 (397 MB)")
-            setDescription("SHA-256 verified on arrival · resumable")
-            setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, "$STAGE_DIR/brain-int4.tflite.part")
-            setAllowedOverMetered(allowMetered)
-            setAllowedOverRoaming(false)
-            setRequiresCharging(false)
+    fun start(context: Context, allowMetered: Boolean, force: Boolean = false): Boolean {
+        if (isInstalled(context) && !force) return true
+        if (!isPublished) {
+            // honesty law: never start a download that cannot be verified
+            state.value = Progress(State.UNPUBLISHED, reason = "MODEL NOT PUBLISHED — SHA-256 pin pending; rules engine protects you now")
+            return false
         }
+        cancel(context, quiet = true)
         return try {
+            val dm = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            stagingDir(context).mkdirs()
+            // internal staging: setDestinationUri on app-internal storage needs no
+            // external volume (M8: getExternalFilesDir(null) can be null on some devices)
+            val part = File(stagingDir(context), "brain-int4.tflite.part")
+            val req = DownloadManager.Request(Uri.parse(MODEL_URL)).apply {
+                setTitle("Chaukas brain · INT4 (397 MB)")
+                setDescription("Checksum-gated on arrival · resumable across reboot")
+                setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                setDestinationUri(Uri.fromFile(part))
+                setAllowedOverMetered(allowMetered)
+                setAllowedOverRoaming(false)
+                setRequiresCharging(false)
+            }
             val id = dm.enqueue(req)
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putLong(K_JOB_ID, id)
@@ -109,17 +135,22 @@ object ModelTransfer {
         return if (id == -1L) null else id
     }
 
-    /** One poll step — call from the Debug bench tick or a foreground screen. */
+    /** One poll step — call from the Debug bench tick (UI-visible only). */
     fun poll(context: Context) {
         val id = activeJobId(context) ?: return
         if (state.value.state == State.INSTALLED) return
-        val p = queryProgress(context, id)
-        if (p != null && p.state != state.value.state || p?.bytesSoFar != state.value.bytesSoFar) {
-            state.value = p ?: state.value
+        val p = queryProgress(context, id, verifyInline = false)
+        if (p == null) {
+            // m5: job vanished mid-session — say so, don't stall on a no-op write
+            state.value = Progress(State.FAILED, reason = "download job lost — tap to restart")
+            return
+        }
+        if (p.state != state.value.state || p.bytesSoFar != state.value.bytesSoFar) {
+            state.value = p
         }
     }
 
-    private fun queryProgress(context: Context, id: Long): Progress? {
+    private fun queryProgress(context: Context, id: Long, verifyInline: Boolean): Progress? {
         val dm = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
         val q = DownloadManager.Query().setFilterById(id)
         var c: Cursor? = null
@@ -135,7 +166,10 @@ object ModelTransfer {
             when (status) {
                 DownloadManager.STATUS_SUCCESSFUL -> {
                     state.value = Progress(State.VERIFYING, soFar, total)
-                    verifyAndInstall(context) ?: Progress(State.FAILED, reason = "verify failed")
+                    // heavy work NEVER inline on main (M1) — callers dispatch to IO;
+                    // verifyInline=true only from the IO-dispatched completion path
+                    if (verifyInline) verifyAndInstall(context)
+                    else state.value
                 }
                 DownloadManager.STATUS_FAILED -> {
                     cancel(context, quiet = true)
@@ -152,24 +186,44 @@ object ModelTransfer {
         }
     }
 
-    /** SHA-256 gate → atomic install. Returns the installed Progress or null on failure. */
-    private fun verifyAndInstall(context: Context): Progress? {
-        val staging = File(context.getExternalFilesDir(null) ?: context.filesDir, STAGE_DIR)
-        val part = File(staging, "brain-int4.tflite.part")
+    /**
+     * SHA-256 gate → atomic install. Streams the file (B2: a 397MB
+     * readBytes() would OOM the very devices this serves), copies into a
+     * .tmp while digesting, then ATOMIC-renames (M4: never a half-brain).
+     * Fail-CLOSED on any pin doubt (M3). Must run on Dispatchers.IO.
+     */
+    fun verifyAndInstall(context: Context): Progress {
+        val part = File(stagingDir(context), "brain-int4.tflite.part")
+        val tmp = installedFile(context).resolveSibling(FINAL_NAME + ".tmp")
         try {
-            val digest = MessageDigest.getInstance("SHA-256").digest(part.readBytes())
-            val hex = digest.joinToString("") { "%02x".format(it) }
+            if (!part.exists()) throw IllegalStateException("staged part missing")
             val expected = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getString(K_EXPECTED_SHA, EXPECTED_SHA256)!!
-            if (expected.length == 64 && !hex.equals(expected, ignoreCase = true)) {
-                Log.e(TAG, "checksum mismatch — refusing install")
-                cancel(context, quiet = true)
-                state.value = Progress(State.FAILED, reason = "SHA-256 mismatch — download corrupted, deleted")
-                return null
+                .getString(K_EXPECTED_SHA, EXPECTED_SHA256) ?: EXPECTED_SHA256
+            val md = MessageDigest.getInstance("SHA-256")
+            tmp.parentFile?.mkdirs()
+            val buf = ByteArray(1 shl 20)
+            part.inputStream().use { input ->
+                tmp.outputStream().use { out ->
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        md.update(buf, 0, n)
+                        out.write(buf, 0, n)
+                    }
+                }
             }
-            val final = installedFile(context)
-            final.parentFile?.mkdirs()
-            part.inputStream().use { input -> final.outputStream().use { input.copyTo(it) } }
+            val hex = md.digest().joinToString("") { "%02x".format(it) }
+            if (expected.length != 64 || hex.equals(SHA_PLACEHOLDER, ignoreCase = true) ||
+                !hex.equals(expected, ignoreCase = true)
+            ) {
+                Log.e(TAG, "checksum gate refused install (pin valid/real required)")
+                tmp.delete(); cancel(context, quiet = true)
+                state.value = Progress(State.FAILED, reason = "SHA-256 gate: digest mismatch — download deleted")
+                return state.value
+            }
+            if (!tmp.renameTo(installedFile(context))) {
+                throw IllegalStateException("atomic rename failed")
+            }
             part.delete()
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .putLong(K_JOB_ID, -1L).apply()
@@ -177,9 +231,10 @@ object ModelTransfer {
             return state.value
         } catch (t: Throwable) {
             Log.w(TAG, "install failed: ${t.javaClass.simpleName}")
+            runCatching { tmp.delete() }
             runCatching { part.delete() }
             state.value = Progress(State.FAILED, reason = "install failed: ${t.message}")
-            return null
+            return state.value
         }
     }
 
@@ -192,21 +247,28 @@ object ModelTransfer {
             }
         }
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putLong(K_JOB_ID, -1L).apply()
-        val staging = File(context.getExternalFilesDir(null) ?: context.filesDir, STAGE_DIR)
-        staging.listFiles()?.forEach { it.delete() }
-        if (!quiet) state.value = Progress(State.IDLE)
+        stagingDir(context).listFiles()?.forEach { it.delete() }
+        if (!quiet) state.value = if (isPublished) Progress(State.IDLE) else Progress(State.UNPUBLISHED)
     }
 
-    /** Reboot/process-death hook: ACTION_DOWNLOAD_COMPLETE → verify. */
+    /** Reboot/process-death hook: ACTION_DOWNLOAD_COMPLETE → verify off-main. */
     fun registerCompletionHook(context: Context) {
+        if (!receiverHooked.compareAndSet(false, true)) return // m10: no accumulation
         runCatching {
-            context.registerReceiver(object : BroadcastReceiver() {
-                override fun onReceive(c: Context, intent: Intent) {
-                    if (intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) == activeJobId(c)) {
-                        poll(c)
+            ContextCompat.registerReceiver(
+                context,
+                object : BroadcastReceiver() {
+                    override fun onReceive(c: Context, intent: Intent) {
+                        if (intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) != activeJobId(c)) return
+                        val pending = goAsync()
+                        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+                            try { verifyAndInstall(c) } finally { pending.finish() }
+                        }
                     }
-                }
-            }, IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE))
+                },
+                IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
+                ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
         }
     }
 }
