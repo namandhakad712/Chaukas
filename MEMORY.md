@@ -15,7 +15,7 @@ remote is the only durable store — PUSH EARLY, PUSH OFTEN.
   - tag `v1.1.0`
 - Release: https://github.com/namandhakad712/Chaukas/releases/tag/v1.1.0
   - Chaukas-v1.1.0.apk (66MB, badging-verified) + Chaukas-v1.1.0.aab (25MB)
-  - models-int4.zip: PENDING upload (INT4 rebuild in flight, see below)
+  - models-int4.zip: 352MB UPLOADED (INT4 model + tokenizer + calibration + head.pt + both gate reports + SHA256SUMS)
 - Pages: https://namandhakad712.github.io/Chaukas/ (from /docs on main)
 - Metadata: description set, homepage → Pages, 18 topics
   (android, cybersecurity, digital-arrest, edge-ai, fraud-detection, frugal-ai,
@@ -24,13 +24,17 @@ remote is the only durable store — PUSH EARLY, PUSH OFTEN.
 - Token: user-supplied fine-grained PAT (in chat, NOT stored in repo). If lost,
   ask again — needed for release-asset upload and metadata edits.
 
-## In flight at write time
+## Session-5 model rebuild COMPLETE (all verified, all reproducible)
 
-- HF re-download of Qwen3-0.6B-Base (data/raw/models/qwen3-0.6b-base/) — HF
-  rate-limits (HTTP 429) when hitting 4 files in parallel; the retry job is
-  serial with backoff. All files MUST be > 100KB (429 responses are ~3KB HTML).
-- After download: rebuild INT4 (pipeline below) → models-int4.zip → upload to
-  release asset ID 465830746.
+- HF rate-limited the sandbox IP (429 even serial+cooldown). ModelScope worked:
+  https://modelscope.cn/api/v1/models/Qwen/Qwen3-0.6B-Base/repo?Revision=master&FilePath=<file>
+  (resolve/master path serves HTML for big files — use the /api/v1/repo endpoint;
+  resume with curl -C -, ~1MB/s; sha256 verified cd2a512003e2...)
+- fp32 export 2.39GB (opset-18; the opset-downgrade step OOMs but the saved
+  model is fine), reduce 1.92GB, INT4 b128 393.3MB — ORT-validated, outputs
+  bit-identical to the session-4 rebuild (0.158/3.03/20.73): fully reproducible.
+- models-int4.zip 352.5MB → uploaded to release (8 files incl. SHA256SUMS).
+- Download counts at final check: apk 2, aab 3.
 
 ## Model rebuild pipeline (4GB-RAM safe, verified twice)
 
