@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrugalShield — On-device scam shield for India</title>
+<meta name="description" content="A 397MB INT4 neural scam detector that runs entirely on budget Android phones. Digital-arrest, UPI-trap, KYC-fraud detection in 9 Indian languages. Optional online AI via any OpenAI-compatible endpoint.">
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   SHIELD NOIR — web expression of the app's design system
+   Palette: void #07090F · trust #3CD6C4 · alarm #FB923C · ai #A78BFA
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --void:#07090F; --s950:#0B0E16; --s900:#111522; --s800:#181D2E; --s700:#232A40;
+  --hair:#2A3247; --ink:#F4F6FB; --ink2:#C6CDDD; --ink3:#8792AB;
+  --trust:#3CD6C4; --trustD:#14B8A6; --alarm:#FB923C; --alarmD:#F97316;
+  --ai:#A78BFA; --safe:#22C55E; --crit:#EF4444;
+  --grad-trust:linear-gradient(135deg,#14B8A6,#0B7A6E);
+  --grad-alarm:linear-gradient(135deg,#F97316,#9A3412);
+  --grad-ai:linear-gradient(135deg,#8B5CF6,#6D28D9);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--void); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati","Noto Sans Kannada","Noto Sans Malayalam",sans-serif;
+  line-height:1.6; overflow-x:hidden;
+}
+::selection{background:var(--trust); color:#04211D}
+a{color:var(--trust); text-decoration:none}
+.wrap{max-width:1120px; margin:0 auto; padding:0 clamp(16px,4vw,40px)}
+.hair{border:0;border-top:1px solid var(--hair);margin:0}
+
+/* nav */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb, var(--void) 82%, transparent);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--hair);
+}
+nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink)}
+.logo .dot{width:26px;height:26px;border-radius:50%;background:var(--grad-trust);box-shadow:0 0 18px #14B8A688}
+nav .links{margin-left:auto;display:flex;gap:clamp(10px,2.5vw,28px);font-size:14px}
+nav .links a{color:var(--ink2)}
+nav .links a:hover{color:var(--trust)}
+@media(max-width:640px){nav .links a:nth-child(n+4){display:none}}
+
+/* hero */
+.hero{position:relative;padding:clamp(64px,12vh,140px) 0 clamp(48px,8vh,90px);overflow:hidden}
+.hero .glowbg{
+  position:absolute;inset:-40% -20% auto;height:130%;
+  background:
+    radial-gradient(600px 320px at 20% 30%, #14B8A614, transparent 70%),
+    radial-gradient(560px 300px at 80% 20%, #8B5CF60F, transparent 70%),
+    radial-gradient(700px 380px at 50% 90%, #F9731609, transparent 70%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--hair);border-radius:999px;
+  background:var(--s950);padding:8px 16px;font-size:13px;color:var(--ink2);
+}
+.pill .pulse{width:8px;height:8px;border-radius:50%;background:var(--safe);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #22C55E66}50%{box-shadow:0 0 0 7px #22C55E00}}
+h1{
+  font-size:clamp(2.6rem,7.5vw,5.2rem);line-height:1.04;letter-spacing:-.02em;
+  font-weight:900;margin:22px 0 18px;max-width:14ch;
+}
+h1 .grad{background:linear-gradient(92deg,var(--trust),#7FE8DC 55%,var(--ai));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(1rem,2.2vw,1.22rem);color:var(--ink2);max-width:56ch;margin-bottom:30px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;border-radius:14px;
+  padding:14px 26px;font-weight:700;font-size:15px;border:1px solid transparent;
+  transition:transform .18s cubic-bezier(.2,.9,.3,1.4), box-shadow .18s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--grad-trust);color:#04211D;box-shadow:0 8px 30px -8px #14B8A666}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px -8px #14B8A677}
+.btn-ghost{border-color:var(--hair);color:var(--ink);background:var(--s950)}
+.btn-ghost:hover{border-color:var(--trust)}
+
+/* phone triptych */
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,3vw,28px);align-items:end}
+.phone{
+  border-radius:26px;border:1px solid var(--hair);overflow:hidden;background:var(--s950);
+  box-shadow:0 30px 80px -30px #000;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.2);
+}
+.phone img{width:100%;display:block}
+.phone:nth-child(1){transform:rotate(-3deg) translateY(14px)}
+.phone:nth-child(2){z-index:2;box-shadow:0 40px 100px -30px #000, 0 0 0 1px var(--hair)}
+.phone:nth-child(3){transform:rotate(3deg) translateY(14px)}
+.phone:hover{transform:rotate(0) translateY(4px);z-index:3}
+@media(max-width:760px){
+  .phones{grid-template-columns:repeat(2,1fr)}
+  .phone:nth-child(3){display:none}
+}
+@media(max-width:480px){.phones{grid-template-columns:1fr}.phone:nth-child(2){display:none}}
+
+/* metrics strip */
+.metrics{border-block:1px solid var(--hair);background:var(--s950)}
+.metrics .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding-block:34px}
+.metric .num{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;letter-spacing:-.02em}
+.metric .num.t{color:var(--trust)} .metric .num.a{color:var(--alarm)} .metric .num.v{color:var(--ai)}
+.metric .lab{font-size:12.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+
+/* sections */
+section{padding:clamp(56px,10vh,110px) 0}
+.kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--trust);font-weight:700;margin-bottom:12px}
+h2{font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-.015em;line-height:1.12;margin-bottom:14px}
+.sub{color:var(--ink2);max-width:62ch;margin-bottom:40px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+.card{
+  background:var(--s950);border:1px solid var(--hair);border-radius:20px;
+  padding:26px;transition:border-color .25s, transform .25s;
+}
+.card:hover{border-color:var(--trust);transform:translateY(-3px)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:16px}
+.card h3{font-size:17px;margin-bottom:8px;letter-spacing:-.01em}
+.card p{font-size:14px;color:var(--ink2)}
+.card p code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--trust);background:#14B8A614;border-radius:6px;padding:2px 6px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-top:8px}
+@media(max-width:860px){.pipe{grid-template-columns:1fr}.pipe .arrow{transform:rotate(90deg);justify-content:center}}
+.pipe .stage{border:1px solid var(--hair);border-radius:18px;padding:20px;background:var(--s950)}
+.pipe .stage .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.pipe .stage h4{font-size:15px;margin-bottom:6px}
+.pipe .stage p{font-size:13px;color:var(--ink2)}
+.pipe .arrow{display:grid;place-items:center;color:var(--ink3);font-size:22px}
+.pipe .s1{border-top:2px solid var(--safe)}
+.pipe .s2{border-top:2px solid var(--trust)}
+.pipe .s3{border-top:2px solid var(--ai)}
+
+/* languages */
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.lang{border:1px solid var(--hair);border-radius:12px;padding:10px 16px;background:var(--s950);display:flex;flex-direction:column;gap:1px;min-width:96px}
+.lang b{font-size:15px} .lang span{font-size:11px;color:var(--ink3)}
+
+/* gallery */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.shots{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shots{grid-template-columns:1fr}}
+.shot{border-radius:18px;border:1px solid var(--hair);overflow:hidden;position:relative;background:var(--s950)}
+.shot img{width:100%;display:block;transition:transform .5s cubic-bezier(.2,.9,.3,1.1)}
+.shot:hover img{transform:scale(1.035)}
+.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,#07090FEB);font-size:13px;color:var(--ink2)}
+
+/* faq */
+details{border:1px solid var(--hair);border-radius:14px;background:var(--s950);margin-bottom:10px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:15px;list-style:none;display:flex}
+summary::after{content:"+";margin-left:auto;color:var(--trust);font-weight:400;font-size:20px}
+details[open] summary::after{content:"–"}
+details .body{padding:0 20px 18px;font-size:14px;color:var(--ink2)}
+
+/* footer */
+footer{border-top:1px solid var(--hair);padding:44px 0 60px;color:var(--ink3);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer .heart{color:var(--alarm)}
+
+/* motion */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.badge{font-size:12px;border:1px solid var(--hair);border-radius:999px;padding:6px 12px;color:var(--ink3);background:var(--s950)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><div class="dot"></div>FrugalShield</div>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#screens">Screens</a>
+      <a href="#languages">Languages</a>
+      <a href="#online">Online AI</a>
+      <a href="#metrics">Benchmarks</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="glowbg"></div>
+  <div class="wrap">
+    <span class="pill"><span class="pulse"></span>Open source · Apache-2.0 · v1.1.0</span>
+    <h1>The scam shield that <span class="grad">never leaves your phone.</span></h1>
+    <p class="lede">
+      A quantized Qwen3-0.6B decision model — 397&nbsp;MB, INT4 — catches digital-arrest
+      coercion, UPI collect traps, fake-KYC and parcel-customs fraud <b>entirely on-device</b>,
+      in 9 Indian languages, on ₹10k budget phones. With an optional online mode backed by
+      any OpenAI-compatible endpoint when you want a second opinion.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/namandhakad712/Chaukas/releases/tag/v1.1.0" target="_blank" rel="noopener">⬇ Download v1.1.0</a>
+      <a class="btn btn-ghost" href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">★ Star on GitHub</a>
+    </div>
+    <div class="badges">
+      <span class="badge">Macro-F1 0.972 (gold suite)</span>
+      <span class="badge">0% OTP/bank false alarms</span>
+      <span class="badge">416 MB peak RSS · 0 OOM</span>
+      <span class="badge">9 languages</span>
+      <span class="badge">Works fully offline</span>
+    </div>
+    <div class="phones" style="margin-top:54px">
+      <div class="phone rv"><img src="assets/screen-onboarding.png" alt="Onboarding — messages stay on your phone" loading="lazy"></div>
+      <div class="phone rv"><img src="assets/screen-home.png" alt="Home dashboard — shield active" loading="lazy"></div>
+      <div class="phone rv"><img src="assets/screen-verdict.png" alt="Scam verdict with severity meter" loading="lazy"></div>
+    </div>
+  </div>
+</header>
+
+<div class="metrics">
+  <div class="wrap">
+    <div class="metric rv"><div class="num t">0.972</div><div class="lab">Gold Macro-F1</div></div>
+    <div class="metric rv"><div class="num t">0%</div><div class="lab">OTP / bank FPR</div></div>
+    <div class="metric rv"><div class="num a">397 MB</div><div class="lab">INT4 model</div></div>
+    <div class="metric rv"><div class="num v">9</div><div class="lab">Languages</div></div>
+    <div class="metric rv"><div class="num">416 MB</div><div class="lab">Peak RSS</div></div>
+    <div class="metric rv"><div class="num">2 ms</div><div class="lab">Rule stage</div></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Three stages. One verdict you can trust.</h2>
+    <p class="sub">Every message rides a fail-safe waterfall — cheap and private first, heavier engines only when needed, and the stricter verdict always wins.</p>
+    <div class="pipe rv">
+      <div class="stage s1">
+        <div class="tag" style="color:var(--safe)">Stage 1 · rules · &lt;2 ms</div>
+        <h4>Deterministic pre-filter</h4>
+        <p>Verified Indian DLT sender headers, OTP/debit shapes, known-bad domains and APK links settle ~90% of traffic instantly — zero ML, zero network.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage s2">
+        <div class="tag" style="color:var(--trust)">Stage 2 · on-device neural</div>
+        <h4>INT4 decision model</h4>
+        <p>Qwen3-0.6B backbone + trained heads, quantized to INT4 (397 MB) and run via ONNX Runtime Mobile with XNNPACK. Identical F1 to fp32.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="stage s3">
+        <div class="tag" style="color:var(--ai)">Stage 3 · optional online AI</div>
+        <h4>OpenAI-compatible second opinion</h4>
+        <p>Only when the local model is unsure — or whenever you choose. Groq, OpenAI, OpenRouter, Ollama on your own PC: any <code>/v1/chat/completions</code> endpoint.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Screens</div>
+    <h2>Shield Noir — calm by default, loud when it matters.</h2>
+    <p class="sub">A custom dark-first design system: deep-space surfaces, electric-cyan trust, lava-amber alarm, physical spring motion, and vernacular-first type designed for 8 Indic scripts.</p>
+    <div class="shots">
+      <div class="shot rv"><img src="assets/screen-onboarding.png" alt="Onboarding" loading="lazy"><div class="cap">Onboarding — the privacy promise, in your language</div></div>
+      <div class="shot rv"><img src="assets/screen-home.png" alt="Home dashboard" loading="lazy"><div class="cap">Home — shield status, stats, recent activity</div></div>
+      <div class="shot rv"><img src="assets/screen-verdict.png" alt="Verdict" loading="lazy"><div class="cap">Verdict — animated severity meter + reasons</div></div>
+      <div class="shot rv"><img src="assets/screen-settings.png" alt="Settings" loading="lazy"><div class="cap">Settings — languages & engine modes</div></div>
+      <div class="shot rv"><img src="assets/screen-online-ai.png" alt="Online AI setup" loading="lazy"><div class="cap">Online AI — pick any provider, key stays in Keystore</div></div>
+      <div class="shot rv"><img src="assets/screen-alert.png" alt="Alert overlay" loading="lazy"><div class="cap">The red-screen moment — digital-arrest warning</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="languages" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Languages</div>
+    <h2>Speaks your language, not just English.</h2>
+    <p class="sub">Full UI translations — not partial strings — across 9 locales. In-app picker with native-script names; per-app language from Android 13, AppCompat-delegated down to Android 10.</p>
+    <div class="langs rv">
+      <div class="lang"><b>English</b><span>English</span></div>
+      <div class="lang"><b>हिन्दी</b><span>Hindi</span></div>
+      <div class="lang"><b>বাংলা</b><span>Bengali</span></div>
+      <div class="lang"><b>मराठी</b><span>Marathi</span></div>
+      <div class="lang"><b>తెలుగు</b><span>Telugu</span></div>
+      <div class="lang"><b>தமிழ்</b><span>Tamil</span></div>
+      <div class="lang"><b>ગુજરાતી</b><span>Gujarati</span></div>
+      <div class="lang"><b>ಕನ್ನಡ</b><span>Kannada</span></div>
+      <div class="lang"><b>മലയാളം</b><span>Malayalam</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="online" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Online AI — optional, user-owned</div>
+    <h2>Your key. Your endpoint. Your call.</h2>
+    <p class="sub">Offline is the default and always complete. But if you want cloud-grade reasoning as a fallback — or as the primary engine — bring any OpenAI-compatible endpoint. Nothing is baked in, nothing phones home.</p>
+    <div class="grid g3">
+      <div class="card rv">
+        <div class="ic" style="background:#14B8A61F;color:var(--trust)">🔒</div>
+        <h3>Keys live in the Android Keystore</h3>
+        <p>Stored via <code>EncryptedSharedPreferences</code> with a hardware-backed master key. Never logged, never backed up, masked after entry.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic" style="background:#8B5CF61F;color:var(--ai)">🔀</div>
+        <h3>Hybrid router, fail-safe</h3>
+        <p>In the uncertainty band (35–65% confidence) the online model is consulted and <b>the stricter verdict wins</b>. If the endpoint fails, the local verdict stands — protection never gaps.</p>
+      </div>
+      <div class="card rv">
+        <div class="ic" style="background:#F973161F;color:var(--alarm)">📡</div>
+        <h3>Only the message text leaves</h3>
+        <p>No contacts, no history, no identifiers — just the message you asked about, to the endpoint <i>you</i> configured, over HTTPS. Even your own LAN Ollama works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="metrics" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">Benchmarks — measured, not claimed</div>
+    <h2>Every number has a reproducible harness behind it.</h2>
+    <p class="sub">The repo ships the full audit trail: dataset provenance, training reports, quantization drift gates, a userspace resource jail, and an ADB thermal-loop harness for real devices.</p>
+    <div class="grid g2">
+      <div class="card rv">
+        <h3>Accuracy after INT4 quantization</h3>
+        <p>Gold-suite Macro-F1 <b>0.9721 — identical to fp32</b> (ΔF1 = 0.0, block-128). OTP/bank hard-negative false-positive rate 0.0%. Category accuracy 72.6%, risk-score correlation r = 0.91. Drift gates (ΔF1 ≤ 2.5%, FPR ≤ 2%, size ≤ 450 MB) all pass.</p>
+      </div>
+      <div class="card rv">
+        <h3>Resource jail (1.3 GB ceiling)</h3>
+        <p>Peak RSS <b>415.7 MB</b> against a 650 MB budget, zero OOM under RLIMIT_AS, cold start 4.1 s (2.0 s model load + 2.1 s first inference), thermal degradation 0.0 across the sampled burst loop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2>Straight answers.</h2>
+    <details class="rv">
+      <summary>Does it read my messages?</summary>
+      <div class="body">It reads SMS/WhatsApp/Telegram <b>notifications only</b>, on-device, to classify them. No READ_SMS permission, no message content is stored beyond the activity log line you see, and in offline mode no network socket is ever opened.</div>
+    </details>
+    <details class="rv">
+      <summary>Why a 397 MB model on a phone?</summary>
+      <div class="body">It ships via Play Asset Delivery (install-time asset pack), mmap'd read-only. Peak working-set measured at 416 MB inside a 1.3 GB memory jail — comfortable on the 4 GB LPDDR4X phones that are the target class. Smaller models lost the hard negatives (family money chatter, OTP lookalikes); this one didn't.</div>
+    </details>
+    <details class="rv">
+      <summary>What happens if the online AI is down?</summary>
+      <div class="body">Nothing — by design. The on-device pipeline is complete on its own. Online is a second opinion inside the hybrid router; any failure (timeout, bad key, airplane mode) silently falls back to the local verdict.</div>
+    </details>
+    <details class="rv">
+      <summary>Can I use my own locally-hosted model?</summary>
+      <div class="body">Yes — pick "Ollama (own PC / LAN)" or a custom endpoint, point it at your server's <code>/v1</code>, and the app speaks plain OpenAI chat-completions to it. HTTP (non-TLS) is allowed only for explicitly-configured LAN endpoints.</div>
+    </details>
+    <details class="rv">
+      <summary>Is it really open source?</summary>
+      <div class="body">Apache-2.0, every phase documented in <code>artifacts/phase_*_report.json</code>, training data provenance in <code>data/</code>, and the honest caveats (what was measured where, what still needs a real device farm) are written down rather than marketed away.</div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Built for India's scam epidemic · CeRAI frugal-AI challenge · <span class="heart">♥</span> +caffeine</div>
+    <div><a href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">github.com/namandhakad712/Chaukas</a></div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver((es) => {
+  es.forEach((e) => {
+    if (e.isIntersecting) {
+      const sibs = [...e.target.parentElement.querySelectorAll('.rv')];
+      e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target) * 70, 350) + 'ms';
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
