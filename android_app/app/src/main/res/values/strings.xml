@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App identity -->
-    <string name="app_name">FrugalShield</string>
+    <string name="app_name">Chaukas</string>
     <string name="tagline">Your on-device scam shield</string>
 
     <!-- Onboarding -->

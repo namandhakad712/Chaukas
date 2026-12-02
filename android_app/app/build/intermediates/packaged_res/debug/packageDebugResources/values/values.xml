@@ -58,7 +58,7 @@
     <string name="about_measured_title">Measured, not claimed</string>
     <string name="about_privacy_body">Offline modes never open a network socket. Online mode sends only the message text to the endpoint you configure — no contacts, no history, no identifiers. The API key lives in the Android Keystore.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="app_name">FrugalShield</string>
+    <string name="app_name">Chaukas</string>
     <string name="cat_benign">Benign</string>
     <string name="cat_digital_arrest">Digital arrest coercion</string>
     <string name="cat_investment_lure">Investment / job lure</string>

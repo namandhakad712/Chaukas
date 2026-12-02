@@ -47,7 +47,7 @@
             android:name=".service.AlertActionReceiver"
             android:exported="false" />
 
-        <!-- Compose UI: onboarding, home, scan, settings, about. -->
+        <!-- Compose UI: MONUMENT/DITHER screen set (S01-S18) + verdict/panic grounds. -->
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"
@@ -59,9 +59,5 @@
             </intent-filter>
         </activity>
 
-        <!-- Legacy view-based setup walkthrough kept for direct-permission flows. -->
-        <activity
-            android:name=".ui.SetupActivity"
-            android:exported="false" />
     </application>
 </manifest>

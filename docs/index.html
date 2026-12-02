@@ -3,389 +3,946 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FrugalShield — On-device scam shield for India</title>
-<meta name="description" content="A 397MB INT4 neural scam detector that runs entirely on budget Android phones. Digital-arrest, UPI-trap, KYC-fraud detection in 9 Indian languages. Optional online AI via any OpenAI-compatible endpoint.">
+<title>चौकस · Chaukas — the offline scam shield for India</title>
+<meta name="description" content="Chaukas (चौकस) is a 100% offline scam shield for Bharat: a 0.6B INT4 on-device engine, 61 ms verdicts, 397 MB weights, 14 languages, zero uploads — by architecture.">
+<meta name="theme-color" content="#0A0C11">
+<meta property="og:title" content="चौकस · Chaukas — offline scam shield for India">
+<meta property="og:description" content="0.6B INT4 · 61 ms · 397 MB · 14 languages · zero uploads — by architecture.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230A0C11'/%3E%3Crect x='2' y='2' width='4' height='4' fill='%233A4EFF'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%233ECF8E'/%3E%3Crect x='6' y='10' width='4' height='4' fill='%23A6B0FA'/%3E%3C/svg%3E">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-   SHIELD NOIR — web expression of the app's design system
-   Palette: void #07090F · trust #3CD6C4 · alarm #FB923C · ai #A78BFA
+   CHAUKAS (चौकस) — marketing/docs site
+   Design language: MONUMENT/DITHER — spec v1.0 (design/CHAUKAS-DESIGN-KIT)
+   Dark ground only · Obsidian tokens (DESIGN_SPEC §2.1)
+   Laws: 0 blur · 0 shadow · hairline grid · mono = machine truth · serif = human truth
    ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Fonts (kit: 02-FONTS/files, OFL-1.1) ─────────────────────────────── */
+@font-face{font-family:'Inter';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/Inter-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/Inter-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/IBMPlexMono-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/IBMPlexMono-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/IBMPlexMono-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/InstrumentSerif-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/InstrumentSerif-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Noto Sans Devanagari';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/NotoSansDevanagari-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+
+/* ─── Tokens — Obsidian dark ground (DESIGN_SPEC §2.1, §2.4) ───────────── */
 :root{
-  --void:#07090F; --s950:#0B0E16; --s900:#111522; --s800:#181D2E; --s700:#232A40;
-  --hair:#2A3247; --ink:#F4F6FB; --ink2:#C6CDDD; --ink3:#8792AB;
-  --trust:#3CD6C4; --trustD:#14B8A6; --alarm:#FB923C; --alarmD:#F97316;
-  --ai:#A78BFA; --safe:#22C55E; --crit:#EF4444;
-  --grad-trust:linear-gradient(135deg,#14B8A6,#0B7A6E);
-  --grad-alarm:linear-gradient(135deg,#F97316,#9A3412);
-  --grad-ai:linear-gradient(135deg,#8B5CF6,#6D28D9);
+  --bg:#0A0C11;
+  --srf:#10131A;
+  --srf2:#151923;
+  --ink:#F2EFE6;
+  --ink2:#A7ACB8;
+  --ink3:#626877;
+  --line:#252B37;
+  --line2:#39404E;
+  --safe:#3ECF8E;
+  --warn:#F0B24A;
+  --dan:#FF5D5D;
+  --cobalt:#3A4EFF;          /* dark-side brand */
+  --cobalt-bright:#6B7BFF;   /* small-text-safe cobalt */
+  --periwinkle:#A6B0FA;
+  --indigo-deep:#10173C;
+  --inv-bg:#F2EFE6;          /* inverted chip (primary CTA) */
+  --inv-ink:#0A0C11;
+  --font-body:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --font-serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --font-dev:'Noto Sans Devanagari','Noto Sans',sans-serif;
+  --wrap:1200px;
+  color-scheme:dark;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  background:var(--void); color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Tamil","Noto Sans Telugu","Noto Sans Gujarati","Noto Sans Kannada","Noto Sans Malayalam",sans-serif;
-  line-height:1.6; overflow-x:hidden;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:15.5px;
+  line-height:1.65;
+  font-feature-settings:"ss01" on;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
-::selection{background:var(--trust); color:#04211D}
-a{color:var(--trust); text-decoration:none}
-.wrap{max-width:1120px; margin:0 auto; padding:0 clamp(16px,4vw,40px)}
-.hair{border:0;border-top:1px solid var(--hair);margin:0}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--periwinkle);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--cobalt-bright)}
+::selection{background:var(--cobalt);color:#FBFAF7}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:var(--ink3)}
 
-/* nav */
-nav{
-  position:sticky;top:0;z-index:50;
-  background:color-mix(in srgb, var(--void) 82%, transparent);
-  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--hair);
+/* ─── Kit utilities (port of globals.css, plain CSS) ────────────────────── */
+.mono-label{
+  font-family:var(--font-mono);
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:11px;
+  font-weight:400;
 }
-nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink)}
-.logo .dot{width:26px;height:26px;border-radius:50%;background:var(--grad-trust);box-shadow:0 0 18px #14B8A688}
-nav .links{margin-left:auto;display:flex;gap:clamp(10px,2.5vw,28px);font-size:14px}
-nav .links a{color:var(--ink2)}
-nav .links a:hover{color:var(--trust)}
-@media(max-width:640px){nav .links a:nth-child(n+4){display:none}}
+.serif-display{
+  font-family:var(--font-serif);
+  font-weight:400;
+  letter-spacing:-0.02em;
+}
+.dev{font-family:var(--font-dev);font-weight:500}
+.hairline-card{
+  background:var(--srf);
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
 
-/* hero */
-.hero{position:relative;padding:clamp(64px,12vh,140px) 0 clamp(48px,8vh,90px);overflow:hidden}
-.hero .glowbg{
-  position:absolute;inset:-40% -20% auto;height:130%;
-  background:
-    radial-gradient(600px 320px at 20% 30%, #14B8A614, transparent 70%),
-    radial-gradient(560px 300px at 80% 20%, #8B5CF60F, transparent 70%),
-    radial-gradient(700px 380px at 50% 90%, #F9731609, transparent 70%);
-  pointer-events:none;
-}
-.hero .wrap{position:relative}
+/* Pills (component law: h-44 primary, mono 10px, 0.16em, inverted chip) */
 .pill{
-  display:inline-flex;align-items:center;gap:8px;
-  border:1px solid var(--hair);border-radius:999px;
-  background:var(--s950);padding:8px 16px;font-size:13px;color:var(--ink2);
+  display:inline-flex;align-items:center;gap:10px;
+  height:44px;padding:0 22px;border-radius:999px;
+  font-family:var(--font-mono);font-size:10px;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+  white-space:nowrap;
+  transition:transform .15s ease,background-color .15s ease,border-color .15s ease,color .15s ease;
 }
-.pill .pulse{width:8px;height:8px;border-radius:50%;background:var(--safe);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #22C55E66}50%{box-shadow:0 0 0 7px #22C55E00}}
-h1{
-  font-size:clamp(2.6rem,7.5vw,5.2rem);line-height:1.04;letter-spacing:-.02em;
-  font-weight:900;margin:22px 0 18px;max-width:14ch;
-}
-h1 .grad{background:linear-gradient(92deg,var(--trust),#7FE8DC 55%,var(--ai));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:clamp(1rem,2.2vw,1.22rem);color:var(--ink2);max-width:56ch;margin-bottom:30px}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
-.btn{
-  display:inline-flex;align-items:center;gap:10px;border-radius:14px;
-  padding:14px 26px;font-weight:700;font-size:15px;border:1px solid transparent;
-  transition:transform .18s cubic-bezier(.2,.9,.3,1.4), box-shadow .18s;
-}
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--grad-trust);color:#04211D;box-shadow:0 8px 30px -8px #14B8A666}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px -8px #14B8A677}
-.btn-ghost{border-color:var(--hair);color:var(--ink);background:var(--s950)}
-.btn-ghost:hover{border-color:var(--trust)}
+.pill--primary{background:var(--inv-bg);color:var(--inv-ink)}
+.pill--primary:hover{transform:scale(1.02);color:var(--inv-ink)}
+.pill--ghost{background:var(--srf);border:1px solid var(--line);color:var(--ink2)}
+.pill--ghost:hover{background:var(--srf2);border-color:var(--line2);color:var(--ink)}
+.pill--sm{height:36px;padding:0 16px}
 
-/* phone triptych */
-.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,3vw,28px);align-items:end}
-.phone{
-  border-radius:26px;border:1px solid var(--hair);overflow:hidden;background:var(--s950);
-  box-shadow:0 30px 80px -30px #000;
-  transition:transform .5s cubic-bezier(.2,.9,.3,1.2);
+/* ─── Section scaffold ──────────────────────────────────────────────────── */
+section{border-top:1px solid var(--line);padding-block:clamp(60px,9vw,116px)}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--ink3)}
+.kicker .idx{color:var(--cobalt-bright)}
+.h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.08;margin-top:16px;max-width:30ch}
+.sub{margin-top:14px;color:var(--ink2);max-width:62ch;font-size:clamp(.95rem,1.2vw,1.05rem)}
+
+/* ─── HERO (T1 · monumental serif-over-dither) ──────────────────────────── */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.temple{
+  position:absolute;inset:0;z-index:0;
+  width:100%;height:100%;display:block;
+  image-rendering:pixelated;
 }
-.phone img{width:100%;display:block}
-.phone:nth-child(1){transform:rotate(-3deg) translateY(14px)}
-.phone:nth-child(2){z-index:2;box-shadow:0 40px 100px -30px #000, 0 0 0 1px var(--hair)}
-.phone:nth-child(3){transform:rotate(3deg) translateY(14px)}
-.phone:hover{transform:rotate(0) translateY(4px);z-index:3}
+/* Directional scrims — the ONLY gradients allowed (over dither art, never over body copy) */
+.scrim{position:absolute;z-index:1;pointer-events:none}
+.scrim-top{left:0;right:0;top:0;height:clamp(110px,20vh,176px);background:linear-gradient(to bottom,rgba(10,12,17,.95),rgba(10,12,17,.6) 55%,rgba(10,12,17,0))}
+.scrim-bottom{left:0;right:0;bottom:0;height:clamp(220px,36vh,288px);background:linear-gradient(to top,rgba(10,12,17,1),rgba(10,12,17,.7) 45%,rgba(10,12,17,0))}
+.scrim-left{top:96px;bottom:96px;left:0;width:100%;background:linear-gradient(to right,rgba(10,12,17,.85),rgba(10,12,17,.45) 55%,rgba(10,12,17,0))}
+@media(min-width:768px){.scrim-left{width:75%}}
+.hero-inner{
+  position:relative;z-index:2;flex:1;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-top:clamp(96px,16vh,150px);
+  padding-bottom:clamp(26px,5vh,54px);
+}
+.mast{display:flex;align-items:center;gap:14px}
+.mast-dev{font-size:clamp(1.5rem,3vw,2rem);line-height:1;color:var(--ink)}
+.mast-rule{width:clamp(32px,6vw,72px);height:1px;background:var(--line2)}
+.mast-v{color:var(--ink2)}
+.kicker-line{display:flex;align-items:center;gap:10px;margin-top:20px;color:var(--ink2)}
+.dot{width:7px;height:7px;border-radius:999px;background:var(--safe);flex:none}
+.hero-h1{
+  margin-top:14px;
+  font-size:clamp(2.7rem,8.6vw,7rem);
+  line-height:.95;
+  color:var(--ink);
+}
+.hero-h1 em{font-style:italic;color:var(--cobalt)}
+.hero-foot{margin-top:clamp(22px,4vh,42px);display:flex;flex-direction:column;gap:24px}
+@media(min-width:860px){.hero-foot{flex-direction:row;justify-content:space-between;align-items:flex-end}}
+.hero-sub{max-width:56ch;color:var(--ink2);font-size:clamp(.95rem,1.15vw,1.05rem)}
+.hero-sub .m{font-family:var(--font-mono);font-size:.85em;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;flex:none}
+
+/* Mono ticker (globals.css animate-ticker) */
+.ticker{position:relative;z-index:2;border-top:1px solid var(--line);background:rgba(10,12,17,.82);overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:ticker 36s linear infinite}
+.ticker-run{display:flex;align-items:center;gap:clamp(28px,4vw,44px);padding:12px 0;padding-right:clamp(28px,4vw,44px)}
+.tk{color:var(--ink2);flex:none}
+.tk-sep{color:var(--cobalt-bright);flex:none}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── 01 · RECEIPTS STRIP ───────────────────────────────────────────────── */
+.receipts{
+  margin-top:clamp(28px,4vw,44px);
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  background:var(--srf);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.rc{padding:clamp(18px,3vw,30px);border-left:1px solid var(--line);min-width:0}
+.rc:first-child{border-left:0}
+.rc .num{font-size:clamp(2.2rem,4.6vw,3.2rem);line-height:1;color:var(--ink);display:flex;align-items:baseline;gap:8px}
+.rc .unit{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--ink2)}
+.rc .lbl{margin-top:10px;color:var(--ink3)}
 @media(max-width:760px){
-  .phones{grid-template-columns:repeat(2,1fr)}
-  .phone:nth-child(3){display:none}
+  .receipts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rc:nth-child(odd){border-left:0}
+  .rc:nth-child(n+3){border-top:1px solid var(--line)}
 }
-@media(max-width:480px){.phones{grid-template-columns:1fr}.phone:nth-child(2){display:none}}
 
-/* metrics strip */
-.metrics{border-block:1px solid var(--hair);background:var(--s950)}
-.metrics .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding-block:34px}
-.metric .num{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;letter-spacing:-.02em}
-.metric .num.t{color:var(--trust)} .metric .num.a{color:var(--alarm)} .metric .num.v{color:var(--ai)}
-.metric .lab{font-size:12.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
-
-/* sections */
-section{padding:clamp(56px,10vh,110px) 0}
-.kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--trust);font-weight:700;margin-bottom:12px}
-h2{font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-.015em;line-height:1.12;margin-bottom:14px}
-.sub{color:var(--ink2);max-width:62ch;margin-bottom:40px}
-.grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
-@media(max-width:900px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
-.card{
-  background:var(--s950);border:1px solid var(--hair);border-radius:20px;
-  padding:26px;transition:border-color .25s, transform .25s;
+/* ─── 02 · THE APP ──────────────────────────────────────────────────────── */
+.spec-row{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.honesty{
+  flex:1 1 320px;min-width:0;
+  border-left:2px solid var(--cobalt);
+  padding:4px 0 4px 14px;
+  color:var(--ink2);font-size:.9rem;max-width:70ch;
 }
-.card:hover{border-color:var(--trust);transform:translateY(-3px)}
-.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:16px}
-.card h3{font-size:17px;margin-bottom:8px;letter-spacing:-.01em}
-.card p{font-size:14px;color:var(--ink2)}
-.card p code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--trust);background:#14B8A614;border-radius:6px;padding:2px 6px}
+.app-grid{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,3vw,32px);align-items:start}
+@media(max-width:940px){.app-grid{grid-template-columns:1fr}}
+.gallery{display:grid;gap:16px}
+.shot{padding:12px;display:grid;gap:10px}
+.shot img{border-radius:8px;border:1px solid var(--line);width:100%}
+.shot .cap{display:flex;justify-content:space-between;gap:12px;color:var(--ink3)}
+.rail{display:grid;gap:14px;align-content:start}
+.rail-head{color:var(--ink3);padding-bottom:2px}
+.note{padding:clamp(16px,2.5vw,22px)}
+.note h3{color:var(--ink)}
+.nlbl{margin-top:12px;color:var(--cobalt-bright)}
+.note p{margin-top:4px;color:var(--ink2);font-size:13.5px;line-height:1.6}
 
-/* pipeline */
-.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-top:8px}
-@media(max-width:860px){.pipe{grid-template-columns:1fr}.pipe .arrow{transform:rotate(90deg);justify-content:center}}
-.pipe .stage{border:1px solid var(--hair);border-radius:18px;padding:20px;background:var(--s950)}
-.pipe .stage .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
-.pipe .stage h4{font-size:15px;margin-bottom:6px}
-.pipe .stage p{font-size:13px;color:var(--ink2)}
-.pipe .arrow{display:grid;place-items:center;color:var(--ink3);font-size:22px}
-.pipe .s1{border-top:2px solid var(--safe)}
-.pipe .s2{border-top:2px solid var(--trust)}
-.pipe .s3{border-top:2px solid var(--ai)}
+/* ─── 03 · HOW IT WORKS ─────────────────────────────────────────────────── */
+.pillars{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.pillars{grid-template-columns:1fr}}
+.pillar{padding:clamp(18px,2.6vw,26px)}
+.pillar .no{color:var(--cobalt-bright)}
+.pillar h3{margin-top:12px;font-size:clamp(1.4rem,2.4vw,1.7rem);color:var(--ink)}
+.pillar p{margin-top:10px;color:var(--ink2);font-size:14px}
+.pillar code{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;
+  background:var(--srf2);border:1px solid var(--line);border-radius:6px;
+  padding:1px 6px;color:var(--ink);white-space:nowrap;
+}
+.boot{margin-top:clamp(26px,4vw,40px);max-width:760px}
+.term-head{display:flex;align-items:center;gap:10px;color:var(--ink3);margin-bottom:10px}
+.term{
+  background:var(--srf);border:1px solid var(--line);border-radius:8px;
+  padding:16px 18px;
+  font-family:var(--font-mono);font-size:9.5px;line-height:1.8;letter-spacing:.02em;
+  color:var(--ink2);
+  overflow-x:auto;
+}
+.term .st{color:var(--safe)}
+.term .cmd{color:var(--ink)}
+.caret{
+  display:inline-block;width:6px;height:12px;
+  background:var(--cobalt);transform:translateY(2px);
+  animation:blink-caret 1s step-end infinite;
+}
+@keyframes blink-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 
-/* languages */
-.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.lang{border:1px solid var(--hair);border-radius:12px;padding:10px 16px;background:var(--s950);display:flex;flex-direction:column;gap:1px;min-width:96px}
-.lang b{font-size:15px} .lang span{font-size:11px;color:var(--ink3)}
+/* ─── 04 · PRIVACY PROOF ────────────────────────────────────────────────── */
+.privacy-grid{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,3vw,32px);align-items:start}
+@media(max-width:900px){.privacy-grid{grid-template-columns:1fr}}
+.quant-seal{
+  position:relative;max-width:480px;
+  aspect-ratio:10/8;
+  background:#0C1512;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(8,1fr);
+  gap:1px;padding:4px;
+}
+.quant-seal::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:rgba(233,231,222,.7);pointer-events:none}
+.qc{
+  display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;
+  transition:background-color .7s ease,color .7s ease;
+}
+.qc span{font-family:var(--font-mono);font-size:8px;font-weight:500;line-height:1}
+.quant-cap{margin-top:10px;color:var(--ink3)}
+.serif-line{margin-top:clamp(22px,4vw,34px);font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;color:var(--ink);max-width:24ch}
+.privacy-right{display:grid;gap:14px}
+.audit{padding:clamp(16px,2.5vw,22px);display:grid;gap:10px}
+.audit .a-no{color:var(--cobalt-bright)}
+.audit p{color:var(--ink2);font-size:13.5px}
+.audit .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:2px}
+.hash-note{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;
+  color:var(--warn);text-transform:uppercase;
+  border-top:1px solid var(--line);padding-top:10px;
+}
 
-/* gallery */
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:900px){.shots{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.shots{grid-template-columns:1fr}}
-.shot{border-radius:18px;border:1px solid var(--hair);overflow:hidden;position:relative;background:var(--s950)}
-.shot img{width:100%;display:block;transition:transform .5s cubic-bezier(.2,.9,.3,1.1)}
-.shot:hover img{transform:scale(1.035)}
-.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,#07090FEB);font-size:13px;color:var(--ink2)}
+/* ─── 05 · DOWNLOAD ─────────────────────────────────────────────────────── */
+.dl-card{margin-top:clamp(26px,4vw,44px);overflow:hidden}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dl-card table{width:100%;min-width:620px;border-collapse:collapse;font-family:var(--font-mono)}
+.dl-card th{
+  text-align:left;padding:14px 18px;
+  border-bottom:1px solid var(--line);
+  color:var(--ink3);
+}
+.dl-card td{padding:16px 18px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.06em;color:var(--ink2);vertical-align:top}
+.dl-card tr:last-child td{border-bottom:0}
+.dl-card td.artifact{color:var(--ink);font-weight:500;white-space:nowrap}
+.dl-card td a{text-decoration:none;white-space:nowrap}
+.dl-note{border-top:1px solid var(--line);padding:14px 18px;color:var(--ink2);font-size:.88rem}
+.dl-note .tag{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--warn);margin-right:8px;
+}
 
-/* faq */
-details{border:1px solid var(--hair);border-radius:14px;background:var(--s950);margin-bottom:10px}
-summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:15px;list-style:none;display:flex}
-summary::after{content:"+";margin-left:auto;color:var(--trust);font-weight:400;font-size:20px}
-details[open] summary::after{content:"–"}
-details .body{padding:0 20px 18px;font-size:14px;color:var(--ink2)}
+/* ─── FOOTER ────────────────────────────────────────────────────────────── */
+footer{border-top:1px solid var(--line);padding-block:44px 56px}
+.foot{display:grid;gap:14px}
+.foot-line{color:var(--ink3);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.foot-dev{font-size:15px;color:var(--ink2)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 24px}
+.foot-links a{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink2)}
+.foot-links a:hover{color:var(--cobalt-bright)}
 
-/* footer */
-footer{border-top:1px solid var(--hair);padding:44px 0 60px;color:var(--ink3);font-size:13.5px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
-footer .heart{color:var(--alarm)}
-
-/* motion */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
-
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.badge{font-size:12px;border:1px solid var(--hair);border-radius:999px;padding:6px 12px;color:var(--ink3);background:var(--s950)}
+/* ─── Motion law (DESIGN_SPEC §1.6): honour prefers-reduced-motion ─────── */
+.pulse-dot{animation:pulse-dot 2.2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .ticker-track{animation:none}
+  .caret{animation:none}
+  .pulse-dot{animation:none}
+  .qc{transition:none}
+  .pill{transition:none}
+}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <div class="logo"><div class="dot"></div>FrugalShield</div>
-    <div class="links">
-      <a href="#how">How it works</a>
-      <a href="#screens">Screens</a>
-      <a href="#languages">Languages</a>
-      <a href="#online">Online AI</a>
-      <a href="#metrics">Benchmarks</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">GitHub ↗</a>
+<!-- ═══ HERO · T1 monumental serif-over-dither ══════════════════════════ -->
+<header class="hero" id="top">
+  <canvas id="temple-canvas" class="temple" role="img"
+    aria-label="Dithered monumental temple in cobalt, a dithered sun behind it and a tiny human walking past for scale"></canvas>
+  <div class="scrim scrim-top" aria-hidden="true"></div>
+  <div class="scrim scrim-left" aria-hidden="true"></div>
+  <div class="scrim scrim-bottom" aria-hidden="true"></div>
+
+  <div class="hero-inner wrap">
+    <div class="mast">
+      <span class="dev mast-dev" lang="hi">चौकस</span>
+      <span class="mast-rule" aria-hidden="true"></span>
+      <span class="mono-label mast-v">CHAUKAS · 2.0.0</span>
+    </div>
+    <p class="mono-label kicker-line">
+      <span class="dot pulse-dot" aria-hidden="true"></span>
+      ON-DEVICE SCAM SHIELD · BHARAT · 100% OFFLINE
+    </p>
+    <h1 class="serif-display hero-h1">Scam call aaya?<br>Chaukas <em>pehle</em> bolega.</h1>
+    <div class="hero-foot">
+      <p class="hero-sub">
+        Gradients rebuilt from ordered dots. The shield, the engine, the proof — all on your
+        phone: a <span class="m">0.6B INT4</span> model judging every suspicious message
+        <span class="m">61 ms</span> per verdict, <span class="m">397 MB</span> of weights,
+        <span class="m">14 languages</span>, <span class="m">zero uploads</span>.
+        Mono states the truth; serif carries the feeling.
+      </p>
+      <div class="hero-ctas">
+        <a class="pill pill--primary" href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">GET THE APK →</a>
+        <a class="pill pill--ghost" href="#system">SEE THE SPEC ↓</a>
+      </div>
     </div>
   </div>
-</nav>
 
-<header class="hero">
-  <div class="glowbg"></div>
-  <div class="wrap">
-    <span class="pill"><span class="pulse"></span>Open source · Apache-2.0 · v1.3.0</span>
-    <h1>The scam shield that <span class="grad">never leaves your phone.</span></h1>
-    <p class="lede">
-      A quantized Qwen3-0.6B decision model — 397&nbsp;MB, INT4 — catches digital-arrest
-      coercion, UPI collect traps, fake-KYC and parcel-customs fraud <b>entirely on-device</b>,
-      in 14 Indian languages, on ₹10k budget phones. With an optional online mode backed by
-      any OpenAI-compatible endpoint when you want a second opinion.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/namandhakad712/Chaukas/releases/tag/v1.1.0" target="_blank" rel="noopener">⬇ Download v1.1.0</a>
-      <a class="btn btn-ghost" href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">★ Star on GitHub</a>
-    </div>
-    <div class="badges">
-      <span class="badge">Macro-F1 0.972 (gold suite)</span>
-      <span class="badge">0% OTP/bank false alarms</span>
-      <span class="badge">416 MB peak RSS · 0 OOM</span>
-      <span class="badge">14 languages</span>
-      <span class="badge">Works fully offline</span>
-    </div>
-    <div class="phones" style="margin-top:54px">
-      <div class="phone rv"><img src="assets/screen-onboarding.png" alt="Onboarding — messages stay on your phone" loading="lazy"></div>
-      <div class="phone rv"><img src="assets/screen-home.png" alt="Home dashboard — shield active" loading="lazy"></div>
-      <div class="phone rv"><img src="assets/screen-verdict.png" alt="Scam verdict with severity meter" loading="lazy"></div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-run">
+        <span class="mono-label tk">BAYER 8×8 ORDERED DITHER</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">SERIF × MONO DUALITY</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">ORGANIC | QUANTIZED</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">142 RULES · 0.6B INT4 · 61 MS</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">ZERO UPLOADS — BY ARCHITECTURE</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">14 LANGUAGES · MADE FOR BHARAT</span><span class="mono-label tk-sep">◆</span>
+      </div>
+      <div class="ticker-run">
+        <span class="mono-label tk">BAYER 8×8 ORDERED DITHER</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">SERIF × MONO DUALITY</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">ORGANIC | QUANTIZED</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">142 RULES · 0.6B INT4 · 61 MS</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">ZERO UPLOADS — BY ARCHITECTURE</span><span class="mono-label tk-sep">◆</span>
+        <span class="mono-label tk">14 LANGUAGES · MADE FOR BHARAT</span><span class="mono-label tk-sep">◆</span>
+      </div>
     </div>
   </div>
 </header>
 
-<div class="metrics">
-  <div class="wrap">
-    <div class="metric rv"><div class="num t">0.972</div><div class="lab">Gold Macro-F1</div></div>
-    <div class="metric rv"><div class="num t">0%</div><div class="lab">OTP / bank FPR</div></div>
-    <div class="metric rv"><div class="num a">397 MB</div><div class="lab">INT4 model</div></div>
-    <div class="metric rv"><div class="num v">14</div><div class="lab">Languages</div></div>
-    <div class="metric rv"><div class="num">416 MB</div><div class="lab">Peak RSS</div></div>
-    <div class="metric rv"><div class="num">2 ms</div><div class="lab">Rule stage</div></div>
-  </div>
-</div>
+<main>
 
-<section id="how">
+<!-- ═══ 01 · RECEIPTS STRIP ═════════════════════════════════════════════ -->
+<section id="system" aria-label="System receipts">
   <div class="wrap">
-    <div class="kicker">How it works</div>
-    <h2>Three stages. One verdict you can trust.</h2>
-    <p class="sub">Every message rides a fail-safe waterfall — cheap and private first, heavier engines only when needed, and the stricter verdict always wins.</p>
-    <div class="pipe rv">
-      <div class="stage s1">
-        <div class="tag" style="color:var(--safe)">Stage 1 · rules · &lt;2 ms</div>
-        <h4>Deterministic pre-filter</h4>
-        <p>Verified Indian DLT sender headers, OTP/debit shapes, known-bad domains and APK links settle ~90% of traffic instantly — zero ML, zero network.</p>
+    <p class="mono-label kicker"><span class="idx">01</span> SYSTEM RECEIPTS</p>
+    <h2 class="serif-display h2">Hard numbers, not promises.</h2>
+    <p class="sub">
+      These four numbers are the whole pitch. The app prints them itself — on-device — and the
+      <a href="design/CHAUKAS-DESIGN-KIT/06-LIVE-SPEC/chaukas-ui-system.html">LIVE SPEC</a>
+      renders every one of the 18 screens they come from, in code.
+    </p>
+    <div class="receipts">
+      <div class="rc">
+        <div class="num serif-display">0<span class="unit">BYTES</span></div>
+        <p class="mono-label lbl">SENT TO ANY SERVER</p>
       </div>
-      <div class="arrow">→</div>
-      <div class="stage s2">
-        <div class="tag" style="color:var(--trust)">Stage 2 · on-device neural</div>
-        <h4>INT4 decision model</h4>
-        <p>Qwen3-0.6B backbone + trained heads, quantized to INT4 (397 MB) and run via ONNX Runtime Mobile with XNNPACK. Identical F1 to fp32.</p>
+      <div class="rc">
+        <div class="num serif-display">61<span class="unit">MS</span></div>
+        <p class="mono-label lbl">ON-DEVICE VERDICT</p>
       </div>
-      <div class="arrow">→</div>
-      <div class="stage s3">
-        <div class="tag" style="color:var(--ai)">Stage 3 · optional online AI</div>
-        <h4>OpenAI-compatible second opinion</h4>
-        <p>Only when the local model is unsure — or whenever you choose. Groq, OpenAI, OpenRouter, Ollama on your own PC: any <code>/v1/chat/completions</code> endpoint.</p>
+      <div class="rc">
+        <div class="num serif-display">14<span class="unit">LANGUAGES</span></div>
+        <p class="mono-label lbl">FULL UI · EVERY SCREEN</p>
+      </div>
+      <div class="rc">
+        <div class="num serif-display">142+<span class="unit">RULES</span></div>
+        <p class="mono-label lbl">STAGE-1 · DETERMINISTIC</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="screens" style="padding-top:0">
+<!-- ═══ 02 · THE APP ════════════════════════════════════════════════════ -->
+<section id="app" aria-label="The app — screen gallery and field notes">
   <div class="wrap">
-    <div class="kicker">Screens</div>
-    <h2>Shield Noir — calm by default, loud when it matters.</h2>
-    <p class="sub">A custom dark-first design system: deep-space surfaces, electric-cyan trust, lava-amber alarm, physical spring motion, and vernacular-first type designed for 13 Indic scripts.</p>
-    <div class="shots">
-      <div class="shot rv"><img src="assets/screen-onboarding.png" alt="Onboarding" loading="lazy"><div class="cap">Onboarding — the privacy promise, in your language</div></div>
-      <div class="shot rv"><img src="assets/screen-home.png" alt="Home dashboard" loading="lazy"><div class="cap">Home — shield status, stats, recent activity</div></div>
-      <div class="shot rv"><img src="assets/screen-verdict.png" alt="Verdict" loading="lazy"><div class="cap">Verdict — animated severity meter + reasons</div></div>
-      <div class="shot rv"><img src="assets/screen-settings.png" alt="Settings" loading="lazy"><div class="cap">Settings — languages & engine modes</div></div>
-      <div class="shot rv"><img src="assets/screen-online-ai.png" alt="Online AI setup" loading="lazy"><div class="cap">Online AI — pick any provider, key stays in Keystore</div></div>
-      <div class="shot rv"><img src="assets/screen-alert.png" alt="Alert overlay" loading="lazy"><div class="cap">The red-screen moment — digital-arrest warning</div></div>
+    <p class="mono-label kicker"><span class="idx">02</span> THE APP</p>
+    <h2 class="serif-display h2">Eighteen screens. One law: receipts over promises.</h2>
+
+    <div class="spec-row">
+      <p class="honesty">
+        UI system renders from the v2.0 MONUMENT/DITHER design kit — the Compose app implements
+        these laws.
+      </p>
+      <a class="pill pill--ghost pill--sm" href="design/CHAUKAS-DESIGN-KIT/06-LIVE-SPEC/chaukas-ui-system.html">LIVE SPEC — 18 SCREENS INTERACTIVE ↗</a>
+    </div>
+
+    <div class="app-grid">
+      <div class="gallery">
+        <figure class="shot hairline-card">
+          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-dark-S01-S09.png"
+               alt="Montage of screens S01 to S09 — splash, onboarding, language, permissions, brain download, shield home safe and alert, scan feed, digital-arrest verdict — on the dark Obsidian ground" loading="lazy" decoding="async">
+          <figcaption class="mono-label cap"><span>S01–S09 · SETUP + SHIELD</span><span>DARK · OBSIDIAN</span></figcaption>
+        </figure>
+        <figure class="shot hairline-card">
+          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-dark-S10-S18.png"
+               alt="Montage of screens S10 to S18 — UPI collect verdict, safe OTP, panic lock, heads-up alerts, family guard, weekly report, settings, bharosa list, privacy proof — on the dark Obsidian ground" loading="lazy" decoding="async">
+          <figcaption class="mono-label cap"><span>S10–S18 · VERDICTS + LIFE</span><span>DARK · OBSIDIAN</span></figcaption>
+        </figure>
+        <figure class="shot hairline-card">
+          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-key-verdicts-both-polarities.png"
+               alt="The three key verdict screens — digital arrest, UPI collect, safe OTP — rendered in both dark and light polarities" loading="lazy" decoding="async">
+          <figcaption class="mono-label cap"><span>VERDICTS · BOTH POLARITIES</span><span>DARK + LIGHT</span></figcaption>
+        </figure>
+        <figure class="shot hairline-card">
+          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-light-S01-S09.png"
+               alt="Montage of screens S01 to S09 on the light Alabaster ground — tuned for daylight, not inverted" loading="lazy" decoding="async">
+          <figcaption class="mono-label cap"><span>LIGHT GROUND · ALABASTER</span><span>S01–S09</span></figcaption>
+        </figure>
+        <figure class="shot hairline-card">
+          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-light-S10-S18.png"
+               alt="Montage of screens S10 to S18 on the light Alabaster ground — ink-weighted signal colours on paper" loading="lazy" decoding="async">
+          <figcaption class="mono-label cap"><span>LIGHT GROUND · ALABASTER</span><span>S10–S18</span></figcaption>
+        </figure>
+      </div>
+
+      <aside class="rail" aria-label="Flagship screen rationale">
+        <p class="mono-label rail-head">FLAGSHIP SCREENS · FIELD NOTES</p>
+
+        <div class="note hairline-card">
+          <h3 class="mono-label">S06 · SHIELD HOME — SAFE STATE</h3>
+          <p class="mono-label nlbl">PURPOSE</p>
+          <p>Answer “kya chal raha hai?” in one glance — risk index up top, badge stream below,
+             then get out of the way.</p>
+          <p class="mono-label nlbl">KEY DECISION</p>
+          <p>Scanning never blocks the inbox; rows open full verdicts on tap. Orb scene: green
+             steady pulse.</p>
+          <p class="mono-label nlbl">WATCH</p>
+          <p>Tap any message → its real verdict screen (S09 / S10 / S11).</p>
+        </div>
+
+        <div class="note hairline-card">
+          <h3 class="mono-label">S09 · VERDICT — DIGITAL ARREST</h3>
+          <p class="mono-label nlbl">PURPOSE</p>
+          <p>Explain a CRITICAL verdict plus evidence, and put action two taps deep.</p>
+          <p class="mono-label nlbl">KEY DECISION</p>
+          <p>The headline names the exact trick; a rule trace lists every trigger; the report
+             flows to the real 1930 cybercrime helpline.</p>
+          <p class="mono-label nlbl">WATCH</p>
+          <p>The model line reads <code>conf 0.97 · 58 ms</code> — inference happened on this
+             phone.</p>
+        </div>
+
+        <div class="note hairline-card">
+          <h3 class="mono-label">S12 · PANIC LOCK</h3>
+          <p class="mono-label nlbl">PURPOSE</p>
+          <p>A live digital-arrest call needs actions, not information.</p>
+          <p class="mono-label nlbl">KEY DECISION</p>
+          <p>The only screen on the red panic ground. Dismiss needs a 2-second hold-fill —
+             scammers coach victims to “tap the white button”.</p>
+          <p class="mono-label nlbl">WATCH</p>
+          <p>Hold the pill — it fills for real. End call → alert family → dial 1930, each with
+             feedback.</p>
+        </div>
+
+        <div class="note hairline-card">
+          <h3 class="mono-label">S17 · BHAROSA LIST</h3>
+          <p class="mono-label nlbl">PURPOSE</p>
+          <p>A scam shield must itself be trustable — zero false positives on bank OTPs.</p>
+          <p class="mono-label nlbl">KEY DECISION</p>
+          <p>Verified 140px bank sender IDs bypass the model entirely — 0 ms, zero OTP false
+             positives. Contacts and delivery apps share the list.</p>
+          <p class="mono-label nlbl">WATCH</p>
+          <p>HDFC-BNK mirrors the action taken on S11 — the list and the verdicts share
+             state.</p>
+        </div>
+
+        <div class="note hairline-card">
+          <h3 class="mono-label">S18 · PRIVACY PROOF</h3>
+          <p class="mono-label nlbl">PURPOSE</p>
+          <p>The proof section — zero network, zero logs, zero export.</p>
+          <p class="mono-label nlbl">KEY DECISION</p>
+          <p>The terminal shows hard numbers (0 packets) instead of promises; the amber quant
+             matrix seals it — “organic | quantized” as a signature.</p>
+          <p class="mono-label nlbl">WATCH</p>
+          <p>EXPORT PROOF — the JSON receipt is the marketing.</p>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
 
-<section id="languages" style="padding-top:0">
+<!-- ═══ 03 · HOW IT WORKS ═══════════════════════════════════════════════ -->
+<section id="how" aria-label="How it works — the three pillars">
   <div class="wrap">
-    <div class="kicker">Languages</div>
-    <h2>Speaks your language, not just English.</h2>
-    <p class="sub">Full UI translations — not partial strings — across 14 locales. In-app picker with native-script names; per-app language from Android 13, AppCompat-delegated down to Android 10.</p>
-    <div class="langs rv">
-      <div class="lang"><b>English</b><span>English</span></div>
-      <div class="lang"><b>हिन्दी</b><span>Hindi</span></div>
-      <div class="lang"><b>বাংলা</b><span>Bengali</span></div>
-      <div class="lang"><b>मराठी</b><span>Marathi</span></div>
-      <div class="lang"><b>తెలుగు</b><span>Telugu</span></div>
-      <div class="lang"><b>தமிழ்</b><span>Tamil</span></div>
-      <div class="lang"><b>ગુજરાતી</b><span>Gujarati</span></div>
-      <div class="lang"><b>ಕನ್ನಡ</b><span>Kannada</span></div>
-      <div class="lang"><b>മലയാളം</b><span>Malayalam</span></div>
-      <div class="lang"><b>ਪੰਜਾਬੀ</b><span>Punjabi</span></div>
-      <div class="lang"><b>ଓଡ଼ିଆ</b><span>Odia</span></div>
-      <div class="lang"><b>অসমীয়া</b><span>Assamese</span></div>
-      <div class="lang"><b>اردو</b><span>Urdu</span></div>
-      <div class="lang"><b>नेपाली</b><span>Nepali</span></div>
-    </div>
-  </div>
-</section>
+    <p class="mono-label kicker"><span class="idx">03</span> HOW IT WORKS</p>
+    <h2 class="serif-display h2">Listen. Judge. Protect.</h2>
+    <p class="sub">
+      Three layers, one verdict you can act on. Everything below happens between your lock
+      screen and the CPU — the network is never touched.
+    </p>
 
-<section id="online" style="padding-top:0">
-  <div class="wrap">
-    <div class="kicker">Online AI — optional, user-owned</div>
-    <h2>Your key. Your endpoint. Your call.</h2>
-    <p class="sub">Offline is the default and always complete. But if you want cloud-grade reasoning as a fallback — or as the primary engine — bring any OpenAI-compatible endpoint. Nothing is baked in, nothing phones home.</p>
-    <div class="grid g3">
-      <div class="card rv">
-        <div class="ic" style="background:#14B8A61F;color:var(--trust)">🔒</div>
-        <h3>Keys live in the Android Keystore</h3>
-        <p>Stored via <code>EncryptedSharedPreferences</code> with a hardware-backed master key. Never logged, never backed up, masked after entry.</p>
+    <div class="pillars">
+      <div class="pillar hairline-card">
+        <p class="mono-label no">01 · LISTEN</p>
+        <h3 class="serif-display">The ear, not the vault</h3>
+        <p><code>NotificationListenerService</code> reads message notifications as they arrive —
+           on-device, nothing stored. Never <code>READ_SMS</code>: no message-database access,
+           the Play-policy-safe path.</p>
       </div>
-      <div class="card rv">
-        <div class="ic" style="background:#8B5CF61F;color:var(--ai)">🔀</div>
-        <h3>Hybrid router, fail-safe</h3>
-        <p>In the uncertainty band (35–65% confidence) the online model is consulted and <b>the stricter verdict wins</b>. If the endpoint fails, the local verdict stands — protection never gaps.</p>
+      <div class="pillar hairline-card">
+        <p class="mono-label no">02 · JUDGE</p>
+        <h3 class="serif-display">Rules first, brain second</h3>
+        <p>60+ deterministic rules settle the obvious in &lt;2 ms — DLT sender IDs, OTP shapes,
+           collect-request traps. Hard cases go to the <code>0.6B INT4</code> model:
+           <code>61 ms on-device</code>. No datacenter, no queue.</p>
       </div>
-      <div class="card rv">
-        <div class="ic" style="background:#F973161F;color:var(--alarm)">📡</div>
-        <h3>Only the message text leaves</h3>
-        <p>No contacts, no history, no identifiers — just the message you asked about, to the endpoint <i>you</i> configured, over HTTPS. Even your own LAN Ollama works.</p>
+      <div class="pillar hairline-card">
+        <p class="mono-label no">03 · PROTECT</p>
+        <h3 class="serif-display">Action, with receipts</h3>
+        <p>Block the sender, file the <code>1930</code> cybercrime report with a reference
+           number, alert family. Panic lock puts the actions one thumb away when a call turns
+           coercive.</p>
       </div>
     </div>
-  </div>
-</section>
 
-<section id="metrics" style="padding-top:0">
-  <div class="wrap">
-    <div class="kicker">Benchmarks — measured, not claimed</div>
-    <h2>Every number has a reproducible harness behind it.</h2>
-    <p class="sub">The repo ships the full audit trail: dataset provenance, training reports, quantization drift gates, a userspace resource jail, and an ADB thermal-loop harness for real devices.</p>
-    <div class="grid g2">
-      <div class="card rv">
-        <h3>Accuracy after INT4 quantization</h3>
-        <p>Gold-suite Macro-F1 <b>0.9721 — identical to fp32</b> (ΔF1 = 0.0, block-128). OTP/bank hard-negative false-positive rate 0.0%. Category accuracy 72.6%, risk-score correlation r = 0.91. Drift gates (ΔF1 ≤ 2.5%, FPR ≤ 2%, size ≤ 450 MB) all pass.</p>
+    <div class="boot">
+      <div class="term-head">
+        <span class="dot pulse-dot" aria-hidden="true"></span>
+        <span class="mono-label">S01 · SPLASH BOOT — REAL SYSTEM VALUES</span>
       </div>
-      <div class="card rv">
-        <h3>Resource jail (1.3 GB ceiling)</h3>
-        <p>Peak RSS <b>415.7 MB</b> against a 650 MB budget, zero OOM under RLIMIT_AS, cold start 4.1 s (2.0 s model load + 2.1 s first inference), thermal degradation 0.0 across the sampled burst loop.</p>
+      <div class="term" role="log" aria-label="Chaukas boot terminal">
+        <p><span class="cmd">MODEL v2 INT4</span> ....... <span class="st">ON-DEVICE</span></p>
+        <p><span class="cmd">RULES 60+</span> .......... <span class="st">LOADED</span></p>
+        <p><span class="cmd">LISTENER</span> ........... <span class="st">ARMED</span></p>
+        <p><span class="cmd">UPLOADS</span> ............ <span class="st">0 BYTES</span></p>
+        <span class="caret" aria-hidden="true"></span>
       </div>
     </div>
   </div>
 </section>
 
-<section id="faq" style="padding-top:0">
+<!-- ═══ 04 · PRIVACY PROOF ══════════════════════════════════════════════ -->
+<section id="privacy" aria-label="Privacy proof — zero uploads by architecture">
   <div class="wrap">
-    <div class="kicker">FAQ</div>
-    <h2>Straight answers.</h2>
-    <details class="rv">
-      <summary>Does it read my messages?</summary>
-      <div class="body">It reads SMS/WhatsApp/Telegram <b>notifications only</b>, on-device, to classify them. No READ_SMS permission, no message content is stored beyond the activity log line you see, and in offline mode no network socket is ever opened.</div>
-    </details>
-    <details class="rv">
-      <summary>Why a 397 MB model on a phone?</summary>
-      <div class="body">It ships via Play Asset Delivery (install-time asset pack), mmap'd read-only. Peak working-set measured at 416 MB inside a 1.3 GB memory jail — comfortable on the 4 GB LPDDR4X phones that are the target class. Smaller models lost the hard negatives (family money chatter, OTP lookalikes); this one didn't.</div>
-    </details>
-    <details class="rv">
-      <summary>What happens if the online AI is down?</summary>
-      <div class="body">Nothing — by design. The on-device pipeline is complete on its own. Online is a second opinion inside the hybrid router; any failure (timeout, bad key, airplane mode) silently falls back to the local verdict.</div>
-    </details>
-    <details class="rv">
-      <summary>Can I use my own locally-hosted model?</summary>
-      <div class="body">Yes — pick "Ollama (own PC / LAN)" or a custom endpoint, point it at your server's <code>/v1</code>, and the app speaks plain OpenAI chat-completions to it. HTTP (non-TLS) is allowed only for explicitly-configured LAN endpoints.</div>
-    </details>
-    <details class="rv">
-      <summary>Is it really open source?</summary>
-      <div class="body">Apache-2.0, every phase documented in <code>artifacts/phase_*_report.json</code>, training data provenance in <code>data/</code>, and the honest caveats (what was measured where, what still needs a real device farm) are written down rather than marketed away.</div>
-    </details>
+    <p class="mono-label kicker"><span class="idx">04</span> PRIVACY PROOF</p>
+    <h2 class="serif-display h2">0 bytes sent — by architecture.</h2>
+    <p class="sub">
+      Privacy here is not a setting, it is the shape of the machine: the verdict engine has no
+      network stack to leak. The matrix re-rolls; the numbers never do.
+    </p>
+
+    <div class="privacy-grid">
+      <div>
+        <div class="quant-seal" id="quant" role="img"
+             aria-label="Amber numbered quantization matrix, ten by eight cells, re-randomizing every 1.4 seconds"></div>
+        <p class="mono-label quant-cap">QUANT SEAL · T4 DNA · ORGANIC | QUANTIZED</p>
+        <p class="serif-display serif-line">Judge yahin hai — aapke andar.</p>
+      </div>
+
+      <div class="privacy-right">
+        <div>
+          <div class="term-head">
+            <span class="dot pulse-dot" aria-hidden="true"></span>
+            <span class="mono-label">S18 · PROOF TERMINAL — HARD NUMBERS</span>
+          </div>
+          <div class="term" role="log" aria-label="Privacy proof terminal">
+            <p><span class="cmd">$ chaukas --proof</span></p>
+            <p>NETWORK SOCKETS ..... <span class="st">0 OPEN</span></p>
+            <p>BYTES UPLOADED ...... <span class="st">0</span></p>
+            <p>READ_SMS ............ <span class="st">NEVER REQUESTED</span></p>
+            <p>LISTENER ............ <span class="st">NOTIFICATIONS ONLY</span></p>
+            <p>LOGS ................ <span class="st">SCAN LEDGER, ON-DEVICE</span></p>
+            <p>MODEL ............... <span class="st">INT4 · 397 MB · LOCAL</span></p>
+            <p>PROOF EXPORT ........ <span class="st">JSON RECEIPT</span></p>
+            <span class="caret" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="audit hairline-card">
+          <p class="mono-label a-no">OPEN AUDIT</p>
+          <p>Apache-2.0, all of it. Rules, engine, screens and the design kit are in the repo —
+             read the source before you trust the shield.</p>
+          <div class="links">
+            <a class="mono-label" href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">GITHUB ↗</a>
+            <a class="mono-label" href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">RELEASES ↗</a>
+          </div>
+          <p class="hash-note">VERIFY BUILD HASH · SHA256 PUBLISHED IN RELEASE NOTES</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
+<!-- ═══ 05 · DOWNLOAD ═══════════════════════════════════════════════════ -->
+<section id="download" aria-label="Download the shield">
+  <div class="wrap">
+    <p class="mono-label kicker"><span class="idx">05</span> DOWNLOAD</p>
+    <h2 class="serif-display h2">Get the shield.</h2>
+    <p class="sub">
+      Three artifacts, one release page. Everything signed, everything published with its
+      sha256.
+    </p>
+
+    <div class="dl-card hairline-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="mono-label" scope="col">ARTIFACT</th>
+              <th class="mono-label" scope="col">WHAT SHIPS</th>
+              <th class="mono-label" scope="col">GET</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="artifact">RELEASE APK · SIGNED</td>
+              <td>REPO BUILD — RULES-ONLY STAGE-1 SHIELD, ZERO MODEL DOWNLOAD</td>
+              <td><a href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">RELEASE →</a></td>
+            </tr>
+            <tr>
+              <td class="artifact">PLAY AAB · SIGNED</td>
+              <td>PLAY ASSET DELIVERY INSTALL-TIME PACK CARRIES THE FULL 397 MB INT4 BRAIN</td>
+              <td><a href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">RELEASE →</a></td>
+            </tr>
+            <tr>
+              <td class="artifact">DEBUG APK</td>
+              <td>DEV BUILD FOR TESTERS — SAME RULES ENGINE, VERBOSE LOGS</td>
+              <td><a href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">RELEASE →</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dl-note"><span class="tag">HONESTY · 397 MB MODEL</span>
+        Ships via Play Asset Delivery install-time pack; this repo build is rules-only. The
+        shield still works without the model — stage-1 rules judge on-device in &lt;2 ms.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ══════════════════════════════════════════════════════════ -->
 <footer>
-  <div class="wrap">
-    <div>Built for India's scam epidemic · CeRAI frugal-AI challenge · <span class="heart">♥</span> +caffeine</div>
-    <div><a href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">github.com/namandhakad712/Chaukas</a></div>
+  <div class="wrap foot">
+    <p class="mono-label foot-line">
+      <span class="dev foot-dev" lang="hi">चौकस</span>
+      <span>· CHAUKAS 2.0.0 · APACHE-2.0 · MADE FOR BHARAT</span>
+    </p>
+    <p class="mono-label foot-line">
+      UI SYSTEM: MONUMENT/DITHER — DESIGN LANGUAGE SPEC v1.0 (IN-REPO:
+      design/CHAUKAS-DESIGN-KIT)
+    </p>
+    <nav class="foot-links" aria-label="Footer links">
+      <a href="design/CHAUKAS-DESIGN-KIT/06-LIVE-SPEC/chaukas-ui-system.html">LIVE SPEC — 18 SCREENS INTERACTIVE ↗</a>
+      <a href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">GITHUB ↗</a>
+      <a href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">RELEASES ↗</a>
+    </nav>
   </div>
 </footer>
 
 <script>
-const io = new IntersectionObserver((es) => {
-  es.forEach((e) => {
-    if (e.isIntersecting) {
-      const sibs = [...e.target.parentElement.querySelectorAll('.rv')];
-      e.target.style.transitionDelay = Math.min(sibs.indexOf(e.target) * 70, 350) + 'ms';
-      e.target.classList.add('in');
-      io.unobserve(e.target);
+/* ═══════════════════════════════════════════════════════════════════════════
+   INLINED JS PORT — 03-ENGINE/dither.ts (dark polarity only)
+   BAYER8 + ditherToRamp + paintTemple, ported exactly:
+   same 8×8 threshold matrix, Rec.709 luminance, templeDark ramp hexes.
+   Rendering law: offscreen ≤340px wide · upscale with smoothing OFF ·
+   24 fps cap (12 on low-end) · paused offscreen via IntersectionObserver ·
+   no theme re-render (page is dark-only) · reduced-motion freezes frame 0.
+   ═══════════════════════════════════════════════════════════════════════════ */
+'use strict';
+
+function hexToRgb(hex) {
+  var h = hex.replace('#', '');
+  return [
+    parseInt(h.slice(0, 2), 16),
+    parseInt(h.slice(2, 4), 16),
+    parseInt(h.slice(4, 6), 16)
+  ];
+}
+
+/* Classic Bayer 8×8 threshold matrix, normalized to 0..1 — identical to dither.ts */
+var BAYER8 = (function () {
+  var m = [
+    [0, 32, 8, 40, 2, 34, 10, 42],
+    [48, 16, 56, 24, 50, 18, 58, 26],
+    [12, 44, 4, 36, 14, 46, 6, 38],
+    [60, 28, 52, 20, 62, 30, 54, 22],
+    [3, 35, 11, 43, 1, 33, 9, 41],
+    [51, 19, 59, 27, 49, 17, 57, 25],
+    [15, 47, 7, 39, 13, 45, 5, 37],
+    [63, 31, 55, 23, 61, 29, 53, 21]
+  ];
+  return m.flat().map(function (v) { return (v + 0.5) / 64; });
+})();
+
+/* Map grayscale luminance through a color ramp using Bayer thresholding.
+   Ramps are ordered DARK → LIGHT so luminance 0 = ramp[0]. */
+function ditherToRamp(src, ramp, out) {
+  var w = src.width, h = src.height, sd = src.data;
+  var dst = (out && out.width === w && out.height === h) ? out : new ImageData(w, h);
+  var dd = dst.data;
+  var n = ramp.length - 1;
+  for (var y = 0; y < h; y++) {
+    var row = y * w;
+    var by = (y & 7) * 8;
+    for (var x = 0; x < w; x++) {
+      var i = (row + x) * 4;
+      var lum = (0.2126 * sd[i] + 0.7152 * sd[i + 1] + 0.0722 * sd[i + 2]) / 255;
+      var scaled = Math.max(0, Math.min(n, lum * n));
+      var base = Math.floor(scaled);
+      var frac = scaled - base;
+      var thr = BAYER8[by + (x & 7)];
+      var idx = frac > thr ? base + 1 : base;
+      var c = ramp[idx];
+      dd[i] = c[0];
+      dd[i + 1] = c[1];
+      dd[i + 2] = c[2];
+      dd[i + 3] = 255;
     }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  }
+  return dst;
+}
+
+/* Shared ramps — hexes verbatim from dither.ts RAMP.templeDark / templeLight */
+var RAMP_TEMPLE_DARK = ['#06070c', '#10173c', '#1b2a7a', '#2b3fff', '#6b7bff', '#a6b0fa', '#e9e7de'].map(hexToRgb);
+var RAMP_TEMPLE_LIGHT = ['#131a3a', '#1b2a7a', '#2b3fff', '#5560ff', '#8e9af7', '#b9bff2', '#f2f1ec'].map(hexToRgb);
+
+/* T1 — monumental temple, dithered sphere, tiny human for scale. Verbatim port. */
+function paintTemple(ctx, w, h, t, mode) {
+  var img = ctx.createImageData(w, h);
+  var d = img.data;
+  var cx = w * 0.5;
+  var groundY = h * 0.72;
+
+  var sx = w * 0.24;
+  var sy = h * 0.26;
+  var sr = Math.min(w, h) * 0.17;
+
+  var tw = w * 0.42;
+  var tx = cx - tw / 2;
+  var colW = tw / 9;
+  var baseH = h * 0.06;
+  var colTop = h * 0.34;
+  var pedH = h * 0.1;
+
+  for (var y = 0; y < h; y++) {
+    for (var x = 0; x < w; x++) {
+      var lum;
+      lum = 0.9 - (y / h) * 0.42;
+      var cy = h * 0.3;
+      var cloud = Math.exp(-Math.pow((y - cy) / (h * 0.09), 2)) *
+        (0.55 + 0.45 * Math.sin(x / w * 9 + Math.sin(x / w * 23) * 1.7 + t * 0.05));
+      lum += cloud * 0.14;
+
+      var ds = Math.hypot(x - sx, y - sy);
+      if (ds < sr) {
+        var sph = 0.92 - (ds / sr) * 0.55;
+        lum = (y % 3 < 1.4) ? sph * 0.72 : sph;
+      } else if (ds < sr * 1.06) {
+        lum = 0.72 - (ds - sr) / (sr * 0.06) * 0.3;
+      }
+
+      if (y > groundY) {
+        lum = 0.32 - ((y - groundY) / (h - groundY)) * 0.14;
+        var fog = Math.exp(-Math.pow((y - groundY) / (h * 0.05), 2));
+        lum += fog * 0.34;
+      }
+
+      if (y > colTop && y <= groundY + baseH) {
+        var inX = x >= tx && x <= tx + tw;
+        if (inX) {
+          if (y < colTop + pedH + baseH) {
+            var pedTop = colTop + baseH;
+            var relY = y - pedTop;
+            var halfW = ((pedH - relY) / pedH) * (tw / 2) + colW * 0.5;
+            if (relY >= 0 && Math.abs(x - cx) <= halfW) lum = 0.1;
+          }
+          var entY = colTop + pedH + baseH;
+          if (y >= entY && y < entY + baseH * 0.9) lum = 0.86;
+          if (y >= entY + baseH * 0.9 && y < groundY) {
+            var ci = Math.floor((x - tx) / colW);
+            var inCol = (x - tx) / colW - ci;
+            if (inCol > 0.22 && inCol < 0.78 && ci >= 0 && ci <= 8) {
+              lum = 0.16 + (x % 3 === 0 ? 0.1 : 0);
+              if (inCol < 0.3 || inCol > 0.7) lum = 0.3;
+            } else {
+              lum = 0.4;
+            }
+          }
+          if (y >= groundY && y < groundY + baseH) lum = 0.22;
+        }
+      }
+
+      var hx = cx + tw * 0.62;
+      var hy = groundY + baseH;
+      var hh = h * 0.045;
+      if (x >= hx && x <= hx + hh * 0.3 && y >= hy - hh && y <= hy) {
+        var rel = (y - (hy - hh)) / hh;
+        if (rel < 0.28 || (x - hx) / (hh * 0.3) > (rel < 0.45 ? 0.15 : 0.05)) lum = 0.04;
+      }
+
+      var vg = Math.hypot((x - cx) / w * 2, (y - h * 0.55) / h * 2);
+      lum -= Math.max(0, vg - 0.72) * 0.9;
+
+      var g = Math.max(0, Math.min(1, lum)) * 255;
+      var i = (y * w + x) * 4;
+      d[i] = d[i + 1] = d[i + 2] = g;
+      d[i + 3] = 255;
+    }
+  }
+  var ramp = mode === 'light' ? RAMP_TEMPLE_LIGHT : RAMP_TEMPLE_DARK;
+  ditherToRamp(img, ramp, img);
+  ctx.putImageData(img, 0, 0);
+}
+
+/* ─── Hero scene runner (port of DitherCanvas discipline) ───────────────── */
+(function () {
+  var canvas = document.getElementById('temple-canvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d', { alpha: false });
+  var off = document.createElement('canvas');
+  var offCtx = off.getContext('2d');
+  if (!ctx || !offCtx) return;
+
+  var REDUCED = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* DESIGN_SPEC §6 low-end discipline: <4GB-class devices drop width + fps */
+  var LOW = (navigator.deviceMemory && navigator.deviceMemory < 4) ||
+            (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  var OFF_W = LOW ? 220 : 340;
+  var FPS = LOW ? 12 : 24;
+  var STEP = 1000 / FPS;
+
+  var running = false;
+  var raf = 0;
+  var lastT = -1;
+
+  function render(now) {
+    paintTemple(offCtx, off.width, off.height, now / 1000, 'dark');
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+  }
+
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (lastT >= 0 && now - lastT < STEP - 1) return;
+    lastT = now;
+    render(now);
+  }
+
+  function resize() {
+    var r = canvas.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = Math.max(1, Math.round(r.width * dpr));
+    var H = Math.max(1, Math.round(r.height * dpr));
+    if (canvas.width !== W) canvas.width = W;
+    if (canvas.height !== H) canvas.height = H;
+    var oh = Math.max(1, Math.round(OFF_W * (r.height / r.width)));
+    if (off.width !== OFF_W) off.width = OFF_W;
+    if (off.height !== oh) off.height = oh;
+    render(performance.now());
+  }
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(resize).observe(canvas);
+  } else {
+    window.addEventListener('resize', resize);
+  }
+  resize();
+
+  if (REDUCED) return; /* freeze on the first frame — motion is state, not decoration */
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        if (!running) { running = true; lastT = -1; raf = requestAnimationFrame(loop); }
+      } else {
+        running = false;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+    });
+  }, { rootMargin: '80px 0px' });
+  io.observe(canvas);
+})();
+
+/* ─── Quant matrix — verbatim port of quant-matrix.tsx (10×8, 1400ms) ───── */
+(function () {
+  var seal = document.getElementById('quant');
+  if (!seal) return;
+  var AMBER_CELLS = ['#d9a441', '#b45309', '#e5c06b', '#8a6a2f', '#c48f36'];
+  var GREEN_CELLS = ['#16a34a', '#15803d', '#22c55e'];
+  var COLS = 10, ROWS = 8, N = COLS * ROWS;
+
+  var cells = [], nums = [];
+  for (var i = 0; i < N; i++) {
+    var c = document.createElement('div');
+    c.className = 'qc';
+    var s = document.createElement('span');
+    s.textContent = '00';
+    c.appendChild(s);
+    seal.appendChild(c);
+    cells.push(c);
+    nums.push(s);
+  }
+
+  var tick = 0;
+  function roll() {
+    for (var i = 0; i < N; i++) {
+      var r = Math.abs(Math.sin(i * 12.9898 + tick * 4.7) * 43758.5453) % 1;
+      var v = Math.floor(r * 99);
+      var active = r > 0.42;
+      var dim = r < 0.42;
+      var bg = active
+        ? AMBER_CELLS[Math.floor(r * 40) % AMBER_CELLS.length]
+        : GREEN_CELLS[Math.floor(r * 30) % GREEN_CELLS.length];
+      var cell = cells[i];
+      cell.style.backgroundColor = dim ? 'rgba(22,163,74,0.16)' : bg;
+      cell.style.opacity = dim ? '0.6' : '1';
+      nums[i].textContent = String(v).padStart(2, '0');
+      nums[i].style.color = dim ? '#4ade80aa' : '#0c1512';
+    }
+    tick++;
+  }
+  roll();
+  var REDUCED = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!REDUCED) setInterval(roll, 1400);
+})();
 </script>
 </body>
 </html>

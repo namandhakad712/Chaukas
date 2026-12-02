@@ -17,6 +17,7 @@ import com.frugalshield.filter.Stage1RuleEngine
 import com.frugalshield.filter.Stage1Verdict
 import com.frugalshield.ml.DecisionOnnxRunner
 import com.frugalshield.ml.DecisionResult
+import com.frugalshield.online.KeyStoreHelper
 import com.frugalshield.ui.VernacularAlertOverlay
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -87,6 +88,8 @@ class ScamNotificationGuard : NotificationListenerService() {
             is Stage1Verdict.Malicious -> {
                 Log.i(TAG, "S1 malicious: ${verdict.reason}")
                 recordRupees(body)
+                KeyStoreHelper.bumpCounter(this, "stat_scanned")
+                KeyStoreHelper.bumpCounter(this, "stat_blocked")
                 RecentActivityStore.append(this, verdict.reason, "rules", true)
                 if (!ShieldStore.quietHoursActive()) {
                     alertOverlay.show(

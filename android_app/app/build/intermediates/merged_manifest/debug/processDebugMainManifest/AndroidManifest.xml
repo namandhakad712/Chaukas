@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.frugalshield"
-    android:versionCode="4"
-    android:versionName="1.3.0" >
+    android:versionCode="5"
+    android:versionName="2.0.0" >
 
     <uses-sdk
         android:minSdkVersion="29"
@@ -66,7 +66,7 @@
             android:name="com.frugalshield.service.AlertActionReceiver"
             android:exported="false" />
 
-        <!-- Compose UI: onboarding, home, scan, settings, about. -->
+        <!-- Compose UI: MONUMENT/DITHER screen set (S01-S18) + verdict/panic grounds. -->
         <activity
             android:name="com.frugalshield.ui.MainActivity"
             android:exported="true"
@@ -78,11 +78,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Legacy view-based setup walkthrough kept for direct-permission flows. -->
-        <activity
-            android:name="com.frugalshield.ui.SetupActivity"
-            android:exported="false" />
         <activity
             android:name="androidx.compose.ui.tooling.PreviewActivity"
             android:exported="true" />

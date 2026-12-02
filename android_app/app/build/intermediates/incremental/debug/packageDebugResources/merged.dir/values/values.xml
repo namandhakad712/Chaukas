@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="app_languages_latin">
+        <item>English</item>
+        <item>Hindi</item>
+        <item>Bengali</item>
+        <item>Marathi</item>
+        <item>Telugu</item>
+        <item>Tamil</item>
+        <item>Gujarati</item>
+        <item>Kannada</item>
+        <item>Malayalam</item>
+        <item>Punjabi</item>
+        <item>Odia</item>
+        <item>Assamese</item>
+        <item>Urdu</item>
+        <item>Nepali</item>
+    </string-array>
+    <string-array name="app_languages_native">
+        <item>English</item>
+        <item>हिन्दी</item>
+        <item>বাংলা</item>
+        <item>मराठी</item>
+        <item>తెలుగు</item>
+        <item>தமிழ்</item>
+        <item>ગુજરાતી</item>
+        <item>ಕನ್ನಡ</item>
+        <item>മലയാളം</item>
+        <item>ਪੰਜਾਬੀ</item>
+        <item>ଓଡ଼ିଆ</item>
+        <item>অসমীয়া</item>
+        <item>اردو</item>
+        <item>नेपाली</item>
+    </string-array>
+    <string-array name="app_languages_tags">
+        <item>en</item>
+        <item>hi</item>
+        <item>bn</item>
+        <item>mr</item>
+        <item>te</item>
+        <item>ta</item>
+        <item>gu</item>
+        <item>kn</item>
+        <item>ml</item>
+        <item>pa</item>
+        <item>or</item>
+        <item>as</item>
+        <item>ur</item>
+        <item>ne</item>
+    </string-array>
+    <color name="ic_bg">#B3261E</color>
+    <color name="ic_fg">#FFFFFF</color>
+    <string name="about_credits_body">Built for the CeRAI frugal-AI challenge. Backbone: Qwen3-0.6B-Base (Apache-2.0). Runtime: ONNX Runtime Mobile. UI: Jetpack Compose, custom \"Shield Noir\" design system. Datasets and audit trail in the repo.</string>
+    <string name="about_credits_title">Credits</string>
+    <string name="about_how_body">A rule engine (DLT headers, OTP shapes, known-bad domains) settles clear cases in under 2 ms. Everything ambiguous goes to a quantized Qwen3-0.6B decision model (INT4, 397 MB) running fully on-device via ONNX Runtime. If you opt in, uncertain cases can also be checked by any OpenAI-compatible cloud model — the stricter verdict wins.</string>
+    <string name="about_how_title">How it works</string>
+    <string name="about_measured_body">Gold-suite Macro-F1 0.972 (identical to the fp32 model after INT4 quantization), 0% false alarms on OTP/bank-transaction hard negatives, 416 MB peak RSS under a 1.3 GB memory jail. Latency targets refer to ARM64 phones; x86 sandbox numbers are published alongside for honesty.</string>
+    <string name="about_measured_title">Measured, not claimed</string>
+    <string name="about_privacy_body">Offline modes never open a network socket. Online mode sends only the message text to the endpoint you configure — no contacts, no history, no identifiers. The API key lives in the Android Keystore.</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="app_name">Chaukas</string>
+    <string name="cat_benign">Benign</string>
+    <string name="cat_digital_arrest">Digital arrest coercion</string>
+    <string name="cat_investment_lure">Investment / job lure</string>
+    <string name="cat_kyc_impersonation">KYC / bank impersonation</string>
+    <string name="cat_parcel_customs">Parcel &amp; customs fraud</string>
+    <string name="cat_upi_qr">UPI collect / QR trap</string>
+    <string name="engine_mode_hybrid">Hybrid (best of both)</string>
+    <string name="engine_mode_hybrid_desc">On-device first; asks online AI when the local model is unsure.</string>
+    <string name="engine_mode_offline">On-device (offline)</string>
+    <string name="engine_mode_offline_desc">Private and instant. Works without internet. Recommended.</string>
+    <string name="engine_mode_online">Online AI only</string>
+    <string name="engine_mode_online_desc">Sends the message to your chosen cloud AI. Needs internet and an API key.</string>
+    <string name="home_recent_empty">Nothing suspicious. You\'re all clear.</string>
+    <string name="home_recent_title">Recent activity</string>
+    <string name="home_scanning">Scanning…</string>
+    <string name="home_stats_blocked">Threats caught</string>
+    <string name="home_stats_latency">Avg check</string>
+    <string name="home_stats_online">Online assists</string>
+    <string name="home_stats_scanned">Scanned</string>
+    <string name="home_status_active">Shield active</string>
+    <string name="home_status_idle">Standby</string>
+    <string name="home_subtitle_on_device">On-device neural engine · offline</string>
+    <string name="home_test_btn">Check message</string>
+    <string name="home_test_hint">Paste any suspicious message</string>
+    <string name="home_test_title">Try it yourself</string>
+    <string name="notif_channel_desc">On-device scam / digital-arrest warnings (offline)</string>
+    <string name="notif_title_prefix">Scam alert</string>
+    <string name="onb_body_1">FrugalShield checks every SMS, WhatsApp and Telegram notification locally. Nothing ever leaves your device.</string>
+    <string name="onb_body_2">Trained on real Indian scam patterns — fake KYC, UPI collect traps, parcel customs, digital arrest, investment lures.</string>
+    <string name="onb_body_3">Speaks 14 languages. Works offline. Runs fast even on budget phones.</string>
+    <string name="onb_get_started">Get started</string>
+    <string name="onb_grant_access">Grant notification access</string>
+    <string name="onb_next">Next</string>
+    <string name="onb_skip">Skip</string>
+    <string name="onb_title_1">Messages stay on your phone</string>
+    <string name="onb_title_2">Catches digital-arrest scams</string>
+    <string name="onb_title_3">Built for every Indian</string>
+    <string name="perm_notif_action">Open settings</string>
+    <string name="perm_notif_body">FrugalShield reads notifications only to check them for scams. It never uploads anything.</string>
+    <string name="perm_notif_done">Access granted ✓</string>
+    <string name="perm_notif_title">Notification access needed</string>
+    <string name="reason_apk_link">App-install link (APK)</string>
+    <string name="reason_blacklisted_domain">Known scam website</string>
+    <string name="reason_brand_lookalike">Fake brand lookalike site</string>
+    <string name="reason_malicious_link">Dangerous link</string>
+    <string name="reason_raw_ip_host">Raw IP-address link</string>
+    <string name="reason_sender_blocked">Blocked sender</string>
+    <string name="reason_url_shortener">Disguised shortened link</string>
+    <string name="settings_about_oss">Open source · Apache-2.0</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_about_version">Version</string>
+    <string name="settings_engine_sub">How messages are checked</string>
+    <string name="settings_engine_title">Scam engine</string>
+    <string name="settings_family_hint">Phone number</string>
+    <string name="settings_family_save">Save contact</string>
+    <string name="settings_family_title">Family emergency contact</string>
+    <string name="settings_lang_sub">App interface language</string>
+    <string name="settings_lang_title">Language</string>
+    <string name="settings_online_custom_hint">your /v1 endpoint</string>
+    <string name="settings_online_custom_url">Custom endpoint URL</string>
+    <string name="settings_online_fail">Connection failed</string>
+    <string name="settings_online_key">API key</string>
+    <string name="settings_online_key_stored">Stored in Android Keystore — never exported</string>
+    <string name="settings_online_model">Model name</string>
+    <string name="settings_online_ok">Connected ✓</string>
+    <string name="settings_online_privacy">When online AI is used, the message text is sent to the provider you chose. Nothing else — no contacts, no history.</string>
+    <string name="settings_online_provider">Provider</string>
+    <string name="settings_online_save">Save &amp; test connection</string>
+    <string name="settings_online_testing">Testing…</string>
+    <string name="settings_online_title">Online AI (optional)</string>
+    <string name="settings_title">Settings</string>
+    <string name="tagline">Your on-device scam shield</string>
+    <string name="time_day_ago">%1$d d ago</string>
+    <string name="time_hour_ago">%1$d hr ago</string>
+    <string name="time_just_now">just now</string>
+    <string name="time_min_ago">%1$d min ago</string>
+    <string name="verdict_action_block">Block sender</string>
+    <string name="verdict_action_report">Report (Chakshu)</string>
+    <string name="verdict_action_warn_family">Warn family</string>
+    <string name="verdict_crit_confidence">confidence</string>
+    <string name="verdict_safe">SAFE</string>
+    <string name="verdict_scam">SCAM</string>
+    <string name="verdict_suspicious">SUSPICIOUS</string>
+    <string name="verdict_why_title">Why this verdict</string>
+    <style name="Theme.FrugalShield" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#07090F</item>
+        <item name="android:navigationBarColor">#07090F</item>
+        <item name="android:windowBackground">#07090F</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

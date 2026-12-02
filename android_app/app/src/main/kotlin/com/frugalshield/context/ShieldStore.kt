@@ -104,7 +104,7 @@ object ShieldStore {
 
     /** True when the INT4 brain is present on disk (S05 honest state). */
     fun brainArmed(context: Context): Boolean = try {
-        com.frugalshield.ml.DecisionOnnxRunner.get(context).isReady()
+        com.frugalshield.ml.DecisionOnnxRunner.get(context).isLoaded
     } catch (_: Exception) {
         false
     }

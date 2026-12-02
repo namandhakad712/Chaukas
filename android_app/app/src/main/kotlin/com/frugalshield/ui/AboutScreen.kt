@@ -1,122 +1,85 @@
+// S18-adjacent audit screen — the OPEN AUDIT destination from Privacy (S18).
+// Carries the localized about_* strings (how-it-works / measured / privacy /
+// credits) in the MONUMENT/DITHER language: hairline cards + mono kickers +
+// serif heads. Zero decoration.
 package com.frugalshield.ui
-
-/*
- * ─────────────────────────────────────────────────────────────────────────────
- *  About — provenance, honesty, and credits
- * ─────────────────────────────────────────────────────────────────────────────
- */
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.frugalshield.design.HairlineDivider
-import com.frugalshield.design.ScanShield
-import com.frugalshield.design.ShieldCard
-import com.frugalshield.design.Type
-import com.frugalshield.design.shieldExtended
 import com.frugalshield.R
+import com.frugalshield.ui.kit.HairRow
+import com.frugalshield.ui.kit.Pill
+import com.frugalshield.ui.kit.PillTone
+import com.frugalshield.ui.kit.StatusBar
+import com.frugalshield.ui.theme.BodyStyle
+import com.frugalshield.ui.theme.BrandGround
+import com.frugalshield.ui.theme.MonoText
+import com.frugalshield.ui.theme.Serif
+import com.frugalshield.ui.theme.isDarkPolarity
 
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
-    val ext = shieldExtended()
-
+fun AboutScreen(go: (String) -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(ext.gradientVoid))
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .imePadding()
-            .verticalScroll(rememberScrollState())
-            .padding(20.dp),
+            .background(MaterialTheme.colorScheme.background)
+            .verticalScroll(rememberScrollState()),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("←", style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.width(12.dp))
-            Text(stringResource(R.string.settings_about_title), style = MaterialTheme.typography.headlineMedium)
+        StatusBar()
+        Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
+            Pill("← BACK", tone = PillTone.GHOST) { go("privacy") }
         }
-        Spacer(Modifier.height(24.dp))
-
-        ShieldCard(modifier = Modifier.fillMaxWidth()) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ScanShield(size = 64.dp, scanning = false)
-                Spacer(Modifier.width(18.dp))
-                Column {
-                    Text("FrugalShield", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        "v1.3.0 · ${stringResource(R.string.settings_about_oss)}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-
-        Spacer(Modifier.height(16.dp))
-        AboutBlock(
-            title = stringResource(R.string.about_how_title),
-            body = stringResource(R.string.about_how_body),
-        )
-        Spacer(Modifier.height(14.dp))
-        AboutBlock(
-            title = stringResource(R.string.about_measured_title),
-            body = stringResource(R.string.about_measured_body),
-        )
-        Spacer(Modifier.height(14.dp))
-        AboutBlock(
-            title = stringResource(R.string.about_privacy_title),
-            body = stringResource(R.string.about_privacy_body),
-        )
-        Spacer(Modifier.height(14.dp))
-        AboutBlock(
-            title = stringResource(R.string.about_credits_title),
-            body = stringResource(R.string.about_credits_body),
-        )
-
-        Spacer(Modifier.height(20.dp))
-        HairlineDivider()
-        Spacer(Modifier.height(16.dp))
+        MonoText("OPEN AUDIT · CHAUKAS", size = 9,
+            color = if (isDarkPolarity()) BrandGround.cobaltDark else BrandGround.cobaltLight,
+            modifier = Modifier.padding(horizontal = 20.dp))
         Text(
-            "github.com/namandhakad712/Chaukas",
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
+            stringResource(R.string.about_how_title),
+            style = Serif.Display(26),
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
         )
-        Spacer(Modifier.height(30.dp))
-    }
-}
-
-@Composable
-private fun AboutBlock(title: String, body: String) {
-    ShieldCard(modifier = Modifier.fillMaxWidth()) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
+        HairRow(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+            Text(stringResource(R.string.about_how_body), style = BodyStyle())
+        }
+        Spacer(Modifier.height(12.dp))
+        MonoText("MEASURED · NOT CLAIMED", size = 9, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 20.dp))
         Spacer(Modifier.height(6.dp))
-        Text(
-            body,
-            style = Type.body,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        HairRow(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+            Text(stringResource(R.string.about_measured_title), style = Serif.Display(20))
+            Spacer(Modifier.height(6.dp))
+            Text(stringResource(R.string.about_measured_body), style = BodyStyle())
+        }
+        Spacer(Modifier.height(12.dp))
+        HairRow(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+            Text(stringResource(R.string.about_privacy_title), style = Serif.Display(20))
+            Spacer(Modifier.height(6.dp))
+            Text(stringResource(R.string.about_privacy_body), style = BodyStyle())
+        }
+        Spacer(Modifier.height(12.dp))
+        HairRow(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+            Text(stringResource(R.string.about_credits_title), style = Serif.Display(20))
+            Spacer(Modifier.height(6.dp))
+            Text(stringResource(R.string.about_credits_body), style = BodyStyle())
+        }
+        Spacer(Modifier.height(16.dp))
+        MonoText(
+            "CHAUKAS 2.0.0 · " + stringResource(R.string.settings_about_oss) + " · MADE FOR BHARAT",
+            size = 8, tracking = 0.18f, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
         )
     }
 }

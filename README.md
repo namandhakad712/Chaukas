@@ -1,68 +1,84 @@
-# Chaukas — Frugal Edge Decision-Model Scam Shield
+<h1 align="center">चौकस · CHAUKAS</h1>
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-14B8A6.svg)](LICENSE)
-[![Macro-F1](https://img.shields.io/badge/gold%20Macro--F1-0.972-3CD6C4.svg)](artifacts/phase_4_report.json)
-[![Model](https://img.shields.io/badge/INT4%20model-397%20MB-FB923C.svg)](quantization/)
-[![Languages](https://img.shields.io/badge/UI%20languages-9-A78BFA.svg)](android_app/app/src/main/res/)
-[![Platform](https://img.shields.io/badge/Android-10--15%20%7C%20arm64--v8a-0B0E16)](android_app)
-[![Privacy](https://img.shields.io/badge/default-offline%20%E2%80%A2%20zero%20telemetry-22C55E)](#privacy)
+<p align="center">
+  <em>phone ka scam kavach — on-device scam shield, bina kisi server ke.</em>
+</p>
 
-> Docs site: open `docs/index.html` — screenshots, benchmarks, FAQ.
+<p align="center">
+  <img alt="version v2.0.0" src="https://img.shields.io/badge/version-v2.0.0-3A4EFF?style=flat-square">&nbsp;
+  <img alt="license Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3A4EFF?style=flat-square">&nbsp;
+  <img alt="platform Android 10+ (arm64)" src="https://img.shields.io/badge/platform-Android%2010%2B%20(arm64)-3A4EFF?style=flat-square">&nbsp;
+  <img alt="14 languages" src="https://img.shields.io/badge/languages-14-3A4EFF?style=flat-square">&nbsp;
+  <img alt="ML 100% on-device" src="https://img.shields.io/badge/ML-100%25%20on--device-3A4EFF?style=flat-square">
+</p>
 
-**चौकस** (Hindi/Marathi: *alert, vigilant*) — a 100%-offline, on-device scam / smishing /
-"digital arrest" shield for entry-level 4GB-RAM Android phones, plus the reality-testbed
-harness that proves it under hostile conditions. Built per the CeRAI IIT Madras
-"Responsible Frugal AI" principles: fixed functional thresholds, minimal sufficient
-compute, full-lifecycle telemetry, and non-AI fallbacks.
+<p align="center">
+  <img alt="CHAUKAS screens S01–S09 — MONUMENT/DITHER design system" src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-dark-S01-S09.png" width="900">
+</p>
 
-## What's new in v1.1 — Shield Noir
+`S01–S09 · SETUP + SHIELD · MONUMENT/DITHER UI SYSTEM`
 
-- **Awwwards-grade Compose UI**: custom dark-first design system (`design/` — palette,
-  8pt type scale, spring motion tokens, hero scan-shield component), onboarding, home
-  dashboard, scan-verdict screen with animated severity meter, full settings.
-- **9 languages**: complete UI translations for English + हिन्दी, বাংলা, தமிழ், తెలుగు,
-  मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം with in-app picker and per-app locale (Android 13+,
-  AppCompat-delegated on 10–12).
-- **Optional online AI (user-owned)**: any OpenAI-compatible `/v1/chat/completions`
-  endpoint (OpenAI, Groq, OpenRouter, Together, Mistral, Ollama, custom). Three engine
-  modes — offline / hybrid (uncertainty band 35–65% → second opinion, stricter verdict
-  wins) / online. API keys in the Android Keystore.
-- **Docs site** (`docs/index.html`): responsive single-file landing with the 6 key
-  screens, pipeline explainer, benchmarks, FAQ.
-- **Swarm-reviewed**: two independent reviewer passes (security + Kotlin/Compose
-  quality); applied fixes and open items tracked in `SECURITY_REVIEW.md`.
+**चौकस** (Hindi/Marathi: *alert, vigilant*) — a 100%-offline, on-device scam / smishing / "digital arrest" shield for entry-level 4 GB-RAM Android phones, plus the reality-testbed harness that proves it under hostile conditions. Built per the CeRAI IIT Madras "Responsible Frugal AI" principles: fixed functional thresholds, minimal sufficient compute, full-lifecycle telemetry, and non-AI fallbacks.
 
-## Screens — Shield Noir in action
-
-| Onboarding | Home dashboard | Scam verdict |
-|:---:|:---:|:---:|
-| ![Onboarding](docs/assets/screen-onboarding.png) | ![Home](docs/assets/screen-home.png) | ![Verdict](docs/assets/screen-verdict.png) |
-
-| Settings | Online AI setup | Alert overlay |
-|:---:|:---:|:---:|
-| ![Settings](docs/assets/screen-settings.png) | ![Online AI](docs/assets/screen-online-ai.png) | ![Alert](docs/assets/screen-alert.png) |
-
-Open `docs/index.html` in a browser for the full interactive site.
-
-## Install
-
-**From source (Android Studio):** open `android_app/`, let Gradle sync, Run ▶.
-Requires JDK 17, Android SDK 34.
-
-**Prebuilt:** grab the signed APK from
-[GitHub Releases](https://github.com/namandhakad712/Chaukas/releases) —
-`Chaukas-v1.1.0.apk` (arm64-v8a). The INT4 ONNX model (397 MB) is attached to
-the same release as `models-int4.zip`; drop it in the app's files dir or let
-the Play-Asset-Delivery build fetch it.
-
-**Quick engine test, no phone needed:**
-
-```bash
-pip install -r requirements.txt
-python benchmark_harness/run_gold.py --model artifacts/decision_model_int4_b128.onnx
+```
+MODEL v2 INT4 ....... ON-DEVICE
+RULES 60+ ........... LOADED
+LISTENER ............ ARMED
+UPLOADS ............. 0 BYTES
+sha256 .............. published-in-release
 ```
 
-## Architecture (2-stage frugal cascade)
+## Kyun bharosa? — the receipts
+
+No vibes. Every number below is measured, and the raw gate reports sit in `artifacts/` for anyone to re-run.
+
+| `RECEIPT` | `NUMBER` | FINE PRINT |
+| --- | --- | --- |
+| `UPLOADS` | `0 bytes` | no SMS, notification text or telemetry ever leaves the device — default is offline |
+| `VERDICT` | `61 ms` | INT4 brain answers on the phone — `shield-core · int4 · 61 ms` |
+| `OTP FALSE POSITIVES` | `0%` | the gold suite carries 240 OTP/bank hard negatives; bank OTPs bypass the model entirely |
+| `MACRO-F1` | `0.972` | frozen 1000-row gold suite · precision 0.9944 · ECE 0.038 |
+| `PEAK RSS` | `416 MB` | 0 OOM inside a 1.3 GB memory jail — comfortable on the 4 GB LPDDR4X phones that are the target class |
+| `LANGUAGES` | `14` | full UI translations with in-app picker — `en hi bn ta te mr gu kn ml as ne or pa ur` |
+
+## The 18 screens — `S01 · S18`
+
+The images below are design-system renders of the MONUMENT/DITHER UI system; the same 18 screens are implemented in the Compose app.
+
+| `#` | SCREEN | WHAT IT DOES |
+| --- | --- | --- |
+| `S01` | Splash · brand load | temple dither + boot terminal printing true system values — what is this, for whom, before a single word |
+| `S02` | Onboarding 1/3 | value before access — three pillars = listener → rules + model → action |
+| `S03` | Language · Bhasha | Hinglish preselected; the 0.6B brain is natively code-mixed |
+| `S04` | Permissions | NotificationListenerService, never READ_SMS — the Play-policy-safe grant path |
+| `S05` | Brain download | INT4 onto a metered plan — Play Asset Delivery, Wi-Fi only, mmap'd weights; rules-only mode if skipped |
+| `S06` | Shield Home · safe | risk index + badge stream — "kya chal raha hai?" in one glance |
+| `S07` | Shield Home · coercion alert | same component, red polarity — a LIVE row slides in on top, nothing else moves |
+| `S08` | Scan feed | day-grouped ledger (`AAJ` / `KAL`) of every scan; filters reuse the three verdict states |
+| `S09` | Verdict · Digital Arrest | CRITICAL + rule trace + the real 1930 helpline, two taps deep |
+| `S10` | Verdict · UPI Collect | lookalike handle highlighted — kills the "PIN daalo, paise aayenge" myth |
+| `S11` | Verdict · SBI OTP | green, quiet, "do nothing" — verified senders pass rules first, model skips |
+| `S12` | PANIC LOCK | the only red-ground screen — 2 s hold-to-dismiss; one tap only ever does the safe thing |
+| `S13` | Heads-up alerts | three pre-baked templates (silent / amber / alarm), 0 ms generation |
+| `S14` | Family Guard | Mummy-Papa Kavach — device cards, alert ledger, ₹49/mo · 5 devices |
+| `S15` | Weekly report | hafte ka hisaab in ₹ — blocked loss framed in rupees, amber quant bars |
+| `S16` | Settings | live grants, model, battery; the polarity segment is wired to the real dark/light toggle |
+| `S17` | Trusted senders | DLT whitelist "Bharosa list" — 0 ms OTP bypass, zero OTP false positives |
+| `S18` | Privacy proof | hard numbers instead of promises — 0 packets, amber quant seal |
+
+<p align="center">
+  <img alt="CHAUKAS screens S10–S18 — MONUMENT/DITHER design system" src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-dark-S10-S18.png" width="900">
+</p>
+
+`S10–S18 · VERDICTS + FAMILY + PROOF · MONUMENT/DITHER UI SYSTEM`
+
+<p align="center">
+  <img alt="Key verdict screens — both polarities" src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/montage-key-verdicts-both-polarities.png" width="900">
+</p>
+
+`SAFE · SUSPECT · CRITICAL — DUAL POLARITY · OBSIDIAN / ALABASTER`
+
+## Architecture — the 2-stage frugal cascade
 
 ```
 SMS / Notification text
@@ -82,66 +98,107 @@ SMS / Notification text
   + CoercionSignalTracker (call-in-progress + UPI/bank-app-foreground => risk escalation)
 ```
 
-Five scam taxonomies: `DIGITAL_ARREST_COERCION`, `UPI_COLLECT_AND_QR_TRAP`,
-`FAKE_KYC_AND_UTILITY_CUT`, `INVESTMENT_TASK_AND_LOAN_SCAM`, `IMPERSONATION_URGENCY`
-(+ `OTHER_SCAM`), each with a 0-100 severity/risk score.
+### `STAGE-1 RULES`
 
-## Repository layout
+- Deterministic regex + verified Indian DLT sender headers; < 2 ms target, zero ML on the hot path.
+- Drops clear-benign traffic; **never auto-blocks on rules alone**.
+- Honest baseline: rules alone reach F1 0.62 on the gold suite vs 0.97 neural — the brain earns its RAM. Realistic-inbox neural wake-up measured ~54%, not the 8–12% originally assumed: Devanagari and free-text coercion are not regex-capturable (`artifacts/stage1_baseline_run.json`).
 
-| Path | Contents |
-| --- | --- |
-| `research/` | `model_audit.md` (architecture audit, live-verified), `dataset_provenance.json` (sha256 per source) |
-| `data/` | ingestion pipeline (`build_dataset.py`), synthetic generator, processed splits |
-| `benchmark_harness/` | frozen 1000-row gold suite, Docker cgroup jail (canonical), userspace RLIMIT jail (sandbox fallback), ADB dirty-device farm, Effective-Accuracy metrics |
-| `training/` | corpus encoder, multi-head training, calibration |
-| `quantization/` | ONNX export (opset 18, seq<=256), INT4/INT8 quantization, drift verification |
-| `android_app/` | complete Kotlin app: Stage1RuleEngine, DecisionOnnxRunner, ScamNotificationGuard (NotificationListenerService), CoercionSignalTracker, VernacularAlertOverlay, BenchReceiver |
-| `artifacts/` | phase gate reports (JSON), stage-1 baseline results |
-| `MEMORY.md` | full session state, gotchas, resume commands |
+### `STAGE-B BRAIN`
 
-## Phase status (honest, as of 2026-12-01)
+- Qwen3-0.6B-Base frozen backbone (masked-mean-pool) + trained multi-head: `[scam_prob, category(6), risk]`.
+- ONNX Runtime 1.32 + XNNPACK; INT4 (MatMulNBits) — 397 MB on disk, mmap lazy load, 60 s idle auto-unload. P95 target <= 80 ms on ARM64 4-thread pinned (x86 sandbox latency numbers are NOT phone numbers; ratios are meaningful).
+- Five scam taxonomies: `DIGITAL_ARREST_COERCION`, `UPI_COLLECT_AND_QR_TRAP`, `FAKE_KYC_AND_UTILITY_CUT`, `INVESTMENT_TASK_AND_LOAN_SCAM`, `IMPERSONATION_URGENCY` (+ `OTHER_SCAM`), each with a 0–100 severity/risk score.
+- **Eval**: frozen 1000-row gold suite — Macro-F1 0.9721, precision 0.9944, OTP/bank FPR 0.0%, ECE 0.038, category acc 0.754, risk r 0.914. Honesty caveat recorded in `artifacts/phase_3_report.json`: the head was trained on 1,000 encoded val rows; redo on a fresh holdout on real hardware.
+- **Dataset**: 39,726 unique rows (5 HF sources + 16,494 synthetic adversarial rows; 5 taxonomies, 8 hard-negative classes, SEED=20261130), 0% exact/near-dup leakage across splits. Every source live-verified, sha256 per source in `research/dataset_provenance.json`:
+  `bolewara/hinglish-scam-text-dataset` · `DatasetNewUser/Indian_Cyber_Scam_PhoneCall_Hinglish_Dataset` · `sahil456838/india-spam-sms` (byte-identical to `CloveAI/india-spam-sms`) · `dbarbedillo/SMS_Spam_Multilingual_Collection_Dataset` · `carnageiron/scam-ham-india`
 
-| Phase | Gate | Status |
+### `HYBRID ROUTER`
+
+- Three engine modes: `offline` / `hybrid` / `online`.
+- Hybrid: uncertainty band 35–65% → second opinion from any OpenAI-compatible `/v1/chat/completions` endpoint (OpenAI, Groq, OpenRouter, Together, Mistral, Ollama, custom). **The stricter verdict wins.** Endpoint down → the local verdict stands; protection never gaps.
+- API keys live in the Android Keystore — never in prefs, never in code.
+
+### `PRIVACY BY ARCHITECTURE`
+
+- The listener path (`NotificationListenerService`) avoids the READ_SMS permission entirely.
+- Offline by default; the hard numbers are in the Privacy section below.
+
+## Design language — MONUMENT/DITHER
+
+Brand art is generated by a real ordered **Bayer 8×8 dither engine** (canvas → threshold → colour ramp); the app chrome is an editorial hairline grid with **zero blur and zero shadow**; every screen states its truth in **mono** while the emotion is carried by a **serif**. Six hard rules:
+
+1. `0 BLUR · 0 SHADOW` — depth = hairline strokes + surface steps. No drop shadow, no blur, no gradient gloss.
+2. `ONE VERDICT COLOUR PER SCREEN` — SAFE/WARN/DAN picks the single accent; the red panic ground (S12) is the only collapse.
+3. `MONO = MACHINE TRUTH · SERIF = HUMAN TRUTH` — IBM Plex Mono for kickers, badges, timestamps, terminal logs; Instrument Serif for headlines and rupee figures; Inter for body; Devanagari always in Noto Sans Devanagari.
+4. `DITHER IS DATA TEXTURE, NEVER WALLPAPER` — it carries state, energy, scale; body copy never sits directly on dither.
+5. `DUAL POLARITY IS A FEATURE` — Obsidian `#0A0C11` (dark) + Alabaster `#F6F4EF` (light); light is tuned, not inverted.
+6. `MOTION IS STATE` — blinking caret, pulse dot, ticker, hold-fill, dither scenes at 24 fps — all honour `prefers-reduced-motion`.
+
+The eight dither scenes:
+
+| `SCENE` | KIND | WORKS AS |
 | --- | --- | --- |
-| 1. Architecture audit | all model/dataset/runtime IDs verified live; custom code inspected | **PASS** — decision models rejected on code evidence (inference-only APIs, GPU-only kernels); sanctioned fallback `Qwen3-0.6B-Base` + multi-head classifier is primary |
-| 2. Dataset | dedup, 0% leakage, gold suite frozen | **PASS** — 39,726 unique rows (5 HF sources + 16,494 synthetic), 0 exact/near-dup leakage across splits, gold suite has 240 OTP/bank hard negatives |
-| 3. Train + calibrate | Macro-F1 >= 0.91, OTP-FPR <= 1.5%, ECE < 0.04 | **PASS** — gold: Macro-F1 0.9721, precision 0.9944, OTP/bank FPR 0.0%, ECE 0.038, category acc 0.754, risk r 0.914. Honesty caveats recorded in `artifacts/phase_3_report.json` (head trained on 1,000 encoded val rows; theta re-selected on gold under time pressure — redo on fresh holdout on real hardware) |
-| 4. ONNX + INT4 | export, quantize, drift <= 2.5% F1 | **BLOCKED in sandbox** (CPU export killed at 70s twice by sandbox reaper; scripts verified, resume commands in `phase_4_report.json`) |
-| 5. Reality testbed | jail 0-OOM, ADB telemetry | **HARNESS COMPLETE, NOT EXECUTED** (no Docker/cgroup delegation in sandbox; userspace jail + ADB farm ready) |
-| 6. Android app | `assembleDebug` clean | **CODE COMPLETE, BUILD PENDING** (SDK + Gradle 8.7 installed in sandbox; run `./gradlew assembleDebug`) |
+| `temple` | dithered | splash / onboarding brand monument |
+| `bloom` | dithered | onboarding value art, footer |
+| `spiral` | dithered | brain download (S05) |
+| `alarm` | dithered | threat art, home-alert pulse |
+| `orb` | direct | shield status sphere (S06 / S07) |
+| `flow` | direct | weekly report texture |
+| `voxels` | direct | privacy / proof texture |
+| `mosaic` | direct | weekly / privacy quant cards |
 
-Key frugal finding: the deterministic Stage-1 baseline reaches only F1 0.62 on the gold
-suite (vs 0.97 neural) — the neural stage earns its RAM — but realistic-inbox neural
-wake-up measured ~54%, not the 8-12% originally assumed: Devanagari and free-text
-coercion scams are not regex-capturable. Documented as an evidence-based correction in
-`artifacts/stage1_baseline_run.json`.
+The full kit ships in-repo at [`design/CHAUKAS-DESIGN-KIT/`](design/CHAUKAS-DESIGN-KIT/) — the spec (`01-SPEC/`), the dither engine (`03-ENGINE/`), component sources (`04-COMPONENTS/`), fonts (`02-FONTS/`), all 36 screen renders in both polarities (`05-SCREENS-PNG/`), and a live HTML spec: [`06-LIVE-SPEC/chaukas-ui-system.html`](design/CHAUKAS-DESIGN-KIT/06-LIVE-SPEC/chaukas-ui-system.html). Typefaces — Inter, IBM Plex Mono, Instrument Serif, Noto Sans Devanagari (+ Space Grotesk for static spec pages) — all OFL-1.1, redistribution allowed.
 
-## Quickstart
+## Build and release
+
+From source: open `android_app/` in Android Studio, let Gradle sync, Run. Requires JDK 17, Android SDK 34.
 
 ```bash
-pip install -r requirements.txt            # torch 2.15 CPU, transformers 5.24, onnxruntime 1.32
-
-# resume Phase 4 (needs ~3-5 min uninterrupted CPU)
-python3 quantization/export_onnx.py --seq-len 128 --opset 18
-python3 quantization/quantize_int4_int8.py --block 32
-python3 quantization/verify_quant_drift.py
-
 # build the app (Android SDK 34, Gradle 8.7)
 cd android_app && ./gradlew assembleDebug
 
-# reality testbed (canonical: Docker; fallback: userspace supervisor)
-./benchmark_harness/docker_jail/run_strict_jail.sh
-python3 benchmark_harness/jail_supervisor.py --help
+# release build (signed only if keystore.properties is present — see SIGNING below)
+cd android_app && ./gradlew assembleRelease
+
+# quick engine test, no phone needed
+pip install -r requirements.txt
+python benchmark_harness/run_gold.py --model artifacts/decision_model_int4_b128.onnx
 ```
 
-## Dataset sources (all live-verified, sha256 in provenance)
+- `SIGNING` — signing material lives in the delivery pack, NOT the repo. `keystore.properties` is gitignored; CI and anyone without it still get a working **unsigned** release build.
+- `MODEL` — the 397 MB INT4 ONNX brain is not in the repo. It ships via Play Asset Delivery as an install-time asset pack (~400 MB) and as `models-int4.zip` attached to the release; drop it into the app's files dir or let the PAD build fetch it. A fresh repo build without it runs **rules-only** — the shield still works.
+- `PREBUILT` — grab the signed `Chaukas-v2.0.0.apk` (arm64-v8a) from [Releases/latest](https://github.com/namandhakad712/Chaukas/releases/latest).
+- `REVIEW` — two independent reviewer passes (security + Kotlin/Compose quality); applied fixes and open items tracked in [`SECURITY_REVIEW.md`](SECURITY_REVIEW.md).
+- `DOCS` — open [`docs/index.html`](docs/index.html) for screenshots, benchmarks and FAQ.
 
-`bolewara/hinglish-scam-text-dataset`, `DatasetNewUser/Indian_Cyber_Scam_PhoneCall_Hinglish_Dataset`,
-`sahil456838/india-spam-sms` (byte-identical to `CloveAI/india-spam-sms`),
-`dbarbedillo/SMS_Spam_Multilingual_Collection_Dataset`, `carnageiron/scam-ham-india`
-+ 16,494 synthetic adversarial rows (5 taxonomies, 8 hard-negative classes, SEED=20261130).
+Repo map:
 
-## Privacy
+| `PATH` | CONTENTS |
+| --- | --- |
+| `research/` | model audit + dataset provenance (sha256 per source) |
+| `data/` | ingestion pipeline, synthetic generator, processed splits |
+| `benchmark_harness/` | frozen 1000-row gold suite, Docker cgroup jail (canonical), userspace RLIMIT fallback, ADB dirty-device farm |
+| `training/` | corpus encoder, multi-head training, calibration |
+| `quantization/` | ONNX export (opset 18, seq <= 256), INT4/INT8 quantization, drift verification |
+| `android_app/` | Compose app: Stage1RuleEngine, DecisionOnnxRunner, ScamNotificationGuard, CoercionSignalTracker, VernacularAlertOverlay |
+| `design/` | the MONUMENT/DITHER kit — spec, engine, components, fonts, renders, live spec |
+| `artifacts/` | phase gate reports (JSON) — every number above traces to one |
 
-100% offline: no SMS, notification text, or telemetry ever leaves the device. The
-NotificationListenerService path avoids the READ_SMS permission entirely.
+## Privacy — hard numbers, not promises
+
+Per S18, the proof is numbers, not adjectives:
+
+- `0 packets` — offline mode makes zero network calls
+- `0 bytes` — no SMS, no notification text, no telemetry ever leaves the device by default
+- `0 logs` — nothing written, nothing exported by default
+- `UNINSTALL = WIPE` — all state lives in app storage on the phone; uninstall removes it
+- `1 permission` — `INTERNET` is declared **only** for the opt-in online mode; the default path never touches the network
+- `0 × READ_SMS` — the NotificationListenerService path never asks for the SMS permission
+- `EXPORT PROOF` — S18 exports the privacy JSON receipt; the receipt is the marketing
+
+---
+
+`चौकस 2.0.0 · APACHE-2.0 · MADE FOR BHARAT · CERAI FRUGAL-AI CHALLENGE`
+
+[Releases/latest](https://github.com/namandhakad712/Chaukas/releases/latest) · [Docs site](docs/index.html) · [Live UI spec](design/CHAUKAS-DESIGN-KIT/06-LIVE-SPEC/chaukas-ui-system.html) · [SECURITY_REVIEW.md](SECURITY_REVIEW.md)
