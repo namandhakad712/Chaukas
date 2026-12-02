@@ -8,7 +8,7 @@
 //   FeedScreen(go)            S08     — real day-grouped ledger + demo corpus
 //   VerdictDemoScreen(id, go) S09/S10/S11 — kit VERDICTS corpus, labeled DEMO
 //   VerdictEntryScreen(json, go)      — real verdict view from a stored Entry
-//   PanicScreen(go)           S12     — CONTENT ONLY; caller wraps in DitherTheme(panic = true)
+//   PanicScreen(go)           S12     — alarm-ramp red on the SAME grounds (v2 §2.3)
 //
 // Route strings emitted via `go`: "home" "feed" "family" "more" "verdict/arrest"
 // "verdict/upi" "verdict/otp" "panic" "entry/<ts,category,source,isScam>"
@@ -112,6 +112,7 @@ private data class RowMsg(
     val level: RiskLevel,
     val time: String,
     val route: String,
+    val verified: Boolean = false,
 )
 
 /** Kit HOME_MSGS (S06/S07 stream) — exact copy, each row routed to its demo verdict. */
@@ -130,6 +131,7 @@ private val HOME_MSGS: List<RowMsg> = listOf(
         "HDFC-BNK · verified",
         "OTP 483920 for ₹1,500 txn at Amazon. Never share this OTP. -HDFC Bank",
         RiskLevel.SAFE, "20:41", "verdict/otp",
+    verified = true,
     ),
     RowMsg(
         "PK-DELIVERY",
@@ -145,6 +147,7 @@ private val HOME_MSGS: List<RowMsg> = listOf(
         "SWIGGY",
         "Order dispatched. Arriving in 24 min. Track live in app.",
         RiskLevel.SAFE, "18:02", "verdict/otp",
+    verified = true,
     ),
 )
 
@@ -164,6 +167,7 @@ private val FEED_DAYS: List<FeedDay> = listOf(
                 "JIO-CARE · verified",
                 "Recharge of ₹239 successful. Valid till 02 Jan. -Jio",
                 RiskLevel.SAFE, "16:20", "verdict/otp",
+            verified = true,
             ),
         ),
     ),
@@ -184,6 +188,7 @@ private val FEED_DAYS: List<FeedDay> = listOf(
                 "GPAY · verified",
                 "₹500 received from Ramesh K. Balance ₹4,120.",
                 RiskLevel.SAFE, "11:31", "verdict/otp",
+            verified = true,
             ),
         ),
     ),
@@ -199,6 +204,7 @@ private val FEED_DAYS: List<FeedDay> = listOf(
                 "SWIGGY",
                 "Priya delivered your order. Rate and get ₹30.",
                 RiskLevel.SAFE, "13:09", "verdict/otp",
+            verified = true,
             ),
         ),
     ),
@@ -399,30 +405,33 @@ private fun PulseDot(color: Color, dotSize: Int = 4) {
     )
 }
 
-/** Kit MessageRow — hairline card, mono sender + time, 2-line body, verdict badge. */
+/** Kit MessageRow — v2 §4 law: rows are hairline-SEPARATED, never carded
+ *  individually. Mono sender 9px (+ cobalt verified check), 2-line body,
+ *  verdict badge; a live row keeps a red hairline. */
 @Composable
 private fun MessageRow(m: RowMsg, live: Boolean = false, onOpen: () -> Unit) {
     Column(
         Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .border(
-                1.dp,
-                if (live) Signals.dan.copy(alpha = 0.6f) else Chrome.line,
-                RoundedCornerShape(12.dp),
-            )
             .clickable { onOpen() }
-            .padding(12.dp),
+            .padding(horizontal = 20.dp, vertical = 10.dp),
     ) {
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MonoText(
-                m.from, size = 9, tracking = 0.08f, weight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onBackground, maxLines = 1,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                MonoText(
+                    m.from, size = 9, tracking = 0.08f, weight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onBackground, maxLines = 1,
+                )
+                if (m.verified) {
+                    MonoText(
+                        "✓", size = 9, weight = FontWeight.SemiBold,
+                        color = Signals.cobalt,
+                    )
+                }
+            }
             MonoText(m.time, size = 8, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(6.dp))
@@ -443,6 +452,12 @@ private fun MessageRow(m: RowMsg, live: Boolean = false, onOpen: () -> Unit) {
             }
         }
     }
+    // hairline separator — the row grid, never a card
+    Box(
+        Modifier.padding(horizontal = 20.dp)
+            .fillMaxWidth().height(1.dp)
+            .background(if (live) Signals.dan.copy(alpha = 0.6f) else Chrome.line),
+    )
 }
 
 /** Kit FilterRow — h-7 rounded-full segs; selected inverted chip. */
@@ -1047,7 +1062,7 @@ private fun FallbackScreen(reason: String, go: (String) -> Unit) {
 }
 
 // ------------------------------------------------------------------
-// S12 — PANIC LOCK (content only; caller wraps in DitherTheme(panic = true))
+// S12 — PANIC LOCK (v2: alarm-ramp red on the same grounds — no separate panic ground)
 // ------------------------------------------------------------------
 
 @Composable

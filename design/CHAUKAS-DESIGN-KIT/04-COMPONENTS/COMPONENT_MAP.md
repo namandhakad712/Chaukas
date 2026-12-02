@@ -1,29 +1,44 @@
 # Component Map — `04-COMPONENTS/`
 
-Reference implementation is **React + Tailwind** (the language of the
-showcase). Port 1:1 to Compose/RN using `01-SPEC/tokens.compose.kt` +
-the laws in `DESIGN_SPEC.md`. File-by-file:
+This is **real source code**, straight from the showcase (React 19 +
+Tailwind v4 + TypeScript). It is the reference implementation your
+agent should port to React Native — the mapping is 1:1
+(`01-SPEC/tokens.react-native.ts` already carries the values).
 
-| File | What it is | Key exports |
-|---|---|---|
-| `atoms.tsx` | The 9 primitives every screen is built from | `StatusBar`, `TabBar`, `ScreenHead`, `RiskBadge`, `Pill`, `Switch`, `Seg`, `HairRow`, `Term` |
-| `screens.tsx` | All 18 screens + state + the real scam corpus | `SCREENS` registry, `ScreenId`, `ShieldState`, screen components `Splash`…`Privacy` |
-| `app-ui.tsx` | Phone-frame app shell: theme wiring + navigation | `AppUI` |
-| `theme-provider.tsx` | Dark/light polarity provider (mounted gate) | `ThemeProvider`, `useTheme` |
-| `theme-toggle.tsx` | Signal-green polarity switch (T5 DNA) | `ThemeToggle` |
-| `terminal-block.tsx` | Large terminal/status component (showcase DNA) | `TerminalBlock` |
-| `quant-matrix.tsx` | Amber text-as-texture quant grid (T4 DNA) | `QuantMatrix` |
-| `hero.tsx` | Monumental serif-over-dither hero with directional scrim | `Hero` |
-| `globals.css` | Brand-ground token layer (cobalt dither palette + utilities) | `--cobalt`, `.hairline`, `.mono-label`, `.serif-display`, `.pixelated`, keyframes |
+```
+04-COMPONENTS/
+├── app-ui/                      ← THE APP (what you are building)
+│   ├── atoms.tsx                9 primitives every screen uses
+│   ├── screens.tsx              all 18 screens + ShieldState + scam corpus
+│   ├── app-ui.tsx               stage: screen rail + PhoneFrame + rationale aside
+│   └── theme-provider.tsx       polarity provider (next-themes wrapper)
+└── showcase/                    ← THE WHOLE SHOWCASE SOURCE (the "taste")
+    ├── app/layout.tsx           fonts wiring (next/font: Inter, Plex Mono, Instrument Serif)
+    ├── app/page.tsx             page composition — section order + nav
+    ├── app/globals.css          TOKEN SOURCE OF TRUTH (grounds + @theme + utilities + keyframes)
+    ├── site/hero.tsx            monumental serif-over-dither hero + directional scrim
+    ├── site/nav.tsx             sticky nav + SYSTEMS NOMINAL status
+    ├── site/tokens.tsx          Section 02 — token layer (ramps, type scale, geometry)
+    ├── site/components-gallery.tsx  Section 03 — pills, switch, terminal, inspector, quant matrix
+    ├── site/signals.tsx         Section 04 — T6 data-viz quadriptych cards
+    ├── site/editorial.tsx       Section 05 — editorial landing composition
+    ├── site/analysis.tsx        Section 01 — six principles with live dither art
+    ├── site/source-archive.tsx  Section 07 — source archive layout
+    ├── site/footer.tsx          monumental bloom footer
+    ├── site/terminal-block.tsx  typed terminal/status block
+    ├── site/quant-matrix.tsx    amber numbered quant grid (T4 DNA)
+    ├── site/theme-toggle.tsx    DARK/LIGHT pill toggle (Moon/Sun, pulse dot)
+    ├── canvas/dither-canvas.tsx universal scene canvas (DPR, fps cap, theme-aware)
+    ├── lib/dither.ts            BAYER 8×8 ENGINE + 8 procedural scene painters
+    ├── site/app/*               app-ui copy (same as ../app-ui — kept for tree fidelity)
+    └── tailwind.config.ts       tailwind wiring
+```
 
-> Two token layers, on purpose:
-> - **App chrome** tokens (Obsidian/Alabaster/Panic) live in
->   `01-SPEC/tokens.css` + `tokens.json` — these drive the 18 screens.
-> - **Brand ground** tokens (cobalt world for dither art/marketing)
->   live in `globals.css` — these drive the engine ramps and showcase
->   surfaces.
+Import aliases in the source: `@/components/...`, `@/lib/...` → these
+map to `src/` in the original project. When porting, resolve to your
+own paths.
 
-## Atom contracts
+## App atom contracts (`app-ui/atoms.tsx`)
 
 - `StatusBar({ threat })` — time left, pulse dot + `SHIELD/THREAT`
   centre, `JIO 4G · 87%` right. 9px mono.
@@ -32,28 +47,38 @@ the laws in `DESIGN_SPEC.md`. File-by-file:
 - `ScreenHead({ kicker, title, sub })` — mono kicker cobalt +
   `serif-display` 26px/1.05 headline + optional 11px sub.
 - `RiskBadge({ level })` — `critical | suspect | safe`; tinted pill +
-  dot, 8px mono uppercase.
+  dot, 8px mono uppercase; colours resolve per ground.
 - `Pill({ tone: primary|ghost|danger|success|outline-danger, size })` —
   h-44 primary, h-32 small; mono uppercase 0.16em.
 - `Switch({ on, onChange, label })` — 20px track, 14px thumb, ON =
   signal-green + dark thumb.
 - `Seg({ options, value, onChange, label })` — radiogroup pills; active
-  segment inverted.
-- `HairRow` — the only card: `rounded-xl` + hairline + `--srf` + p-12.
+  segment inverted chip.
+- `HairRow` — the only card: `rounded-xl` + hairline + `--card` + p-12.
 - `Term({ lines })` — role="log", mono 9.5px/1.8, cobalt blinking caret.
 
-## State contract
+## State contract (`app-ui/screens.tsx`)
 
-`ShieldState` carries cross-screen truth: `lang`, `granted`,
-`battery`, `armed`, `threat`, `hdfcTrusted`, `sensitivity`, the three
-notification switches, and the `trusted` map. Actions on one screen
-must mutate the same state the other screens read (e.g. ALWAYS TRUST
-on S11 → S17 row; grants on S04 → S16 rows).
+`ShieldState` carries cross-screen truth: `lang`, `granted`, `battery`,
+`armed`, `threat`, `hdfcTrusted`, `sensitivity`, the three notification
+switches, and the `trusted` map. Actions on one screen mutate the same
+state other screens read (ALWAYS TRUST on S11 → S17 row; grants on S04
+→ S16 rows). The `SCREENS` registry holds each screen's
+`purpose/decision/watch` notes — keep them; they are the UX contract.
 
 ## Data contract
 
-The scam corpus in `screens.tsx` (`Msg` rows) is demo-real: digital
-arrest, UPI collect, BP-ESCO bill, customs parcel, KBC lottery,
-loan-APK, TRAI SIM-block, Aadhaar-PAN, plus genuine bank/Swiggy/Jio
-messages for safe rows. Keep these strings for design QA; the real app
-feeds rows from `NotificationListenerService` through the same shape.
+The scam corpus (`Msg` rows) is demo-real: digital arrest, UPI collect,
+BP-ESCO bill, customs parcel, KBC lottery, loan-APK, TRAI SIM-block,
+Aadhaar-PAN, plus genuine bank/Swiggy/Jio messages for safe rows. Keep
+these strings for design QA; the real app feeds rows from
+`NotificationListenerService` through the same shape.
+
+## External deps used by the showcase (all replaceable in RN)
+
+- `next-themes` → replace with your polarity store (see
+  `tokens.react-native.ts` PolarityProvider).
+- `lucide-react` icons (`Moon`, `Sun`) → replace with equivalent SVGs
+  (ISC license, attribution appreciated).
+- Tailwind classes → StyleSheet / your RN styling; arbitrary values in
+  the source (`text-[9px]`, `tracking-[0.14em]`) are literal specs.

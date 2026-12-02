@@ -1,8 +1,9 @@
 # MONUMENT/DITHER — Design Language Specification
 
 **Project:** CHAUKAS (चौकस) — offline scam-shield for India
-**Version:** 1.0 · Dual polarity · Compose-ready
+**Version:** 2.0 · Dual polarity · Showcase-faithful (real source in `04-COMPONENTS/`)
 **Kit:** this document is the law. Everything else in the kit implements it.
+**Target:** React Native on Android — the components port 1:1 (see `tokens.react-native.ts`).
 
 ---
 
@@ -18,25 +19,28 @@ Two grounds, one system:
 
 | Ground | Name | Feel | Where |
 |---|---|---|---|
-| Dark | **Obsidian** `#0A0C11` | T1/T4 monumental night — the shield at night watch | default |
-| Light | **Alabaster** `#F6F4EF` | T2/T5 editorial paper — receipts you can read in daylight | second polarity |
-| Panic | *(red ground)* | live threat call — colour world collapses to red | S12 only |
+| Dark | **Monumental night** `#06070C` | T1/T4 monumental night — the shield at night watch | default (showcase defaultTheme = dark) |
+| Light | **Editorial paper** `#F2F1EC` | T2/T5 editorial paper — receipts you can read in daylight | second polarity |
 
-The light ground is not an inverted dark. Dark and light each have their
-own dither ramps (see `tokens.json → ditherRamps`), their own signal
-colours, and their own scrim directions.
+Threat escalation (S07/S12) stays on the same grounds — red enters
+through the **alarm ramp** of the engine and `signal-red` styling, not
+through a separate background. The light ground is not an inverted
+dark: each ground has its own dither ramps (`tokens.json →
+ditherRamps`), its own signal hues, and its own scrim directions.
 
 ---
 
 ## 1. The six hard rules
 
-1. **0 blur, 0 shadow.** Depth = hairline strokes (`--line`/`--line2`)
-   + surface steps (`--bg` → `--srf` → `--srf2`). Never a drop shadow,
-   never a blur, never a gradient gloss.
-2. **One verdict colour per screen.** SAFE/WARN/DAN picks the single
-   accent; everything else stays ink/line. Never stack a second hue on
-   a verdict (panic ground is the only exception — it collapses ALL
-   colour into red).
+1. **0 blur, 0 shadow.** Depth = hairline strokes (`--border`)
+   + surface steps (`--background` → `--card` → `--secondary`). Never a
+   drop shadow, never a blur, never a gradient gloss. (Single allowed
+   exception: the stage-level ambient behind the phone frame on the
+   showcase page — never inside the app UI.)
+2. **One verdict colour per screen.** SAFE/SUSPECT/CRITICAL picks the
+   single accent (`signal-green` / `amber-signal` / `signal-red`);
+   everything else stays ink/border. Never stack a second hue on a
+   verdict. Threat screens (S12) go red via the engine's alarm ramp.
 3. **Type = truth separation.** Mono uppercase (`IBM Plex Mono`,
    8–11px, 0.14–0.18em tracking) for machine truth: kickers, badges,
    timestamps, terminal logs. Serif (`Instrument Serif`, -0.02em) for
@@ -57,55 +61,65 @@ colours, and their own scrim directions.
 
 ## 2. Foundations
 
-### 2.1 Colour — Obsidian (dark)
+### 2.1 Colour — Monumental night (dark, default)
+
+Tailwind names in the components resolve via `@theme inline` in
+`04-COMPONENTS/showcase/app/globals.css`.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--bg` | `#0A0C11` | screen ground |
-| `--srf` | `#10131A` | card surface |
-| `--srf2` | `#151923` | raised surface / wells |
-| `--ink` | `#F2EFE6` | primary text |
-| `--ink2` | `#A7ACB8` | secondary text |
-| `--ink3` | `#626877` | tertiary / disabled |
-| `--line` | `#252B37` | hairline |
-| `--line2` | `#39404E` | strong hairline |
-| `--inv-bg/ink` | `#F2EFE6` / `#0A0C11` | inverted chip (primary CTA) |
-| `--safe` | `#3ECF8E` (+`bg .09` / `line .38`) | SAFE verdict |
-| `--warn` | `#F0B24A` (+`.09`/`.38`) | SUSPECT verdict |
-| `--dan` | `#FF5D5D` (+`.10`/`.42`) | CRITICAL verdict |
+| `--background` | `#06070C` | screen ground |
+| `--card` | `#0C0E16` | card surface |
+| `--secondary` | `#14161F` | wells / segmented track |
+| `--foreground` | `#E9E7DE` | primary text |
+| `--muted-foreground` | `#8B8FA3` | secondary text |
+| `--border` | `rgba(233,231,222,.12)` | hairline |
+| `--primary / --primary-foreground` | `#E9E7DE` / `#06070C` | inverted chip (active rail, primary CTA) |
+| `--ring` | `#6B7BFF` | focus ring |
+| `--cobalt` | `#3A4EFF` | kickers, active tab dot, engine ramps |
+| `--signal-green` | `#4ADE80` | SAFE verdict, switch ON |
+| `--amber-signal` | `#D9A441` | SUSPECT verdict, quant cells |
+| `--signal-red` | `#FF5470` | CRITICAL verdict, alarm ramp |
 
-### 2.2 Colour — Alabaster (light)
+### 2.2 Colour — Editorial paper (light)
 
 | Token | Hex | Role |
 |---|---|---|
-| `--bg` | `#F6F4EF` | screen ground |
-| `--srf` | `#FFFFFF` | card surface |
-| `--srf2` | `#FBFAF6` | wells |
-| `--ink` | `#111318` | primary text |
-| `--ink2` | `#5A6068` | secondary |
-| `--ink3` | `#9BA0AA` | tertiary |
-| `--line` | `#E4E1D8` | hairline |
-| `--line2` | `#CBC7BB` | strong hairline |
-| `--safe` | `#0B6E4F` (+`.07`/`.36`) | SAFE on paper |
-| `--warn` | `#8F5400` (+`.07`/`.36`) | SUSPECT on paper |
-| `--dan` | `#951818` (+`.06`/`.36`) | CRITICAL on paper |
+| `--background` | `#F2F1EC` | screen ground |
+| `--card` | `#FBFAF7` | card surface |
+| `--secondary` | `#E8E6DF` | wells |
+| `--foreground` | `#101018` | primary text |
+| `--muted-foreground` | `#5C5F70` | secondary text |
+| `--border` | `rgba(16,16,24,.14)` | hairline |
+| `--primary / --primary-foreground` | `#101018` / `#FBFAF7` | inverted chip |
+| `--ring` | `#2B3FFF` | focus ring |
+| `--cobalt` | `#2B3FFF` | kickers, ramps |
+| `--signal-green` | `#0E9F5D` | SAFE on paper |
+| `--amber-signal` | `#B97E1F` | SUSPECT on paper |
+| `--signal-red` | `#D6214F` | CRITICAL on paper |
 
-Light-mode signal colours are **ink-weighted** (deep, readable on paper)
-— never reuse the dark neon set on light ground.
+Light-mode signal colours are **ink-weighted** (deep, readable on
+paper) — never reuse the dark neon set on light ground.
 
-### 2.3 Panic ground
+### 2.3 Threat styling (S07 / S12)
 
-`--bg #120608 · srf #1A0A0D · srf2 #220D11 · ink #FFF3EE · ink2 #F1B9AF · ink3 #A96F6B · lines are red alpha (.34/.5) · all signals → #FF5D5D`.
-Used by S12 (PANIC LOCK) only. On this ground every element is an
-action; information shrinks, actions grow.
+No separate ground exists for threat. Red arrives three ways:
 
-### 2.4 Brand ground (art + marketing)
+1. the engine's **alarm ramp** (`paintAlarm`) for dither art — red
+   pulse rings behind the panic lock;
+2. `signal-red` chips/badges/buttons (`bg-signal-red`, red hairlines);
+3. red status bar pulse (`THREAT` + red dot in `StatusBar`).
 
-Cobalt world: `cobalt #2b3fff(light)/#3a4eff(dark)`, `cobalt-bright`,
-`periwinkle #8e9af7/#a6b0fa`, `indigo-deep #131a3a/#10173c`, amber
-`#b97e1f/#d9a441`, green `#0e9f5d/#4ade80`, red `#d6214f/#ff5470`.
-The app chrome never paints cobalt backgrounds — cobalt lives in the
-art ramps and the focus ring.
+Everything on a threat screen is an action, not information:
+information shrinks, actions grow.
+
+### 2.4 Brand world (art + marketing)
+
+Cobalt world: `cobalt #2b3fff(light)/#3a4eff(dark)`, `cobalt-bright
+#5560ff/#6b7bff`, `periwinkle #8e9af7/#a6b0fa`, `indigo-deep
+#131a3a/#10173c`. The app chrome never paints cobalt backgrounds —
+cobalt lives in the art ramps, kickers, active dots and the focus ring.
+Amber/green/red doubles as verdict language (see 2.1/2.2).
 
 ### 2.5 Typography
 
@@ -117,7 +131,6 @@ art ramps and the focus ring.
 | Body | Inter | 11px/1.6 base |
 | Terminal log | IBM Plex Mono | 9.5px/1.8 |
 | Devanagari | Noto Sans Devanagari | 500/700; Hindi strings always this family |
-| Space Grotesk | alternate display | static spec pages only |
 
 Files in `02-FONTS/files/` (all OFL-1.1, redistribution allowed).
 

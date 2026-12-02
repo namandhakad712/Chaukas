@@ -1,7 +1,8 @@
 // CHAUKAS — single-activity navigation over the MONUMENT/DITHER screen set.
-// Routes mirror the kit registry (design/CHAUKAS-DESIGN-KIT/04-COMPONENTS/screens.tsx):
+// Routes mirror the kit registry (design/CHAUKAS-DESIGN-KIT/04-COMPONENTS/):
 //   splash/onboarding/language/permissions/brain → home/feed/family/more
-//   → verdicts (demo + real entries) → panic (panic ground) → life screens.
+//   → verdicts (demo + real entries) → panic (alarm-ramp red on the SAME
+//   grounds — DESIGN_SPEC v2 §2.3, no separate panic ground) → life screens.
 // Language: in-app picker persists a BCP-47 tag; AppCompat delegates apply it
 // per-app (works down to minSdk 29 via AppCompatDelegate).
 package com.frugalshield.ui
@@ -104,7 +105,7 @@ fun ChaukasGraph(startOnHome: Boolean) {
     val dark = override ?: isSystemInDarkTheme()
     val ctx = androidx.compose.ui.platform.LocalContext.current
 
-    DitherTheme(dark = dark, panic = currentRoute == "panic") {
+    DitherTheme(dark = dark) {
         Surface(modifier = Modifier.fillMaxSize()) {
             NavHost(
                 navController = nav,

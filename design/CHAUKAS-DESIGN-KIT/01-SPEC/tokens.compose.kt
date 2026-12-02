@@ -1,9 +1,8 @@
 // ============================================================
-// CHAUKAS · DITHER TOKENS — Jetpack Compose port
-// Drop into `ui/theme/`. Polarity selection is a single
-// DitherTheme(dark: Boolean, panic: Boolean = false) wrapper.
-// Hard rules preserved: 0 blur, 0 shadow, hairline strokes,
-// one verdict colour per screen.
+// MONUMENT/DITHER · Jetpack Compose port (secondary option)
+// Exact values from the showcase globals.css. Primary path for
+// the Chaukas app is React Native (see tokens.react-native.ts);
+// this file exists if any surface ships native Compose.
 // ============================================================
 package app.chaukas.ui.theme
 
@@ -16,136 +15,70 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-// ---------- Obsidian (dark) ----------
-private val ObsidianBg    = Color(0xFF0A0C11)
-private val ObsidianSrf   = Color(0xFF10131A)
-private val ObsidianSrf2  = Color(0xFF151923)
-private val ObsidianInk   = Color(0xFFF2EFE6)
-private val ObsidianInk2  = Color(0xFFA7ACB8)
-private val ObsidianInk3  = Color(0xFF626877)
-private val ObsidianLine  = Color(0xFF252B37)
-private val ObsidianLine2 = Color(0xFF39404E)
-private val DarkSafe      = Color(0xFF3ECF8E)
-private val DarkWarn      = Color(0xFFF0B24A)
-private val DarkDan       = Color(0xFFFF5D5D)
+// ---------- Editorial paper (light) ----------
+private val PaperBg   = Color(0xFFF2F1EC)
+private val PaperInk  = Color(0xFF101018)
+private val PaperCard = Color(0xFFFBFAF7)
+private val PaperSec  = Color(0xFFE8E6DF)
+private val PaperMut  = Color(0xFF5C5F70)
+private val PaperLine = Color(0x24101018) // 14% ink
+private val PaperRing = Color(0xFF2B3FFF)
 
-// ---------- Alabaster (light) ----------
-private val AlabasterBg    = Color(0xFFF6F4EF)
-private val AlabasterSrf   = Color(0xFFFFFFFF)
-private val AlabasterSrf2  = Color(0xFFFBFAF6)
-private val AlabasterInk   = Color(0xFF111318)
-private val AlabasterInk2  = Color(0xFF5A6068)
-private val AlabasterInk3  = Color(0xFF9BA0AA)
-private val AlabasterLine  = Color(0xFFE4E1D8)
-private val AlabasterLine2 = Color(0xFFCBC7BB)
-private val LightSafe      = Color(0xFF0B6E4F)
-private val LightWarn      = Color(0xFF8F5400)
-private val LightDan       = Color(0xFF951818)
+// ---------- Monumental night (dark) ----------
+private val NightBg   = Color(0xFF06070C)
+private val NightInk  = Color(0xFFE9E7DE)
+private val NightCard = Color(0xFF0C0E16)
+private val NightSec  = Color(0xFF14161F)
+private val NightMut  = Color(0xFF8B8FA3)
+private val NightLine = Color(0x1FE9E7DE) // 12% ink
+private val NightRing = Color(0xFF6B7BFF)
 
-// ---------- Panic ground (live threat) ----------
-private val PanicBg   = Color(0xFF120608)
-private val PanicSrf  = Color(0xFF1A0A0D)
-private val PanicSrf2 = Color(0xFF220D11)
-private val PanicInk  = Color(0xFFFFF3EE)
-private val PanicInk2 = Color(0xFFF1B9AF)
-private val PanicInk3 = Color(0xFFA96F6B)
-private val PanicRed  = Color(0xFFFF5D5D)
-
-// ---------- Brand ground (dither art ramps; not chrome) ----------
-object BrandGround {
-    val cobaltDark = Color(0xFF3A4EFF);  val cobaltLight = Color(0xFF2B3FFF)
-    val cobaltBrightDark = Color(0xFF6B7BFF); val cobaltBrightLight = Color(0xFF5560FF)
-    val periwinkleDark = Color(0xFFA6B0FA); val periwinkleLight = Color(0xFF8E9AF7)
-    val indigoDeepDark = Color(0xFF10173C); val indigoDeepLight = Color(0xFF131A3A)
-}
-
-// ---------- Signal semantic set ----------
+// ---------- Brand signals (per polarity) ----------
 data class SignalColors(
-    val safe: Color, val safeBg: Color, val safeLine: Color,
-    val warn: Color, val warnBg: Color, val warnLine: Color,
-    val dan: Color,  val danBg: Color,  val danLine: Color,
+    val cobalt: Color, val cobaltBright: Color, val periwinkle: Color, val indigoDeep: Color,
+    val amber: Color, val green: Color, val red: Color,
 )
 
 val LocalSignals = staticCompositionLocalOf<SignalColors> { error("SignalColors not provided") }
 val Signals: SignalColors @Composable get() = LocalSignals.current
 
-// extra chrome colours the M3 scheme cannot express directly
-data class DitherChrome(
-    val srf: Color, val srf2: Color,
-    val ink2: Color, val ink3: Color,
-    val line: Color, val line2: Color,
+private fun lightSignals() = SignalColors(
+    cobalt = Color(0xFF2B3FFF), cobaltBright = Color(0xFF5560FF),
+    periwinkle = Color(0xFF8E9AF7), indigoDeep = Color(0xFF131A3A),
+    amber = Color(0xFFB97E1F), green = Color(0xFF0E9F5D), red = Color(0xFFD6214F),
 )
-val LocalChrome = staticCompositionLocalOf<DitherChrome> { error("DitherChrome not provided") }
-val Chrome: DitherChrome @Composable get() = LocalChrome.current
 
 private fun darkSignals() = SignalColors(
-    safe = DarkSafe, safeBg = Color(0x173ECF8E), safeLine = Color(0x613ECF8E),
-    warn = DarkWarn, warnBg = Color(0x17F0B24A), warnLine = Color(0x61F0B24A),
-    dan  = DarkDan,  danBg  = Color(0x1AFF5D5D), danLine  = Color(0x6BFF5D5D),
-)
-
-private fun lightSignals() = SignalColors(
-    safe = LightSafe, safeBg = Color(0x120B6E4F), safeLine = Color(0x5C0B6E4F),
-    warn = LightWarn, warnBg = Color(0x128F5400), warnLine = Color(0x5C8F5400),
-    dan  = LightDan,  danBg  = Color(0x0F951818), danLine  = Color(0x5C951818),
-)
-
-private fun darkScheme() = darkColorScheme(
-    primary = ObsidianInk, onPrimary = ObsidianBg,
-    background = ObsidianBg, onBackground = ObsidianInk,
-    surface = ObsidianSrf, onSurface = ObsidianInk,
-    surfaceVariant = ObsidianSrf2, onSurfaceVariant = ObsidianInk2,
-    outline = ObsidianLine,
+    cobalt = Color(0xFF3A4EFF), cobaltBright = Color(0xFF6B7BFF),
+    periwinkle = Color(0xFFA6B0FA), indigoDeep = Color(0xFF10173C),
+    amber = Color(0xFFD9A441), green = Color(0xFF4ADE80), red = Color(0xFFFF5470),
 )
 
 private fun lightScheme() = lightColorScheme(
-    primary = AlabasterInk, onPrimary = AlabasterBg,
-    background = AlabasterBg, onBackground = AlabasterInk,
-    surface = AlabasterSrf, onSurface = AlabasterInk,
-    surfaceVariant = AlabasterSrf2, onSurfaceVariant = AlabasterInk2,
-    outline = AlabasterLine,
+    primary = PaperInk, onPrimary = PaperCard,
+    background = PaperBg, onBackground = PaperInk,
+    surface = PaperCard, onSurface = PaperInk,
+    surfaceVariant = PaperSec, onSurfaceVariant = PaperMut,
+    outline = PaperLine,
 )
 
-private fun panicScheme() = darkColorScheme(
-    primary = PanicInk, onPrimary = PanicBg,
-    background = PanicBg, onBackground = PanicInk,
-    surface = PanicSrf, onSurface = PanicInk,
-    surfaceVariant = PanicSrf2, onSurfaceVariant = PanicInk2,
-    outline = PanicRed.copy(alpha = 0.34f),
+private fun darkScheme() = darkColorScheme(
+    primary = NightInk, onPrimary = NightBg,
+    background = NightBg, onBackground = NightInk,
+    surface = NightCard, onSurface = NightInk,
+    surfaceVariant = NightSec, onSurfaceVariant = NightMut,
+    outline = NightLine,
 )
 
-/** Root theme wrapper. `panic` overrides dark/light — the live-threat ground. */
+/** Root theme wrapper. defaultTheme = dark, as in the showcase. */
 @Composable
 fun DitherTheme(
     dark: Boolean = isSystemInDarkTheme(),
-    panic: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val scheme: ColorScheme = when {
-        panic -> panicScheme()
-        dark  -> darkScheme()
-        else  -> lightScheme()
-    }
-    val signals = when {
-        panic -> SignalColors(PanicRed, Color(0x1FFF5D5D), Color(0x6BFF5D5D),
-                              PanicRed, Color(0x1FFF5D5D), Color(0x6BFF5D5D),
-                              PanicRed, Color(0x1FFF5D5D), Color(0x6BFF5D5D))
-        dark  -> darkSignals()
-        else  -> lightSignals()
-    }
-    val chrome = if (panic) {
-        DitherChrome(PanicSrf, PanicSrf2, PanicInk2, PanicInk3,
-                     PanicRed.copy(alpha = 0.34f), PanicRed.copy(alpha = 0.5f))
-    } else if (dark) {
-        DitherChrome(ObsidianSrf, ObsidianSrf2, ObsidianInk2, ObsidianInk3, ObsidianLine, ObsidianLine2)
-    } else {
-        DitherChrome(AlabasterSrf, AlabasterSrf2, AlabasterInk2, AlabasterInk3, AlabasterLine, AlabasterLine2)
-    }
-
     androidx.compose.runtime.CompositionLocalProvider(
-        LocalSignals provides signals,
-        LocalChrome provides chrome,
+        LocalSignals provides if (dark) darkSignals() else lightSignals(),
     ) {
-        MaterialTheme(colorScheme = scheme, content = content)
+        MaterialTheme(colorScheme = if (dark) darkScheme() else lightScheme(), content = content)
     }
 }

@@ -399,6 +399,17 @@ fun DitherScene(
     offscreenWidth: Int = 300,
     dark: Boolean,
 ) {
+    // DESIGN_SPEC v2 §6: on devices < 4GB RAM drop offscreenWidth to 220
+    // and fps to 12 — the 35-70ms inference budget is never touched by art.
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val lowRam = remember(ctx) {
+        runCatching {
+            val am = ctx.getSystemService(android.content.Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+            am?.isLowRamDevice == true || (am?.memoryClass ?: 256) < 128
+        }.getOrDefault(false)
+    }
+    val effFps = if (lowRam) minOf(fps, 12) else fps
+    val effWidth = if (lowRam) minOf(offscreenWidth, 220) else offscreenWidth
     var size by remember { mutableStateOf(IntSize.Zero) }
     var visible by remember { mutableStateOf(true) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -414,7 +425,7 @@ fun DitherScene(
     // offscreen bitmaps (recreated on size/mode change — snap, never animate ramps)
     val small = if (dithered) {
         remember(scene, size, dark) {
-            val ow = offscreenWidth.coerceAtLeast(24)
+            val ow = effWidth.coerceAtLeast(24)
             val oh = if (size.height > 0 && size.width > 0)
                 (ow * size.height.toFloat() / size.width).toInt().coerceAtLeast(24) else ow * 2
             Bitmap.createBitmap(ow, oh, Bitmap.Config.ARGB_8888)
@@ -428,7 +439,7 @@ fun DitherScene(
     } else null
 
     var t by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(scene, dark, fps, size) {
+    LaunchedEffect(scene, dark, effFps, size) {
         val start = withFrameNanos { it }
         while (true) {
             withFrameNanos { now -> t = (now - start) / 1_000_000_000f }
@@ -447,7 +458,7 @@ fun DitherScene(
                 }
                 flowBmp?.let { paintFlow(it, it.width, it.height, t) }
             }
-            delay(1000L / fps)
+            delay(1000L / effFps)
         }
     }
 

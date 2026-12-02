@@ -16,6 +16,14 @@
         "source": "com.frugalshield.app-main-59:/font/plexmono_regular.ttf"
     },
     {
+        "merged": "com.frugalshield.app-debug-57:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.frugalshield.app-main-59:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-57:/xml_locales_config.xml.flat",
+        "source": "com.frugalshield.app-main-59:/xml/locales_config.xml"
+    },
+    {
         "merged": "com.frugalshield.app-debug-57:/font_inter_semibold.ttf.flat",
         "source": "com.frugalshield.app-main-59:/font/inter_semibold.ttf"
     },
@@ -30,14 +38,6 @@
     {
         "merged": "com.frugalshield.app-debug-57:/font_plexmono_semibold.ttf.flat",
         "source": "com.frugalshield.app-main-59:/font/plexmono_semibold.ttf"
-    },
-    {
-        "merged": "/home/z/.gradle/daemon/8.7/com.frugalshield.app-debug-57:/xml_locales_config.xml.flat",
-        "source": "/home/z/.gradle/daemon/8.7/com.frugalshield.app-main-59:/xml/locales_config.xml"
-    },
-    {
-        "merged": "/home/z/.gradle/daemon/8.7/com.frugalshield.app-debug-57:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "/home/z/.gradle/daemon/8.7/com.frugalshield.app-main-59:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
         "merged": "com.frugalshield.app-debug-57:/font_notodevanagari_bold.ttf.flat",

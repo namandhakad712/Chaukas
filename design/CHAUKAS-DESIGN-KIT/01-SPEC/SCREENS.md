@@ -19,7 +19,7 @@ React sources: `04-COMPONENTS/screens.tsx` (18 screen components +
 | S09 | Verdict · Digital Arrest (red) | rule trace, 1930 report |
 | S10 | Verdict · UPI Collect (amber) | lookalike handle highlighted |
 | S11 | Verdict · SBI OTP (safe) | green, quiet, "do nothing" |
-| S12 | PANIC LOCK | red ground, hold-to-dismiss |
+| S12 | PANIC LOCK | alarm-ramp red, hold-to-dismiss |
 | S13 | Heads-up notifications | 3 templates previewed |
 | S14 | Family Guard · Mummy-Papa Kavach | device cards + ledger |
 | S15 | Weekly Report · Hafte ka hisaab | ₹ framing, quant bars |
@@ -109,7 +109,9 @@ React sources: `04-COMPONENTS/screens.tsx` (18 screen components +
 
 ## S12 · PANIC LOCK — zero-thinking steps
 - **Purpose:** a live digital-arrest call needs actions, not info.
-- **Decision:** the only screen on the red panic ground. Dismiss needs
+- **Decision:** the only full-red screen — red arrives via the engine's
+  alarm ramp (dither pulse rings) + `signal-red` styling on the same
+  grounds, not a separate background. Dismiss needs
   a 2-second HOLD-fill, because scammers coach victims to "tap the
   white button". One tap only ever does the safe thing.
 - **Watch:** hold the pill — it fills for real. End call → alert
