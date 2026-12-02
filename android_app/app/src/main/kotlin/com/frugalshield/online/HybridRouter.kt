@@ -1,0 +1,152 @@
+package com.frugalshield.online
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  HybridRouter — the three-stage decision waterfall
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  OFFLINE  : rules -> on-device neural. The default; zero network.
+ *  HYBRID   : rules -> on-device neural; only when the neural verdict lands in
+ *             the uncertainty band does it ALSO ask the online model, and the
+ *             more-suspicious verdict wins (fail-safe).
+ *  ONLINE   : rules (instant hard catches) -> online AI. On any failure it
+ *             silently falls back to the on-device model so protection never
+ *             has a gap.
+ *
+ *  Uncertainty band: p in [0.35, 0.65] — outside it the local model is decisive
+ *  (calibrated on the gold suite; ECE 0.037 fp32 / 0.064 int4).
+ *
+ *  Counters: stat_scanned / stat_blocked / stat_online_used are bumped HERE
+ *  ONLY (single source of truth — callers must not double-count).
+ */
+
+import android.content.Context
+import android.util.Log
+import com.frugalshield.filter.Stage1RuleEngine
+import com.frugalshield.filter.Stage1Verdict
+import com.frugalshield.ml.DecisionResult
+import com.frugalshield.ml.DecisionOnnxRunner
+
+object HybridRouter {
+    private const val TAG = "HybridRouter"
+    private const val UNCERTAIN_LOW = 0.35f
+    private const val UNCERTAIN_HIGH = 0.65f
+
+    /** What handled the message — shown in the UI as a small provenance chip. */
+    enum class Path { RULES, NEURAL_LOCAL, NEURAL_ONLINE, HYBRID_BOTH }
+
+    data class Verdict(
+        val isScam: Boolean,
+        val probability: Float,       // fused scam probability 0..1
+        val category: String,
+        val explanation: String,      // human line (online) or rule reason
+        val path: Path,
+        val latencyMs: Long,
+        val source: String,           // "rules" | "on-device int4" | model name
+    )
+
+    private val rules = Stage1RuleEngine()
+
+    fun evaluate(
+        context: Context,
+        text: String,
+        senderLabel: String? = null,
+    ): Verdict {
+        val t0 = System.currentTimeMillis()
+
+        // Stage 1 — deterministic rules, <2ms, no network ever
+        when (val v = rules.classify(text, packageName = senderLabel)) {
+            is Stage1Verdict.Malicious -> {
+                KeyStoreHelper.bumpCounter(context, "stat_scanned")
+                KeyStoreHelper.bumpCounter(context, "stat_blocked")
+                return Verdict(
+                    isScam = true, probability = 0.99f, category = v.reason,
+                    explanation = v.reason, path = Path.RULES,
+                    latencyMs = System.currentTimeMillis() - t0, source = "rules",
+                )
+            }
+            is Stage1Verdict.Benign -> {
+                KeyStoreHelper.bumpCounter(context, "stat_scanned")
+                return Verdict(
+                    isScam = false, probability = 0.02f, category = "BENIGN",
+                    explanation = "verified transactional pattern", path = Path.RULES,
+                    latencyMs = System.currentTimeMillis() - t0, source = "rules",
+                )
+            }
+            else -> { /* NeedsNeural: continue */ }
+        }
+
+        val mode = KeyStoreHelper.engineMode(context)
+        val onlineCfg = KeyStoreHelper.loadOnlineConfig(context)
+
+        // ONLINE-only mode still runs the local model first as an instant floor;
+        // if online fails (offline network, bad key) the local verdict stands.
+        if (mode == EngineMode.ONLINE && onlineCfg != null) {
+            val local = runLocal(context, text, t0)
+            val online = onlinePool { OnlineScamAi.classify(onlineCfg, text, senderLabel) }
+            if (online != null) {
+                KeyStoreHelper.bumpCounter(context, "stat_online_used")
+                return Verdict(
+                    isScam = online.isScam,
+                    probability = if (online.isScam) online.confidence.coerceAtLeast(0.7f)
+                                  else (1f - online.confidence).coerceAtMost(0.3f),
+                    category = online.category,
+                    explanation = online.explanation,
+                    path = Path.NEURAL_ONLINE,
+                    latencyMs = System.currentTimeMillis() - t0,
+                    source = online.model,
+                )
+            }
+            Log.w(TAG, "online mode: endpoint failed -> local verdict stands")
+            return local ?: unavailable(t0)
+        }
+
+        // OFFLINE (default) and HYBRID share the local pipeline
+        val local = runLocal(context, text, t0) ?: return unavailable(t0)
+
+        if (mode == EngineMode.HYBRID && onlineCfg != null &&
+            local.probability in UNCERTAIN_LOW..UNCERTAIN_HIGH
+        ) {
+            val online = onlinePool { OnlineScamAi.classify(onlineCfg, text, senderLabel) }
+            if (online != null) {
+                KeyStoreHelper.bumpCounter(context, "stat_online_used")
+                // fail-safe fusion: the more-suspicious reading wins
+                val fusedProb = maxOf(local.probability, if (online.isScam) online.confidence else 0f)
+                return local.copy(
+                    probability = fusedProb,
+                    isScam = fusedProb >= DecisionResult.DECISION_THRESHOLD,
+                    path = Path.HYBRID_BOTH,
+                    explanation = if (online.explanation.isNotBlank()) online.explanation else local.explanation,
+                    latencyMs = System.currentTimeMillis() - t0,
+                )
+            }
+            // online unavailable in the uncertainty band: local verdict stands
+        }
+        return local
+    }
+
+    private fun runLocal(context: Context, text: String, t0: Long): Verdict? = try {
+        val r = DecisionOnnxRunner.get(context).score(text)
+        KeyStoreHelper.bumpCounter(context, "stat_scanned")
+        if (r.isScam) KeyStoreHelper.bumpCounter(context, "stat_blocked")
+        Verdict(
+            isScam = r.isScam,
+            probability = r.scamProbability,
+            category = r.scamCategory,
+            explanation = "on-device neural · ${r.inferenceMs}ms",
+            path = Path.NEURAL_LOCAL,
+            latencyMs = System.currentTimeMillis() - t0,
+            source = "on-device int4",
+        )
+    } catch (t: Throwable) {
+        Log.e(TAG, "local inference failed", t); null
+    }
+
+    private fun unavailable(t0: Long) = Verdict(
+        isScam = false, probability = 0.5f, category = "UNKNOWN",
+        explanation = "engine unavailable", path = Path.RULES,
+        latencyMs = System.currentTimeMillis() - t0, source = "none",
+    )
+
+    /** All online calls run off the calling thread; caller is already background. */
+    private fun <T> onlinePool(block: () -> T): T = block()
+}

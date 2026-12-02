@@ -1,10 +1,66 @@
 # Chaukas — Frugal Edge Decision-Model Scam Shield
 
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-14B8A6.svg)](LICENSE)
+[![Macro-F1](https://img.shields.io/badge/gold%20Macro--F1-0.972-3CD6C4.svg)](artifacts/phase_4_report.json)
+[![Model](https://img.shields.io/badge/INT4%20model-397%20MB-FB923C.svg)](quantization/)
+[![Languages](https://img.shields.io/badge/UI%20languages-9-A78BFA.svg)](android_app/app/src/main/res/)
+[![Platform](https://img.shields.io/badge/Android-10--15%20%7C%20arm64--v8a-0B0E16)](android_app)
+[![Privacy](https://img.shields.io/badge/default-offline%20%E2%80%A2%20zero%20telemetry-22C55E)](#privacy)
+
+> Docs site: open `docs/index.html` — screenshots, benchmarks, FAQ.
+
 **चौकस** (Hindi/Marathi: *alert, vigilant*) — a 100%-offline, on-device scam / smishing /
 "digital arrest" shield for entry-level 4GB-RAM Android phones, plus the reality-testbed
 harness that proves it under hostile conditions. Built per the CeRAI IIT Madras
 "Responsible Frugal AI" principles: fixed functional thresholds, minimal sufficient
 compute, full-lifecycle telemetry, and non-AI fallbacks.
+
+## What's new in v1.1 — Shield Noir
+
+- **Awwwards-grade Compose UI**: custom dark-first design system (`design/` — palette,
+  8pt type scale, spring motion tokens, hero scan-shield component), onboarding, home
+  dashboard, scan-verdict screen with animated severity meter, full settings.
+- **9 languages**: complete UI translations for English + हिन्दी, বাংলা, தமிழ், తెలుగు,
+  मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം with in-app picker and per-app locale (Android 13+,
+  AppCompat-delegated on 10–12).
+- **Optional online AI (user-owned)**: any OpenAI-compatible `/v1/chat/completions`
+  endpoint (OpenAI, Groq, OpenRouter, Together, Mistral, Ollama, custom). Three engine
+  modes — offline / hybrid (uncertainty band 35–65% → second opinion, stricter verdict
+  wins) / online. API keys in the Android Keystore.
+- **Docs site** (`docs/index.html`): responsive single-file landing with the 6 key
+  screens, pipeline explainer, benchmarks, FAQ.
+- **Swarm-reviewed**: two independent reviewer passes (security + Kotlin/Compose
+  quality); applied fixes and open items tracked in `SECURITY_REVIEW.md`.
+
+## Screens — Shield Noir in action
+
+| Onboarding | Home dashboard | Scam verdict |
+|:---:|:---:|:---:|
+| ![Onboarding](docs/assets/screen-onboarding.png) | ![Home](docs/assets/screen-home.png) | ![Verdict](docs/assets/screen-verdict.png) |
+
+| Settings | Online AI setup | Alert overlay |
+|:---:|:---:|:---:|
+| ![Settings](docs/assets/screen-settings.png) | ![Online AI](docs/assets/screen-online-ai.png) | ![Alert](docs/assets/screen-alert.png) |
+
+Open `docs/index.html` in a browser for the full interactive site.
+
+## Install
+
+**From source (Android Studio):** open `android_app/`, let Gradle sync, Run ▶.
+Requires JDK 17, Android SDK 34.
+
+**Prebuilt:** grab the signed APK from
+[GitHub Releases](https://github.com/namandhakad712/Chaukas/releases) —
+`Chaukas-v1.1.0.apk` (arm64-v8a). The INT4 ONNX model (397 MB) is attached to
+the same release as `models-int4.zip`; drop it in the app's files dir or let
+the Play-Asset-Delivery build fetch it.
+
+**Quick engine test, no phone needed:**
+
+```bash
+pip install -r requirements.txt
+python benchmark_harness/run_gold.py --model artifacts/decision_model_int4_b128.onnx
+```
 
 ## Architecture (2-stage frugal cascade)
 

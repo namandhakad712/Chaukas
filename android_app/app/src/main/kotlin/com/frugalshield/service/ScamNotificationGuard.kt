@@ -17,6 +17,7 @@ import com.frugalshield.ui.VernacularAlertOverlay
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -56,7 +57,7 @@ class ScamNotificationGuard : NotificationListenerService() {
 
         when (verdict) {
             is Stage1Verdict.Benign -> {
-                Log.d(TAG, "S1 benign (${stage1Ms.format(2)}ms): ${body.take(40)}")
+                Log.d(TAG, "S1 benign in ${stage1Ms.format(2)}ms (${body.length} chars)")  // no content in logs
             }
             is Stage1Verdict.Malicious -> {
                 Log.i(TAG, "S1 malicious: ${verdict.reason}")
@@ -69,13 +70,21 @@ class ScamNotificationGuard : NotificationListenerService() {
             }
             is Stage1Verdict.NeedsNeural -> {
                 scope.launch {
-                    val result = withContext(Dispatchers.Default) {
-                        runStage2(body)
+                    // HybridRouter honors the user's engine mode (offline/hybrid/
+                    // online) and falls back safely on any failure. Counters are
+                    // bumped inside the router (single source of truth).
+                    val v = withContext(Dispatchers.Default) {
+                        com.frugalshield.online.HybridRouter.evaluate(this@ScamNotificationGuard, body, pkg)
                     }
-                    if (result.isScam) {
-                        // behavioral multiplier: live call + UPI/bank app foreground
-                        val boosted = coercionTracker.applyCoercionMultiplier(result)
-                        alertOverlay.show(boosted, packageName = pkg)
+                    if (v.isScam) {
+                        alertOverlay.show(
+                            DecisionResult(
+                                scamProbability = v.probability,
+                                scamCategory = v.category,
+                                riskScore = (v.probability * 100f).coerceIn(20f, 99f),
+                                inferenceMs = v.latencyMs, stage = v.source,
+                            ), reason = v.explanation, packageName = pkg
+                        )
                     }
                 }
             }
@@ -103,6 +112,7 @@ class ScamNotificationGuard : NotificationListenerService() {
     }
 
     override fun onDestroy() {
+        scope.cancel()
         DecisionOnnxRunner.get(this).unloadSession()
         super.onDestroy()
     }

@@ -1,4 +1,5 @@
-// Frugal Shield — app module. Pinned versions from the Phase-1 runtime audit.
+// Frugal Shield — app module. Pinned versions from the Phase-1 runtime audit
+// + Compose stack for the Shield Noir design system (session 3).
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -12,10 +13,10 @@ android {
         applicationId = "com.frugalshield"
         minSdk = 29            // Android 10 (target envelope: Android 10-15)
         targetSdk = 34         // Android 14; 15 (API 35) compatible
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         // Base APK stays small: the INT4 ONNX model ships via Play Asset Delivery
-        // (install-time asset pack 'models', ~420 MB) — not inside the APK.
+        // (install-time asset pack 'models', ~400 MB) — not inside the APK.
         // ORT native libs: arm64-v8a only (target class is 4GB LPDDR4X phones; keeps APK < 15MB base)
         ndk {
             abiFilters += listOf("arm64-v8a")
@@ -44,6 +45,14 @@ android {
         jvmTarget = "17"
     }
 
+    // Jetpack Compose (Shield Noir design system)
+    buildFeatures {
+        compose = true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.14"
+    }
+
     // tokenizer.json from Phase-4 export pipeline, copied into assets
     sourceSets {
         getByName("main") {
@@ -54,6 +63,9 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = false   // uncompressed .so -> mmap directly from APK
+        }
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
 
@@ -70,7 +82,22 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
 
-    // Coroutines for off-main-thread Stage-2 inference
+    // ── Compose: Shield Noir design system ────────────────────────────────────
+    val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
+    implementation(composeBom)
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.activity:activity-compose:1.9.0")
+    implementation("androidx.navigation:navigation-compose:2.7.7")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.2")
+    debugImplementation("androidx.compose.ui:ui-tooling")
+
+    // EncryptedSharedPreferences — API keys for the opt-in online mode
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+
+    // Coroutines for off-main-thread inference
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
     // Unit tests (JVM) for Stage-1 rule engine golden tests

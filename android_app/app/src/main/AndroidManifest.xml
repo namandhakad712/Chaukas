@@ -1,25 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- 100% offline: the app holds NO INTERNET permission at all. -->
+    <!-- Core promise: everything on-device by default. INTERNET is required ONLY
+         for the user-opted online-AI mode; it is never used in offline/hybrid
+         default flows (see HybridRouter: sockets open only for the chosen
+         endpoint after explicit user configuration). -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
-        tools:ignore="ProtectedPermissions"
-        xmlns:tools="http://schemas.android.com/tools" />
+        tools:ignore="ProtectedPermissions" />
 
     <application
-        android:label="FrugalShield"
+        android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
         android:supportsRtl="true"
+        android:localeConfig="@xml/locales_config"
         android:theme="@style/Theme.FrugalShield">
 
-        <!-- Stage 1+2 pipeline entry: local-only notification inspection (no READ_SMS). -->
+        <!-- Stage 1+2 pipeline entry: local-first notification inspection. -->
         <service
             android:name=".service.ScamNotificationGuard"
-            android:label="Scam Notification Guard"
+            android:label="@string/app_name"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:exported="false">
             <intent-filter>
@@ -42,14 +47,21 @@
             android:name=".service.AlertActionReceiver"
             android:exported="false" />
 
-        <!-- Minimal setup UI: permission walkthrough + family contact. -->
+        <!-- Compose UI: onboarding, home, scan, settings, about. -->
         <activity
-            android:name=".ui.SetupActivity"
-            android:exported="true">
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.FrugalShield"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Legacy view-based setup walkthrough kept for direct-permission flows. -->
+        <activity
+            android:name=".ui.SetupActivity"
+            android:exported="false" />
     </application>
 </manifest>

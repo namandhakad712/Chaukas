@@ -1,5 +1,9 @@
 <resources>
-    <style name="Theme.FrugalShield" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="android:statusBarColor">#B3261E</item>
+    <!-- Shield Noir: dark-first canvas; Compose draws the real theme on top. -->
+    <style name="Theme.FrugalShield" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#07090F</item>
+        <item name="android:navigationBarColor">#07090F</item>
+        <item name="android:windowBackground">#07090F</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

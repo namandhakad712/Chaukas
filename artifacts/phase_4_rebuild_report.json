@@ -1,0 +1,25 @@
+{
+  "phase": "4c-rebuild-gate",
+  "session": "4",
+  "model": "decision_model_int4_b128.onnx (rebuilt)",
+  "subset": {
+    "rows": 300,
+    "stride": 3,
+    "note": "deterministic stride subset; full-suite baseline cited from session-2 report"
+  },
+  "temperature": 0.964136,
+  "macro_f1": 0.9922,
+  "otp_bank_hard_negative_fpr": 0.0,
+  "category_acc": 0.8867,
+  "mean_ms_per_row": 3379.1,
+  "baseline_cited": {
+    "session": 2,
+    "int4_b128_macro_f1": 0.9721,
+    "source": "artifacts/phase_4_report.json (git-tracked)"
+  },
+  "gate": {
+    "subset_f1_min": 0.95,
+    "otp_fpr_max": 0.02,
+    "pass": true
+  }
+}

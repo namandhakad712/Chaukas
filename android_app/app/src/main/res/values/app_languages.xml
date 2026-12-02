@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- In-app language picker (native name, latin name, BCP-47 tag).
+         Order: by speaker population in India. -->
+    <string-array name="app_languages_native">
+        <item>English</item>
+        <item>हिन्दी</item>
+        <item>বাংলা</item>
+        <item>मराठी</item>
+        <item>తెలుగు</item>
+        <item>தமிழ்</item>
+        <item>ગુજરાતી</item>
+        <item>ಕನ್ನಡ</item>
+        <item>മലയാളം</item>
+    </string-array>
+    <string-array name="app_languages_latin">
+        <item>English</item>
+        <item>Hindi</item>
+        <item>Bengali</item>
+        <item>Marathi</item>
+        <item>Telugu</item>
+        <item>Tamil</item>
+        <item>Gujarati</item>
+        <item>Kannada</item>
+        <item>Malayalam</item>
+    </string-array>
+    <string-array name="app_languages_tags">
+        <item>en</item>
+        <item>hi</item>
+        <item>bn</item>
+        <item>mr</item>
+        <item>te</item>
+        <item>ta</item>
+        <item>gu</item>
+        <item>kn</item>
+        <item>ml</item>
+    </string-array>
+</resources>
