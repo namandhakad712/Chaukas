@@ -1,5 +1,40 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 8 (2026-12-02): v2.0.0 SHIPPED — MONUMENT/DITHER applied end to end**
+
+- User directive: the uploaded CHAUKAS-DESIGN-KIT (made by another agent, user-confirmed)
+  must be applied EXACTLY everywhere and kept IN-REPO. v2.0.0 LIVE:
+  https://github.com/namandhakad712/Chaukas/releases/tag/v2.0.0
+  (APK 42.1MB + AAB 20.1MB + debug 67.5MB; badging v2.0.0/code 5, label 'Chaukas')
+- Commits: e1a9df5 (infra) → 7f518ff (18 screens+nav+site+README) → 2d855fe (pages fix)
+- Kit lives at design/CHAUKAS-DESIGN-KIT/ (23 files read in full; 06-LIVE-SPEC is a
+  672KB self-contained HTML showcase).
+- APP: ui/theme/DitherTheme.kt (exact tokens port + LocalPolarity), Type.kt
+  (PlexMono/Inter/InstrumentSerif/NotoDeva TTFs converted woff2→ttf via fonttools),
+  ui/dither/Dither.kt (Bayer8 engine, 8 scenes exact math, FilterQuality.None,
+  fps-cap, lifecycle pause), ui/kit/Atoms.kt (9 primitives + QuantMatrix),
+  ui/screens/{Setup,Shield,Life}Screens.kt (S01-S18, written by 3 porting agents,
+  wired to REAL state; kit corpus only under "DEMO CORPUS" labels), MainActivity
+  full nav (panic route wrapped in DitherTheme(panic=true)), AboutScreen kit-styled.
+  OLD Shield Noir screens + com.frugalshield.design package DELETED.
+- Guard: bharosa bypass (TrustedSenderStore BEFORE rules), quiet-hours gate,
+  ₹-demand extraction to counter (content never stored), stat_scanned/blocked on S1 path.
+- SITE: docs/index.html rebuilt (inline JS temple engine port, kit montages,
+  quant matrix; headless-Chromium verified 375px, zero blur/shadow). Pages serves
+  /docs only → kit assets COPIED to docs/design/ (symlink escapes publish dir — 404).
+- README rebuilt kit-voice (all old claims carried, stale ones dropped).
+- BUILD GOTCHAS (session 8): sandbox 4GB — Gradle(-Xmx2048m) + Kotlin daemon both
+  resident = OS OOM-kill mid-R8 → artifacts stale/missing with "daemon disappeared".
+  FIX: `--no-daemon -Dkotlin.compiler.execution.strategy=in-process --max-workers=1`
+  (single JVM, EXIT=0). ALWAYS aapt2-dump-badging artifacts after EXIT=1 — the
+  outputs may be the PREVIOUS release's stale files (v1.3.0 masquerading!).
+- Brand: app_name = "Chaukas"; applicationId stays com.frugalshield (update path).
+- Kit voice: Hinglish headlines are brand voice (hardcoded, per DESIGN_SPEC §5);
+  14-locale strings unchanged; S03 language screen binds the REAL 14 locales.
+- Deferred: real-device screenshot pass (kit renders shown as design-system renders),
+  PAD payload attach, family device sync backend (S14 shows ROADMAP tag honestly).
+
+
 **Session 7 (2026-12-02): v1.3.0 SHIPPED — release signing + activity log + 14 languages**
 
 - v1.3.0 release LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v1.3.0
