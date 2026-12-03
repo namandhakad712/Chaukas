@@ -1,5 +1,49 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 11 (2026-12-03): v2.2.0 SHIPPED — production-grade pass + real-screen launch film**
+
+- v2.2.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.2.0
+  (APK/AAB/debug + **launch-v2.2.0.mp4 36s, 3.6MB**; code 8). HEAD 3963aab.
+- **QA SWARM VERDICT WAS "NO"** — 4 P0s ALL CLOSED in this release:
+  (1) reboot crash-loop → ShieldStore.init in ChaukasApp (idempotent);
+  (2) dead alert actions → explicit component PendingIntents + Block keys on
+  ADDRESS ONLY (package-block had silenced ALL of WhatsApp, no unblock path);
+  (3) rules-only fail-safe → absent engine = neuralPriors verdict (≥2 of
+  threat/money/urgency → SUSPECT 0.72), never isScam=false;
+  (4) bounded ONNX spin-wait (was: one leaked worker per notification).
+- P1/P2: vllm-sr → /v1/systemone dispatch (preset was unreachable by
+  construction); POST_NOTIFICATIONS = PermStep 01 + Home ALERTS OFF row;
+  ModelTransfer path = models/decision_model_int4.onnx (shared with runner);
+  verify-on-poll rescues missed broadcasts; nav payloads Uri.encode +
+  ledger comma-join parse; keystore wipe → engine OFFLINE + config_wiped;
+  benign scans counted; RULE MATCH not 0.99; category map to 6 families;
+  SHIELD STATUS card; debug bench stats (scans/blocked/cloud/net/cache-hit).
+- **net/ApiClient** (v2.2.0 architecture): ONE transport — https-only law,
+  ConnectivityManager gate (fail-fast), per-host exponential backoff ledger
+  (429 Retry-After), 24h disk verdict cache keyed on REDACTED text,
+  stat_net_* counters. VllmSr + OnlineScamAi ride it; objects keep parsing.
+- **FILM v2.2 = REAL screens** (the "AI slop" verdict fixed): s01–s18 kit
+  PNGs, editorial split alternating sides, eased Ken Burns (pre-scaled art
+  + eased crop), kinetic serif line reveals, 0.5s crossfades w/ scale punch,
+  dither ambient ONLY behind phone, light beat on s15, drone bed.
+  Generator: scripts/make_launch_video_v22.py (dither_tile must be
+  .resize((W,H)) — learned the hard way). 36s, 864 frames, 3.6MB.
+- DOCS: editorial startup pass (type scale custom props, prose −45%, 8 real
+  screens in phone frames w/ theme swap, 5 new components, sticky nav;
+  29/29 playwright checks). docs/UX-REVIEW-v2.2.md (10 moments of truth)
+  + docs/FEATURE-PROPOSALS-v2.2.md (10 ranked bets: SHIELD HEARTBEAT,
+  TRUST-BUT-VERIFY, NOTIFICATION INBOX top-3).
+- SIGNING: rotation-3 keystore (sandbox recycle ate rotation-2 pack; PAT
+  lacks gist scope → vault idea dead). Keystore is recycle-EPHEMERAL;
+  production path = Play App Signing (rotation pain disappears).
+- SDK fragility after recycles: android.jar corrupts half-open → force
+  reinstall platforms;android-34 + cmdline-tools; gradle daemon dies after
+  3 consecutive builds → run assembleRelease alone.
+- NEXT (v2.3): proposals 1-3 from FEATURE-PROPOSALS (heartbeat, trust-but-
+  verify, inbox), model asset publish + real SHA pin (OTA gate is honest
+  UNPUBLISHED until then), re-run QA swarm journeys 1-3.
+
+
 **Session 10 (2026-12-02): v2.1.0 SHIPPED — system layer + launch film + light-mode site**
 
 - v2.1.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.1.0
