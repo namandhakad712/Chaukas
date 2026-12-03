@@ -1,5 +1,49 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 12 (2026-12-03): v2.3.0 SHIPPED — honesty layer + heartbeat + inbox + perf + tests**
+
+- v2.3.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.3.0
+  (APK/AAB/debug + launch-v2.3.0.mp4; code 9). HEAD 3b62b2b. 26/26 JVM tests green.
+- QA swarm round-3 verdict process: NO → NO → "NO, four small conditions" →
+  all four landed in this release. Round-2 blockers (honesty layer) closed:
+  real clock/status chrome, honest receipts (no REF/SENT fiction),
+  CategoryMap → real six families BOTH branches + BENIGN for SAFE,
+  rulesPriors counters, privacy screen real stat_net_*/crash retention,
+  RULES 16 FAMILIES, notifAlarm quiet-channel variant, unblock reachable.
+- Round-3 conditions closed: %20-not-+ ledger encode (+2 regression tests),
+  both online branches mapped, offscreen dither gate WIRED (was dead code),
+  NOT-A-SCAM gated on stored sender. Auditor: "passes round 4 without
+  another full audit" — round-4 spot check remains open.
+- NEW: SHIELD HEARTBEAT (work-runtime-ktx 2.9.1; worker touches no lateinit;
+  passive stamps on Guard connect + Home resume; brain vital = armed→gone
+  only, per thinker narrowing; Home VERIFIED nH AGO row). INBOX-lite:
+  200-row ring, title metadata in SEPARATE store (row contract untouched;
+  inbox_ledger pref kill-switch), 24h undoable blocks (recent_block_ keys),
+  corrections silence sender 30d (correction_ keys, Guard consults first).
+- PERF: dither pre-alloc px buffer remember(small), onScreen gate via
+  boundsInRoot (WIRED), fps tiers via rememberUpdatedState (not effect key
+  — key flap snaps t), real <4GB gate = totalMem (memoryClass is heap!),
+  bloom per-petal hoist (pixel-invariant), panic adaptive 40/250ms,
+  graphicsLayer deferred reads (pulse/caret), IDLE_UNLOAD 5min debounce +
+  onTrimMemory(≥RUNNING_LOW), ONLINE mode skips ESP build per scan.
+- TESTS CAUGHT 2 REAL BUGS: 5-5 spaced mobiles (+91 98765 43210) leaked
+  past redact → second regex added; "Hears 1000" phantom ₹ → \brs fix.
+  Stage-1 URL rule is narrower than assumed → priors path adjudicates.
+- RECURRING SANDBOX DAMAGE (session 12 again): keystore r4 generated
+  (recycle-ephemeral; Play App Signing = production fix); SDK licenses dir
+  wiped → write the 2 hash files directly; platforms/android-34 dir
+  survives but package.xml truncates → rm + reinstall via cmdline-tools;
+  gradle daemon OOM-kills after 2-3 consecutive builds → run
+  assembleRelease alone, retry once.
+- Release pipeline: one-command pattern proven (build → pack/release/ +
+  SHA256SUMS → commit/tag/push per-command token → release API → 4×201).
+- NEXT (v2.4): round-4 audit spot check (auditor pre-cleared), UX-review
+  remaining P2s (TODAY vs lifetime counters date-keyed, update-check
+  states landed already, engine-coupled provider guard), proposals
+  F5-F10 from FEATURE-PROPOSALS, model asset publish + SHA pin (OTA gate
+  honest UNPUBLISHED), Compose UI tests for inbox/heartbeat flows.
+
+
 **Session 11 (2026-12-03): v2.2.0 SHIPPED — production-grade pass + real-screen launch film**
 
 - v2.2.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.2.0
