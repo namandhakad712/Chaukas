@@ -9,6 +9,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -77,12 +78,19 @@ fun StatusBar(threat: Boolean = false) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        MonoText("09:41", size = 9, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.9f))
+        // QA-2 re-audit: the fabricated "09:41 · JIO 4G · 87%" chrome is gone —
+        // mono = machine truth, so the clock is the REAL clock and the right
+        // label states only what the app actually knows
+        MonoText(
+            java.text.SimpleDateFormat("HH:mm", java.util.Locale.US)
+                .format(java.util.Date()),
+            size = 9, color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.9f),
+        )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            Box(Modifier.size(6.dp).alpha(pulse).clip(CircleShape)
+            Box(Modifier.size(6.dp).graphicsLayer { alpha = pulse }.clip(CircleShape)
                 .background(if (threat) Signals.dan else Signals.safe))
             MonoText(
-                (if (threat) "THREAT" else "SHIELD") + " · JIO 4G · 87%",
+                (if (threat) "THREAT DETECTED" else "SHIELD · ON-DEVICE"),
                 size = 8, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -315,7 +323,7 @@ fun Term(
             )
         }
         Spacer(Modifier.height(2.dp))
-        Box(Modifier.size(width = 6.dp, height = 10.dp).alpha(if (caret > 0.5f) 1f else 0f)
+        Box(Modifier.size(width = 6.dp, height = 10.dp).graphicsLayer { alpha = if (caret > 0.5f) 1f else 0f }
             .background(if (isDarkPolarity()) BrandGround.cobaltDark else BrandGround.cobaltLight))
     }
 }

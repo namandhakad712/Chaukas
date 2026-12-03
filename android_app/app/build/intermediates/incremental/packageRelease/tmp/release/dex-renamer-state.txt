@@ -1,4 +1,4 @@
-#Thu Dec 03 05:29:55 UTC 2026
+#Thu Dec 03 09:10:16 UTC 2026
 base.0=/home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 path.0=classes.dex
 renamed.0=classes.dex

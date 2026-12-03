@@ -136,7 +136,7 @@ private fun onResumeTick(): Int {
 
 /** Secondary body line — Inter, muted. */
 @Composable
-private fun SubText(text: String, size: Int = 9) {
+internal fun SubText(text: String, size: Int = 9) {
     Text(
         text,
         style = TextStyle(
@@ -405,6 +405,7 @@ fun FamilyScreen(go: (String) -> Unit) {
     val granted = remember(tick) { ShieldStore.listenerGranted(ctx) }
     var contact by remember { mutableStateOf(prefs.getString("family_contact", "") ?: "") }
     var editing by remember { mutableStateOf(false) }
+    var contactError by remember { mutableStateOf(false) }
     // invite code: generated once, persisted (honest — no server, no billing)
     val code = remember {
         prefs.getString("family_code", null) ?: run {
@@ -500,15 +501,32 @@ fun FamilyScreen(go: (String) -> Unit) {
                         placeholder = { Text("e.g. Mummy · +91 98XXXXXX21") },
                     )
                     Spacer(Modifier.height(8.dp))
+                    // QA re-audit P2-13: "Mummy · +91 98XXXXXX21" produced a
+                    // dead smsto: draft — validate the digits, refuse nonsense
+                    if (contactError) {
+                        SubText("SIRF MOBILE NUMBER — 10 digits ya +91… · naam mat likho")
+                        Spacer(Modifier.height(4.dp))
+                    }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Pill("SAVE", tone = PillTone.PRIMARY, size = PillSize.SM) {
-                            val v = contact.trim()
-                            prefs.edit().putString("family_contact", v).apply()
-                            contact = v
-                            editing = false
+                            val digits = contact.filter { it.isDigit() }
+                            val valid = digits.length == 10 ||
+                                (digits.length == 12 && digits.startsWith("91")) ||
+                                (digits.length == 13 && digits.startsWith("+91"))
+                            if (valid) {
+                                val v = if (digits.length == 10) "+91$digits"
+                                        else if (digits.startsWith("91")) "+$digits" else contact.trim()
+                                prefs.edit().putString("family_contact", v).apply()
+                                contact = v
+                                contactError = false
+                                editing = false
+                            } else {
+                                contactError = true
+                            }
                         }
                         Pill("CANCEL", tone = PillTone.GHOST, size = PillSize.SM) {
                             contact = prefs.getString("family_contact", "") ?: ""
+                            contactError = false
                             editing = false
                         }
                     }
@@ -596,10 +614,21 @@ private fun StatTile(modifier: Modifier = Modifier, figure: String, label: Strin
 @Composable
 fun WeeklyScreen(go: (String) -> Unit) {
     val ctx = LocalContext.current
+    // perf R7: counters were read ONCE and went stale while composed —
+    // re-read on resume like the Family/Settings screens already do
+    var wtick by remember { mutableStateOf(0) }
+    val lifecycleOwner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) wtick++
+        }
+        lifecycleOwner.lifecycle.addObserver(obs)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(obs) }
+    }
     val s = Signals
     val wk = remember { isoWeek() }
-    val scanned = remember { KeyStoreHelper.counter(ctx, "stat_scanned") }
-    val blocked = remember { KeyStoreHelper.counter(ctx, "stat_blocked") }
+    val scanned = remember(wtick) { KeyStoreHelper.counter(ctx, "stat_scanned") }
+    val blocked = remember(wtick) { KeyStoreHelper.counter(ctx, "stat_blocked") }
     val scamEntries = remember { RecentActivityStore.readAll(ctx).filter { it.isScam } }
     // REAL category distribution over scam ledger entries (top 5)
     val cats: List<Pair<String, Int>> = remember(scamEntries) {
@@ -749,6 +778,12 @@ fun SettingsScreen(go: (String) -> Unit) {
                 .padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            // QA re-audit P2-12: demo corpus gate lives WITH the other toggles
+            var refreshTick by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+            var checking by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+            var checkFailed by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+            val demoOn = refreshTick >= 0 && ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+                .getBoolean("show_demo_corpus", true)
             // QA 5.1: ONE honest card for every system grant — no scavenger hunt
             val alertsOn = remember(tick) {
                 androidx.core.content.ContextCompat.checkSelfPermission(
@@ -780,6 +815,17 @@ fun SettingsScreen(go: (String) -> Unit) {
                             else -> requestBatteryExempt(ctx)
                         }
                     }
+                },
+            )
+            SettingRow(
+                "DEMO CORPUS",
+                if (demoOn) "kit showcase rows live in the stream — tap to hide" else "hidden — the stream is REAL rows only",
+                trailing = {
+                    KitSwitch(on = demoOn, onChange = { on ->
+                        ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE).edit()
+                            .putBoolean("show_demo_corpus", on).apply()
+                        refreshTick++
+                    }, label = "Show demo corpus")
                 },
             )
             SettingRow("SENSITIVITY", "Engine mode · phone ke hisaab se", trailing = {
@@ -837,13 +883,25 @@ fun SettingsScreen(go: (String) -> Unit) {
             SettingRow(
                 "UPDATE",
                 if (upd.available) "v${upd.latest} available — tap to open release"
+                else if (checking) "checking the release feed…"
+                else if (checkFailed) "check failed — no network or feed unreachable · tap CHECK to retry"
                 else if (!upd.checkedEver) "no update info — first check runs at next cold start"
                 else "v${com.frugalshield.sys.UpdateManager.installedVersion(ctx)} · checked at cold start (6h backoff)",
                 trailing = {
                     if (upd.available) Pill("OPEN RELEASE →", tone = PillTone.PRIMARY, size = PillSize.SM) {
                         com.frugalshield.sys.UpdateManager.openRelease(ctx, upd.url)
-                    } else if (upd.checkedEver) StatusOk("CURRENT ✓") else Pill("CHECK", tone = PillTone.GHOST, size = PillSize.SM) {
-                        Thread { com.frugalshield.sys.UpdateManager.refresh(ctx) }.start()
+                    } else Pill(
+                        when { checking -> "CHECKING…"; checkFailed -> "RETRY"; else -> "CHECK" },
+                        tone = PillTone.GHOST, size = PillSize.SM, enabled = !checking,
+                    ) {
+                        checking = true; checkFailed = false
+                        Thread {
+                            com.frugalshield.sys.UpdateManager.refresh(ctx)
+                            val again = com.frugalshield.sys.UpdateManager.cached(ctx)
+                            if (!again.checkedEver && !again.available) checkFailed = true
+                            checking = false
+                            refreshTick++
+                        }.start()
                     }
                 },
             )
@@ -852,6 +910,8 @@ fun SettingsScreen(go: (String) -> Unit) {
                 "AI PROVIDER",
                 if (KeyStoreHelper.configWiped(ctx))
                     "secure prefs wiped by Android — engine reset to OFFLINE · re-enter key"
+                else if (cfgNow == null && com.frugalshield.online.KeyStoreHelper.engineMode(ctx) == com.frugalshield.online.EngineMode.ONLINE)
+                    "ONLINE mode set but no key — engine falls back on-device; add a key or switch mode"
                 else if (cfgNow != null)
                     "${providerLabel(cfgNow.baseUrl)} · ${cfgNow.model.ifBlank { "default" }} · PII redacted before send"
                 else "cloud verdicts opt-in · key stays in Keystore-backed prefs",
@@ -875,7 +935,7 @@ fun SettingsScreen(go: (String) -> Unit) {
             }
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
                 MonoText(
-                    "CHAUKAS 2.2.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
+                    "CHAUKAS 2.3.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
                     tracking = 0.18f, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -892,9 +952,14 @@ fun SettingsScreen(go: (String) -> Unit) {
 
 @Composable
 fun TrustedScreen(go: (String) -> Unit) {
+    val uTick = onResumeTick()  // inbox-lite: undo/unblock re-reads on resume
+    var undoTick by remember { mutableStateOf(0) }
     val ctx = LocalContext.current
     val s = Signals
-    var ids by remember { mutableStateOf(TrustedSenderStore.all(ctx).sorted()) }
+    // QA re-audit P2-14: the row switch used to be self-lying — a toggled-off
+    // default vanished from the list (you could not SEE it was off). Render
+    // DEFAULTS ∪ stored, with the switch reflecting the REAL store state.
+    var ids by remember { mutableStateOf((TrustedSenderStore.DEFAULTS + TrustedSenderStore.all(ctx)).sorted()) }
     var draft by remember { mutableStateOf("") }
 
     Column(
@@ -934,13 +999,32 @@ fun TrustedScreen(go: (String) -> Unit) {
                             )
                         }
                         KitSwitch(
-                            on = id in ids,
+                            on = TrustedSenderStore.all(ctx).contains(id),
                             onChange = { on ->
                                 TrustedSenderStore.setTrusted(ctx, id, on)
-                                ids = TrustedSenderStore.all(ctx).sorted()
+                                ids = (TrustedSenderStore.DEFAULTS + TrustedSenderStore.all(ctx)).sorted()
                             },
                             label = "Trust $id",
                         )
+                    }
+                }
+            }
+
+            // inbox-lite: blocks made from the scam alert are undoable 24h
+            val recBlocks = remember(uTick, undoTick) { RecentActivityStore.recentBlocks(ctx) }
+            if (recBlocks.isNotEmpty()) {
+                MonoText("RECENTLY BLOCKED · 24H UNDO", size = 9, tracking = 0.14f,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                recBlocks.forEach { (addr, _) ->
+                    HairRow(Modifier.fillMaxWidth()) {
+                        Column(Modifier.weight(1f)) {
+                            MonoText(addr, size = 10, weight = FontWeight.SemiBold)
+                            SubText("blocked from the scam alert · tap UNDO to restore")
+                        }
+                        Pill("UNDO", tone = PillTone.DANGER, size = PillSize.SM) {
+                            RecentActivityStore.undoRecentBlock(ctx, addr)
+                            undoTick++
+                        }
                     }
                 }
             }
@@ -1013,13 +1097,13 @@ fun PrivacyScreen(go: (String) -> Unit) {
         ) {
             Term(
                 lines = listOf(
-                    "> NETWORK PACKETS IN OFFLINE MODE ... 0",
                     "> SMS BYTES UPLOADED .............. 0",
+                    "> CLOUD CALLS (OPT-IN) ............ ${KeyStoreHelper.counter(ctx, "stat_net_ok")} OF ${KeyStoreHelper.counter(ctx, "stat_net_attempt")} · PII REDACTED FIRST",
                     "> INFERENCE RUNS ON ............... THIS DEVICE · ${ShieldStore.infRuns}",
-                    "> LOGS RETAINED ................... NONE",
+                    "> LOGS RETAINED ................... CRASH REPORTS ${com.frugalshield.sys.CrashLog.count(ctx)} · 14 DAYS · ON DEVICE",
                     "> UNINSTALL ....................... WIPES EVERYTHING",
                 ),
-                highlight = mapOf(0 to s.safe, 1 to s.safe, 3 to s.safe),
+                highlight = mapOf(0 to s.safe, 2 to s.safe, 3 to s.safe),
                 modifier = Modifier.fillMaxWidth(),
             )
             QuantMatrix(
@@ -1060,14 +1144,15 @@ fun PrivacyScreen(go: (String) -> Unit) {
                     val proof = JSONObject().apply {
                         put("app", "chaukas")
                         put("generated_at_ms", System.currentTimeMillis())
-                        put("network_packets_sent", 0)
+                        put("cloud_calls_opt_in", KeyStoreHelper.counter(ctx, "stat_net_ok"))
+                        put("cloud_calls_attempted", KeyStoreHelper.counter(ctx, "stat_net_attempt"))
                         put("sms_bytes_uploaded", 0)
                         put("inference_runs_this_device", ShieldStore.infRuns)
                         put("sms_scanned", KeyStoreHelper.counter(ctx, "stat_scanned"))
                         put("scams_blocked", KeyStoreHelper.counter(ctx, "stat_blocked"))
                         put("online_model_calls", KeyStoreHelper.counter(ctx, "stat_online_used"))
                         put("rupees_flagged", ShieldStore.rupeesFlagged)
-                        put("logs_retained", "NONE")
+                        put("logs_retained", "crash_reports:${com.frugalshield.sys.CrashLog.count(ctx)} · 14d · on-device")
                     }.toString()
                     val intent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"

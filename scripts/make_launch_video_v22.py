@@ -190,7 +190,7 @@ def render_title(t01, t_abs):
            fill=rgba(NIGHT_INK, ease_out_cubic(max(0.0, (t01 - 0.15) / 0.5))), anchor="mm")
     d.text((W // 2, y0 + 268), "THE OFFLINE SCAM SHIELD FOR BHARAT", font=F(MONO_B, 15),
            fill=rgba(COBALT_B, ease_out_cubic(max(0.0, (t01 - 0.30) / 0.5))), anchor="mm")
-    d.text((W // 2, y0 + 300), "v2.2.0 · APACHE-2.0 · ON-DEVICE", font=F(MONO_R, 12),
+    d.text((W // 2, y0 + 300), "v2.3.0 · APACHE-2.0 · ON-DEVICE", font=F(MONO_R, 12),
            fill=rgba(NIGHT_MUT, ease_out_cubic(max(0.0, (t01 - 0.45) / 0.5))), anchor="mm")
     return img
 
@@ -224,7 +224,7 @@ def render_end(t01, t_abs):
     if DEV_OK:
         d.text((W // 2, 240), "चौकस", font=F(DEV, 80), fill=rgba(NIGHT_INK, ease_out_cubic(t01 / 0.6)), anchor="mm")
     d.text((W // 2, 330), "C H A U K A S", font=F(SERIF_B, 34), fill=rgba(NIGHT_INK, ease_out_cubic(max(0.0, (t01 - 0.15) / 0.6))), anchor="mm")
-    d.text((W // 2, 375), "v2.2.0 · APACHE-2.0 · MADE FOR BHARAT", font=F(MONO_B, 14), fill=rgba(COBALT_B, ease_out_cubic(max(0.0, (t01 - 0.3) / 0.6))), anchor="mm")
+    d.text((W // 2, 375), "v2.3.0 · APACHE-2.0 · MADE FOR BHARAT", font=F(MONO_B, 14), fill=rgba(COBALT_B, ease_out_cubic(max(0.0, (t01 - 0.3) / 0.6))), anchor="mm")
     d.text((W // 2, 405), "github.com/namandhakad712/Chaukas", font=F(MONO_B, 15), fill=rgba(NIGHT_INK, ease_out_cubic(max(0.0, (t01 - 0.45) / 0.6))), anchor="mm")
     d.text((W // 2, 432), "RULES FIRST · BRAIN OPTIONAL · CLOUD OPT-IN", font=F(MONO_R, 11), fill=rgba(NIGHT_MUT, ease_out_cubic(max(0.0, (t01 - 0.6) / 0.6))), anchor="mm")
     return img

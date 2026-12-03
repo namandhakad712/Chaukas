@@ -59,7 +59,8 @@ object VllmSr {
 
     // ── PII redaction — privacy law before any egress ──
     private val REDACTORS = listOf(
-        Regex("(?<![\\w])\\+?91[\\s-]?[6-9]\\d{9}"),                 // +91/91 mobiles (incl. spaced)
+        Regex("(?<![\\w])\\+?91[\\s-]?\\d{5}[\\s-]?\\d{5}"),         // +91/91 mobiles — incl. 5-5 spaced ("98765 43210")
+        Regex("(?<![\\w])\\+?91[\\s-]?[6-9]\\d{9}"),                 // +91/91 mobiles (contiguous)
         Regex("\\b[6-9]\\d{9}\\b"),                                   // bare 10-digit mobiles (M7)
         Regex("\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b"),             // OTP-shaped groups
         Regex("\\b\\d{6}\\b"),                                        // 6-digit OTPs
@@ -116,8 +117,10 @@ object VllmSr {
             })
         }
         // cache key is computed from the REDACTED state — identities never hit disk
+        // QA re-audit P2-19: the cache key must bind provider+model — two
+        // endpoints sharing one 32-bit hash could serve each other's verdicts
         val json = post(context, config, "/systemone", body, TIMEOUT_DECISION_MS,
-            cacheKey = "sysone|" + state.hashCode()) ?: return null
+            cacheKey = "sysone|" + config.model + "|" + config.baseUrl.hashCode() + "|" + state.hashCode()) ?: return null
         return try {
             val answers = json.optJSONObject("answers") ?: return null
             val verdict = answers.optJSONObject("verdict") ?: return null

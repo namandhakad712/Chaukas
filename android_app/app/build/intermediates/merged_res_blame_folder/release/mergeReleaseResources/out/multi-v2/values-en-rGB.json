@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.frugalshield.app-mergeReleaseResources-52:/values-en-rGB/values-en-rGB.xml",
+            "outputFile": "com.frugalshield.app-mergeReleaseResources-59:/values-en-rGB/values-en-rGB.xml",
             "map": [
                 {
                     "source": "/home/z/.gradle/caches/transforms-4/8e0a0bff2d388b6446750efdf4a5758f/transformed/core-1.13.1/res/values-en-rGB/values-en-rGB.xml",

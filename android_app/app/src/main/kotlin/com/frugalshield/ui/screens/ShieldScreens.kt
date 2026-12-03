@@ -301,7 +301,7 @@ private fun passes(filter: String, level: RiskLevel): Boolean = when (filter) {
     else -> true
 }
 
-private fun relTime(ts: Long, now: Long): String {
+internal fun relTime(ts: Long, now: Long): String {
     val d = (now - ts).coerceAtLeast(0)
     return when {
         d < 60_000L -> "NOW"
@@ -311,7 +311,7 @@ private fun relTime(ts: Long, now: Long): String {
     }
 }
 
-private fun clockTime(ts: Long): String = SimpleDateFormat("HH:mm", Locale.US).format(Date(ts))
+internal fun clockTime(ts: Long): String = SimpleDateFormat("HH:mm", Locale.US).format(Date(ts))
 
 private fun serializeEntry(e: RecentActivityStore.Entry): String =
     "${e.timestampMs},${e.category},${e.source},${if (e.isScam) 1 else 0}"
@@ -550,17 +550,48 @@ fun HomeScreen(go: (String) -> Unit) {
             ) == android.content.pm.PackageManager.PERMISSION_GRANTED || android.os.Build.VERSION.SDK_INT < 33
         }
         val unreadCrashes = remember(tick) { com.frugalshield.sys.CrashLog.unreadCount(ctx) }
+        // SPEC-v2.3 §1: passive heartbeat — a healthy Home visit stamps vitals;
+        // a stale last_ok (>7h) is surfaced honestly (amber→red region)
+        val hbAgeH = remember(tick) {
+            val hb = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+                .getLong("heartbeat_last_ok", 0L)
+            if (hb == 0L) -1L else (System.currentTimeMillis() - hb) / 3_600_000L
+        }
+        // QA round-3 P2: a prefs write inside composition on every
+        // recomposition — side effects belong in an effect
+        androidx.compose.runtime.LaunchedEffect(alertsOn) {
+            if (alertsOn && com.frugalshield.context.ShieldStore.listenerGranted(ctx) &&
+                com.frugalshield.context.ShieldStore.batteryExempt(ctx)
+            ) {
+                com.frugalshield.sys.ShieldHeartbeat.stampOk(ctx)
+            }
+        }
         if (unreadCrashes > 0) add(
             RowMsg("CRASH LEDGER · $unreadCrashes NEW", "debug bench — review or send", RiskLevel.SUSPECT, "SYS", "debug")
         )
         if (!alertsOn) add(
             RowMsg("ALERTS OFF", "POST_NOTIFICATIONS denied — alert path dark. GRANT in settings", RiskLevel.SUSPECT, "SYS", "more")
         )
+        when {
+            hbAgeH < 0L -> add(
+                RowMsg("HEARTBEAT · NO DATA YET", "6h vitals worker arms after onboarding", RiskLevel.SAFE, "SYS", "more")
+            )
+            hbAgeH >= 7L -> add(
+                RowMsg("SHIELD STATUS UNKNOWN · ${hbAgeH}H", "vitals check lost — OEM kill? open SHIELD STATUS", RiskLevel.SUSPECT, "SYS", "more")
+            )
+            else -> add(
+                RowMsg("HEARTBEAT · VERIFIED ${hbAgeH}H AGO", "all vitals green — 6h worker on watch", RiskLevel.SAFE, "SYS", "more")
+            )
+        }
         if (liveRow != null) add(liveRow)
         realRows.forEach { if (liveRow == null || it.route != liveRow.route) add(it) }
     }
     val streamShown = stream.filter { passes(filter, it.level) }
-    val demoShown = HOME_MSGS.filter { passes(filter, it.level) }
+    // QA re-audit P2-12: the kit showcase fires REAL intents from inside the
+    // production stream — the user can now turn the corpus off (Settings)
+    val demoOn = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+        .getBoolean("show_demo_corpus", true)
+    val demoShown = if (demoOn) HOME_MSGS.filter { passes(filter, it.level) } else emptyList()
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         StatusBar(threat = threat)
@@ -743,7 +774,10 @@ fun FeedScreen(go: (String) -> Unit) {
     LaunchedEffect(Unit) { while (true) { delay(15_000); tick++ } }
     val now = remember(tick) { System.currentTimeMillis() }
     val entries = remember(tick) {
-        RecentActivityStore.readAll(ctx).sortedByDescending { it.timestampMs }
+        val e = RecentActivityStore.readAll(ctx).sortedByDescending { it.timestampMs }
+        // inbox-lite hygiene: prune title metadata for evicted rows
+        RecentActivityStore.pruneTitles(ctx, e.map { it.timestampMs.toString() }.toSet())
+        e
     }
     var filter by remember { mutableStateOf("ALL") }
     val groups = remember(tick) { dayGroups(entries, now) }
@@ -751,11 +785,14 @@ fun FeedScreen(go: (String) -> Unit) {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         StatusBar()
         ScreenHead(
-            kicker = "LEDGER",
+            kicker = "LEDGER · INBOX →",
             title = "Har scan ka\nrecord.",
             sub = "Trust = receipts. Har verdict, har din, ek jagah.",
         )
         Box(Modifier.padding(horizontal = 20.dp).padding(bottom = 8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill("INBOX →", tone = PillTone.PRIMARY, size = PillSize.SM) { go("inbox") }
+            }
             FilterRow(FEED_FILTERS, filter) { filter = it }
         }
 
@@ -981,11 +1018,13 @@ fun VerdictDemoScreen(verdictId: String, go: (String) -> Unit) {
             }
         } else {
             Pill(
-                if (reported) "REPORTED ✓ · REF 1930-881242" else "BLOCK & REPORT TO 1930",
+                // QA re-audit blocker-1: opening the dialer is NOT a report —
+                // no fabricated REF. The honest receipt states what happened.
+                if (reported) "DIALLED 1930 · REPORT IT, STAY ON LINE" else "BLOCK & REPORT TO 1930",
                 Modifier.fillMaxWidth(), PillTone.DANGER, enabled = !reported,
             ) { if (dial1930(ctx)) reported = true }
             val familyLabel = when {
-                familySent -> "ALERT SENT TO MAA ✓"
+                familySent -> "SMS DRAFT READY — PRESS SEND"
                 !ShieldStore.notifFamily -> "FAMILY ALERTS OFF"
                 else -> "ASK FAMILY FIRST"
             }
@@ -1023,10 +1062,12 @@ fun VerdictEntryScreen(entryJson: String, go: (String) -> Unit) {
     val (head0, head1) = splitHeadline(categoryHeadline(e.category))
     val showModel = e.source.trim().lowercase(Locale.US) != "rules"
 
+    // QA re-audit blocker-2: provenance is printed AS STORED — a rules-only
+    // fail-safe verdict or a cloud verdict must never wear the int4 badge
     val rulePairs = buildList {
         add("SOURCE" to e.source)
         add("CATEGORY" to e.category)
-        if (showModel) add("MODEL" to "shield-core · int4 · on-device")
+        if (showModel) add("MODEL" to e.source)
     }
     val termLines = buildList {
         add(if (e.isScam) "VERDICT: SCAM" else "VERDICT: SAFE")
@@ -1057,11 +1098,13 @@ fun VerdictEntryScreen(entryJson: String, go: (String) -> Unit) {
             Pill("OK, GOT IT — DO NOTHING", Modifier.fillMaxWidth(), PillTone.SUCCESS) { go("home") }
         } else {
             Pill(
-                if (reported) "REPORTED ✓ · REF 1930-881242" else "BLOCK & REPORT TO 1930",
+                // QA re-audit blocker-1: opening the dialer is NOT a report —
+                // no fabricated REF. The honest receipt states what happened.
+                if (reported) "DIALLED 1930 · REPORT IT, STAY ON LINE" else "BLOCK & REPORT TO 1930",
                 Modifier.fillMaxWidth(), PillTone.DANGER, enabled = !reported,
             ) { if (dial1930(ctx)) reported = true }
             val familyLabel = when {
-                familySent -> "ALERT SENT TO MAA ✓"
+                familySent -> "SMS DRAFT READY — PRESS SEND"
                 !ShieldStore.notifFamily -> "FAMILY ALERTS OFF"
                 else -> "ASK FAMILY FIRST"
             }
@@ -1092,7 +1135,7 @@ private fun FallbackScreen(reason: String, go: (String) -> Unit) {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         StatusBar()
         ScreenHead(
-            kicker = "LEDGER",
+            kicker = "LEDGER · INBOX →",
             title = "Kuch dikh nahi raha.",
             sub = "The verdict reference could not be read on this device. Nothing was invented to fill the gap.",
         )
@@ -1171,8 +1214,13 @@ fun PanicScreen(go: (String) -> Unit) {
 
     LaunchedEffect(Unit) {
         while (true) {
-            delay(40)
-            if (held) continue
+            // perf R5: 25Hz forever — including while idle. Adaptive cadence:
+            // 40ms only while holding/draining, 250ms parked; and the drain
+            // no longer writes the same value every tick (structural
+            // equality already suppresses recomposition, but the write
+            // itself churned the coroutine 25x/s on the worst screen).
+            if (held) { delay(250); continue }
+            delay(if (holding || hold > 0f) 40 else 250)
             hold = if (holding) (hold + 3.5f).coerceAtMost(100f) else (hold - 6f).coerceAtLeast(0f)
             if (hold >= 100f) {
                 holding = false

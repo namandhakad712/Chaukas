@@ -44,6 +44,24 @@ object ApiClient {
 
     fun resetBackoff(baseUrl: String) = synchronized(backoffLock) { backoffUntil.remove(host(baseUrl)) }
 
+    /** Cache read WITHOUT spending the rate budget (HybridRouter pre-gate). */
+    fun peek(context: Context?, cacheKey: String): JSONObject? = cacheGet(context, cacheKey)
+
+    /**
+     * QA re-audit P2-20: the private-host law moves INTO the one transport.
+     * https is always fine; plaintext http only for loopback/RFC1918 hosts
+     * AND with the explicit opt-in — a public http:// endpoint would ship
+     * the API key in cleartext.
+     */
+    private fun transportLawful(url: URL, allowInsecure: Boolean): Boolean {
+        if (url.protocol.equals("https", true)) return true
+        if (!allowInsecure) return false
+        val h = url.host ?: return false
+        return h == "localhost" || h == "127.0.0.1" || h == "::1" || h.endsWith(".local") ||
+            h.startsWith("10.") || h.startsWith("192.168.") ||
+            Regex("^172\\.(1[6-9]|2\\d|3[01])\\.").containsMatchIn(h)
+    }
+
     private fun host(baseUrl: String): String = runCatching { URL(baseUrl).host }.getOrDefault(baseUrl)
 
     // ── connectivity awareness ──
@@ -90,8 +108,8 @@ object ApiClient {
         var conn: HttpURLConnection? = null
         return try {
             val url = URL(config.baseUrl.trimEnd('/') + path)
-            if (!url.protocol.equals("https", true) && !config.allowInsecure) {
-                Log.w(TAG, "endpoint rejected: non-https public host")
+            if (!transportLawful(url, config.allowInsecure)) {
+                Log.w(TAG, "endpoint rejected by transport law (https-only public)")
                 return null
             }
             conn = (url.openConnection() as HttpURLConnection).apply {

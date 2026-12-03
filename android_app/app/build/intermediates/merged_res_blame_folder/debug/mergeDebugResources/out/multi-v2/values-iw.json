@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.frugalshield.app-mergeDebugResources-55:/values-iw/values-iw.xml",
+            "outputFile": "com.frugalshield.app-mergeDebugResources-62:/values-iw/values-iw.xml",
             "map": [
                 {
                     "source": "/home/z/.gradle/caches/transforms-4/6882bccadd010629ff0a1ec3880068e4/transformed/foundation-release/res/values-iw/values-iw.xml",

@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Build
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
+import android.content.Context
 import android.util.Log
 import com.frugalshield.context.CoercionSignalTracker
 import com.frugalshield.context.RecentActivityStore
@@ -40,16 +41,37 @@ class ScamNotificationGuard : NotificationListenerService() {
         // blocks/unblocks (see AlertActionReceiver → notifies via same-process
         // re-read; NotificationListenerService is long-lived so this is enough).
         blocklistSnapshot = BlockSenderStore.snapshot(this)
+        // heartbeat: armed→gone is the only brain vital — remember "was armed"
+        if (java.io.File(filesDir, "models/decision_model_int4.onnx").exists()) {
+            getSharedPreferences("frugalshield", MODE_PRIVATE).edit()
+                .putBoolean("brain_was_armed", true).apply()
+        }
         ruleEngine = Stage1RuleEngine(blocklist = blocklistSnapshot)
         coercionTracker = CoercionSignalTracker(this)
         alertOverlay = VernacularAlertOverlay(this)
     }
 
+    override fun onDestroy() {
+        // QA re-audit P1-6: destroy/rebind leaked the in-flight Job forever
+        scope.cancel()
+        super.onDestroy()
+    }
+
     override fun onListenerConnected() {
         super.onListenerConnected()
+        // heartbeat: a healthy connect IS a vitals pass (works even when
+        // WorkManager is dead on OEM-killed devices)
+        getSharedPreferences("frugalshield", Context.MODE_PRIVATE).edit()
+            .putLong("heartbeat_last_ok", System.currentTimeMillis())
+            .putLong("heartbeat_last_check", System.currentTimeMillis()).apply()
         // re-read the blocklist on (re)connect: cheap, catches blocks made
         // while the service was down
         blocklistSnapshot = BlockSenderStore.snapshot(this)
+        // heartbeat: armed→gone is the only brain vital — remember "was armed"
+        if (java.io.File(filesDir, "models/decision_model_int4.onnx").exists()) {
+            getSharedPreferences("frugalshield", MODE_PRIVATE).edit()
+                .putBoolean("brain_was_armed", true).apply()
+        }
         ruleEngine = Stage1RuleEngine(blocklist = blocklistSnapshot)
         Log.i(TAG, "notification guard connected; watching $WATCHED_PACKAGES")
     }
@@ -88,6 +110,19 @@ class ScamNotificationGuard : NotificationListenerService() {
         val stage1Ms = (System.nanoTime() - t0) / 1_000_000.0
         if (stage1Ms > 2) Log.w(TAG, "stage1 slow: ${stage1Ms}ms")
 
+        // inbox-lite: a user correction ("NOT A SCAM") silences this sender
+        // for 30 days — the user's final word outranks the engine
+        val correctedAt = getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+            .getLong("correction_" + title.lowercase(), 0L)
+        if (title.isNotBlank() && correctedAt > 0 &&
+            System.currentTimeMillis() - correctedAt < 30L * 24 * 3600 * 1000
+        ) {
+            KeyStoreHelper.bumpCounter(this, "stat_corrected_suppressed")
+            Log.i(TAG, "user-corrected sender — alert suppressed")
+            RecentActivityStore.append(this, "USER_CORRECTED", "correction", false)
+            return
+        }
+
         when (verdict) {
             is Stage1Verdict.Benign -> {
                 KeyStoreHelper.bumpCounter(this, "stat_scanned")  // QA 2.6: benign scans count, or the risk index reads ~99 from day one
@@ -98,7 +133,7 @@ class ScamNotificationGuard : NotificationListenerService() {
                 recordRupees(body)
                 KeyStoreHelper.bumpCounter(this, "stat_scanned")
                 KeyStoreHelper.bumpCounter(this, "stat_blocked")
-                RecentActivityStore.append(this, verdict.reason, "rules", true)
+                RecentActivityStore.append(this, verdict.reason, "rules", true, title)
                 if (!ShieldStore.quietHoursActive()) {
                     alertOverlay.show(
                         DecisionResult(
@@ -124,7 +159,7 @@ class ScamNotificationGuard : NotificationListenerService() {
                     }
                     ShieldStore.bumpInferenceRuns()
                     if (v.isScam) recordRupees(body)
-                    RecentActivityStore.append(this@ScamNotificationGuard, v.category, v.source, v.isScam)
+                    RecentActivityStore.append(this@ScamNotificationGuard, v.category, v.source, v.isScam, title)
                     if (v.isScam && !ShieldStore.quietHoursActive()) {
                         alertOverlay.show(
                             DecisionResult(
@@ -142,7 +177,7 @@ class ScamNotificationGuard : NotificationListenerService() {
 
     /** Real receipt (S15): ₹ demanded by a flagged message, accumulated as a
      *  counter — the amount itself is never stored with any content. */
-    private val rupeeAmount = Regex("""(?:₹|rs\.?)\s?([0-9][0-9,]{0,12})(?:\.[0-9]{1,2})?""", RegexOption.IGNORE_CASE)
+    private val rupeeAmount = RUPEE_REGEX
 
     private fun recordRupees(body: String) {
         val m = rupeeAmount.find(body) ?: return
@@ -172,6 +207,8 @@ class ScamNotificationGuard : NotificationListenerService() {
     private fun Double.format(digits: Int) = "%.${digits}f".format(this)
 
     companion object {
+        /** QA re-audit P2-21: \b before "rs" — "Hears 1000" is not ₹1000. */
+        val RUPEE_REGEX = Regex("""(?:₹|\brs\.?)\s?([0-9][0-9,]{0,12})(?:\.[0-9]{1,2})?""", RegexOption.IGNORE_CASE)
         private const val TAG = "ScamGuard"
         val WATCHED_PACKAGES = setOf(
             "com.android.mms", "com.google.android.apps.messaging", "com.samsung.android.messaging",

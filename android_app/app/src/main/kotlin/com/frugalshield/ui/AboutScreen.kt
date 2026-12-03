@@ -77,7 +77,7 @@ fun AboutScreen(go: (String) -> Unit) {
         }
         Spacer(Modifier.height(16.dp))
         MonoText(
-            "CHAUKAS 2.2.0 · " + stringResource(R.string.settings_about_oss) + " · MADE FOR BHARAT",
+            "CHAUKAS 2.3.0 · " + stringResource(R.string.settings_about_oss) + " · MADE FOR BHARAT",
             size = 8, tracking = 0.18f, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
         )

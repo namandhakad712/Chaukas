@@ -15,8 +15,8 @@ android {
         applicationId = "com.frugalshield"
         minSdk = 29            // Android 10 (target envelope: Android 10-15)
         targetSdk = 34         // Android 14; 15 (API 35) compatible
-        versionCode = 8
-        versionName = "2.2.0"
+        versionCode = 9
+        versionName = "2.3.0"
         // Base APK stays small: the INT4 ONNX model ships via Play Asset Delivery
         // (install-time asset pack 'models', ~400 MB) — not inside the APK.
         // ORT native libs: arm64-v8a only (target class is 4GB LPDDR4X phones; keeps APK < 15MB base)
@@ -112,6 +112,8 @@ dependencies {
 
     // EncryptedSharedPreferences — API keys for the opt-in online mode
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
+    // SPEC-v2.3 §1: SHIELD HEARTBEAT — 6h vitals worker (OEM-killer mitigation)
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
 
     // Coroutines for off-main-thread inference
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")

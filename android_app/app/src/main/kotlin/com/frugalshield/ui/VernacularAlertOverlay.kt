@@ -94,16 +94,11 @@ class VernacularAlertOverlay(private val context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
         // Localized channel description + alert title prefix (app language)
         val res = context.resources
-        val channelDesc = res.getString(R.string.notif_channel_desc)
-        if (Build.VERSION.SDK_INT >= 26) {
-            val channel = NotificationChannel(
-                CHANNEL_ID, "Scam Alerts", NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                description = channelDesc
-                enableVibration(true)
-            }
-            nm.createNotificationChannel(channel)
-        }
+        // QA re-audit P3-25: channels are created ONCE in ChaukasApp — the
+        // per-show createNotificationChannel IPC is gone. notifAlarm ("full
+        // ringer") is finally CONSULTED: it picks the quiet channel variant.
+        val channel = if (com.frugalshield.context.ShieldStore.notifAlarm)
+            com.frugalshield.ChaukasApp.CHANNEL_ALERTS else com.frugalshield.ChaukasApp.CHANNEL_ALERTS_SILENT
 
         // P0 (QA 2.1): implicit action+package intents never reach a filterless
         // manifest receiver — explicit component intents DO.
@@ -121,7 +116,9 @@ class VernacularAlertOverlay(private val context: Context) {
         // P0 (UX review): block keys on the ADDRESS only — blocking the
         // package would silence the ENTIRE app (e.g. WhatsApp) and there
         // was no unblock path anywhere in the UI.
-        val block = PendingIntent.getBroadcast(
+        // QA re-audit P1-8 + blank-addr guard: block only offered when there
+        // IS an address to block (a blank title made the button a silent no-op)
+        val block = if (senderAddress.isNullOrBlank()) null else PendingIntent.getBroadcast(
             context, 2,
             Intent(context, com.frugalshield.service.AlertActionReceiver::class.java)
                 .setAction(ACTION_BLOCK_SENDER)
@@ -129,15 +126,25 @@ class VernacularAlertOverlay(private val context: Context) {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
-        val notif = androidx.core.app.NotificationCompat.Builder(context, CHANNEL_ID)
+        // QA re-audit blocker-1: the alert BODY was a dead tap — now it opens
+        // the shield's own ledger (Feed) where this verdict lives
+        val openApp = PendingIntent.getActivity(
+            context, 3,
+            Intent(context, com.frugalshield.ui.MainActivity::class.java)
+                .putExtra("goto", "feed")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val notif = androidx.core.app.NotificationCompat.Builder(context, channel)
             .setSmallIcon(android.R.drawable.ic_dialog_alert)
             .setContentTitle(res.getString(R.string.notif_title_prefix) + " · " + copy.title)
             .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText(copy.body))
             .setContentText(if (result.riskScore > 0) "Risk score: ${result.riskScore.toInt()}/100" else "")
+            .setContentIntent(openApp)
             .setPriority(androidx.core.app.NotificationCompat.PRIORITY_MAX)
             .setCategory(androidx.core.app.NotificationCompat.CATEGORY_ALARM)
             .setAutoCancel(true)
-            .addAction(0, "🚫 ${copy.action}", block)
+            .apply { block?.let { addAction(0, "🚫 ${copy.action}", it) } }
             .addAction(0, "📞 1930 (Cyber Helpline)", callHelpline)
             .addAction(0, "👨‍👩‍👧 Family ko batayein", alertFamily)
             .build()
@@ -153,7 +160,7 @@ class VernacularAlertOverlay(private val context: Context) {
         const val EXTRA_PKG = "pkg"
         const val EXTRA_ADDR = "addr"
         const val FAMILY_ALERT_TEXT =
-            "⚠️ FrugalShield Alert: I may be receiving scam messages (possible digital-arrest/fraud attempt). " +
-                "Please call me and stay alert. — drafted by FrugalShield"
+            "⚠️ Chaukas Alert: I may be receiving scam messages (possible digital-arrest/fraud attempt). " +
+                "Please call me and stay alert. — drafted by Chaukas"
     }
 }

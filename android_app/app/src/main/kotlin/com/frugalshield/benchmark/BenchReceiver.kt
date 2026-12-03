@@ -18,6 +18,12 @@ import java.io.File
  */
 class BenchReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        // QA re-audit P2-23: no-op on release builds — the bench is a
+        // developer surface; DUMP protects it, but release ships dead weight
+        // BuildConfig is not generated in this module config — use the app
+        // flag directly (debuggable in debug builds, clean in release)
+        val debuggable = (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        if (!debuggable) return
         val bursts = intent.getIntExtra("bursts", 20)
         val perBurst = intent.getIntExtra("per_burst", 50)
         val result = goAsync()

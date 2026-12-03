@@ -68,7 +68,8 @@ object OnlineScamAi {
             val json = com.frugalshield.net.ApiClient.post(
                 context, config, "/chat/completions",
                 org.json.JSONObject(body), TIMEOUT_READ_MS,
-                cacheKey = "verdict|" + com.frugalshield.sys.VllmSr.redact(messageText).hashCode(),
+                cacheKey = "verdict|" + config.model + "|" + config.baseUrl.hashCode() + "|" +
+                    com.frugalshield.sys.VllmSr.redact(messageText).hashCode(),
             ) ?: return null
             parseVerdict(json.toString(), config.model)
         } catch (t: Throwable) {

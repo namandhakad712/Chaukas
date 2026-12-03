@@ -16,6 +16,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.Lifecycle
@@ -153,6 +155,20 @@ private fun paintBloom(buf: IntArray, w: Int, h: Int, t: Float, light: Boolean) 
     val breath = 1 + 0.06f * sin(t * 0.9f)
     val sign = if (light) -1f else 1f
     val base = if (light) 0.97f else 0.04f
+    // perf: per-petal values are pixel-INVARIANT — hoisted out of the 30-op/px
+    // inner loop (~4x on the ₹12k target). Same math, same visuals.
+    val petalA = FloatArray(petals); val petalCos = FloatArray(petals)
+    val petalSin = FloatArray(petals); val petalLen = FloatArray(petals)
+    val petalW = FloatArray(petals); val petalInten = FloatArray(petals)
+    val R = max(w, h) * 0.46f * breath
+    for (p in 0 until petals) {
+        val a = (p.toFloat() / petals) * PI.toFloat() * 2 + t * 0.07f + sin(t * 0.5f + p) * 0.05f
+        petalA[p] = a
+        petalCos[p] = cos(a); petalSin[p] = sin(a)
+        petalLen[p] = R * (0.75f + 0.3f * sin(p * 2.4f + t * 0.4f))
+        petalW[p] = petalLen[p] * 0.34f
+        petalInten[p] = 0.62f + 0.25f * sin(p * 1.7f + t * 0.6f)
+    }
     for (y in 0 until h) {
         for (x in 0 until w) {
             val dx = (x - ox).toFloat()
@@ -160,20 +176,16 @@ private fun paintBloom(buf: IntArray, w: Int, h: Int, t: Float, light: Boolean) 
             val r = hypot(dx, dy)
             val theta = atan2(dy, dx)
             var lum = base
-            val R = max(w, h) * 0.46f * breath
             for (p in 0 until petals) {
-                val a = (p.toFloat() / petals) * PI.toFloat() * 2 + t * 0.07f + sin(t * 0.5f + p) * 0.05f
-                var da = theta - a
+                val petalLen = petalLen[p]
+                var da = theta - petalA[p]
                 while (da > PI) da -= (PI * 2).toFloat()
                 while (da < -PI) da += (PI * 2).toFloat()
-                val petalLen = R * (0.75f + 0.3f * sin(p * 2.4f + t * 0.4f))
-                val width = petalLen * 0.34f
-                val along = (dx * cos(a) + dy * sin(a)) / petalLen
-                val across = (-dx * sin(a) + dy * cos(a)) / width
+                val along = (dx * petalCos[p] + dy * petalSin[p]) / petalLen
+                val across = (-dx * petalSin[p] + dy * petalCos[p]) / petalW[p]
                 val e = along * along + across * across
                 if (along > -0.15f && e < 1) {
-                    val inten = (1 - e) * (0.62f + 0.25f * sin(p * 1.7f + t * 0.6f))
-                    lum += sign * inten * 0.34f
+                    lum += sign * (1 - e) * petalInten[p] * 0.34f
                 }
             }
             val core = exp(-((r / (R * 0.16f)).pow(2)))
@@ -396,6 +408,9 @@ private fun paintMosaic(canvas: android.graphics.Canvas, w: Int, h: Int, t: Floa
  * Direct scenes (orb/flow/voxels/mosaic) draw at display resolution, DPR ≤ 2.
  * fps-capped; pauses when the lifecycle drops below RESUMED.
  */
+/** perf: hoisted — the old setOf(...) allocated a Set per composition. */
+private val DITHERED_SCENES = setOf(SceneId.TEMPLE, SceneId.BLOOM, SceneId.SPIRAL, SceneId.ALARM)
+
 @Composable
 fun DitherScene(
     scene: SceneId,
@@ -407,10 +422,16 @@ fun DitherScene(
     // DESIGN_SPEC v2 §6: on devices < 4GB RAM drop offscreenWidth to 220
     // and fps to 12 — the 35-70ms inference budget is never touched by art.
     val ctx = androidx.compose.ui.platform.LocalContext.current
+    // perf#2: memoryClass is a HEAP limit, not device RAM — on 4GB phones it
+    // is 128-256MB and the old gate NEVER fired on the exact device DESIGN_SPEC
+    // §6 was written for. Gate on real totalMem now.
     val lowRam = remember(ctx) {
         runCatching {
             val am = ctx.getSystemService(android.content.Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
-            am?.isLowRamDevice == true || (am?.memoryClass ?: 256) < 128
+            if (am?.isLowRamDevice == true) return@runCatching true
+            val mi = android.app.ActivityManager.MemoryInfo()
+            am?.getMemoryInfo(mi)
+            mi.totalMem in 1 until 4L * 1024 * 1024 * 1024
         }.getOrDefault(false)
     }
     val effFps = if (lowRam) minOf(fps, 12) else fps
@@ -428,7 +449,7 @@ fun DitherScene(
         onDispose { lifecycle.removeObserver(obs) }
     }
 
-    val dithered = scene in setOf(SceneId.TEMPLE, SceneId.BLOOM, SceneId.SPIRAL, SceneId.ALARM)
+    val dithered = scene in DITHERED_SCENES
     // offscreen bitmaps (recreated on size/mode change — snap, never animate ramps)
     val small = if (dithered) {
         remember(scene, size, dark) {
@@ -446,30 +467,54 @@ fun DitherScene(
     } else null
 
     var t by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(scene, dark, effFps, size) {
+    // perf#1: ONE pre-allocated pixel buffer for the scene's lifetime — the
+    // old loop allocated IntArray(w*h) EVERY painted frame (up to 8.5 MB/s of
+    // young-gen garbage on Splash/Panic on the ₹12k target).
+    val px = remember(small) { small?.let { IntArray(it.width * it.height) } }
+    // perf#3: the clock stops when the scene is scrolled offscreen too —
+    // Column+verticalScroll keeps children COMPOSED, so lifecycle alone kept
+    // Family/Onboarding/Home dithers painting forever at 20-26fps.
+    val win = androidx.compose.ui.platform.LocalView.current
+    var onScreen by remember { mutableStateOf(true) }
+    val onScreenMod = Modifier.onGloballyPositioned { c ->
+        val b = c.boundsInRoot()
+        onScreen = c.size != IntSize.Zero && b.bottom > 0f && b.top < win.height.toFloat()
+    }
+    // perf#4: frame-time feedback — if a paint blows the budget, drop a tier
+    var paintMs by remember { mutableFloatStateOf(0f) }
+    val frameCap = when { paintMs > 20f -> 10; paintMs > 12f -> 15; else -> effFps }
+    val capNow by androidx.compose.runtime.rememberUpdatedState(frameCap)
+    // QA round-3 P2: frameCap must NOT be an effect key — a tier flap
+    // restarted the effect and snapped t back to 0 mid-animation
+    LaunchedEffect(scene, dark, size) {
         val start = withFrameNanos { it }
         while (true) {
+            if (!visible || !onScreen) { delay(200); continue }  // clock parked: no writes, no redraw churn
+            val t0 = android.os.SystemClock.elapsedRealtime()
             withFrameNanos { now -> t = (now - start) / 1_000_000_000f }
-            if (visible) {
-                small?.let { bmp ->
-                    val w = bmp.width; val h = bmp.height
-                    val px = IntArray(w * h)
-                    when (scene) {
-                        SceneId.TEMPLE -> paintTemple(px, w, h, t, !dark)
-                        SceneId.BLOOM -> paintBloom(px, w, h, t, !dark)
-                        SceneId.SPIRAL -> paintSpiral(px, w, h, t, !dark)
-                        SceneId.ALARM -> paintAlarm(px, w, h, t, !dark)
-                        else -> {}
-                    }
-                    bmp.setPixels(px, 0, w, 0, 0, w, h)
+            small?.let { bmp ->
+                val w = bmp.width; val h = bmp.height
+                val buf = px ?: return@let
+                when (scene) {
+                    SceneId.TEMPLE -> paintTemple(buf, w, h, t, !dark)
+                    SceneId.BLOOM -> paintBloom(buf, w, h, t, !dark)
+                    SceneId.SPIRAL -> paintSpiral(buf, w, h, t, !dark)
+                    SceneId.ALARM -> paintAlarm(buf, w, h, t, !dark)
+                    else -> {}
                 }
-                flowBmp?.let { paintFlow(it, it.width, it.height, t) }
+                bmp.setPixels(buf, 0, w, 0, 0, w, h)
             }
-            delay(1000L / effFps)
+            flowBmp?.let { paintFlow(it, it.width, it.height, t) }
+            paintMs = (android.os.SystemClock.elapsedRealtime() - t0).toFloat()
+            delay(1000L / capNow)
         }
     }
 
-    Canvas(modifier.onSizeChanged { size = it }) {
+    // QA round-3 P1-3: the offscreen gate existed as dead code — WIRE it
+    Canvas(modifier.onGloballyPositioned { c ->
+        val b = c.boundsInRoot()
+        onScreen = c.size != IntSize.Zero && b.bottom > 0f && b.top < win.height.toFloat()
+    }.onSizeChanged { size = it }) {
         if (size == IntSize.Zero) return@Canvas
         val img = small?.asImageBitmap() ?: flowBmp?.asImageBitmap()
         if (img != null) {

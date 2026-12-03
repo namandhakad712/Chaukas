@@ -79,22 +79,48 @@ object HybridRouter {
         val sentinel = Any()
         if (inFlight.putIfAbsent(key, sentinel) != null) return null  // follower
         return try {
-            if (!allowOnlineCall()) return null
-            noteOnlineCall()
+            // QA re-audit P1-5: skipped calls (radio down, host backoff) and
+            // cache HITS must not burn the 12/10-min budget — pre-gate here,
+            // note only when a real attempt is coming
+            if (!com.frugalshield.net.ApiClient.isOnline(context)) return null
+            if (com.frugalshield.net.ApiClient.hostBackedOff(cfg.baseUrl)) return null
+            val ck = if (cfg.baseUrl.contains("vllm-sr"))
+                "sysone|" + cfg.model + "|" + cfg.baseUrl.hashCode() + "|" +
+                    com.frugalshield.sys.VllmSr.redact(text).hashCode()
+            else
+                "verdict|" + cfg.model + "|" + cfg.baseUrl.hashCode() + "|" +
+                    com.frugalshield.sys.VllmSr.redact(text).hashCode()
+            if (com.frugalshield.net.ApiClient.peek(context, ck) != null) {
+                // cache will serve inside post() — no budget spent
+            } else {
+                if (!allowOnlineCall()) return null
+                noteOnlineCall()
+            }
             // QA 3.1: dispatch by provider — vllm-sr decision models do NOT
             // serve /chat/completions; they live on /v1/systemone.
             if (cfg.baseUrl.contains("vllm-sr")) {
                 val d = com.frugalshield.sys.VllmSr.decide(cfg, text, senderLabel, context) ?: return null
+                // QA round-3 P1-2: a SAFE verdict must wear BENIGN, never a
+                // scam family headline
+                val scam = d.label != "SAFE" && (d.scamProbability >= 0.6f || d.label == "CRITICAL")
                 return OnlineVerdict(
-                    isScam = d.label != "SAFE" && (d.scamProbability >= 0.6f || d.label == "CRITICAL"),
-                    category = mapOnlineCategory(d.category),
+                    isScam = scam,
+                    category = if (scam) mapOnlineCategory(d.category) else "BENIGN",
                     confidence = if (d.label == "SAFE") 1f - d.scamProbability else d.scamProbability,
                     explanation = if (d.triggerSpan.isBlank()) "System One · ${d.label}" else "trigger: ${d.triggerSpan}",
                     latencyMs = 0L,
                     model = d.model,
                 )
             }
-            OnlineScamAi.classify(cfg, text, senderLabel, context)
+            OnlineScamAi.classify(cfg, text, senderLabel, context)?.let { ov ->
+                // QA round-3 P1-2: the OpenAI-compatible branch leaked raw
+                // provider tokens (KYC_IMPERSONATION, PARCEL_CUSTOMS_FRAUD…)
+                // that no renderer knows — map to the six families here
+                ov.copy(
+                    category = if (ov.isScam) mapOnlineCategory(ov.category)
+                               else if (ov.category == "OTHER") "BENIGN" else ov.category,
+                )
+            }
         } finally {
             inFlight.remove(key, sentinel)
         }
@@ -131,7 +157,9 @@ object HybridRouter {
         }
 
         val mode = KeyStoreHelper.engineMode(context)
-        val onlineCfg = KeyStoreHelper.loadOnlineConfig(context)
+        // perf S1: OFFLINE mode never reads cloud config — building
+        // EncryptedSharedPreferences per notification was pure waste
+        val onlineCfg = if (mode != EngineMode.OFFLINE) KeyStoreHelper.loadOnlineConfig(context) else null
 
         // ONLINE-only mode still runs the local model first as an instant floor;
         // if online fails (offline network, bad key) the local verdict stands.
@@ -184,7 +212,7 @@ object HybridRouter {
         // Without this, every script-based scam (no URL) on a rules-only
         // install was stored as SAFE/UNKNOWN while the UI said "shield works".
         val modelFile = java.io.File(context.filesDir, "models/decision_model_int4.onnx")
-        if (!modelFile.exists()) return rulesPriors(text, t0)
+        if (!modelFile.exists()) return rulesPriors(context, text, t0)
         return try {
             val r = DecisionOnnxRunner.get(context).score(text)
             KeyStoreHelper.bumpCounter(context, "stat_scanned")
@@ -200,19 +228,29 @@ object HybridRouter {
             )
         } catch (t: Throwable) {
             Log.e(TAG, "local inference failed -> rules priors", t)
-            rulesPriors(text, t0)
+            rulesPriors(context, text, t0)
         }
     }
 
-    /** Deterministic priors when the neural floor is absent (rules-only mode). */
-    private fun rulesPriors(text: String, t0: Long): Verdict {
+    /**
+     * Deterministic priors when the neural floor is absent (rules-only mode).
+     * QA re-audit: SUSPECT = ≥2 of threat/money/URGENCY (hasUrl is
+     * informational — a URL alone is not pressure); counters ARE bumped here
+     * because this path returns before the neural bump; category maps to a
+     * REAL family so every renderer stays truthful.
+     */
+    private fun rulesPriors(context: Context, text: String, t0: Long): Verdict {
         val pr = Stage1RuleEngine.neuralPriors(text)
-        val score = listOf(pr.threat, pr.money, pr.urgency, pr.hasUrl).count { it }
+        val score = listOf(pr.threat, pr.money, pr.urgency).count { it }
         val suspect = score >= 2
+        KeyStoreHelper.bumpCounter(context, "stat_scanned")
+        if (suspect) KeyStoreHelper.bumpCounter(context, "stat_blocked")
         return Verdict(
             isScam = suspect,
             probability = if (suspect) 0.72f else 0.15f,
-            category = if (suspect) "IMPERSONATION_URGENCY" else "BENIGN",
+            category = if (suspect) {
+                if (pr.threat) "DIGITAL_ARREST_COERCION" else "IMPERSONATION_URGENCY"
+            } else "BENIGN",
             explanation = "rules-only priors · threat/money/urgency signals: $score",
             path = Path.RULES,
             latencyMs = System.currentTimeMillis() - t0,
@@ -220,17 +258,7 @@ object HybridRouter {
         )
     }
 
-    /** Map provider category tokens onto the six canonical on-device families. */
-    private fun mapOnlineCategory(c: String): String = when (c.uppercase()) {
-        "DIGITAL_ARREST", "DIGITAL_ARREST_COERCION" -> "FAKE_KYC_AND_UTILITY_CUT"
-        "UPI_COLLECT", "UPI_COLLECT_AND_QR_TRAP" -> "QR_UPI_TRAP"
-        "OTP_THEFT" -> "OTP_TRAP"
-        "KYC_IMPERSONATION", "FAKE_KYC_AND_UTILITY_CUT" -> "FAKE_KYC_AND_UTILITY_CUT"
-        "PARCEL_CUSTOMS", "PARCEL_CUSTOMS_FRAUD" -> "PARCEL_SEIZURE_FRAUD"
-        "INVESTMENT_JOB", "INVESTMENT_JOB_LURE" -> "INVESTMENT_BAIT"
-        "IMPERSONATION_URGENCY" -> "IMPERSONATION_URGENCY"
-        else -> "OTHER"
-    }
+    private fun mapOnlineCategory(c: String): String = mapProviderCategory(c)
 
     private fun unavailable(t0: Long) = Verdict(
         isScam = false, probability = 0.5f, category = "UNKNOWN",

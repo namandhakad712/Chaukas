@@ -270,7 +270,7 @@ fun SplashScreen(go: (String) -> Unit) {
             // Boot terminal — three real lines (S01 watch: every line a true state).
             val boot = listOf(
                 bootLine("MODEL v2 INT4", if (live.armed) "READY" else "RULES-ONLY"),
-                bootLine("RULES 60+", "LOADED"),
+                bootLine("RULES 16 FAMILIES", "LOADED"),
                 bootLine("LISTENER", if (live.listener) "ARMED" else "DISARMED"),
             )
             Term(
@@ -655,7 +655,7 @@ private const val RULES_ONLY_NOTE = "> rules-only mode if skipped — the shield
 
 /**
  * S05. Terminal states are REAL: MODEL INT4 READY / AWAITING ASSET PACK from
- * brainArmed(), RULES 60+ LOADED (the real engine's pattern-rule count),
+ * brainArmed(), RULES 16 FAMILIES LOADED (the engine's compiled regex families),
  * LISTENER ARMED/DISARMED from listenerGranted(). No fake progress animation —
  * the 397MB INT4 ships via Play Asset Delivery install-time pack, so ARM THE
  * CORE surfaces that truth (rules-only mode still shields). Spiral scene runs
@@ -674,7 +674,7 @@ fun BrainScreen(go: (String) -> Unit) {
     lines += "> 397 MB · Play Asset Delivery (install-time pack) · Wi-Fi only"
     lines += bootLine("MODEL INT4", if (live.armed) "READY" else "AWAITING ASSET PACK")
     hi[2] = if (live.armed) Signals.safe else Signals.warn
-    lines += bootLine("RULES 60+", "LOADED")
+    lines += bootLine("RULES 16 FAMILIES", "LOADED")
     hi[3] = Signals.safe
     lines += bootLine("LISTENER", if (live.listener) "ARMED" else "DISARMED")
     hi[4] = if (live.listener) Signals.warn else Signals.dan

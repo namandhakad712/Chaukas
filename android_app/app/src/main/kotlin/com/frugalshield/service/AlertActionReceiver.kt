@@ -22,7 +22,9 @@ class AlertActionReceiver : BroadcastReceiver() {
                     Log.w(TAG, "family alert: no contact saved — opening app")
                     // m9 (audit): the branch used to no-op; actually open the app
                     // so the user lands on FAMILY to save a contact
-                    val open = Intent(context, Class.forName("com.frugalshield.ui.MainActivity"))
+                    // QA re-audit: explicit intent — Class.forName only worked
+                    // because R8 kept manifest classes
+                    val open = Intent(context, com.frugalshield.ui.MainActivity::class.java)
                     open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     context.startActivity(open)
                     return
@@ -38,6 +40,11 @@ class AlertActionReceiver : BroadcastReceiver() {
                 val pkg = intent.getStringExtra(VernacularAlertOverlay.EXTRA_PKG)
                 val address = intent.getStringExtra(VernacularAlertOverlay.EXTRA_ADDR)
                 BlockSenderStore.block(context, pkg, address)
+                if (!address.isNullOrBlank()) {
+                    // inbox-lite: undoable for 24h from the Bharosa screen
+                    context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE).edit()
+                        .putLong("recent_block_" + address.lowercase(), System.currentTimeMillis()).apply()
+                }
                 Log.i(TAG, "sender blocked locally (pkg=${pkg?.take(30)}, addr set=${address != null})")
             }
         }

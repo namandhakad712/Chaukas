@@ -23,9 +23,10 @@ class ChaukasApp : Application() {
 
     companion object {
         private const val TAG = "ChaukasApp"
-        const val CHANNEL_ALERTS = "chaukas_alerts"
-        const val CHANNEL_CRITICAL = "chaukas_critical"
-        const val CHANNEL_TRANSFER = "chaukas_transfer"
+        // QA re-audit P3-25: ONE channel family. The Guard posts to
+        // "scam_alerts"; the quiet variant honors notifAlarm=false.
+        const val CHANNEL_ALERTS = "scam_alerts"
+        const val CHANNEL_ALERTS_SILENT = "scam_alerts_quiet"
         lateinit var instance: Application
             private set
     }
@@ -41,6 +42,15 @@ class ChaukasApp : Application() {
         ModelTransfer.registerCompletionHook(this)
         // M1: state restore is prefs-only; the 397MB digest path stays off-main
         CoroutineScope(Dispatchers.IO).launch { ModelTransfer.restore(this@ChaukasApp) }
+        // SPEC-v2.3 §1: SHIELD HEARTBEAT — 6h vitals worker (schedule only
+        // after onboarding; the worker itself touches no lateinit state)
+        if (getSharedPreferences("frugalshield", MODE_PRIVATE)
+                .getBoolean("onboarding_done", false)
+        ) {
+            CoroutineScope(Dispatchers.IO).launch {
+                runCatching { com.frugalshield.sys.ShieldHeartbeat.schedule(this@ChaukasApp) }
+            }
+        }
         // 6h backoff auto-check on IO; failure is logged and swallowed
         if (UpdateManager.shouldAutoCheck(this)) {
             CoroutineScope(Dispatchers.IO).launch {
@@ -51,22 +61,31 @@ class ChaukasApp : Application() {
     }
 
     private fun createChannels() {
-        if (Build.VERSION.SDK_INT < 26) return
-        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel(
-            CHANNEL_ALERTS,
-            getString(R.string.notif_channel_name),
-            NotificationManager.IMPORTANCE_DEFAULT,
-        ))
-        nm.createNotificationChannel(NotificationChannel(
-            CHANNEL_CRITICAL,
-            getString(R.string.notif_channel_critical),
-            NotificationManager.IMPORTANCE_HIGH,
-        ).apply { enableVibration(true) })
-        nm.createNotificationChannel(NotificationChannel(
-            CHANNEL_TRANSFER,
-            getString(R.string.notif_channel_transfer),
-            NotificationManager.IMPORTANCE_LOW,
-        ))
+        val nm = getSystemService(NotificationManager::class.java)
+        // QA re-audit P3-25: ONE channel set, created ONCE here. The overlay
+        // used to (re)create "scam_alerts" on every show(), and three
+        // chaukas_* channels existed that nothing ever posted to.
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL_ALERTS, "Scam Alerts", NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = getString(R.string.notif_channel_desc)
+                    enableVibration(true)
+                })
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL_ALERTS_SILENT, "Scam Alerts (quiet)", NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = "Same alerts without full-ringer vibration (notifAlarm off)"
+                    enableVibration(false)
+                })
+        }
     }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // perf#3: give the ~400MB native session back under system pressure;
+        // next NeedsNeural reloads lazily (race-safe via @Synchronized load)
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+            com.frugalshield.ml.DecisionOnnxRunner.get(this).maybeUnload()
+        }
+    }
+
 }

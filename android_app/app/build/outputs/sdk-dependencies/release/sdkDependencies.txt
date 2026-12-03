@@ -39,6 +39,32 @@ library {
 }
 library {
   maven_library {
+    groupId: "org.jetbrains.kotlin"
+    artifactId: "kotlin-stdlib-jdk8"
+    version: "1.8.0"
+  }
+  digests {
+    sha256: "\005\266(\004D\033\f\232\031 \266\267\325\317s)\244\342KbXG\2162\261\360F\312\001\220\tF"
+  }
+  repo_index {
+    value: 1
+  }
+}
+library {
+  maven_library {
+    groupId: "org.jetbrains.kotlin"
+    artifactId: "kotlin-stdlib-jdk7"
+    version: "1.8.0"
+  }
+  digests {
+    sha256: "L\210\235\035\230\003\365\362\353l\025\222\246\267\346#i\254v`\311\356\341Z\272\026\376\300Y\0266f"
+  }
+  repo_index {
+    value: 1
+  }
+}
+library {
+  maven_library {
     groupId: "com.microsoft.onnxruntime"
     artifactId: "onnxruntime-android"
     version: "1.32.0"
@@ -453,6 +479,18 @@ library {
   }
   digests {
     sha256: "1a}\307\330\230\206\263\254n\223\344\247\201\376<\037\233\v)\005\rO\310|\211\377\325\326\314\202\036"
+  }
+  repo_index {
+  }
+}
+library {
+  maven_library {
+    groupId: "androidx.lifecycle"
+    artifactId: "lifecycle-service"
+    version: "2.8.2"
+  }
+  digests {
+    sha256: "\252\203\265\227;\204^\3455\f\017CX\377\2617\276%\267\037\251\365\302\314Q\031\217\271\353\016R\001"
   }
   repo_index {
   }
@@ -1191,40 +1229,119 @@ library {
     value: 1
   }
 }
+library {
+  maven_library {
+    groupId: "androidx.work"
+    artifactId: "work-runtime-ktx"
+    version: "2.9.1"
+  }
+  digests {
+    sha256: "\217L\305:\301\207\226e\261M/\027\255O\274\263\004ZKtwBP\271\230)\261\301?{w("
+  }
+  repo_index {
+  }
+}
+library {
+  maven_library {
+    groupId: "androidx.work"
+    artifactId: "work-runtime"
+    version: "2.9.1"
+  }
+  digests {
+    sha256: "\033\347d\206\270\224\257\027\224b\224\0329\312\262B\260\rr5\303\256\264\327V\364Rb\260\302\344\243"
+  }
+  repo_index {
+  }
+}
+library {
+  maven_library {
+    groupId: "androidx.room"
+    artifactId: "room-ktx"
+    version: "2.5.0"
+  }
+  digests {
+    sha256: "\020\367m\365b\"SL{\370|\230d=j\017\333~\2354#\226\246y\303\025\341\0206\260E\361"
+  }
+  repo_index {
+  }
+}
+library {
+  maven_library {
+    groupId: "androidx.room"
+    artifactId: "room-common"
+    version: "2.5.0"
+  }
+  digests {
+    sha256: "\002b\342\240\342\242\351\307&{\237z@XG\316cj\006\304\301lR\227l\266\215\367xf\270}"
+  }
+  repo_index {
+  }
+}
+library {
+  maven_library {
+    groupId: "androidx.room"
+    artifactId: "room-runtime"
+    version: "2.5.0"
+  }
+  digests {
+    sha256: "\230\202\204\030w\244C\177 \002\355\2355?uzTR\341;J\260\353\361\225\306<\317\016.\bG"
+  }
+  repo_index {
+  }
+}
+library {
+  maven_library {
+    groupId: "androidx.sqlite"
+    artifactId: "sqlite"
+    version: "2.3.0"
+  }
+  digests {
+    sha256: "\323\323~$\003\305#\245\316\341\230;\'\246\336z\330\334\273P/Dl?v\374\245\016\327<\345b"
+  }
+  repo_index {
+  }
+}
+library {
+  maven_library {
+    groupId: "androidx.sqlite"
+    artifactId: "sqlite-framework"
+    version: "2.3.0"
+  }
+  digests {
+    sha256: "\213[\323\254\357\001\352x\032\205E\275\367\020\261\300a\202Avi\241\246\214\320\256JSl\332\350\'"
+  }
+  repo_index {
+  }
+}
 library_dependencies {
   library_dep_index: 1
   library_dep_index: 2
+  library_dep_index: 3
+  library_dep_index: 4
 }
 library_dependencies {
   library_index: 2
   library_dep_index: 0
 }
 library_dependencies {
-  library_index: 4
-  library_dep_index: 5
-  library_dep_index: 7
+  library_index: 3
   library_dep_index: 0
-  library_dep_index: 7
+  library_dep_index: 4
 }
 library_dependencies {
-  library_index: 5
-  library_dep_index: 6
+  library_index: 4
+  library_dep_index: 0
 }
 library_dependencies {
   library_index: 6
+  library_dep_index: 7
+  library_dep_index: 9
   library_dep_index: 0
+  library_dep_index: 9
 }
 library_dependencies {
   library_index: 7
-  library_dep_index: 5
   library_dep_index: 8
-  library_dep_index: 9
-  library_dep_index: 12
-  library_dep_index: 14
-  library_dep_index: 15
-  library_dep_index: 78
-  library_dep_index: 0
-  library_dep_index: 4
 }
 library_dependencies {
   library_index: 8
@@ -1232,85 +1349,80 @@ library_dependencies {
 }
 library_dependencies {
   library_index: 9
+  library_dep_index: 7
   library_dep_index: 10
+  library_dep_index: 11
+  library_dep_index: 14
+  library_dep_index: 16
+  library_dep_index: 17
+  library_dep_index: 81
+  library_dep_index: 0
+  library_dep_index: 6
 }
 library_dependencies {
   library_index: 10
-  library_dep_index: 5
   library_dep_index: 0
-  library_dep_index: 11
-  library_dep_index: 11
 }
 library_dependencies {
   library_index: 11
-  library_dep_index: 9
-  library_dep_index: 9
+  library_dep_index: 12
 }
 library_dependencies {
   library_index: 12
-  library_dep_index: 5
+  library_dep_index: 7
+  library_dep_index: 0
+  library_dep_index: 13
   library_dep_index: 13
 }
 library_dependencies {
-  library_index: 14
-  library_dep_index: 5
+  library_index: 13
+  library_dep_index: 11
+  library_dep_index: 11
 }
 library_dependencies {
-  library_index: 15
-  library_dep_index: 16
+  library_index: 14
+  library_dep_index: 7
+  library_dep_index: 15
 }
 library_dependencies {
   library_index: 16
-  library_dep_index: 5
-  library_dep_index: 17
-  library_dep_index: 18
-  library_dep_index: 19
-  library_dep_index: 52
-  library_dep_index: 0
-  library_dep_index: 24
-  library_dep_index: 19
-  library_dep_index: 25
-  library_dep_index: 26
-  library_dep_index: 27
-  library_dep_index: 39
-  library_dep_index: 28
-  library_dep_index: 31
-  library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 48
+  library_dep_index: 7
 }
 library_dependencies {
   library_index: 17
-  library_dep_index: 5
+  library_dep_index: 18
 }
 library_dependencies {
   library_index: 18
-  library_dep_index: 5
-  library_dep_index: 17
+  library_dep_index: 7
+  library_dep_index: 19
+  library_dep_index: 20
+  library_dep_index: 21
+  library_dep_index: 55
+  library_dep_index: 0
+  library_dep_index: 26
+  library_dep_index: 21
+  library_dep_index: 27
+  library_dep_index: 28
+  library_dep_index: 29
+  library_dep_index: 41
+  library_dep_index: 30
+  library_dep_index: 33
+  library_dep_index: 39
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
 }
 library_dependencies {
   library_index: 19
-  library_dep_index: 20
+  library_dep_index: 7
 }
 library_dependencies {
   library_index: 20
-  library_dep_index: 5
-  library_dep_index: 0
-  library_dep_index: 21
-  library_dep_index: 25
-  library_dep_index: 26
-  library_dep_index: 27
-  library_dep_index: 39
-  library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 48
+  library_dep_index: 7
+  library_dep_index: 19
 }
 library_dependencies {
   library_index: 21
@@ -1318,129 +1430,133 @@ library_dependencies {
 }
 library_dependencies {
   library_index: 22
-  library_dep_index: 1
-  library_dep_index: 23
+  library_dep_index: 7
   library_dep_index: 0
+  library_dep_index: 23
+  library_dep_index: 27
+  library_dep_index: 28
+  library_dep_index: 29
+  library_dep_index: 41
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
+  library_dep_index: 39
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
 }
 library_dependencies {
   library_index: 23
   library_dep_index: 24
-  library_dep_index: 21
-  library_dep_index: 22
 }
 library_dependencies {
   library_index: 24
-  library_dep_index: 21
-  library_dep_index: 23
+  library_dep_index: 1
+  library_dep_index: 25
   library_dep_index: 0
 }
 library_dependencies {
   library_index: 25
-  library_dep_index: 5
-  library_dep_index: 19
-  library_dep_index: 19
   library_dep_index: 26
-  library_dep_index: 27
-  library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 48
-  library_dep_index: 39
+  library_dep_index: 23
+  library_dep_index: 24
 }
 library_dependencies {
   library_index: 26
-  library_dep_index: 17
-  library_dep_index: 18
-  library_dep_index: 27
-  library_dep_index: 39
-  library_dep_index: 0
-  library_dep_index: 21
-  library_dep_index: 19
+  library_dep_index: 23
   library_dep_index: 25
-  library_dep_index: 27
-  library_dep_index: 39
-  library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 48
+  library_dep_index: 0
 }
 library_dependencies {
   library_index: 27
-  library_dep_index: 17
-  library_dep_index: 18
-  library_dep_index: 19
-  library_dep_index: 0
-  library_dep_index: 19
-  library_dep_index: 25
-  library_dep_index: 26
+  library_dep_index: 7
+  library_dep_index: 21
+  library_dep_index: 21
   library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 48
+  library_dep_index: 29
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
   library_dep_index: 39
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
+  library_dep_index: 41
 }
 library_dependencies {
   library_index: 28
-  library_dep_index: 5
-  library_dep_index: 15
-  library_dep_index: 29
-  library_dep_index: 0
   library_dep_index: 19
-  library_dep_index: 25
-  library_dep_index: 26
+  library_dep_index: 20
+  library_dep_index: 29
+  library_dep_index: 41
+  library_dep_index: 0
+  library_dep_index: 23
+  library_dep_index: 21
   library_dep_index: 27
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 48
+  library_dep_index: 29
+  library_dep_index: 41
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
   library_dep_index: 39
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
 }
 library_dependencies {
   library_index: 29
-  library_dep_index: 5
+  library_dep_index: 19
+  library_dep_index: 20
+  library_dep_index: 21
+  library_dep_index: 0
+  library_dep_index: 21
+  library_dep_index: 27
+  library_dep_index: 28
   library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
+  library_dep_index: 39
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
+  library_dep_index: 41
 }
 library_dependencies {
   library_index: 30
-  library_dep_index: 5
+  library_dep_index: 7
+  library_dep_index: 17
+  library_dep_index: 31
+  library_dep_index: 0
+  library_dep_index: 21
+  library_dep_index: 27
+  library_dep_index: 28
+  library_dep_index: 29
+  library_dep_index: 17
+  library_dep_index: 33
+  library_dep_index: 39
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
+  library_dep_index: 41
 }
 library_dependencies {
   library_index: 31
+  library_dep_index: 7
   library_dep_index: 32
 }
 library_dependencies {
   library_index: 32
-  library_dep_index: 5
-  library_dep_index: 33
-  library_dep_index: 15
-  library_dep_index: 37
-  library_dep_index: 19
-  library_dep_index: 27
-  library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 48
-  library_dep_index: 25
-  library_dep_index: 26
-  library_dep_index: 39
+  library_dep_index: 7
 }
 library_dependencies {
   library_index: 33
@@ -1448,12 +1564,23 @@ library_dependencies {
 }
 library_dependencies {
   library_index: 34
-  library_dep_index: 9
-  library_dep_index: 0
-  library_dep_index: 2
-  library_dep_index: 24
-  library_dep_index: 21
+  library_dep_index: 7
   library_dep_index: 35
+  library_dep_index: 17
+  library_dep_index: 39
+  library_dep_index: 21
+  library_dep_index: 29
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 39
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
+  library_dep_index: 28
+  library_dep_index: 42
+  library_dep_index: 27
+  library_dep_index: 41
 }
 library_dependencies {
   library_index: 35
@@ -1461,11 +1588,12 @@ library_dependencies {
 }
 library_dependencies {
   library_index: 36
-  library_dep_index: 5
-  library_dep_index: 33
+  library_dep_index: 11
   library_dep_index: 0
   library_dep_index: 2
-  library_dep_index: 33
+  library_dep_index: 26
+  library_dep_index: 23
+  library_dep_index: 37
 }
 library_dependencies {
   library_index: 37
@@ -1473,361 +1601,376 @@ library_dependencies {
 }
 library_dependencies {
   library_index: 38
-  library_dep_index: 5
-  library_dep_index: 15
+  library_dep_index: 7
+  library_dep_index: 35
   library_dep_index: 0
-  library_dep_index: 24
-  library_dep_index: 19
-  library_dep_index: 25
-  library_dep_index: 26
-  library_dep_index: 27
-  library_dep_index: 39
-  library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 48
+  library_dep_index: 2
+  library_dep_index: 35
 }
 library_dependencies {
   library_index: 39
-  library_dep_index: 27
-  library_dep_index: 0
-  library_dep_index: 19
-  library_dep_index: 25
-  library_dep_index: 26
-  library_dep_index: 27
-  library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 37
   library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 48
 }
 library_dependencies {
   library_index: 40
+  library_dep_index: 7
+  library_dep_index: 17
+  library_dep_index: 0
+  library_dep_index: 26
+  library_dep_index: 21
+  library_dep_index: 27
+  library_dep_index: 28
+  library_dep_index: 29
   library_dep_index: 41
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
 }
 library_dependencies {
   library_index: 41
-  library_dep_index: 5
+  library_dep_index: 29
   library_dep_index: 0
-  library_dep_index: 24
   library_dep_index: 21
-  library_dep_index: 19
-  library_dep_index: 25
-  library_dep_index: 26
   library_dep_index: 27
-  library_dep_index: 39
   library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 37
+  library_dep_index: 29
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
+  library_dep_index: 39
   library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
   library_dep_index: 51
-  library_dep_index: 48
 }
 library_dependencies {
   library_index: 42
+  library_dep_index: 17
+  library_dep_index: 0
+  library_dep_index: 21
+  library_dep_index: 27
+  library_dep_index: 28
+  library_dep_index: 29
+  library_dep_index: 41
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
+  library_dep_index: 39
   library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
 }
 library_dependencies {
   library_index: 43
-  library_dep_index: 5
-  library_dep_index: 33
   library_dep_index: 44
-  library_dep_index: 19
-  library_dep_index: 40
-  library_dep_index: 48
-  library_dep_index: 0
-  library_dep_index: 19
-  library_dep_index: 25
-  library_dep_index: 26
-  library_dep_index: 27
-  library_dep_index: 39
-  library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 51
-  library_dep_index: 48
 }
 library_dependencies {
   library_index: 44
+  library_dep_index: 7
+  library_dep_index: 0
+  library_dep_index: 26
+  library_dep_index: 23
+  library_dep_index: 21
+  library_dep_index: 27
+  library_dep_index: 28
+  library_dep_index: 29
+  library_dep_index: 41
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
+  library_dep_index: 39
+  library_dep_index: 42
   library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 51
 }
 library_dependencies {
   library_index: 45
   library_dep_index: 46
-  library_dep_index: 5
-  library_dep_index: 54
-  library_dep_index: 9
-  library_dep_index: 9
-  library_dep_index: 33
-  library_dep_index: 35
-  library_dep_index: 55
-  library_dep_index: 59
-  library_dep_index: 63
-  library_dep_index: 61
-  library_dep_index: 57
-  library_dep_index: 7
-  library_dep_index: 69
-  library_dep_index: 65
-  library_dep_index: 15
-  library_dep_index: 40
-  library_dep_index: 52
-  library_dep_index: 50
-  library_dep_index: 0
-  library_dep_index: 2
-  library_dep_index: 24
-  library_dep_index: 21
-  library_dep_index: 55
-  library_dep_index: 59
-  library_dep_index: 63
-  library_dep_index: 67
-  library_dep_index: 61
-  library_dep_index: 57
-  library_dep_index: 70
 }
 library_dependencies {
   library_index: 46
+  library_dep_index: 7
+  library_dep_index: 35
   library_dep_index: 47
-  library_dep_index: 4
-  library_dep_index: 37
+  library_dep_index: 21
+  library_dep_index: 43
   library_dep_index: 51
-  library_dep_index: 50
   library_dep_index: 0
-  library_dep_index: 47
-  library_dep_index: 53
+  library_dep_index: 21
+  library_dep_index: 27
+  library_dep_index: 28
+  library_dep_index: 29
+  library_dep_index: 41
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
+  library_dep_index: 39
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 54
+  library_dep_index: 51
 }
 library_dependencies {
   library_index: 47
-  library_dep_index: 5
-  library_dep_index: 9
-  library_dep_index: 7
-  library_dep_index: 15
-  library_dep_index: 40
   library_dep_index: 48
-  library_dep_index: 52
-  library_dep_index: 49
-  library_dep_index: 30
-  library_dep_index: 0
-  library_dep_index: 53
-  library_dep_index: 46
 }
 library_dependencies {
   library_index: 48
-  library_dep_index: 5
-  library_dep_index: 4
-  library_dep_index: 27
-  library_dep_index: 40
   library_dep_index: 49
-  library_dep_index: 0
-  library_dep_index: 24
-  library_dep_index: 19
-  library_dep_index: 25
-  library_dep_index: 26
-  library_dep_index: 27
-  library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
+  library_dep_index: 7
+  library_dep_index: 57
+  library_dep_index: 11
+  library_dep_index: 11
+  library_dep_index: 35
   library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 51
-  library_dep_index: 39
+  library_dep_index: 58
+  library_dep_index: 62
+  library_dep_index: 66
+  library_dep_index: 64
+  library_dep_index: 60
+  library_dep_index: 9
+  library_dep_index: 72
+  library_dep_index: 68
+  library_dep_index: 17
+  library_dep_index: 43
+  library_dep_index: 55
+  library_dep_index: 53
+  library_dep_index: 0
+  library_dep_index: 2
+  library_dep_index: 26
+  library_dep_index: 23
+  library_dep_index: 58
+  library_dep_index: 62
+  library_dep_index: 66
+  library_dep_index: 70
+  library_dep_index: 64
+  library_dep_index: 60
+  library_dep_index: 73
 }
 library_dependencies {
   library_index: 49
-  library_dep_index: 5
-  library_dep_index: 17
-  library_dep_index: 19
+  library_dep_index: 50
+  library_dep_index: 6
+  library_dep_index: 39
+  library_dep_index: 54
+  library_dep_index: 53
   library_dep_index: 0
   library_dep_index: 50
+  library_dep_index: 56
 }
 library_dependencies {
   library_index: 50
-  library_dep_index: 49
+  library_dep_index: 7
+  library_dep_index: 11
+  library_dep_index: 9
+  library_dep_index: 17
+  library_dep_index: 43
+  library_dep_index: 51
+  library_dep_index: 55
+  library_dep_index: 52
+  library_dep_index: 32
   library_dep_index: 0
+  library_dep_index: 56
   library_dep_index: 49
 }
 library_dependencies {
   library_index: 51
-  library_dep_index: 40
+  library_dep_index: 7
+  library_dep_index: 6
+  library_dep_index: 29
+  library_dep_index: 43
+  library_dep_index: 52
   library_dep_index: 0
-  library_dep_index: 24
-  library_dep_index: 19
-  library_dep_index: 25
   library_dep_index: 26
+  library_dep_index: 21
   library_dep_index: 27
   library_dep_index: 28
-  library_dep_index: 15
-  library_dep_index: 31
-  library_dep_index: 37
-  library_dep_index: 40
-  library_dep_index: 42
-  library_dep_index: 48
+  library_dep_index: 29
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
   library_dep_index: 39
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 54
+  library_dep_index: 41
 }
 library_dependencies {
   library_index: 52
-  library_dep_index: 5
-  library_dep_index: 12
-  library_dep_index: 29
-  library_dep_index: 13
+  library_dep_index: 7
+  library_dep_index: 19
+  library_dep_index: 21
+  library_dep_index: 0
+  library_dep_index: 53
 }
 library_dependencies {
   library_index: 53
-  library_dep_index: 46
-  library_dep_index: 33
-  library_dep_index: 35
-  library_dep_index: 44
-  library_dep_index: 40
+  library_dep_index: 52
   library_dep_index: 0
-  library_dep_index: 47
-  library_dep_index: 46
+  library_dep_index: 52
 }
 library_dependencies {
   library_index: 54
-  library_dep_index: 7
+  library_dep_index: 43
+  library_dep_index: 0
+  library_dep_index: 26
+  library_dep_index: 21
+  library_dep_index: 27
+  library_dep_index: 28
+  library_dep_index: 29
+  library_dep_index: 30
+  library_dep_index: 17
+  library_dep_index: 33
+  library_dep_index: 39
+  library_dep_index: 42
+  library_dep_index: 43
+  library_dep_index: 45
+  library_dep_index: 51
+  library_dep_index: 41
 }
 library_dependencies {
   library_index: 55
-  library_dep_index: 56
+  library_dep_index: 7
+  library_dep_index: 14
+  library_dep_index: 31
+  library_dep_index: 15
 }
 library_dependencies {
   library_index: 56
-  library_dep_index: 5
-  library_dep_index: 33
-  library_dep_index: 57
+  library_dep_index: 49
+  library_dep_index: 35
+  library_dep_index: 37
+  library_dep_index: 47
+  library_dep_index: 43
   library_dep_index: 0
-  library_dep_index: 2
-  library_dep_index: 44
-  library_dep_index: 59
-  library_dep_index: 63
-  library_dep_index: 67
-  library_dep_index: 61
-  library_dep_index: 57
+  library_dep_index: 50
+  library_dep_index: 49
 }
 library_dependencies {
   library_index: 57
-  library_dep_index: 58
+  library_dep_index: 9
 }
 library_dependencies {
   library_index: 58
-  library_dep_index: 0
-  library_dep_index: 2
-  library_dep_index: 44
-  library_dep_index: 55
   library_dep_index: 59
-  library_dep_index: 63
-  library_dep_index: 67
-  library_dep_index: 61
 }
 library_dependencies {
   library_index: 59
+  library_dep_index: 7
+  library_dep_index: 35
+  library_dep_index: 60
+  library_dep_index: 0
+  library_dep_index: 2
+  library_dep_index: 47
+  library_dep_index: 62
+  library_dep_index: 66
+  library_dep_index: 70
+  library_dep_index: 64
   library_dep_index: 60
 }
 library_dependencies {
   library_index: 60
-  library_dep_index: 5
-  library_dep_index: 9
-  library_dep_index: 33
   library_dep_index: 61
-  library_dep_index: 57
-  library_dep_index: 2
-  library_dep_index: 44
-  library_dep_index: 55
-  library_dep_index: 63
-  library_dep_index: 67
-  library_dep_index: 61
-  library_dep_index: 57
 }
 library_dependencies {
   library_index: 61
-  library_dep_index: 62
-}
-library_dependencies {
-  library_index: 62
-  library_dep_index: 5
-  library_dep_index: 11
-  library_dep_index: 33
-  library_dep_index: 55
-  library_dep_index: 57
   library_dep_index: 0
   library_dep_index: 2
-  library_dep_index: 44
-  library_dep_index: 55
-  library_dep_index: 59
-  library_dep_index: 63
-  library_dep_index: 67
-  library_dep_index: 57
-}
-library_dependencies {
-  library_index: 63
+  library_dep_index: 47
+  library_dep_index: 58
+  library_dep_index: 62
+  library_dep_index: 66
+  library_dep_index: 70
   library_dep_index: 64
 }
 library_dependencies {
-  library_index: 64
-  library_dep_index: 5
-  library_dep_index: 9
-  library_dep_index: 33
-  library_dep_index: 35
-  library_dep_index: 59
-  library_dep_index: 61
-  library_dep_index: 57
+  library_index: 62
+  library_dep_index: 63
+}
+library_dependencies {
+  library_index: 63
   library_dep_index: 7
-  library_dep_index: 65
-  library_dep_index: 0
+  library_dep_index: 11
+  library_dep_index: 35
+  library_dep_index: 64
+  library_dep_index: 60
   library_dep_index: 2
-  library_dep_index: 21
-  library_dep_index: 44
-  library_dep_index: 55
-  library_dep_index: 59
-  library_dep_index: 67
-  library_dep_index: 61
-  library_dep_index: 57
+  library_dep_index: 47
+  library_dep_index: 58
+  library_dep_index: 66
+  library_dep_index: 70
+  library_dep_index: 64
+  library_dep_index: 60
+}
+library_dependencies {
+  library_index: 64
+  library_dep_index: 65
 }
 library_dependencies {
   library_index: 65
-  library_dep_index: 5
-  library_dep_index: 9
   library_dep_index: 7
-  library_dep_index: 28
-  library_dep_index: 29
+  library_dep_index: 13
+  library_dep_index: 35
+  library_dep_index: 58
+  library_dep_index: 60
+  library_dep_index: 0
+  library_dep_index: 2
+  library_dep_index: 47
+  library_dep_index: 58
+  library_dep_index: 62
   library_dep_index: 66
+  library_dep_index: 70
+  library_dep_index: 60
 }
 library_dependencies {
   library_index: 66
-  library_dep_index: 9
-  library_dep_index: 7
-  library_dep_index: 65
-  library_dep_index: 65
+  library_dep_index: 67
 }
 library_dependencies {
   library_index: 67
+  library_dep_index: 7
+  library_dep_index: 11
+  library_dep_index: 35
+  library_dep_index: 37
+  library_dep_index: 62
+  library_dep_index: 64
+  library_dep_index: 60
+  library_dep_index: 9
   library_dep_index: 68
+  library_dep_index: 0
+  library_dep_index: 2
+  library_dep_index: 23
+  library_dep_index: 47
+  library_dep_index: 58
+  library_dep_index: 62
+  library_dep_index: 70
+  library_dep_index: 64
+  library_dep_index: 60
 }
 library_dependencies {
   library_index: 68
-  library_dep_index: 5
-  library_dep_index: 33
-  library_dep_index: 2
-  library_dep_index: 44
-  library_dep_index: 55
-  library_dep_index: 59
-  library_dep_index: 63
-  library_dep_index: 61
-  library_dep_index: 57
+  library_dep_index: 7
+  library_dep_index: 11
+  library_dep_index: 9
+  library_dep_index: 30
+  library_dep_index: 31
+  library_dep_index: 69
 }
 library_dependencies {
   library_index: 69
-  library_dep_index: 4
-  library_dep_index: 0
+  library_dep_index: 11
+  library_dep_index: 9
+  library_dep_index: 68
+  library_dep_index: 68
 }
 library_dependencies {
   library_index: 70
@@ -1835,336 +1978,408 @@ library_dependencies {
 }
 library_dependencies {
   library_index: 71
-  library_dep_index: 5
-  library_dep_index: 9
-  library_dep_index: 72
-  library_dep_index: 76
-  library_dep_index: 33
-  library_dep_index: 44
-  library_dep_index: 63
-  library_dep_index: 57
   library_dep_index: 7
-  library_dep_index: 65
+  library_dep_index: 35
   library_dep_index: 2
-  library_dep_index: 76
+  library_dep_index: 47
+  library_dep_index: 58
+  library_dep_index: 62
+  library_dep_index: 66
+  library_dep_index: 64
+  library_dep_index: 60
 }
 library_dependencies {
   library_index: 72
-  library_dep_index: 73
+  library_dep_index: 6
+  library_dep_index: 0
 }
 library_dependencies {
   library_index: 73
-  library_dep_index: 5
-  library_dep_index: 74
-  library_dep_index: 76
-  library_dep_index: 33
-  library_dep_index: 44
-  library_dep_index: 55
-  library_dep_index: 57
-  library_dep_index: 2
   library_dep_index: 74
 }
 library_dependencies {
   library_index: 74
+  library_dep_index: 7
+  library_dep_index: 11
   library_dep_index: 75
+  library_dep_index: 79
+  library_dep_index: 35
+  library_dep_index: 47
+  library_dep_index: 66
+  library_dep_index: 60
+  library_dep_index: 9
+  library_dep_index: 68
+  library_dep_index: 2
+  library_dep_index: 79
 }
 library_dependencies {
   library_index: 75
-  library_dep_index: 5
-  library_dep_index: 9
-  library_dep_index: 33
-  library_dep_index: 44
-  library_dep_index: 61
-  library_dep_index: 57
-  library_dep_index: 0
-  library_dep_index: 2
-  library_dep_index: 21
-  library_dep_index: 72
+  library_dep_index: 76
 }
 library_dependencies {
   library_index: 76
+  library_dep_index: 7
+  library_dep_index: 77
+  library_dep_index: 79
+  library_dep_index: 35
+  library_dep_index: 47
+  library_dep_index: 58
+  library_dep_index: 60
+  library_dep_index: 2
   library_dep_index: 77
 }
 library_dependencies {
   library_index: 77
-  library_dep_index: 5
-  library_dep_index: 74
-  library_dep_index: 33
-  library_dep_index: 44
-  library_dep_index: 57
-  library_dep_index: 7
-  library_dep_index: 2
-  library_dep_index: 70
+  library_dep_index: 78
 }
 library_dependencies {
   library_index: 78
-  library_dep_index: 5
-  library_dep_index: 9
+  library_dep_index: 7
+  library_dep_index: 11
+  library_dep_index: 35
+  library_dep_index: 47
+  library_dep_index: 64
+  library_dep_index: 60
+  library_dep_index: 0
+  library_dep_index: 2
+  library_dep_index: 23
+  library_dep_index: 75
 }
 library_dependencies {
   library_index: 79
-  library_dep_index: 47
-  library_dep_index: 5
-  library_dep_index: 80
-  library_dep_index: 9
-  library_dep_index: 7
-  library_dep_index: 4
-  library_dep_index: 83
-  library_dep_index: 84
-  library_dep_index: 65
-  library_dep_index: 66
-  library_dep_index: 86
-  library_dep_index: 15
-  library_dep_index: 40
-  library_dep_index: 52
-  library_dep_index: 89
-  library_dep_index: 49
-  library_dep_index: 0
   library_dep_index: 80
 }
 library_dependencies {
   library_index: 80
-  library_dep_index: 5
-  library_dep_index: 9
   library_dep_index: 7
-  library_dep_index: 81
-  library_dep_index: 82
-  library_dep_index: 79
+  library_dep_index: 77
+  library_dep_index: 35
+  library_dep_index: 47
+  library_dep_index: 60
+  library_dep_index: 9
+  library_dep_index: 2
+  library_dep_index: 73
 }
 library_dependencies {
   library_index: 81
-  library_dep_index: 5
   library_dep_index: 7
-  library_dep_index: 9
+  library_dep_index: 11
 }
 library_dependencies {
   library_index: 82
-  library_dep_index: 81
-  library_dep_index: 14
+  library_dep_index: 50
+  library_dep_index: 7
+  library_dep_index: 83
+  library_dep_index: 11
   library_dep_index: 9
+  library_dep_index: 6
+  library_dep_index: 86
+  library_dep_index: 87
+  library_dep_index: 68
+  library_dep_index: 69
+  library_dep_index: 89
+  library_dep_index: 17
+  library_dep_index: 43
+  library_dep_index: 55
+  library_dep_index: 92
+  library_dep_index: 52
+  library_dep_index: 0
+  library_dep_index: 83
 }
 library_dependencies {
   library_index: 83
-  library_dep_index: 5
+  library_dep_index: 7
+  library_dep_index: 11
+  library_dep_index: 9
+  library_dep_index: 84
+  library_dep_index: 85
+  library_dep_index: 82
 }
 library_dependencies {
   library_index: 84
-  library_dep_index: 5
   library_dep_index: 7
-  library_dep_index: 85
+  library_dep_index: 9
+  library_dep_index: 11
 }
 library_dependencies {
   library_index: 85
-  library_dep_index: 5
-  library_dep_index: 7
+  library_dep_index: 84
+  library_dep_index: 16
+  library_dep_index: 11
 }
 library_dependencies {
   library_index: 86
-  library_dep_index: 47
-  library_dep_index: 5
-  library_dep_index: 8
-  library_dep_index: 9
-  library_dep_index: 4
-  library_dep_index: 27
-  library_dep_index: 40
-  library_dep_index: 48
-  library_dep_index: 87
-  library_dep_index: 49
-  library_dep_index: 88
-  library_dep_index: 0
+  library_dep_index: 7
 }
 library_dependencies {
   library_index: 87
-  library_dep_index: 5
   library_dep_index: 7
-  library_dep_index: 26
-  library_dep_index: 40
+  library_dep_index: 9
+  library_dep_index: 88
 }
 library_dependencies {
   library_index: 88
-  library_dep_index: 5
   library_dep_index: 7
-  library_dep_index: 85
+  library_dep_index: 9
 }
 library_dependencies {
   library_index: 89
-  library_dep_index: 5
+  library_dep_index: 50
+  library_dep_index: 7
+  library_dep_index: 10
+  library_dep_index: 11
+  library_dep_index: 6
+  library_dep_index: 29
+  library_dep_index: 43
+  library_dep_index: 51
+  library_dep_index: 90
+  library_dep_index: 52
+  library_dep_index: 91
+  library_dep_index: 0
 }
 library_dependencies {
   library_index: 90
-  library_dep_index: 70
-  library_dep_index: 91
-  library_dep_index: 44
-  library_dep_index: 67
-  library_dep_index: 33
-  library_dep_index: 35
-  library_dep_index: 72
-  library_dep_index: 76
-  library_dep_index: 71
-  library_dep_index: 92
-  library_dep_index: 45
-  library_dep_index: 68
-  library_dep_index: 34
-  library_dep_index: 36
-  library_dep_index: 73
-  library_dep_index: 77
-  library_dep_index: 63
-  library_dep_index: 57
-  library_dep_index: 74
-  library_dep_index: 93
-  library_dep_index: 95
-  library_dep_index: 59
-  library_dep_index: 55
-  library_dep_index: 61
-  library_dep_index: 64
-  library_dep_index: 58
-  library_dep_index: 75
-  library_dep_index: 94
-  library_dep_index: 96
-  library_dep_index: 60
-  library_dep_index: 56
-  library_dep_index: 62
+  library_dep_index: 7
+  library_dep_index: 9
+  library_dep_index: 28
+  library_dep_index: 43
 }
 library_dependencies {
   library_index: 91
-  library_dep_index: 92
+  library_dep_index: 7
+  library_dep_index: 9
+  library_dep_index: 88
 }
 library_dependencies {
   library_index: 92
-  library_dep_index: 53
-  library_dep_index: 5
-  library_dep_index: 8
-  library_dep_index: 9
-  library_dep_index: 74
-  library_dep_index: 70
-  library_dep_index: 76
-  library_dep_index: 93
-  library_dep_index: 95
-  library_dep_index: 33
-  library_dep_index: 59
-  library_dep_index: 63
-  library_dep_index: 57
-  library_dep_index: 25
-  library_dep_index: 15
-  library_dep_index: 40
-  library_dep_index: 50
-  library_dep_index: 2
+  library_dep_index: 7
 }
 library_dependencies {
   library_index: 93
+  library_dep_index: 73
   library_dep_index: 94
+  library_dep_index: 47
+  library_dep_index: 70
+  library_dep_index: 35
+  library_dep_index: 37
+  library_dep_index: 75
+  library_dep_index: 79
+  library_dep_index: 74
+  library_dep_index: 95
+  library_dep_index: 48
+  library_dep_index: 71
+  library_dep_index: 36
+  library_dep_index: 38
+  library_dep_index: 76
+  library_dep_index: 80
+  library_dep_index: 66
+  library_dep_index: 60
+  library_dep_index: 77
+  library_dep_index: 96
+  library_dep_index: 98
+  library_dep_index: 62
+  library_dep_index: 58
+  library_dep_index: 64
+  library_dep_index: 67
+  library_dep_index: 61
+  library_dep_index: 78
+  library_dep_index: 97
+  library_dep_index: 99
+  library_dep_index: 63
+  library_dep_index: 59
+  library_dep_index: 65
 }
 library_dependencies {
   library_index: 94
-  library_dep_index: 44
-  library_dep_index: 0
-  library_dep_index: 2
   library_dep_index: 95
 }
 library_dependencies {
   library_index: 95
+  library_dep_index: 56
+  library_dep_index: 7
+  library_dep_index: 10
+  library_dep_index: 11
+  library_dep_index: 77
+  library_dep_index: 73
+  library_dep_index: 79
   library_dep_index: 96
+  library_dep_index: 98
+  library_dep_index: 35
+  library_dep_index: 62
+  library_dep_index: 66
+  library_dep_index: 60
+  library_dep_index: 27
+  library_dep_index: 17
+  library_dep_index: 43
+  library_dep_index: 53
+  library_dep_index: 2
 }
 library_dependencies {
   library_index: 96
-  library_dep_index: 72
-  library_dep_index: 70
-  library_dep_index: 33
-  library_dep_index: 57
-  library_dep_index: 2
-  library_dep_index: 93
+  library_dep_index: 97
 }
 library_dependencies {
   library_index: 97
-  library_dep_index: 53
-  library_dep_index: 72
-  library_dep_index: 76
-  library_dep_index: 33
-  library_dep_index: 35
-  library_dep_index: 44
-  library_dep_index: 42
-  library_dep_index: 98
+  library_dep_index: 47
   library_dep_index: 0
+  library_dep_index: 2
   library_dep_index: 98
-  library_dep_index: 99
-  library_dep_index: 101
-  library_dep_index: 100
 }
 library_dependencies {
   library_index: 98
   library_dep_index: 99
-  library_dep_index: 101
-  library_dep_index: 99
-  library_dep_index: 97
-  library_dep_index: 101
-  library_dep_index: 100
 }
 library_dependencies {
   library_index: 99
-  library_dep_index: 100
-  library_dep_index: 100
-  library_dep_index: 97
-  library_dep_index: 101
-  library_dep_index: 98
+  library_dep_index: 75
+  library_dep_index: 73
+  library_dep_index: 35
+  library_dep_index: 60
+  library_dep_index: 2
+  library_dep_index: 96
 }
 library_dependencies {
   library_index: 100
-  library_dep_index: 5
-  library_dep_index: 11
-  library_dep_index: 4
-  library_dep_index: 19
+  library_dep_index: 56
+  library_dep_index: 75
+  library_dep_index: 79
+  library_dep_index: 35
   library_dep_index: 37
-  library_dep_index: 51
-  library_dep_index: 48
-  library_dep_index: 52
-  library_dep_index: 50
-  library_dep_index: 0
-  library_dep_index: 99
-  library_dep_index: 97
+  library_dep_index: 47
+  library_dep_index: 45
   library_dep_index: 101
-  library_dep_index: 98
-}
-library_dependencies {
-  library_index: 101
-  library_dep_index: 46
-  library_dep_index: 8
-  library_dep_index: 9
-  library_dep_index: 37
-  library_dep_index: 51
-  library_dep_index: 100
   library_dep_index: 0
-  library_dep_index: 100
-  library_dep_index: 99
-  library_dep_index: 97
-  library_dep_index: 98
-}
-library_dependencies {
-  library_index: 102
-  library_dep_index: 5
-  library_dep_index: 5
-  library_dep_index: 9
+  library_dep_index: 101
+  library_dep_index: 102
+  library_dep_index: 104
   library_dep_index: 103
 }
 library_dependencies {
-  library_index: 103
+  library_index: 101
+  library_dep_index: 102
   library_dep_index: 104
+  library_dep_index: 102
+  library_dep_index: 100
+  library_dep_index: 104
+  library_dep_index: 103
+}
+library_dependencies {
+  library_index: 102
+  library_dep_index: 103
+  library_dep_index: 103
+  library_dep_index: 100
+  library_dep_index: 104
+  library_dep_index: 101
+}
+library_dependencies {
+  library_index: 103
+  library_dep_index: 7
+  library_dep_index: 13
+  library_dep_index: 6
+  library_dep_index: 21
+  library_dep_index: 39
+  library_dep_index: 54
+  library_dep_index: 51
+  library_dep_index: 55
+  library_dep_index: 53
+  library_dep_index: 0
+  library_dep_index: 102
+  library_dep_index: 100
+  library_dep_index: 104
+  library_dep_index: 101
+}
+library_dependencies {
+  library_index: 104
+  library_dep_index: 49
+  library_dep_index: 10
+  library_dep_index: 11
+  library_dep_index: 39
+  library_dep_index: 54
+  library_dep_index: 103
+  library_dep_index: 0
+  library_dep_index: 103
+  library_dep_index: 102
+  library_dep_index: 100
+  library_dep_index: 101
+}
+library_dependencies {
+  library_index: 105
+  library_dep_index: 7
+  library_dep_index: 7
+  library_dep_index: 11
+  library_dep_index: 106
+}
+library_dependencies {
+  library_index: 106
+  library_dep_index: 107
+}
+library_dependencies {
+  library_index: 108
+  library_dep_index: 109
+  library_dep_index: 109
+}
+library_dependencies {
+  library_index: 109
+  library_dep_index: 10
+  library_dep_index: 9
+  library_dep_index: 28
+  library_dep_index: 42
+  library_dep_index: 110
+  library_dep_index: 114
+  library_dep_index: 31
+  library_dep_index: 15
+  library_dep_index: 0
+  library_dep_index: 26
+  library_dep_index: 108
+}
+library_dependencies {
+  library_index: 110
+  library_dep_index: 111
+  library_dep_index: 112
+  library_dep_index: 0
+  library_dep_index: 26
+}
+library_dependencies {
+  library_index: 111
+  library_dep_index: 7
+  library_dep_index: 3
+}
+library_dependencies {
+  library_index: 112
+  library_dep_index: 10
+  library_dep_index: 20
+  library_dep_index: 111
+  library_dep_index: 113
+  library_dep_index: 114
+}
+library_dependencies {
+  library_index: 113
+  library_dep_index: 7
+  library_dep_index: 0
+}
+library_dependencies {
+  library_index: 114
+  library_dep_index: 7
+  library_dep_index: 113
+  library_dep_index: 0
 }
 module_dependencies {
   module_name: "base"
   dependency_index: 0
-  dependency_index: 3
-  dependency_index: 4
-  dependency_index: 79
-  dependency_index: 90
-  dependency_index: 44
-  dependency_index: 67
-  dependency_index: 91
+  dependency_index: 5
+  dependency_index: 6
+  dependency_index: 82
+  dependency_index: 93
+  dependency_index: 47
   dependency_index: 70
-  dependency_index: 53
-  dependency_index: 97
-  dependency_index: 31
-  dependency_index: 102
-  dependency_index: 24
+  dependency_index: 94
+  dependency_index: 73
+  dependency_index: 56
+  dependency_index: 100
+  dependency_index: 33
+  dependency_index: 105
+  dependency_index: 108
+  dependency_index: 26
 }
 repositories {
   maven_repo {

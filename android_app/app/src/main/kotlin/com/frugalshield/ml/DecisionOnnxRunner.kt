@@ -88,16 +88,18 @@ class DecisionOnnxRunner private constructor(
             if (!loading.compareAndSet(false, true)) {
                 // P0 (QA 2.4): bounded wait — the unbounded spin leaked a
                 // Dispatchers.Default worker per notification when the
-                // model was missing (i.e. ALWAYS on rules-only installs).
-                repeat(200) {
-                    if (sessionRef.get() != null) return@repeat
-                    Thread.sleep(5)
+                // model was missing. QA re-audit: repeat's return@ is a
+                // CONTINUE, not a break — use a counted while instead.
+                var waited = 0
+                while (sessionRef.get() == null && waited < 200) {
+                    Thread.sleep(5); waited += 1
                 }
             }
             try { loadMs = loadSession(); session = sessionRef.get() } finally { loading.set(false) }
         }
         session ?: throw IllegalStateException("engine unavailable (model missing or load in progress)")
         lastUsedAt = System.currentTimeMillis()
+        scheduleIdleUnload()
         val t0 = android.os.SystemClock.elapsedRealtime()
         val (ids, mask) = tokenHelper.encode(text)
         val shape = longArrayOf(1, SEQ_LEN.toLong())
@@ -138,7 +140,17 @@ class DecisionOnnxRunner private constructor(
     companion object {
         private const val TAG = "DecisionOnnxRunner"
         const val SEQ_LEN = 256
-        const val IDLE_UNLOAD_MS = 60_000L
+        const val IDLE_UNLOAD_MS = 300_000L  // perf#3: 5 min — 60s thrash-reloads mid-chat
+
+        // perf#3: maybeUnload() had ZERO callers — the ~400MB native session
+        // was pinned for process life, raising lmkd-kill odds for the very
+        // process that must survive to deliver alerts. Debounced unload.
+        private val unloadHandler = android.os.Handler(android.os.Looper.getMainLooper())
+        private val unloadRunnable = Runnable { instance?.maybeUnload() }
+        fun scheduleIdleUnload() {
+            unloadHandler.removeCallbacks(unloadRunnable)
+            unloadHandler.postDelayed(unloadRunnable, IDLE_UNLOAD_MS)
+        }
 
         @Volatile private var instance: DecisionOnnxRunner? = null
 

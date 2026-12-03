@@ -40,6 +40,7 @@ import androidx.navigation.navArgument
 import com.frugalshield.context.ShieldStore
 import com.frugalshield.online.KeyStoreHelper
 import com.frugalshield.ui.screens.BrainScreen
+import com.frugalshield.ui.screens.InboxScreen
 import com.frugalshield.ui.screens.FamilyScreen
 import com.frugalshield.ui.screens.FeedScreen
 import com.frugalshield.ui.screens.HomeScreen
@@ -58,9 +59,11 @@ import com.frugalshield.ui.screens.WeeklyScreen
 import com.frugalshield.ui.theme.DitherTheme
 
 class MainActivity : AppCompatActivity() {
+    private var gotoRoute: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        gotoRoute = intent?.getStringExtra("goto")  // alert contentIntent → feed
         enableEdgeToEdge()
         ShieldStore.init(this)
         applyStoredLanguage()
@@ -68,7 +71,7 @@ class MainActivity : AppCompatActivity() {
         val firstRun = getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
             .getBoolean("onboarding_done", false).not()
         setContent {
-            ChaukasGraph(startOnHome = !firstRun)
+            ChaukasGraph(startOnHome = !firstRun, alertRoute = gotoRoute?.takeIf { it in setOf("home", "feed", "family", "more") })
         }
     }
 
@@ -97,7 +100,7 @@ class MainActivity : AppCompatActivity() {
 }
 
 @Composable
-fun ChaukasGraph(startOnHome: Boolean) {
+fun ChaukasGraph(startOnHome: Boolean, alertRoute: String? = null) {
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
@@ -111,6 +114,7 @@ fun ChaukasGraph(startOnHome: Boolean) {
                 navController = nav,
                 startDestination = when {
                     !startOnHome -> "splash"
+                    alertRoute != null -> alertRoute  // alert contentIntent → feed
                     else -> ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
                         .getString("session_last_tab", "home") ?: "home"
                 },
@@ -136,6 +140,7 @@ fun ChaukasGraph(startOnHome: Boolean) {
                 composable("brain") { BrainScreen { nav.navigate(it) } }
                 composable("home") { HomeScreen { nav.navigate(it) } }
                 composable("feed") { FeedScreen { nav.navigate(it) } }
+                composable("inbox") { InboxScreen { nav.navigate(it) } }
                 composable("family") { FamilyScreen { nav.navigate(it) } }
                 composable("more") { SettingsScreen { nav.navigate(it) } }
                 composable("alerts") { NotifsScreen { nav.navigate(it) } }

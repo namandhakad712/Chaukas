@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.frugalshield.app-mergeDebugResources-55:/values-es-rUS/values-es-rUS.xml",
+            "outputFile": "com.frugalshield.app-mergeDebugResources-62:/values-es-rUS/values-es-rUS.xml",
             "map": [
                 {
                     "source": "/home/z/.gradle/caches/transforms-4/a46343d596cd2a9dc852dfbe04ee83f3/transformed/material3-release/res/values-es-rUS/values-es-rUS.xml",

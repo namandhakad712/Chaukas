@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.frugalshield.app-mergeReleaseResources-52:/values-hi/values-hi.xml",
+            "outputFile": "com.frugalshield.app-mergeReleaseResources-59:/values-hi/values-hi.xml",
             "map": [
                 {
                     "source": "/home/z/my-project/frugal-decision-shield/android_app/app/src/main/res/values-hi/strings.xml",

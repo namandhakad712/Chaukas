@@ -61,6 +61,9 @@ object CrashLog {
     fun list(context: Context): List<File> =
         dir(context).listFiles()?.filter { it.name.startsWith("crash-") }?.sortedByDescending { it.name } ?: emptyList()
 
+    /** On-device crash reports currently retained (privacy screen honesty). */
+    fun count(context: Context): Int = list(context).size
+
     fun unreadCount(context: Context): Int {
         val seen = context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
             .getStringSet("crash_seen", emptySet()) ?: emptySet()
