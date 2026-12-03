@@ -89,7 +89,11 @@ private fun darkSignals() = SignalColors(
     safe = BrandGround.greenDark, safeBg = BrandGround.greenDark.copy(alpha = 0.10f), safeLine = BrandGround.greenDark.copy(alpha = 0.40f),
     warn = BrandGround.amberDark, warnBg = BrandGround.amberDark.copy(alpha = 0.10f), warnLine = BrandGround.amberDark.copy(alpha = 0.40f),
     dan  = BrandGround.redDark,   danBg  = BrandGround.redDark.copy(alpha = 0.10f),   danLine  = BrandGround.redDark.copy(alpha = 0.40f),
-    cobalt = BrandGround.cobaltDark, ring = NightRing,
+    // VISUAL-REVIEW-v2.4 fix#3: cobaltDark measured 3.56:1 on the dark
+    // ground — the spec's own cobaltBrightDark (5.66:1) replaces it for
+    // every dark-polarity kicker/voice span. Brand-shift zero: the hue is
+    // already a §2.4 token.
+    cobalt = BrandGround.cobaltBrightDark, ring = NightRing,
 )
 
 private fun lightSignals() = SignalColors(

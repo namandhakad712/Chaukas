@@ -195,7 +195,10 @@ fun Pill(
         PillTone.GHOST -> {
             bg = MaterialTheme.colorScheme.surface; fg = MaterialTheme.colorScheme.onBackground; border = Chrome.line
         }
-        PillTone.DANGER -> { bg = Signals.dan; fg = Color(0xFFFFF5F7); border = null }
+        // VISUAL-REVIEW-v2.4 fix#1: Signals.dan fails dark-polarity contrast
+        // (2.91:1) under the most safety-critical actions in the product —
+        // the deep alarm red passes on BOTH grounds (4.69:1), same hue family
+        PillTone.DANGER -> { bg = Color(0xFFD6214F); fg = Color(0xFFFFF5F7); border = null }
         PillTone.SUCCESS -> { bg = Signals.safe; fg = Color(0xFF04120A); border = null }
         PillTone.OUTLINE_DANGER -> { bg = Color.Transparent; fg = Signals.dan; border = Signals.dan.copy(alpha = 0.5f) }
     }

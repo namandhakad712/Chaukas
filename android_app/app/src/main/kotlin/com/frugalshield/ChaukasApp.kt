@@ -48,7 +48,10 @@ class ChaukasApp : Application() {
                 .getBoolean("onboarding_done", false)
         ) {
             CoroutineScope(Dispatchers.IO).launch {
-                runCatching { com.frugalshield.sys.ShieldHeartbeat.schedule(this@ChaukasApp) }
+                runCatching {
+                    com.frugalshield.sys.ShieldHeartbeat.schedule(this@ChaukasApp)
+                    com.frugalshield.sys.ShieldHeartbeat.scheduleWeeklyDigest(this@ChaukasApp)
+                }
             }
         }
         // 6h backoff auto-check on IO; failure is logged and swallowed

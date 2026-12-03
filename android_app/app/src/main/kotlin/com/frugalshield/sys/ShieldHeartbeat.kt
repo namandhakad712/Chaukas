@@ -75,6 +75,30 @@ object ShieldHeartbeat {
         return java.io.File(context.filesDir, "models/decision_model_int4.onnx").exists()
     }
 
+    /**
+     * SPEC-v2.4 §1: Saturday-evening digest — WorkManager can't do "weekly
+     * ON A DAY", so compute the initial delay to the next Sat 18:00 and run
+     * a 7d period. Honest numbers from DayStats; deep-links to S15.
+     */
+    fun scheduleWeeklyDigest(context: Context) {
+        val p = context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+        if (!p.getBoolean("onboarding_done", false)) return
+        val now = java.util.Calendar.getInstance()
+        val next = (now.clone() as java.util.Calendar).apply {
+            set(java.util.Calendar.DAY_OF_WEEK, java.util.Calendar.SATURDAY)
+            set(java.util.Calendar.HOUR_OF_DAY, 18)
+            set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0)
+            if (timeInMillis <= now.timeInMillis) add(java.util.Calendar.DAY_OF_YEAR, 7)
+        }
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(
+            "weekly_digest", ExistingPeriodicWorkPolicy.KEEP,
+            PeriodicWorkRequestBuilder<DigestWorker>(7, TimeUnit.DAYS)
+                .setInitialDelay(next.timeInMillis - now.timeInMillis, TimeUnit.MILLISECONDS)
+                .build(),
+        )
+    }
+
     fun schedule(context: Context) {
         val p = context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
         if (!p.getBoolean("onboarding_done", false)) return  // fresh installs don't nag
@@ -93,6 +117,37 @@ object ChaukasChannelIds {
     const val ALERTS = "scam_alerts"
     const val ALERTS_SILENT = "scam_alerts_quiet"
     const val HEARTBEAT = "shield_heartbeat"
+}
+
+class DigestWorker(
+    context: Context,
+    params: WorkerParameters,
+) : CoroutineWorker(context, params) {
+
+    override suspend fun doWork(): Result {
+        val ctx = applicationContext
+        val p = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+        if (!p.getBoolean("onboarding_done", false)) return Result.success()
+        val wk = com.frugalshield.context.DayStats.last(ctx, 7)
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val notif = androidx.core.app.NotificationCompat.Builder(ctx, ChaukasChannelIds.HEARTBEAT)
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle("HAFTE KA HISAAB · ${wk.scanned} scanned · ${wk.blocked} blocked")
+            .setContentText("₹${wk.rupees} flagged demand this week. Tap for the full report.")
+            .setContentIntent(
+                android.app.PendingIntent.getActivity(
+                    ctx, 78,
+                    android.content.Intent(ctx, com.frugalshield.ui.MainActivity::class.java)
+                        .putExtra("goto", "weekly")
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP),
+                    android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT,
+                )
+            )
+            .setAutoCancel(true)
+            .build()
+        nm.notify(4003, notif)
+        return Result.success()
+    }
 }
 
 class HeartbeatWorker(

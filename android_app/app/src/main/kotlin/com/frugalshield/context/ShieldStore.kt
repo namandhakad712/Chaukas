@@ -71,6 +71,7 @@ object ShieldStore {
 
     /** Real receipt: ₹ demanded by a flagged message (extracted by the Guard). */
     fun addRupees(amount: Int) {
+        DayStats.bumpRupees(appCtx, amount)
         if (amount <= 0) return
         rupeesFlagged += amount
         appCtx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()

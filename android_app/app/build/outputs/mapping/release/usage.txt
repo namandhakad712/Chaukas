@@ -21762,7 +21762,6 @@ androidx.work.WorkRequest$Builder:
     public final androidx.work.WorkRequest$Builder setConstraints(androidx.work.Constraints)
     public androidx.work.WorkRequest$Builder setExpedited(androidx.work.OutOfQuotaPolicy)
     public final void setId$work_runtime_release(java.util.UUID)
-    public androidx.work.WorkRequest$Builder setInitialDelay(long,java.util.concurrent.TimeUnit)
     public androidx.work.WorkRequest$Builder setInitialDelay(java.time.Duration)
     public final androidx.work.WorkRequest$Builder setInitialRunAttemptCount(int)
     public final androidx.work.WorkRequest$Builder setInitialState(androidx.work.WorkInfo$State)
@@ -22327,6 +22326,17 @@ com.frugalshield.context.CoercionSignalTracker:
     private final boolean isBankAppForegroundRecently(long)
     static synthetic boolean isBankAppForegroundRecently$default(com.frugalshield.context.CoercionSignalTracker,long,int,java.lang.Object)
     public final void onForegroundPackage(java.lang.String)
+com.frugalshield.context.DayStats$Day:
+    public static final int $stable
+    public final java.lang.String component1()
+    public final int component2()
+    public final int component3()
+    public final int component4()
+com.frugalshield.context.DayStats:
+    public static final int $stable
+    private static final java.lang.String KEY
+    private static final int MAX_DAYS
+    private static final long MS_DAY
 com.frugalshield.context.RecentActivityStore$Entry:
     public static final int $stable
     public final long component1()
@@ -22398,6 +22408,10 @@ com.frugalshield.ml.DecisionResult:
     public static synthetic com.frugalshield.ml.DecisionResult copy$default(com.frugalshield.ml.DecisionResult,float,java.lang.String,float,long,long,java.lang.String,int,java.lang.Object)
     public final long getSessionLoadMs()
     public final java.lang.String getStage()
+com.frugalshield.ml.EngineDial:
+    public static final java.lang.String BALANCED
+    public static final java.lang.String CALM
+    public static final java.lang.String TENSE
 com.frugalshield.net.ApiClient:
     private static final java.lang.String CACHE_DIR
     private static final int CACHE_MAX_FILES
@@ -22487,6 +22501,8 @@ com.frugalshield.sys.CrashLog:
     public static final int $stable
     private static final long MAX_AGE_MS
     private static final int MAX_FILES
+com.frugalshield.sys.DigestWorker:
+    public static final int $stable
 com.frugalshield.sys.HeartbeatWorker:
     public static final int $stable
 com.frugalshield.sys.ModelTransfer$Progress:
@@ -22517,6 +22533,8 @@ com.frugalshield.sys.ShieldHeartbeat:
     public static final int $stable
     private static final long INTERVAL_H
     public static final java.lang.String WORK_NAME
+com.frugalshield.sys.ShieldTileService:
+    public static final int $stable
 com.frugalshield.sys.UpdateManager$UpdateInfo:
     public static final int $stable
     public synthetic void <init>(boolean,java.lang.String,java.lang.String,boolean,int,kotlin.jvm.internal.DefaultConstructorMarker)
@@ -22667,7 +22685,6 @@ com.frugalshield.ui.screens.VerdictData:
     public static synthetic com.frugalshield.ui.screens.VerdictData copy$default(com.frugalshield.ui.screens.VerdictData,java.lang.String,com.frugalshield.ui.kit.RiskLevel,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.util.List,java.lang.String,java.lang.String,int,java.lang.Object)
 com.frugalshield.ui.theme.BrandGround:
     public static final int $stable
-    public final long getCobaltBrightDark-0d7_KjU()
     public final long getCobaltBrightLight-0d7_KjU()
     public final long getIndigoDeepDark-0d7_KjU()
     public final long getIndigoDeepLight-0d7_KjU()
@@ -41222,8 +41239,8 @@ androidx.compose.runtime.snapshots.SnapshotStateMap:
     public static boolean removeValue$runtime_release()
 androidx.compose.runtime.snapshots.SnapshotStateMapKt:
     public static final synthetic java.lang.Object access$getSync$p()
-androidx.compose.runtime.snapshots.SnapshotStateObserver$$InternalSyntheticBackportWithForwarding$1$59cb5c35f53ed4d59544dbbd37a0e0bbdfabafaf53bf51b40a5ebb7341b8076d$0
-androidx.compose.runtime.snapshots.SnapshotStateObserver$$InternalSyntheticBackportWithForwarding$1$9b0922b9ec95764867416dbae9881444d938decaf069190bb379fcd0241ad06e$0
+androidx.compose.runtime.snapshots.SnapshotStateObserver$$InternalSyntheticBackportWithForwarding$2$59cb5c35f53ed4d59544dbbd37a0e0bbdfabafaf53bf51b40a5ebb7341b8076d$0
+androidx.compose.runtime.snapshots.SnapshotStateObserver$$InternalSyntheticBackportWithForwarding$2$9b0922b9ec95764867416dbae9881444d938decaf069190bb379fcd0241ad06e$0
 androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap:
     public static void clear()
     public static void clearObsoleteStateReads()
@@ -46435,7 +46452,6 @@ androidx.core.app.NotificationCompat$Builder:
     public int mVisibility
     public final void addAction(java.lang.String,android.app.PendingIntent)
     public final android.os.Bundle getExtras()
-    public final void setAutoCancel()
     public static androidx.core.app.NotificationCompat$Builder setCategory()
     public static androidx.core.app.NotificationCompat$Builder setContentIntent()
     public static androidx.core.app.NotificationCompat$Builder setContentText()
@@ -49476,7 +49492,7 @@ androidx.work.WorkManager$UpdateResult
 androidx.work.WorkManager:
     public abstract androidx.work.Operation enqueue()
     public abstract androidx.work.Operation enqueue$1()
-    public abstract androidx.work.Operation enqueueUniquePeriodicWork()
+    public abstract androidx.work.Operation enqueueUniquePeriodicWork(java.lang.String,androidx.work.PeriodicWorkRequest)
 androidx.work.WorkManagerInitializer:
     public static androidx.work.WorkManager create()
 androidx.work.WorkRequest$Builder:
@@ -49488,6 +49504,7 @@ androidx.work.WorkRequest$Builder:
     public abstract androidx.work.WorkRequest$Builder getThisObject$work_runtime_release()
     public abstract androidx.work.impl.model.WorkSpec getWorkSpec$work_runtime_release()
     public abstract androidx.work.WorkRequest$Builder setId()
+    public abstract androidx.work.WorkRequest$Builder setInitialDelay()
 androidx.work.WorkRequest$Companion
 androidx.work.WorkRequest:
     public static final androidx.work.WorkRequest$Companion Companion
@@ -49590,7 +49607,6 @@ androidx.work.impl.WorkManagerImpl:
     public static androidx.work.Operation cancelWorkById()
     public static androidx.work.impl.WorkContinuationImpl createWorkContinuationForUniquePeriodicWork()
     public final androidx.work.Operation enqueue$1()
-    public final androidx.work.Operation enqueueUniquePeriodicWork()
     public static android.content.Context getApplicationContext()
     public static androidx.work.Configuration getConfiguration()
     public static androidx.work.impl.utils.PreferenceUtils getPreferenceUtils()
@@ -50036,15 +50052,29 @@ com.frugalshield.context.CoercionSignalTracker:
     public final android.telecom.TelecomManager telecomManager
     public final kotlin.Lazy usageStats$delegate
     public static void listenCallState()
+com.frugalshield.context.DayStats$Day:
+    static void <clinit>()
+    public static com.frugalshield.context.DayStats$Day copy()
+    public final int getBlocked()
+    public static java.lang.String getDate()
+    public final int getRupees()
+    public final int getScanned()
+com.frugalshield.context.DayStats$write$1:
+    public static java.lang.CharSequence invoke$4()
+com.frugalshield.context.DayStats:
+    public static final com.frugalshield.context.DayStats INSTANCE
+    static void <clinit>()
+    public static void bumpRupees()
+    public static java.lang.String today()
 com.frugalshield.context.RecentActivityStore$Entry:
     static void <clinit>()
     public final java.lang.String getSource()
 com.frugalshield.context.RecentActivityStore$append$1:
-    public static java.lang.CharSequence invoke$4()
+    public static java.lang.CharSequence invoke$5()
 com.frugalshield.context.RecentActivityStore$append$2:
-    public final java.lang.CharSequence invoke$5()
+    public final java.lang.CharSequence invoke$6()
 com.frugalshield.context.RecentActivityStore$pruneTitles$1:
-    public final java.lang.CharSequence invoke$5()
+    public final java.lang.CharSequence invoke$6()
 com.frugalshield.context.RecentActivityStore:
     public static final com.frugalshield.context.RecentActivityStore INSTANCE
     static void <clinit>()
@@ -50062,6 +50092,7 @@ com.frugalshield.context.ShieldStore:
     public static boolean getNotifAlarm()
     public static boolean getNotifQuiet()
     public static java.lang.Boolean getPolarityDark()
+    public static int getRupeesFlagged()
     public static boolean quietHoursActive()
     public static void setEngineMode()
     public static void setInfRuns(int)
@@ -50111,8 +50142,13 @@ com.frugalshield.ml.DecisionResult:
     public static java.lang.String getScamCategory()
     public static float getScamProbability()
     public final boolean isScam()
+com.frugalshield.ml.EngineDial:
+    public static final int $stable
+    public static final com.frugalshield.ml.EngineDial INSTANCE
+    public static java.util.List getALL()
+    public static float threshold()
 com.frugalshield.net.ApiClient$cacheKeyFile$1:
-    public final java.lang.CharSequence invoke$6()
+    public final java.lang.CharSequence invoke$7()
 com.frugalshield.net.ApiClient:
     public static final int $stable
     public static final com.frugalshield.net.ApiClient INSTANCE
@@ -50161,11 +50197,12 @@ com.frugalshield.online.KeyStoreHelper:
     public static final com.frugalshield.online.KeyStoreHelper INSTANCE
     static void <clinit>()
     public static boolean configWiped()
+    public static java.lang.String engineDial(android.content.Context)
     public static com.frugalshield.online.EngineMode engineMode(android.content.Context)
     public static java.lang.String languageTag()
     public static android.content.SharedPreferences plain()
-    public static androidx.security.crypto.EncryptedSharedPreferences prefs(android.content.Context)
     public static void saveOnlineConfig()
+    public static void setEngineDial()
     public static void setEngineMode()
     public static void setLanguageTag()
 com.frugalshield.online.OnlineScamAi:
@@ -50204,6 +50241,8 @@ com.frugalshield.sys.CrashLog:
     public static void markAllSeen()
     public static void prune()
     public static void share()
+com.frugalshield.sys.DigestWorker:
+    static void <clinit>()
 com.frugalshield.sys.HeartbeatWorker:
     static void <clinit>()
 com.frugalshield.sys.ModelTransfer$Progress:
@@ -50223,7 +50262,7 @@ com.frugalshield.sys.ModelTransfer$registerCompletionHook$1$1$onReceive$1:
     public int label
     public final java.lang.Object invoke$3()
 com.frugalshield.sys.ModelTransfer$verifyAndInstall$hex$1:
-    public final java.lang.CharSequence invoke$6()
+    public final java.lang.CharSequence invoke$7()
 com.frugalshield.sys.ModelTransfer:
     public static final int $stable
     public static boolean isPublished()
@@ -50239,6 +50278,9 @@ com.frugalshield.sys.ShieldHeartbeat:
     public static void stampCheck()
     public static void stampOk()
     public static java.util.List vitals()
+com.frugalshield.sys.ShieldTileService:
+    static void <clinit>()
+    public static void render()
 com.frugalshield.sys.UpdateManager$UpdateInfo:
     static void <clinit>()
     public static boolean getAvailable()
@@ -50648,23 +50690,27 @@ com.frugalshield.ui.screens.LifeScreensKt$SettingRow$2:
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$1$1:
     public final synthetic androidx.compose.foundation.layout.RowScope $this_SettingRow
     public final void invoke()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$10$1:
-    public final void invoke()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$10$2:
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$10$1$1:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$10:
     public final void invoke$67()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$12$1$1:
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$11$1:
     public final void invoke()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$12:
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$11$2:
+    public final void invoke()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$11:
     public final void invoke$67()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$13$1$1:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$13:
     public final void invoke$67()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$14$1:
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$14$1$1:
     public final void invoke()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$15:
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$14:
+    public final void invoke$67()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$15$1:
+    public final void invoke()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$16:
     public static void invoke$69()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$1:
     public final void invoke$67()
@@ -50672,19 +50718,19 @@ com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$2$1:
     public final void invoke$21()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$2:
     public final void invoke$67()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$3$1:
-    public final void invoke$64()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$3$1$1$1:
+    public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$3:
     public final void invoke$67()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$4$1$1:
-    public final void invoke()
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$4$1:
+    public final void invoke$64()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$4:
     public final void invoke$67()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$5$1$1:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$5:
     public final void invoke$67()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$6$1:
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$6$1$1:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$6:
     public final void invoke$67()
@@ -50692,7 +50738,7 @@ com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$7$1:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$7:
     public final void invoke$67()
-com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$8$1$1:
+com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$8$1:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$SettingsScreen$1$1$8:
     public final void invoke$67()
@@ -50721,15 +50767,17 @@ com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$1$1$1$2:
     public final void invoke$21()
 com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$1$1:
     public final void invoke$63()
-com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$2$1$2:
+com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$2:
     public final void invoke()
-com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$2$1:
+com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$3$1$2:
+    public final void invoke()
+com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$3$1:
     public final void invoke$63()
-com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$3$1$1:
+com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$4$1$1:
     public final void invoke$64()
-com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$3$2$1:
+com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$4$2$1:
     public final void invoke()
-com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$3:
+com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$1$4:
     public final void invoke$63()
 com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$1$2$1$1:
     public final void invoke$68()
@@ -50738,7 +50786,7 @@ com.frugalshield.ui.screens.LifeScreensKt$TrustedScreen$2:
 com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$1:
     public final androidx.compose.runtime.DisposableEffectResult invoke()
 com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$2$1$4$text$1$1:
-    public static java.lang.CharSequence invoke$7()
+    public static java.lang.CharSequence invoke$8()
 com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$2$1$4:
     public final void invoke()
 com.frugalshield.ui.screens.LifeScreensKt$WeeklyScreen$2$2$1$1:
@@ -50754,19 +50802,20 @@ com.frugalshield.ui.screens.LifeScreensKt$WhenMappings
 com.frugalshield.ui.screens.LifeScreensKt$onResumeTick$1:
     public final androidx.compose.runtime.DisposableEffectResult invoke()
 com.frugalshield.ui.screens.LifeScreensKt:
-    public static final boolean PrivacyScreen$lambda$113(androidx.compose.runtime.MutableState)
-    public static final int SettingsScreen$lambda$94$lambda$91$lambda$73(androidx.compose.runtime.MutableState)
-    public static final boolean SettingsScreen$lambda$94$lambda$91$lambda$76(androidx.compose.runtime.MutableState)
-    public static final boolean SettingsScreen$lambda$94$lambda$91$lambda$79(androidx.compose.runtime.MutableState)
-    public static final int TrustedScreen$lambda$96(androidx.compose.runtime.MutableState)
+    public static final boolean PrivacyScreen$lambda$120(androidx.compose.runtime.MutableState)
+    public static final int SettingsScreen$lambda$100$lambda$97$lambda$75(androidx.compose.runtime.MutableState)
+    public static final boolean SettingsScreen$lambda$100$lambda$97$lambda$78(androidx.compose.runtime.MutableState)
+    public static final boolean SettingsScreen$lambda$100$lambda$97$lambda$81(androidx.compose.runtime.MutableState)
+    public static final int SettingsScreen$lambda$100$lambda$97$lambda$85(androidx.compose.runtime.MutableState)
+    public static final int TrustedScreen$lambda$102(androidx.compose.runtime.MutableState)
     public static final int WeeklyScreen$lambda$42(androidx.compose.runtime.MutableState)
     public static final void access$FamilyScreen$lambda$19(androidx.compose.runtime.MutableState,boolean)
     public static final void access$FamilyScreen$lambda$22(androidx.compose.runtime.MutableState,boolean)
-    public static final boolean access$ProviderSheet$lambda$132(androidx.compose.runtime.MutableState)
-    public static final void access$SettingsScreen$lambda$94$lambda$91$lambda$74(androidx.compose.runtime.MutableState,int)
-    public static final void access$SettingsScreen$lambda$94$lambda$91$lambda$77(androidx.compose.runtime.MutableState)
-    public static final void access$SettingsScreen$lambda$94$lambda$91$lambda$80(androidx.compose.runtime.MutableState)
-    public static final void access$SettingsScreen$lambda$94$lambda$91$lambda$87(androidx.compose.runtime.MutableState,boolean)
+    public static final boolean access$ProviderSheet$lambda$139(androidx.compose.runtime.MutableState)
+    public static final void access$SettingsScreen$lambda$100$lambda$97$lambda$76(androidx.compose.runtime.MutableState,int)
+    public static final void access$SettingsScreen$lambda$100$lambda$97$lambda$79(androidx.compose.runtime.MutableState)
+    public static final void access$SettingsScreen$lambda$100$lambda$97$lambda$82(androidx.compose.runtime.MutableState)
+    public static final void access$SettingsScreen$lambda$100$lambda$97$lambda$93(androidx.compose.runtime.MutableState,boolean)
     public static final int onResumeTick$lambda$1(androidx.compose.runtime.MutableState)
 com.frugalshield.ui.screens.NotifTpl:
     public static java.lang.String getBody()
@@ -50871,7 +50920,7 @@ com.frugalshield.ui.screens.ShieldScreensKt$FeedScreen$2$3$1:
     public final void invoke$68()
 com.frugalshield.ui.screens.ShieldScreensKt$FeedScreen$3:
     public final void invoke$2()
-com.frugalshield.ui.screens.ShieldScreensKt$FeedScreen$lambda$64$$inlined$sortedByDescending$1:
+com.frugalshield.ui.screens.ShieldScreensKt$FeedScreen$lambda$65$$inlined$sortedByDescending$1:
     public void <init>()
 com.frugalshield.ui.screens.ShieldScreensKt$FilterRow$1$1$1$1:
     public final void invoke()
@@ -50964,16 +51013,16 @@ com.frugalshield.ui.screens.ShieldScreensKt$VerdictLayout$2:
     public final void invoke$2()
 com.frugalshield.ui.screens.ShieldScreensKt$WhenMappings
 com.frugalshield.ui.screens.ShieldScreensKt:
-    public static final int FeedScreen$lambda$58(androidx.compose.runtime.MutableState)
-    public static final java.lang.String FeedScreen$lambda$66(androidx.compose.runtime.MutableState)
+    public static final int FeedScreen$lambda$59(androidx.compose.runtime.MutableState)
+    public static final java.lang.String FeedScreen$lambda$67(androidx.compose.runtime.MutableState)
     public static final java.lang.String HomeScreen$lambda$20(androidx.compose.runtime.MutableState)
-    public static final boolean access$PanicScreen$lambda$127(androidx.compose.runtime.MutableState)
-    public static final void access$PanicScreen$lambda$128(androidx.compose.runtime.MutableState,boolean)
-    public static final boolean access$VerdictDemoScreen$lambda$100(androidx.compose.runtime.MutableState)
-    public static final boolean access$VerdictDemoScreen$lambda$103(androidx.compose.runtime.MutableState)
-    public static final boolean access$VerdictDemoScreen$lambda$97(androidx.compose.runtime.MutableState)
-    public static final boolean access$VerdictEntryScreen$lambda$112(androidx.compose.runtime.MutableState)
-    public static final boolean access$VerdictEntryScreen$lambda$115(androidx.compose.runtime.MutableState)
+    public static final boolean access$PanicScreen$lambda$128(androidx.compose.runtime.MutableState)
+    public static final void access$PanicScreen$lambda$129(androidx.compose.runtime.MutableState,boolean)
+    public static final boolean access$VerdictDemoScreen$lambda$101(androidx.compose.runtime.MutableState)
+    public static final boolean access$VerdictDemoScreen$lambda$104(androidx.compose.runtime.MutableState)
+    public static final boolean access$VerdictDemoScreen$lambda$98(androidx.compose.runtime.MutableState)
+    public static final boolean access$VerdictEntryScreen$lambda$113(androidx.compose.runtime.MutableState)
+    public static final boolean access$VerdictEntryScreen$lambda$116(androidx.compose.runtime.MutableState)
 com.frugalshield.ui.screens.VerdictData:
     public static java.lang.String getBody()
     public static java.lang.String getFrom()
@@ -50987,7 +51036,6 @@ com.frugalshield.ui.screens.VerdictData:
     public static java.lang.String getVia()
 com.frugalshield.ui.theme.BrandGround:
     public static final com.frugalshield.ui.theme.BrandGround INSTANCE
-    public static final long cobaltBrightDark
     public static final long cobaltBrightLight
     public static final long indigoDeepDark
     public static final long indigoDeepLight
@@ -50995,6 +51043,7 @@ com.frugalshield.ui.theme.BrandGround:
     public static final long periwinkleLight
     public static long getAmberDark-0d7_KjU()
     public static long getAmberLight-0d7_KjU()
+    public static long getCobaltBrightDark-0d7_KjU()
     public static long getCobaltDark-0d7_KjU()
     public static long getCobaltLight-0d7_KjU()
     public static long getGreenDark-0d7_KjU()
@@ -52976,7 +53025,7 @@ kotlin.collections.AbstractList:
     static void <clinit>()
 kotlin.collections.AbstractMap$Companion
 kotlin.collections.AbstractMap$toString$1:
-    public final java.lang.CharSequence invoke$5()
+    public final java.lang.CharSequence invoke$6()
 kotlin.collections.AbstractMap:
     public static final kotlin.collections.AbstractMap$Companion Companion
     static void <clinit>()

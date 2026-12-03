@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity() {
         val firstRun = getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
             .getBoolean("onboarding_done", false).not()
         setContent {
-            ChaukasGraph(startOnHome = !firstRun, alertRoute = gotoRoute?.takeIf { it in setOf("home", "feed", "family", "more") })
+            ChaukasGraph(startOnHome = !firstRun, alertRoute = gotoRoute?.takeIf { it in setOf("home", "feed", "family", "more", "weekly") })
         }
     }
 

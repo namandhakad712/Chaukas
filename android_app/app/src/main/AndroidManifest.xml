@@ -24,6 +24,16 @@
 
         <!-- Stage 1+2 pipeline entry: local-first notification inspection. -->
         <service
+            android:name=".sys.ShieldTileService"
+            android:exported="true"
+            android:icon="@android:drawable/ic_secure"
+            android:label="Chaukas Shield"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
             android:name=".service.ScamNotificationGuard"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"

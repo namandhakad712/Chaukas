@@ -626,8 +626,11 @@ fun HomeScreen(go: (String) -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // SPEC-v2.4 §1: TODAY means today — the date-keyed ring, not the
+            // since-install counters this line used to mislabel
+            val today = remember(tick) { com.frugalshield.context.DayStats.last(ctx, 1) }
             MonoText(
-                "TODAY · $scanned SCANNED · $blocked BLOCKED · $money",
+                "TODAY · ${today.scanned} SCANNED · ${today.blocked} BLOCKED · ${formatRupeesLakh(today.rupees)}",
                 size = 9, tracking = 0.12f,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

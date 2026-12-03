@@ -131,6 +131,16 @@ class CoreLogicTest {
     // ── Stage-1 engine buckets (deterministic, no network, no model) ──
 
     @Test
+    fun engine_dial_thresholds_pin_the_three_stops() {
+        // SPEC-v2.4 §4: BALANCED must stay exactly the calibrated 0.60 —
+        // the dial changes the operating point, never silently the default
+        assertEquals(0.70f, com.frugalshield.ml.EngineDial.threshold("CALM"))
+        assertEquals(0.60f, com.frugalshield.ml.EngineDial.threshold("BALANCED"))
+        assertEquals(0.50f, com.frugalshield.ml.EngineDial.threshold("TENSE"))
+        assertEquals(0.60f, com.frugalshield.ml.EngineDial.threshold("garbage"))
+    }
+
+    @Test
     fun stage1_url_pressure_is_never_benign() {
         // QA re-audit finding: the Malicious bucket is narrower than a bare
         // URL — such text falls to NeedsNeural, where the rules-only priors

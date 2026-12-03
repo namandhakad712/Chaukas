@@ -28,8 +28,6 @@ Marking id:view_tree_on_back_pressed_dispatcher_owner:2131361974 reachable: refe
 Marking dimen:abc_config_prefDialogWidth:2131165207 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_cascading_menu_item_layout:2131558411 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_popup_menu_header_item_layout:2131558418 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:about_how_title:2131689502 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:settings_about_oss:2131689638 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:actionBarPopupTheme:2130968579 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:panelMenuListTheme:2130968780 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking style:Theme_AppCompat_CompactMenu:2131755256 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -112,6 +110,7 @@ Marking layout:abc_list_menu_item_checkbox:2131558414 reachable: referenced from
 Marking layout:abc_list_menu_item_icon:2131558415 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:autoCompleteTextViewStyle:2130968623 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:alertDialogStyle:2130968615 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:pooling_container_listener_holder_tag:2131361911 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking bool:workmanager_test_configuration:2131034117 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:notif_channel_desc:2131689607 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:view_tree_lifecycle_owner:2131361973 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -235,10 +234,11 @@ Marking string:about_measured_title:2131689504 reachable: referenced from /home/
 Marking string:about_measured_body:2131689503 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:about_how_body:2131689501 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking style:Theme_AppCompat_Empty:2131755268 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:about_how_title:2131689502 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:settings_about_oss:2131689638 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_action_menu_layout:2131558403 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_action_menu_item_layout:2131558402 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_state_description:2131361954 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:pooling_container_listener_holder_tag:2131361911 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:default_popup_window_title:2131689525 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 android.content.res.Resources#getIdentifier present: true
 Web content present: false
@@ -271,9 +271,9 @@ left
 notnull
 Strategy.HighQuality
 status_
-DOMAIN
 WorkForegroundRunnable
 setNextSelectedPositionInt
+DOMAIN
 role
 S_RESUMING_BY_RCV
 emoji2.text.DefaultEmojiConfig
@@ -346,8 +346,8 @@ Rgb
 list
 UNSET_PRIMARY_NAV
 HybridRouter
-₹
 WEBGPU
+₹
 keyMaterialType_
 End
 SHA512
@@ -368,8 +368,8 @@ RESULT_DELETE_SKIP_FILE_SUCCESS
 SDK_INT
 WordBreak.None
 provider
-kotlinx.coroutines.main.delay
 LATENCY
+kotlinx.coroutines.main.delay
 FIXED32_LIST_PACKED
 navigationBars
 jobscheduler
@@ -542,6 +542,7 @@ input
 ORT_LOGGING_LEVEL_WARNING
 remoteInputs
 SupportMenuInflater
+CALM
 /systemone
 kotlin.collections.MutableMap.Mutable...
 Spinner
@@ -619,8 +620,8 @@ Enter
 UpdateManager
 current.work
 ORB
-CONTROL
 INTERRUPTED_RCV
+CONTROL
 MESSAGE_LIST
 कस
 font_variation_settings
@@ -644,8 +645,8 @@ androidx.content.action.LOAD_EMOJI_FONT
 Password
 SeekBar
 gold_bench_sample.txt
-https://github.com/namandhakad712/Cha...
 EXTRA_SKIP_FILE_OPERATION
+https://github.com/namandhakad712/Cha...
 captionBar
 pair
 generic
@@ -735,13 +736,13 @@ ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT8E...
 SENSITIVITY
 Bevel
 RESULT_INSTALL_SUCCESS
-ENABLE_ON_SUBGRAPH
 Send
+ENABLE_ON_SUBGRAPH
 Bytes
 CollectionItemInfo
 ConstraintTracker
-BoundReached
 pehle
+BoundReached
 uimode
 klass
 keyId_
@@ -761,8 +762,8 @@ android.support.action.showsUserInter...
 androidx.work.impl.workers.Constraint...
 ACTION_EXECUTION_COMPLETED
 ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT16
-ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT64
 चौक
+ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT64
 digital_arrest
 ASSAMESE
 runnableScheduler
@@ -777,8 +778,8 @@ INT32_LIST_PACKED
 LineHeightStyle.Trim.None
 RESUME
 /chat/completions
-RISKY
 findViewByAccessibilityIdTraversal
+RISKY
 Idle
 HardLight
 SINT64_LIST_PACKED
@@ -846,13 +847,13 @@ stat_net_cache_hit
 Wrap
 getEmojiConsistencySet
 BLOCKED
-₹%.1fCr
 DROP_LATEST
-SHORTENER
+₹%.1fCr
 ExitTransition.KeepUntilTransitionsFi...
-DELIVERY
+SHORTENER
 FAMILY
 startDestination
+DELIVERY
 $token
 onBackInvokedDispatcher
 composition
@@ -873,6 +874,7 @@ stage
 CANCEL
 DmlExecutionProvider
 RULES
+ds_ring
 SYSTEM
 missingDelimiterValue
 CancelTraversal
@@ -980,8 +982,8 @@ primary.prof
 last_force_stop_ms
 OUTLINE_DANGER
 upi
-html_url
 context.cacheDir
+html_url
 ORT_LOGGING_LEVEL_INFO
 messages
 arch_disk_io_
@@ -1061,8 +1063,8 @@ TopLeft
 sendersAndCloseStatus$volatile
 Accept
 androidx.room.IMultiInstanceInvalidat...
-PROOF
 stat_net_fail
+PROOF
 separator
 feed
 inbox_ledger
@@ -1088,9 +1090,10 @@ STARTED
 Round
 Inactive
 NeverEqualPolicy
+timeUnit
 MenuItemCompat
-BrdcstRcvrCnstrntTrckr
 KANNADA
+BrdcstRcvrCnstrntTrckr
 DONE_RCV
 Error
 thread
@@ -1110,8 +1113,8 @@ SINT32_LIST
 02
 PUBLICATION
 03
-apiKey
 navigationBarsIgnoringVisibility
+apiKey
 argumentName
 04
 BASIC_OPT
@@ -1121,6 +1124,7 @@ online_model_calls
 Dialog:
 constraints
 crash
+engine_dial
 observer
 Unknown
 java.lang.Long
@@ -1229,6 +1233,7 @@ SetProgress
 stat_corrected_suppressed
 summary
 registry
+BALANCED
 _decisionAndIndex$volatile
 repeatIntervalTimeUnit
 debug.layout
@@ -1300,8 +1305,8 @@ event
 SOURCE_INPUT_METHOD
 entry/
 encryptedKeyset_
-DARK
 attention_mask
+DARK
 MODEL
 PENDING
 WorkManagerImpl
@@ -1372,6 +1377,7 @@ ACTION_CUT
 type.googleapis.com/google.crypto.tin...
 Strictness.Unspecified
 kotlin.Byte
+TENSE
 network
 _parentHandle$volatile
 array
@@ -1439,8 +1445,8 @@ LayingOut
 MESSAGE
 ContentOrLtr
 NNAPI
-CUSTOM
 LocalInputManager
+CUSTOM
 EmojiCompat.EmojiCompatInitializer.run
 hmacKeyFormat_
 FLAGGED
@@ -1463,8 +1469,8 @@ Initial
 Startup
 acc
 Email
-Chaukas
 /proc/self/status
+Chaukas
 androidx.profileinstaller.action.SKIP...
 Miter
 ગુજરાતી
@@ -1476,9 +1482,9 @@ typeUrl_
 RESULT_OK
 androidx.core.view.inputmethod.Editor...
 ALLOW
-polarity
 inputMergerClassName
 _resumed$volatile
+polarity
 notif_quiet
 index_
 LIGHT
@@ -1576,8 +1582,8 @@ system
 /ai/onnxruntime/native/
 x64
 com.google.crypto.tink.shaded.protobu...
-FLOA
 insertIndex
+FLOA
 RESULT_NOT_WRITABLE
 .dp
 UNKNOWN_HASH
@@ -1594,8 +1600,8 @@ CASCADE
 ONNX_TENSOR_ELEMENT_DATA_TYPE_INT32
 ProcessorForegroundLck
 URI
-URL
 valueVector
+URL
 FAKE_KYC
 LocalViewConfiguration
 verdict/upi
@@ -1609,12 +1615,12 @@ kotlin.Long
 androidx.view.accessibility.Accessibi...
 Style
 Completing
-UPDATE
 networkCallback
+UPDATE
 SAVE
 onnxruntime_providers_dnnl
-trusted_senders
 ALIGN_LEFT
+trusted_senders
 Focused
 head$volatile
 p95_ms
@@ -1630,8 +1636,8 @@ future
 NavUtils
 anchor
 x86
-16:20
 Xyz
+16:20
 DESTROYED
 androidx.core.app.extra.COMPAT_TEMPLATE
 ATOMIC
@@ -1696,8 +1702,8 @@ Phone
 row
 wakeLock
 Modifier
-ON
 $checking$delegate
+ON
 Collapse
 Conscrypt
 arrayBaseOffset
@@ -1734,8 +1740,8 @@ KEY_NETWORK_STATE_PROXY_ENABLED
 androidx.compose.ui.platform.AndroidC...
 HYBRID
 app
-QR
 models
+QR
 device_id
 maxState
 outputPrefixType_
@@ -1783,11 +1789,11 @@ EP_SUPPORTED_PREFER_RECOMPILATION
 THREATS
 ORT_NOT_FOUND
 kotlin.Char
-ACTION_ARGUMENT_EXTEND_SELECTION_BOOLEAN
 triggerType
+ACTION_ARGUMENT_EXTEND_SELECTION_BOOLEAN
 Sp
-19:12
 SrcOver
+19:12
 PARALLEL
 اردو
 dimen
@@ -1807,8 +1813,8 @@ view
 peak_rss_mb
 ViewCompat
 Disabled
-US
 testTag
+US
 XNNPACK
 unreachable
 LAYOUT_OPT
@@ -1836,8 +1842,8 @@ android
 java.lang.module.ModuleDescriptor
 PARCEL_CUSTOMS
 sQLiteDatabase
-SrcIn
 PROTECT
+SrcIn
 Justify
 LineThrough
 TINK
@@ -1870,8 +1876,8 @@ KEY_START_ID
 android.intent.action.VIEW
 window
 json_object
-Cancelling
 DISARMED
+Cancelling
 workTaskExecutor.serialTaskExecutor
 sendSegment$volatile
 criteria
@@ -1921,6 +1927,7 @@ LAZY
 mContentInsets
 resuming_sender
 ENUM_LIST
+dial
 internalOpenHelper
 java.util.Map$Entry
 more
@@ -1940,16 +1947,16 @@ ForceStopRunnable
 EP_SUPPORTED_OPTIMAL
 kotlinx.coroutines.fast.service.loader
 trackers
-arrest
 requires_storage_not_low
+arrest
 EmojiCompatInitializer
 stat_rs_flagged
 insets
 kotlin.Any
 ACTION_DELAY_MET
 onnxruntime_providers_shared
-20:58
 KEY_COMPONENT_ACTIVITY_REGISTERED_RCS
+20:58
 ThemeUtils
 mean_ms
 backStackEntryId
@@ -2052,8 +2059,8 @@ getSuppressed
 DOUBLE_LIST_PACKED
 CREATE_MLPROGRAM
 ACTION_UNKNOWN
-AUTHORITY_IMPERSONATION
 defaultLifecycleObserver
+AUTHORITY_IMPERSONATION
 FLAG_CONVERT_TO_PLAIN_TEXT
 SOURCE_PROCESS_TEXT
 AAJ
@@ -2065,8 +2072,8 @@ panic
 UNKNOWN_PREFIX
 ar
 kotlin.Unit
-kotlinx.coroutines.scheduler.resoluti...
 as
+kotlinx.coroutines.scheduler.resoluti...
 SUCCEEDED
 kotlin.jvm.internal.StringCompanionOb...
 XCHACHA20_POLY1305
@@ -2141,8 +2148,8 @@ Failed
 Color
 en
 EP_NOT_APPLICABLE
-NonDisposableHandle
 HINDI
+NonDisposableHandle
 13:09
 ApiClient
 EnqueueRunnable
@@ -2168,8 +2175,8 @@ putLong
 recent_block_
 content
 timeout
-LOAN
 HMACSHA512
+LOAN
 Number
 android:menu:actionviewstates:
 Hue
@@ -2184,8 +2191,8 @@ false
 getDeclaredMethod
 newArray
 Middle
-PendingWork
 gu
+PendingWork
 cold_start
 GRANT
 referenceColumnNames
@@ -2196,8 +2203,8 @@ TREAT_AS_VIEW_TREE_APPEARED
 ACTION_MOVE_WINDOW
 android.support.text.emoji.emojiCompa...
 input_ids
-configName_
 hi
+configName_
 index_Dependency_prerequisite_id
 TEXT
 invoke
@@ -2229,8 +2236,8 @@ Ready
 getInt
 verdict
 columnsMap.values
-OpenAI
 kotlin.jvm.internal.
+OpenAI
 Cmyk
 Map
 charset
@@ -2250,8 +2257,8 @@ bundle
 table
 type.googleapis.com/google.crypto.tin...
 keyManagerVersion_
-SCANNED
 session_last_tab
+SCANNED
 kn
 GROUP_LIST
 ENGLISH
@@ -2333,8 +2340,8 @@ NO_LINK
 COROUTINE_SUSPENDED
 config_viewMinRotaryEncoderFlingVelocity
 10.
-resolvedCompositionContext
 $tick
+resolvedCompositionContext
 MenuItemImpl
 pa
 android.widget.
@@ -2347,8 +2354,9 @@ APK
 AutoCompleteTextView
 ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT8E5M2
 EditableText
-investment_job
+weekly_digest
 onboarding_done
+investment_job
 show_demo_corpus
 createAsync
 .Companion
@@ -2455,8 +2463,8 @@ NOW
 NOT_IN_STACK
 closeHandler$volatile
 viewModel
-UTILITY
 Mirror
+UTILITY
 MULTILINE
 desc
 AlertActionReceiver
@@ -2543,8 +2551,8 @@ ColorAnimation
 HYBRID_BOTH
 get
 .local
-telecom
 c.columnNames
+telecom
 power
 java.lang.Number
 verdict/otp
@@ -2557,13 +2565,14 @@ token
 initializer
 android.view.accessibility.extra.DATA...
 LocalTextToolbar
-android.settings.REQUEST_IGNORE_BATTE...
 elements
+android.settings.REQUEST_IGNORE_BATTE...
 backoff_delay_duration
 URI_MASKABLE
+తెలుగు
 ON_CREATE
 SelectionEnd
-తెలుగు
+date
 ENQUEUED
 argument
 data
@@ -2577,15 +2586,15 @@ LocalUriHandler
 0000000000000000000000000000000000000...
 ORT_INVALID_GRAPH
 org.huggingface.tokenizers.Tokenizer
-https://api.github.com/repos/namandha...
 tag
+https://api.github.com/repos/namandha...
 FIXED64_LIST_PACKED
 Inherit
 frugalshield_blocklist
 EmojiCompat.FontRequestEmojiCompatCon...
-localhost
 SYNCHRONIZED
 PageUp
+localhost
 backoff_policy
 NotReady
 ONNX_TENSOR_ELEMENT_DATA_TYPE_DOUBLE
@@ -2618,8 +2627,8 @@ ORT_EP_FAIL
 CopyText
 alarm
 kotlin.collections.Set
-android.intent.action.SEND
 SEQUENTIAL
+android.intent.action.SEND
 androidx.activity.result.contract.ext...
 CPU_AND_GPU
 factory
@@ -2646,8 +2655,8 @@ boolean
 FIX
 migrations
 run_in_foreground
-update_latest_url
 FLOAT_LIST_PACKED
+update_latest_url
 SrcAtop
 arguments
 Popup:
@@ -3001,6 +3010,10 @@ Marking attr:windowMinWidthMajor:2130968884 used because it matches string pool 
 Marking attr:windowMinWidthMinor:2130968885 used because it matches string pool constant window
 Marking attr:windowNoTitle:2130968886 used because it matches string pool constant window
 Marking attr:itemPadding:2130968739 used because it matches string pool constant item
+Marking attr:dialogCornerRadius:2130968683 used because it matches string pool constant dial
+Marking attr:dialogPreferredPadding:2130968684 used because it matches string pool constant dial
+Marking attr:dialogTheme:2130968685 used because it matches string pool constant dial
+Marking id:dialog_button:2131361872 used because it matches string pool constant dial
 Marking color:notification_action_color_filter:2131099715 used because it matches string pool constant notification
 Marking color:notification_icon_bg_color:2131099716 used because it matches string pool constant notification
 Marking dimen:notification_action_icon_size:2131165281 used because it matches string pool constant notification

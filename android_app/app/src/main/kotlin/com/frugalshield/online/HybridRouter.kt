@@ -196,7 +196,11 @@ object HybridRouter {
                 val fusedProb = maxOf(local.probability, if (online.isScam) online.confidence else 0f)
                 return local.copy(
                     probability = fusedProb,
-                    isScam = fusedProb >= DecisionResult.DECISION_THRESHOLD,
+                    // SPEC-v2.4 §4: the dial, not a constant — BALANCED keeps
+                    // the calibrated 0.60 exactly
+                    isScam = fusedProb >= com.frugalshield.ml.EngineDial.threshold(
+                        KeyStoreHelper.engineDial(context)
+                    ),
                     path = Path.HYBRID_BOTH,
                     explanation = if (online.explanation.isNotBlank()) online.explanation else local.explanation,
                     latencyMs = System.currentTimeMillis() - t0,

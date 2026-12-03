@@ -511,6 +511,7 @@
 -keep class com.frugalshield.benchmark.BenchReceiver { <init>(); }
 -keep class com.frugalshield.service.AlertActionReceiver { <init>(); }
 -keep class com.frugalshield.service.ScamNotificationGuard { <init>(); }
+-keep class com.frugalshield.sys.ShieldTileService { <init>(); }
 -keep class com.frugalshield.ui.MainActivity { <init>(); }
 -keep class android.widget.Space { <init>(android.content.Context, android.util.AttributeSet); }
 

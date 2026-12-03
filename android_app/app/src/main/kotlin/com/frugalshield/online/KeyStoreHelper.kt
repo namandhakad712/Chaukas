@@ -130,7 +130,21 @@ object KeyStoreHelper {
         context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
             .getBoolean("config_wiped", false)
 
+    fun engineDial(context: Context): String =
+        prefs(context).getString("engine_dial", com.frugalshield.ml.EngineDial.BALANCED)
+            ?: com.frugalshield.ml.EngineDial.BALANCED
+
+    fun setEngineDial(context: Context, dial: String) {
+        prefs(context).edit().putString("engine_dial", dial).apply()
+    }
+
     fun bumpCounter(context: Context, key: String) {
+        // SPEC-v2.4 §1: the date-keyed ring rides the SAME choke points —
+        // "TODAY" receipts can never drift from lifetime counters again
+        when (key) {
+            "stat_scanned" -> com.frugalshield.context.DayStats.bump(context, 0)
+            "stat_blocked" -> com.frugalshield.context.DayStats.bump(context, 1)
+        }
         plain(context).edit().putInt(key, plain(context).getInt(key, 0) + 1).apply()
     }
 

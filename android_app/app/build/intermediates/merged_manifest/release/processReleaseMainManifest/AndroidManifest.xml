@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.frugalshield"
-    android:versionCode="9"
-    android:versionName="2.3.0" >
+    android:versionCode="10"
+    android:versionName="2.4.0" >
 
     <uses-sdk
         android:minSdkVersion="29"
@@ -44,6 +44,16 @@
         android:theme="@style/Theme.FrugalShield" >
 
         <!-- Stage 1+2 pipeline entry: local-first notification inspection. -->
+        <service
+            android:name="com.frugalshield.sys.ShieldTileService"
+            android:exported="true"
+            android:icon="@android:drawable/ic_secure"
+            android:label="Chaukas Shield"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" >
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
         <service
             android:name="com.frugalshield.service.ScamNotificationGuard"
             android:exported="false"

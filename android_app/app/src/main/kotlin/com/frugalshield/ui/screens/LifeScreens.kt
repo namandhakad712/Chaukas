@@ -281,7 +281,7 @@ private data class NotifTpl(val tag: String, val title: String, val body: String
 // ------------------------------------------------------------------
 
 /** Content law §5: "₹1.4L saved beats 37 blocks" — Indian lakh formatting. */
-private fun formatRupeesLakh(n: Int): String = when {
+internal fun formatRupeesLakh(n: Int): String = when {
     n >= 10_000_000 -> "₹%.1fCr".format(n / 10_000_000.0)
     n >= 100_000 -> "₹%.1fL".format(n / 100_000.0)
     n >= 1_000 -> "₹%,d".format(n)
@@ -440,12 +440,17 @@ fun FamilyScreen(go: (String) -> Unit) {
                 dark = isDarkPolarity(),
                 modifier = Modifier.matchParentSize(),
             )
+            // VISUAL-REVIEW-v2.4 fix#2: a 96dp scrim over a ~300dp bloom —
+            // the headline evaporated into the art (1.2:1 at the crossing).
+            // 150dp + 0.55 mid-stop, same allowed-gradient class.
             Box(
-                Modifier.fillMaxWidth().height(96.dp)
+                Modifier.fillMaxWidth().height(150.dp)
                     .align(Alignment.BottomCenter)
                     .background(
                         Brush.verticalGradient(
-                            listOf(Color.Transparent, MaterialTheme.colorScheme.background)
+                            0f to Color.Transparent,
+                            0.55f to MaterialTheme.colorScheme.background.copy(alpha = 0.55f),
+                            1f to MaterialTheme.colorScheme.background,
                         )
                     ),
             )
@@ -657,6 +662,10 @@ fun WeeklyScreen(go: (String) -> Unit) {
                 .padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            // SPEC-v2.4 §1: ring-backed tiles (hoisted so both tiles + the
+            // 30-day line share one read)
+            val wk = remember(wtick) { com.frugalshield.context.DayStats.last(ctx, 7) }
+            val mo = remember(wtick) { com.frugalshield.context.DayStats.last(ctx, 30) }
             // mosaic card — full-bleed art (HairRow p-0 equivalent, manual clip)
             Box(
                 Modifier.fillMaxWidth().height(140.dp)
@@ -680,9 +689,15 @@ fun WeeklyScreen(go: (String) -> Unit) {
                 Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                StatTile(Modifier.weight(1f).fillMaxHeight(), formatRupeesLakh(ShieldStore.rupeesFlagged), "POTENTIAL LOSS FLAGGED")
-                StatTile(Modifier.weight(1f).fillMaxHeight(), "$blocked / $scanned", "BLOCKED · SCANNED")
+                // SPEC-v2.4 §1: "Hafte ka hisaab" now means HAFTE — the 7-day
+                // ring (these tiles previously showed since-install numbers)
+                StatTile(Modifier.weight(1f).fillMaxHeight(), formatRupeesLakh(wk.rupees), "FLAGGED · 7 DAYS")
+                StatTile(Modifier.weight(1f).fillMaxHeight(), "${wk.blocked} / ${wk.scanned}", "BLOCKED · SCANNED · 7D")
             }
+            MonoText(
+                "30 DAYS · ${mo.scanned} SCANNED · ${mo.blocked} BLOCKED · ₹${mo.rupees} FLAGGED · lifetime counts stay in ABOUT",
+                size = 8, tracking = 0.12f, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
             // category quant bars — amber, T4 DNA
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -828,6 +843,26 @@ fun SettingsScreen(go: (String) -> Unit) {
                     }, label = "Show demo corpus")
                 },
             )
+            // SPEC-v2.4 §4: ENGINE DIAL — three honest stops
+            var dialTick by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+            val dial = remember(tick, dialTick) { KeyStoreHelper.engineDial(ctx) }
+            SettingRow(
+                "ENGINE DIAL",
+                when (dial) {
+                    "CALM" -> "CALM · 0.70 — quiet, fewest false alarms"
+                    "TENSE" -> "TENSE · 0.50 — vigilant, most SUSPECT alerts"
+                    else -> "BALANCED · 0.60 — calibrated default"
+                },
+                trailing = {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        com.frugalshield.ml.EngineDial.ALL.forEach { d ->
+                            Pill(d.take(3), tone = if (dial == d) PillTone.PRIMARY else PillTone.GHOST, size = PillSize.SM) {
+                                KeyStoreHelper.setEngineDial(ctx, d); dialTick++
+                            }
+                        }
+                    }
+                },
+            )
             SettingRow("SENSITIVITY", "Engine mode · phone ke hisaab se", trailing = {
                 Seg(
                     options = listOf("OFFLINE", "HYBRID", "ONLINE"),
@@ -935,7 +970,7 @@ fun SettingsScreen(go: (String) -> Unit) {
             }
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
                 MonoText(
-                    "CHAUKAS 2.3.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
+                    "CHAUKAS 2.4.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
                     tracking = 0.18f, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -1007,6 +1042,31 @@ fun TrustedScreen(go: (String) -> Unit) {
                             label = "Trust $id",
                         )
                     }
+                }
+            }
+
+            // SPEC-v2.4 §2: FAMILY HISAAB — one tap sends the week's AGGREGATE
+            // numbers to the saved contact (smsto: draft, numbers only —
+            // never message content; privacy law holds)
+            val famContact = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+                .getString("family_contact", "") ?: ""
+            if (famContact.isNotBlank()) {
+                val wkAgg = remember(uTick) { com.frugalshield.context.DayStats.last(ctx, 7) }
+                Pill(
+                    "SHARE WEEK'S SHIELD REPORT → ${famContact.take(7)}…",
+                    modifier = Modifier.fillMaxWidth(), tone = PillTone.PRIMARY, size = PillSize.SM,
+                ) {
+                    val msg = "Chaukas shield report (this week): ${wkAgg.scanned} alerts scanned, " +
+                        "${wkAgg.blocked} scams blocked, ₹${wkAgg.rupees} of demanded money flagged. " +
+                        "No message contents are ever shared. — sent from the Chaukas app"
+                    try {
+                        ctx.startActivity(
+                            android.content.Intent(android.content.Intent.ACTION_SENDTO)
+                                .setData(android.net.Uri.parse("smsto:$famContact"))
+                                .putExtra("sms_body", msg)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                    } catch (_: Exception) { }
                 }
             }
 

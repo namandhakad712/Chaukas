@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.frugalshield.CoreLogicTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-03T09:01:46" hostname="c-6b1118c2-1463cd94-dd52f13c6556" time="0.142">
+<testsuite name="com.frugalshield.CoreLogicTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:42:55" hostname="c-6b11875b-1463cd94-086562bda5ba" time="0.092">
   <properties/>
-  <testcase name="unmapped_token_fails_toward_generic_pressure_never_other" classname="com.frugalshield.CoreLogicTest" time="0.004"/>
-  <testcase name="redact_keeps_non_pii_words" classname="com.frugalshield.CoreLogicTest" time="0.018"/>
-  <testcase name="redact_strips_indian_mobiles" classname="com.frugalshield.CoreLogicTest" time="0.014"/>
-  <testcase name="ledger_row_keeps_legacy_four_field_format" classname="com.frugalshield.CoreLogicTest" time="0.009"/>
-  <testcase name="stage1_verified_dlt_sender_with_plain_otp_is_benign" classname="com.frugalshield.CoreLogicTest" time="0.015"/>
+  <testcase name="engine_dial_thresholds_pin_the_three_stops" classname="com.frugalshield.CoreLogicTest" time="0.035"/>
+  <testcase name="unmapped_token_fails_toward_generic_pressure_never_other" classname="com.frugalshield.CoreLogicTest" time="0.001"/>
+  <testcase name="redact_keeps_non_pii_words" classname="com.frugalshield.CoreLogicTest" time="0.003"/>
+  <testcase name="redact_strips_indian_mobiles" classname="com.frugalshield.CoreLogicTest" time="0.006"/>
+  <testcase name="ledger_row_keeps_legacy_four_field_format" classname="com.frugalshield.CoreLogicTest" time="0.006"/>
+  <testcase name="stage1_verified_dlt_sender_with_plain_otp_is_benign" classname="com.frugalshield.CoreLogicTest" time="0.005"/>
   <testcase name="redact_strips_otp_cards_vpa_urls" classname="com.frugalshield.CoreLogicTest" time="0.001"/>
-  <testcase name="rupee_regex_catches_real_amounts" classname="com.frugalshield.CoreLogicTest" time="0.032"/>
-  <testcase name="ledger_row_roundtrip_with_space_bearing_source" classname="com.frugalshield.CoreLogicTest" time="0.016"/>
-  <testcase name="stage1_ordinary_chat_is_not_malicious" classname="com.frugalshield.CoreLogicTest" time="0.003"/>
+  <testcase name="rupee_regex_catches_real_amounts" classname="com.frugalshield.CoreLogicTest" time="0.01"/>
+  <testcase name="ledger_row_roundtrip_with_space_bearing_source" classname="com.frugalshield.CoreLogicTest" time="0.014"/>
+  <testcase name="stage1_ordinary_chat_is_not_malicious" classname="com.frugalshield.CoreLogicTest" time="0.001"/>
   <testcase name="stage1_url_pressure_is_never_benign" classname="com.frugalshield.CoreLogicTest" time="0.002"/>
   <testcase name="ledger_row_rejects_garbage" classname="com.frugalshield.CoreLogicTest" time="0.0"/>
   <testcase name="stage1_blocked_sender_is_malicious_even_if_text_is_bland" classname="com.frugalshield.CoreLogicTest" time="0.003"/>
-  <testcase name="rupee_regex_ignores_english_words_ending_in_rs" classname="com.frugalshield.CoreLogicTest" time="0.001"/>
+  <testcase name="rupee_regex_ignores_english_words_ending_in_rs" classname="com.frugalshield.CoreLogicTest" time="0.0"/>
   <testcase name="ledger_row_roundtrip_with_commas_in_category" classname="com.frugalshield.CoreLogicTest" time="0.001"/>
-  <testcase name="every_provider_category_maps_to_a_real_family" classname="com.frugalshield.CoreLogicTest" time="0.003"/>
+  <testcase name="every_provider_category_maps_to_a_real_family" classname="com.frugalshield.CoreLogicTest" time="0.002"/>
   <testcase name="ledger_row_legacy_plus_sign_source_untouched" classname="com.frugalshield.CoreLogicTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
