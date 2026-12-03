@@ -1,5 +1,33 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 13 (2026-12-03): v2.4.0 SHIPPED — visual audit + four feature increments**
+
+- v2.4.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.4.0
+  (APK code 10 + launch-v2.4.0.mp4). HEAD 322303f. 27/27 tests green.
+- Visual swarm delivered docs/VISUAL-REVIEW-v2.4.md (362 lines, WCAG numbers
+  computed by scripts/chaukas_contrast_audit.py; separates frame-ghosts from
+  live bugs — all 16 PNG frames were stale vs shipped code). Top 3 landed:
+  DANGER pill 0xFFD6214F (4.69:1 both grounds), family bloom scrim 150dp+0.55,
+  dark cobalt → cobaltBrightDark. Remaining 7 fixes live in the doc for v2.5.
+- Feature swarm delivered docs/SPEC-v2.4.md; F5-F10 verdicts: F9 absorbed as
+  SPECs 1+2, F6 superseded by v2.3+tile, F5/F7/F10 carried to v2.5, F8 killed.
+- Landed: context/DayStats.kt (date-keyed 30d ring riding bumpCounter/
+  addRupees choke points — TODAY/weekly receipts honest at last), Saturday
+  18:00 DigestWorker (goto=weekly whitelisted in MainActivity), family
+  weekly smsto: share (aggregates only), sys/ShieldTileService (QS tile,
+  API-34-branched startActivityAndCollapse), ml/EngineDial (CALM/BALANCED/
+  TENSE → 0.70/0.60/0.50; router reads dial at fusion site; BALANCED pins
+  calibrated 0.60), Settings 3-stop dial row.
+- formatRupeesLakh made internal (cross-file use). Sandbox recycled TWICE
+  mid-session: keystore r5 generated; full SDK repair chain (licenses hash
+  files + cmdline-tools zip + platform reinstall) re-proven twice.
+- NEXT (v2.5): visual fixes #4-10 from VISUAL-REVIEW (Term indent rhythm,
+  StatTile number kerning, light-polarity parity), F5 BADA AKSHAR sweep,
+  F7 verdict cache (beside model-asset publish), F10 1930 companion,
+  round-4 audit spot check (pre-cleared), aab/debug artifacts + Play
+  App Signing migration.
+
+
 **Session 12 (2026-12-03): v2.3.0 SHIPPED — honesty layer + heartbeat + inbox + perf + tests**
 
 - v2.3.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.3.0
