@@ -78,7 +78,14 @@ object KeyStoreHelper {
         val raw = try {
             prefs(context).getString(K_ONLINE_CFG, null)
         } catch (t: Throwable) {
-            Log.w(TAG, "secure prefs unavailable: ${t.javaClass.simpleName}"); null
+            // QA 3.4: keystore corruption silently wiped the provider while the
+            // engine stayed ONLINE — degrade EXPLICITLY, not silently.
+            Log.w(TAG, "secure prefs unavailable: ${t.javaClass.simpleName}")
+            context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE).edit()
+                .putBoolean("config_wiped", true)
+                .putString("engine_mode", "OFFLINE")
+                .apply()
+            null
         } ?: return null
         return try {
             val j = JSONObject(raw)
@@ -117,6 +124,11 @@ object KeyStoreHelper {
     fun setLanguageTag(context: Context, tag: String) {
         plain(context).edit().putString("app_language", tag).apply()
     }
+
+    /** True after a keystore wipe forced the engine back to OFFLINE. */
+    fun configWiped(context: Context): Boolean =
+        context.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+            .getBoolean("config_wiped", false)
 
     fun bumpCounter(context: Context, key: String) {
         plain(context).edit().putInt(key, plain(context).getInt(key, 0) + 1).apply()

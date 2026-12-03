@@ -749,6 +749,39 @@ fun SettingsScreen(go: (String) -> Unit) {
                 .padding(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            // QA 5.1: ONE honest card for every system grant — no scavenger hunt
+            val alertsOn = remember(tick) {
+                androidx.core.content.ContextCompat.checkSelfPermission(
+                    ctx, android.Manifest.permission.POST_NOTIFICATIONS
+                ) == android.content.pm.PackageManager.PERMISSION_GRANTED || android.os.Build.VERSION.SDK_INT < 33
+            }
+            val allGood = alertsOn && granted && battery
+            SettingRow(
+                "SHIELD STATUS",
+                listOf(
+                    "ALERTS " + if (alertsOn) "ON" else "OFF",
+                    "LISTENER " + if (granted) "ON" else "OFF",
+                    "BATTERY " + if (battery) "ON" else "OFF",
+                    "BRAIN " + if (armed) "ARMED" else "RULES-ONLY",
+                ).joinToString(" · "),
+                trailing = {
+                    if (allGood) StatusOk("ALL SYSTEMS ✓")
+                    else Pill("FIX", tone = PillTone.PRIMARY, size = PillSize.SM) {
+                        when {
+                            !alertsOn && android.os.Build.VERSION.SDK_INT >= 33 ->
+                                runCatching {
+                                    ctx.startActivity(
+                                        Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+                                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    )
+                                }
+                            !granted -> openListenerSettings(ctx)
+                            else -> requestBatteryExempt(ctx)
+                        }
+                    }
+                },
+            )
             SettingRow("SENSITIVITY", "Engine mode · phone ke hisaab se", trailing = {
                 Seg(
                     options = listOf("OFFLINE", "HYBRID", "ONLINE"),
@@ -817,7 +850,9 @@ fun SettingsScreen(go: (String) -> Unit) {
             val cfgNow = apiCfg
             SettingRow(
                 "AI PROVIDER",
-                if (cfgNow != null)
+                if (KeyStoreHelper.configWiped(ctx))
+                    "secure prefs wiped by Android — engine reset to OFFLINE · re-enter key"
+                else if (cfgNow != null)
                     "${providerLabel(cfgNow.baseUrl)} · ${cfgNow.model.ifBlank { "default" }} · PII redacted before send"
                 else "cloud verdicts opt-in · key stays in Keystore-backed prefs",
                 trailing = { Pill("CONFIGURE", tone = PillTone.PRIMARY, size = PillSize.SM) { providerSheet = true } },
@@ -840,7 +875,7 @@ fun SettingsScreen(go: (String) -> Unit) {
             }
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
                 MonoText(
-                    "CHAUKAS 2.1.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
+                    "CHAUKAS 2.2.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
                     tracking = 0.18f, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

@@ -105,9 +105,12 @@ class VernacularAlertOverlay(private val context: Context) {
             nm.createNotificationChannel(channel)
         }
 
+        // P0 (QA 2.1): implicit action+package intents never reach a filterless
+        // manifest receiver — explicit component intents DO.
         val alertFamily = PendingIntent.getBroadcast(
             context, 0,
-            Intent(ACTION_ALERT_FAMILY).putExtra(EXTRA_BODY, copy.body).setPackage(context.packageName),
+            Intent(context, com.frugalshield.service.AlertActionReceiver::class.java)
+                .setAction(ACTION_ALERT_FAMILY),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val callHelpline = PendingIntent.getActivity(
@@ -115,12 +118,14 @@ class VernacularAlertOverlay(private val context: Context) {
             Intent(Intent.ACTION_DIAL, Uri.parse("tel:1930")),
             PendingIntent.FLAG_IMMUTABLE
         )
+        // P0 (UX review): block keys on the ADDRESS only — blocking the
+        // package would silence the ENTIRE app (e.g. WhatsApp) and there
+        // was no unblock path anywhere in the UI.
         val block = PendingIntent.getBroadcast(
             context, 2,
-            Intent(ACTION_BLOCK_SENDER)
-                .putExtra(EXTRA_PKG, packageName)
-                .putExtra(EXTRA_ADDR, senderAddress)
-                .setPackage(context.packageName),
+            Intent(context, com.frugalshield.service.AlertActionReceiver::class.java)
+                .setAction(ACTION_BLOCK_SENDER)
+                .putExtra(EXTRA_ADDR, senderAddress),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 

@@ -74,14 +74,27 @@ object HybridRouter {
      * budget); a follower evaluating the same text concurrently gets null and
      * keeps the local verdict — the leader's fused verdict covers it.
      */
-    private fun onlineCall(text: String, cfg: AiEndpointConfig, senderLabel: String?): OnlineVerdict? {
+    private fun onlineCall(context: Context?, text: String, cfg: AiEndpointConfig, senderLabel: String?): OnlineVerdict? {
         val key = Integer.toHexString(text.hashCode())
         val sentinel = Any()
         if (inFlight.putIfAbsent(key, sentinel) != null) return null  // follower
         return try {
             if (!allowOnlineCall()) return null
             noteOnlineCall()
-            OnlineScamAi.classify(cfg, text, senderLabel)
+            // QA 3.1: dispatch by provider — vllm-sr decision models do NOT
+            // serve /chat/completions; they live on /v1/systemone.
+            if (cfg.baseUrl.contains("vllm-sr")) {
+                val d = com.frugalshield.sys.VllmSr.decide(cfg, text, senderLabel, context) ?: return null
+                return OnlineVerdict(
+                    isScam = d.label != "SAFE" && (d.scamProbability >= 0.6f || d.label == "CRITICAL"),
+                    category = mapOnlineCategory(d.category),
+                    confidence = if (d.label == "SAFE") 1f - d.scamProbability else d.scamProbability,
+                    explanation = if (d.triggerSpan.isBlank()) "System One · ${d.label}" else "trigger: ${d.triggerSpan}",
+                    latencyMs = 0L,
+                    model = d.model,
+                )
+            }
+            OnlineScamAi.classify(cfg, text, senderLabel, context)
         } finally {
             inFlight.remove(key, sentinel)
         }
@@ -90,12 +103,13 @@ object HybridRouter {
     fun evaluate(
         context: Context,
         text: String,
-        senderLabel: String? = null,
+        senderLabel: String? = null,   // package name (caller convention)
+        senderHeader: String? = null,  // notification title / SMS header
     ): Verdict {
         val t0 = System.currentTimeMillis()
 
         // Stage 1 — deterministic rules, <2ms, no network ever
-        when (val v = rules.classify(text, packageName = senderLabel)) {
+        when (val v = rules.classify(text, packageName = senderLabel, senderHeader = senderHeader)) {
             is Stage1Verdict.Malicious -> {
                 KeyStoreHelper.bumpCounter(context, "stat_scanned")
                 KeyStoreHelper.bumpCounter(context, "stat_blocked")
@@ -123,7 +137,7 @@ object HybridRouter {
         // if online fails (offline network, bad key) the local verdict stands.
         if (mode == EngineMode.ONLINE && onlineCfg != null) {
             val local = runLocal(context, text, t0)
-            val online = onlineCall(text, onlineCfg, senderLabel)
+            val online = onlineCall(context, text, onlineCfg, senderLabel)
             if (online != null) {
                 KeyStoreHelper.bumpCounter(context, "stat_online_used")
                 return Verdict(
@@ -147,7 +161,7 @@ object HybridRouter {
         if (mode == EngineMode.HYBRID && onlineCfg != null &&
             local.probability in UNCERTAIN_LOW..UNCERTAIN_HIGH
         ) {
-            val online = onlineCall(text, onlineCfg, senderLabel)
+            val online = onlineCall(context, text, onlineCfg, senderLabel)
             if (online != null) {
                 KeyStoreHelper.bumpCounter(context, "stat_online_used")
                 // fail-safe fusion: the more-suspicious reading wins
@@ -165,21 +179,57 @@ object HybridRouter {
         return local
     }
 
-    private fun runLocal(context: Context, text: String, t0: Long): Verdict? = try {
-        val r = DecisionOnnxRunner.get(context).score(text)
-        KeyStoreHelper.bumpCounter(context, "stat_scanned")
-        if (r.isScam) KeyStoreHelper.bumpCounter(context, "stat_blocked")
-        Verdict(
-            isScam = r.isScam,
-            probability = r.scamProbability,
-            category = r.scamCategory,
-            explanation = "on-device neural · ${r.inferenceMs}ms",
-            path = Path.NEURAL_LOCAL,
+    private fun runLocal(context: Context, text: String, t0: Long): Verdict? {
+        // P0 (QA 2.3): a MISSING engine must never collapse to "not a scam".
+        // Without this, every script-based scam (no URL) on a rules-only
+        // install was stored as SAFE/UNKNOWN while the UI said "shield works".
+        val modelFile = java.io.File(context.filesDir, "models/decision_model_int4.onnx")
+        if (!modelFile.exists()) return rulesPriors(text, t0)
+        return try {
+            val r = DecisionOnnxRunner.get(context).score(text)
+            KeyStoreHelper.bumpCounter(context, "stat_scanned")
+            if (r.isScam) KeyStoreHelper.bumpCounter(context, "stat_blocked")
+            Verdict(
+                isScam = r.isScam,
+                probability = r.scamProbability,
+                category = r.scamCategory,
+                explanation = "on-device neural · ${r.inferenceMs}ms",
+                path = Path.NEURAL_LOCAL,
+                latencyMs = System.currentTimeMillis() - t0,
+                source = "on-device int4",
+            )
+        } catch (t: Throwable) {
+            Log.e(TAG, "local inference failed -> rules priors", t)
+            rulesPriors(text, t0)
+        }
+    }
+
+    /** Deterministic priors when the neural floor is absent (rules-only mode). */
+    private fun rulesPriors(text: String, t0: Long): Verdict {
+        val pr = Stage1RuleEngine.neuralPriors(text)
+        val score = listOf(pr.threat, pr.money, pr.urgency, pr.hasUrl).count { it }
+        val suspect = score >= 2
+        return Verdict(
+            isScam = suspect,
+            probability = if (suspect) 0.72f else 0.15f,
+            category = if (suspect) "IMPERSONATION_URGENCY" else "BENIGN",
+            explanation = "rules-only priors · threat/money/urgency signals: $score",
+            path = Path.RULES,
             latencyMs = System.currentTimeMillis() - t0,
-            source = "on-device int4",
+            source = "rules-only",
         )
-    } catch (t: Throwable) {
-        Log.e(TAG, "local inference failed", t); null
+    }
+
+    /** Map provider category tokens onto the six canonical on-device families. */
+    private fun mapOnlineCategory(c: String): String = when (c.uppercase()) {
+        "DIGITAL_ARREST", "DIGITAL_ARREST_COERCION" -> "FAKE_KYC_AND_UTILITY_CUT"
+        "UPI_COLLECT", "UPI_COLLECT_AND_QR_TRAP" -> "QR_UPI_TRAP"
+        "OTP_THEFT" -> "OTP_TRAP"
+        "KYC_IMPERSONATION", "FAKE_KYC_AND_UTILITY_CUT" -> "FAKE_KYC_AND_UTILITY_CUT"
+        "PARCEL_CUSTOMS", "PARCEL_CUSTOMS_FRAUD" -> "PARCEL_SEIZURE_FRAUD"
+        "INVESTMENT_JOB", "INVESTMENT_JOB_LURE" -> "INVESTMENT_BAIT"
+        "IMPERSONATION_URGENCY" -> "IMPERSONATION_URGENCY"
+        else -> "OTHER"
     }
 
     private fun unavailable(t0: Long) = Verdict(

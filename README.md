@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/assets/launch.mp4"><code>▶ LAUNCH FILM · 32s · 16:9 · MONUMENT/DITHER — every feature, the app UI, in-theme</code></a><br>
-  <a href="docs/assets/launch.mp4"><sub>docs/assets/launch.mp4 — cold open → shield home → verdict → panic → light ground → quant engine → end card</sub></a>
+  <a href="docs/assets/launch.mp4"><code>▶ LAUNCH FILM · 36s · 16:9 · the REAL screens, cinematic — cold open → shield → verdict → panic → family → receipts → brain → privacy</code></a><br>
+  <a href="docs/assets/launch.mp4"><sub>docs/assets/launch.mp4 — built from the actual rendered screens (s01–s18), Ken Burns + kinetic type, v2.2</sub></a>
 </p>
 
 `S01–S18 · THE APP SECTION · MONUMENT/DITHER KIT V2.0 · DARK GROUND`

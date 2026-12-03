@@ -29,7 +29,6 @@ object VllmSr {
     private const val TIMEOUT_DECISION_MS = 6_000   // decision models are fast
     private const val TIMEOUT_EXPLAIN_MS = 15_000
     private const val MAX_RESPONSE_BYTES = 1 shl 20
-    private val backoffUntil = java.util.concurrent.atomic.AtomicLong(0L)
 
     const val BASE_URL = "https://app.vllm-sr.ai/v1" // presets use the /v1 root
     val DECISION_MODELS = listOf("vllm-sr/d3-flash", "vllm-sr/d3-ultra", "vllm-sr/auto")
@@ -78,6 +77,7 @@ object VllmSr {
         config: AiEndpointConfig,
         messageText: String,
         senderLabel: String?,
+        context: android.content.Context? = null,
     ): DecisionVerdict? {
         val state = buildString {
             append("source=").append(senderLabel?.redactIfNeeded() ?: "unknown").append('\n')
@@ -115,7 +115,9 @@ object VllmSr {
                 })
             })
         }
-        val json = post(config, "/systemone", body, TIMEOUT_DECISION_MS) ?: return null
+        // cache key is computed from the REDACTED state — identities never hit disk
+        val json = post(context, config, "/systemone", body, TIMEOUT_DECISION_MS,
+            cacheKey = "sysone|" + state.hashCode()) ?: return null
         return try {
             val answers = json.optJSONObject("answers") ?: return null
             val verdict = answers.optJSONObject("verdict") ?: return null
@@ -154,7 +156,12 @@ object VllmSr {
     private fun String.redactIfNeeded(): String = redact(this).take(24).ifBlank { "unknown" }
 
     // ── Chat explain path (strict prompt, short output) ──
-    fun explain(config: AiEndpointConfig, messageText: String, rulesVerdict: String): ExplainResult? {
+    fun explain(
+        config: AiEndpointConfig,
+        messageText: String,
+        rulesVerdict: String,
+        context: android.content.Context? = null,
+    ): ExplainResult? {
         val body = JSONObject().apply {
             put("model", EXPLAIN_MODEL)
             put("max_tokens", 140)
@@ -167,7 +174,7 @@ object VllmSr {
                 })
             })
         }
-        val json = post(config, "/chat/completions", body, TIMEOUT_EXPLAIN_MS) ?: return null
+        val json = post(context, config, "/chat/completions", body, TIMEOUT_EXPLAIN_MS) ?: return null
         return try {
             val text = json.getJSONArray("choices").getJSONObject(0)
                 .getJSONObject("message").getString("content").trim()
@@ -179,7 +186,10 @@ object VllmSr {
     }
 
     /** Liveness probe for the Debug bench: GET /v1/models → 200 + count. */
-    fun ping(config: AiEndpointConfig): Pair<Boolean, String> {
+    fun ping(config: AiEndpointConfig, context: android.content.Context? = null): Pair<Boolean, String> {
+        if (!com.frugalshield.net.ApiClient.isOnline(context) && context != null) {
+            return false to "radio down — ping skipped"
+        }
         var conn: HttpURLConnection? = null
         return try {
             val url = URL(config.baseUrl.trimEnd('/') + "/models")
@@ -202,49 +212,17 @@ object VllmSr {
         }
     }
 
-    /** Shared POST with https-only law + 429 Retry-After respect. */
-    private fun post(config: AiEndpointConfig, path: String, body: JSONObject, readTimeout: Int): JSONObject? {
-        var conn: HttpURLConnection? = null
-        return try {
-            val url = URL(config.baseUrl.trimEnd('/') + path)
-            if (!url.protocol.equals("https", true) && !config.allowInsecure) {
-                Log.w(TAG, "endpoint rejected: non-https public host")
-                return null
-            }
-            conn = (url.openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                connectTimeout = TIMEOUT_CONNECT_MS
-                this.readTimeout = readTimeout
-                doOutput = true
-                setRequestProperty("Content-Type", "application/json")
-                setRequestProperty("Authorization", "Bearer ${config.apiKey}")
-            }
-            conn.outputStream.use { it.write(body.toString().toByteArray()) }
-            if (System.currentTimeMillis() < backoffUntil.get()) {
-                Log.w(TAG, "backoff window active — call short-circuited")
-                return null
-            }
-            when (conn.responseCode) {
-                200 -> {
-                    val raw = conn.inputStream.use { it.readNBytes(MAX_RESPONSE_BYTES).decodeToString() }
-                    JSONObject(raw)
-                }
-                429 -> {
-                    val retryAfter = conn.getHeaderField("Retry-After")?.toLongOrNull() ?: 60L
-                    backoffUntil.set(System.currentTimeMillis() + retryAfter * 1000)
-                    Log.w(TAG, "rate limited — backing off ${retryAfter}s (quota resets daily 00:00 UTC)")
-                    null
-                }
-                else -> {
-                    Log.w(TAG, "$path → HTTP ${conn.responseCode}")
-                    null
-                }
-            }
-        } catch (t: Throwable) {
-            Log.w(TAG, "$path failed: ${t.javaClass.simpleName}")
-            null
-        } finally {
-            conn?.disconnect()
-        }
-    }
+    /**
+     * v2.2.0: ALL egress rides the shared net.ApiClient — one https-only law,
+     * one backoff ledger per host, one connectivity gate, optional 24h disk
+     * cache keyed on REDACTED text. This object keeps only parsing.
+     */
+    private fun post(
+        context: android.content.Context?,
+        config: AiEndpointConfig,
+        path: String,
+        body: JSONObject,
+        readTimeout: Int,
+        cacheKey: String? = null,
+    ): JSONObject? = com.frugalshield.net.ApiClient.post(context, config, path, body, readTimeout, cacheKey)
 }

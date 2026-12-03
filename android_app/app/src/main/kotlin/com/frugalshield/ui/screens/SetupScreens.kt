@@ -506,9 +506,28 @@ fun PermissionsScreen(go: (String) -> Unit) {
     var attemptedListener by rememberSaveable { mutableStateOf(false) }
     val ready = live.listener && live.battery
 
+    // QA 1.1: scam alerts (POST_NOTIFICATIONS) are the product's pulse —
+    // step 01, not an unhandled onCreate dialog nobody sees again
+    val alertsGranted = remember {
+        androidx.core.content.ContextCompat.checkSelfPermission(
+            ctx, android.Manifest.permission.POST_NOTIFICATIONS
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED || android.os.Build.VERSION.SDK_INT < 33
+    }
     val steps = listOf(
         PermStep(
-            "01", "NOTIFICATION ACCESS",
+            "01", "SCAM ALERTS",
+            "POST_NOTIFICATIONS — bina iske shield jeet bhi chup rahega. 2 second ka kaam.",
+            done = alertsGranted, cta = "ALLOW",
+        ) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                androidx.core.app.ActivityCompat.requestPermissions(
+                    ctx as android.app.Activity,
+                    arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 41,
+                )
+            }
+        },
+        PermStep(
+            "02", "NOTIFICATION ACCESS",
             "Android listener API. READ_SMS permission — kabhi nahi manga. WhatsApp & Telegram included.",
             done = live.listener, cta = "GRANT",
         ) {
@@ -521,7 +540,7 @@ fun PermissionsScreen(go: (String) -> Unit) {
             }
         },
         PermStep(
-            "02", "BATTERY EXEMPTION",
+            "03", "BATTERY EXEMPTION",
             "Xiaomi / Samsung ke aggressive killers se bachav. Shield 24×7 jaagta rahega.",
             done = live.battery, cta = "ALLOW",
         ) {
@@ -543,7 +562,7 @@ fun PermissionsScreen(go: (String) -> Unit) {
             }
         },
         PermStep(
-            "03", "MODEL DOWNLOAD",
+            "04", "MODEL DOWNLOAD",
             "380 MB INT4 brain. Play Asset Delivery · Wi-Fi only · data ka ek paisa nahi.",
             done = live.armed, cta = "DOWNLOAD",
         ) { go("brain") },

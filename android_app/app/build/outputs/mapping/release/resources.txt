@@ -7,8 +7,8 @@ Marking attr:checkboxStyle:2130968652 reachable: referenced from /home/z/my-proj
 Marking attr:spinnerStyle:2130968816 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_window_insets_animation_callback:2131361958 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_on_apply_window_listener:2131361950 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:view_tree_lifecycle_owner:2131361973 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:view_tree_view_model_store_owner:2131361976 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking color:abc_decor_view_status_guard_light:2131099654 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking color:abc_decor_view_status_guard:2131099653 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_on_receive_content_mime_types:2131361952 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_on_receive_content_listener:2131361951 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:actionOverflowButtonStyle:2130968608 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -18,8 +18,6 @@ Marking style:DialogWindowTheme:2131755169 reachable: referenced from /home/z/my
 Marking id:compose_view_saveable_id_tag:2131361864 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:hide_in_inspector_tag:2131361883 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking dimen:abc_cascading_menus_min_smallest_width:2131165206 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:about_how_title:2131689502 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:settings_about_oss:2131689638 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:androidx_compose_ui_view_composition_context:2131361853 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:buttonStyle:2130968645 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking style:Theme_AppCompat_Light:2131755269 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -49,20 +47,27 @@ Marking id:titleDividerNoCustom:2131361965 reachable: referenced from /home/z/my
 Marking id:textSpacerNoTitle:2131361962 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:scrollIndicatorUp:2131361920 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:scrollIndicatorDown:2131361919 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:actionBarTheme:2130968586 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:actionModePopupWindowStyle:2130968601 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:actionBarSize:2130968580 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:action_mode_bar_stub:2131361845 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:androidx_startup:2131689507 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:consume_window_insets_tag:2131361865 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:view_tree_saved_state_registry_owner:2131361975 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking font:plexmono_regular:2131296263 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking font:plexmono_medium:2131296262 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking font:plexmono_semibold:2131296264 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking font:inter_regular:2131296258 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking font:inter_semibold:2131296259 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking font:instrumentserif_regular:2131296257 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking font:instrumentserif_italic:2131296256 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking font:notodevanagari_medium:2131296261 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking font:notodevanagari_bold:2131296260 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:ratingBarStyle:2130968797 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:default_error_message:2131689524 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:dropDownListViewStyle:2130968701 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:actionBarWidgetTheme:2130968587 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:decor_content_parent:2131361870 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:action_bar:2131361831 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:action_context_bar:2131361839 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:action_bar_container:2131361833 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking bool:abc_action_bar_embed_tabs:2131034112 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:about_credits_title:2131689500 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:about_credits_body:2131689499 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:about_privacy_title:2131689506 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:about_privacy_body:2131689505 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:about_measured_title:2131689504 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:about_measured_body:2131689503 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:about_how_body:2131689501 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:listMenuViewStyle:2130968751 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:abc_prepend_shortcut_label:2131689489 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:abc_menu_meta_shortcut_label:2131689485 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -84,22 +89,25 @@ Marking layout:abc_list_menu_item_checkbox:2131558414 reachable: referenced from
 Marking layout:abc_list_menu_item_icon:2131558415 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:autoCompleteTextViewStyle:2130968623 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:alertDialogStyle:2130968615 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:actionBarTheme:2130968586 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:actionModePopupWindowStyle:2130968601 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:actionBarSize:2130968580 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:action_mode_bar_stub:2131361845 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:pooling_container_listener_holder_tag:2131361911 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:notif_channel_name:2131689608 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:notif_channel_critical:2131689606 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:notif_channel_transfer:2131689609 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking font:plexmono_regular:2131296263 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking font:plexmono_medium:2131296262 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking font:plexmono_semibold:2131296264 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking font:inter_regular:2131296258 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking font:inter_semibold:2131296259 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking font:instrumentserif_regular:2131296257 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking font:instrumentserif_italic:2131296256 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking font:notodevanagari_medium:2131296261 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking font:notodevanagari_bold:2131296260 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:consume_window_insets_tag:2131361865 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:editTextStyle:2130968705 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:actionOverflowMenuStyle:2130968609 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:about_how_title:2131689502 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:settings_about_oss:2131689638 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:support_simple_spinner_dropdown_item:2131558440 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:actionBarWidgetTheme:2130968587 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:decor_content_parent:2131361870 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:action_bar:2131361831 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:action_context_bar:2131361839 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:action_bar_container:2131361833 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking bool:abc_action_bar_embed_tabs:2131034112 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:action_bar_activity_content:2131361832 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:nestedScrollViewStyle:2130968771 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:alpha:2130968618 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -164,23 +172,10 @@ Marking color:abc_tint_btn_checkable:2131099667 reachable: referenced from /home
 Marking drawable:abc_seekbar_thumb_material:2131230778 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking color:abc_tint_seek_thumb:2131099670 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking color:abc_tint_spinner:2131099671 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:about_credits_title:2131689500 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:about_credits_body:2131689499 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:about_privacy_title:2131689506 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:about_privacy_body:2131689505 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:about_measured_title:2131689504 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:about_measured_body:2131689503 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:about_how_body:2131689501 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:view_tree_view_model_store_owner:2131361976 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:view_tree_lifecycle_owner:2131361973 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:spacer:2131361937 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:panelMenuListTheme:2130968780 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking style:Theme_AppCompat_CompactMenu:2131755256 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking layout:abc_expanded_menu_layout:2131558413 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:imageButtonStyle:2130968735 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking layout:abc_dialog_title_material:2131558412 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking layout:abc_screen_toolbar:2131558423 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking layout:abc_screen_simple_overlay_action_mode:2131558422 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking layout:abc_screen_simple:2131558421 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:view_tree_saved_state_registry_owner:2131361975 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:default_error_message:2131689524 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:fragment_container_view_tag:2131361880 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:accessibility_custom_action_0:2131361799 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:accessibility_custom_action_1:2131361800 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -224,21 +219,27 @@ Marking id:split_action_bar:2131361939 reachable: referenced from /home/z/my-pro
 Marking id:tag_accessibility_actions:2131361946 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:accessibility_action_clickable_span:2131361798 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_accessibility_clickable_spans:2131361947 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:panelMenuListTheme:2130968780 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking style:Theme_AppCompat_CompactMenu:2131755256 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking layout:abc_expanded_menu_layout:2131558413 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:imageButtonStyle:2130968735 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking layout:abc_dialog_title_material:2131558412 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking layout:abc_screen_toolbar:2131558423 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking layout:abc_screen_simple_overlay_action_mode:2131558422 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking layout:abc_screen_simple:2131558421 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:report_drawn:2131361915 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:toolbarStyle:2130968866 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:toolbarNavigationButtonStyle:2130968865 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:abc_action_bar_up_description:2131689473 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:checkedTextViewStyle:2130968653 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_list_menu_item_layout:2131558416 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:inspection_slot_table_set:2131361891 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:notif_channel_desc:2131689607 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:notif_title_prefix:2131689610 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking id:inspection_slot_table_set:2131361891 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:m3c_dialog:2131689584 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking style:Theme_AppCompat_Empty:2131755268 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking id:pooling_container_listener_holder_tag:2131361911 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_action_menu_layout:2131558403 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_action_menu_item_layout:2131558402 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking color:abc_decor_view_status_guard_light:2131099654 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking color:abc_decor_view_status_guard:2131099653 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_state_description:2131361954 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:default_popup_window_title:2131689525 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 android.content.res.Resources#getIdentifier present: true
@@ -248,6 +249,7 @@ Referenced Strings:
 explanation
 com.phonepe.app
 java.lang.Integer
+Groq
 com.google.crypto.tink.shaded.protobu...
 android.graphics.drawable.ColorStateL...
 TAKEN
@@ -264,12 +266,12 @@ kotlinx.coroutines.DefaultExecutor
 left
 Strategy.HighQuality
 status_
-setNextSelectedPositionInt
 DOMAIN
+setNextSelectedPositionInt
 role
 S_RESUMING_BY_RCV
-Selection
 emoji2.text.DefaultEmojiConfig
+Selection
 recent_activity
 H
 Prefix
@@ -289,12 +291,13 @@ b
 completedExpandBuffersAndPauseFlag$vo...
 Center
 c
+SUCCESS
 address
 ACTION_CLEAR_ACCESSIBILITY_FOCUS
-SUCCESS
-Infinity
 d
+Infinity
 Compose:unobserve
+cfg
 i
 truncated
 effectiveDirectAddress
@@ -307,13 +310,14 @@ OnClick
 is_scam
 14:03
 r
-java.lang.Module
 SUSPEND
+java.lang.Module
 t
 v
 x
 pulseDot
 ProgressBarRangeInfo
+UPI_COLLECT
 POST
 Start
 INSTALLED
@@ -347,8 +351,8 @@ RESULT_DELETE_SKIP_FILE_SUCCESS
 WordBreak.None
 SDK_INT
 provider
-LATENCY
 kotlinx.coroutines.main.delay
+LATENCY
 FIXED32_LIST_PACKED
 navigationBars
 update_latest_name
@@ -370,26 +374,30 @@ LookaheadLayingOut
 androidx.profileinstaller.action.SAVE...
 android.os.Build$VERSION
 executor
-block
+stat_net_attempt
 ONNX_TENSOR_ELEMENT_DATA_TYPE_STRING
+block
 fullPackage
 write
 StateDescription
+https://api.together.xyz/v1
 toggleableState
 EmojiSupportMatch.Default
-TextSubstitution
 INVESTMENT_JOB_LURE
+TextSubstitution
 byte
 Square
 attrs
 Modulate
 onBackInvoked
 com.google.android.apps.nbu.paisa.user
+http://localhost:11434/v1
 INVESTMENT
 verdict/arrest
 CoreML
 ACTION_SCROLL_IN_DIRECTION
 frugalshield_secure
+OFF
 ACTION_PAGE_UP
 java.lang.String
 Android.Phone
@@ -425,8 +433,8 @@ ImageView
 Plus
 type.googleapis.com/google.crypto.tin...
 void
-VERIFYING
 statusBarStyle
+VERIFYING
 mStableInsets
 android.car.EXTENSIONS
 KAL
@@ -439,8 +447,8 @@ RequestFocus
 _handled$volatile
 Horizontal
 INVESTMENT_TASK_AND_LOAN_SCAM
-cause
 displayCutout
+cause
 NO_VALUE
 pkg
 SFIXED64_LIST_PACKED
@@ -465,8 +473,8 @@ UNKNOWN
 initialExtras
 DstOut
 kicker
-getByte
 _isCompleting$volatile
+getByte
 accessibility
 Bradford
 getIds
@@ -492,10 +500,11 @@ input
 ORT_LOGGING_LEVEL_WARNING
 remoteInputs
 SupportMenuInflater
+/systemone
 kotlin.collections.MutableMap.Mutable...
+AES/CTR/NoPadding
 copyMemory
 CollectionInfo
-AES/CTR/NoPadding
 Spinner
 Rtl
 GetTextLayoutResult
@@ -513,10 +522,12 @@ DstIn
 receive
 getParent
 HMACSHA384
+lottery
 Normal
 androidx.lifecycle.ViewModelProvider....
 OTHER
 runnable
+openai.com
 $this$composable
 PaneTitle
 arrayIndexScale
@@ -542,6 +553,7 @@ Eraser
 UINT32_LIST_PACKED
 blocklist
 नेपाली
+SYS
 UINT64
 DIAGNOSTIC_PROFILE_IS_COMPRESSED
 FragmentManager
@@ -552,8 +564,8 @@ peekByte
 Enter
 UpdateManager
 ORB
-INTERRUPTED_RCV
 CONTROL
+INTERRUPTED_RCV
 MESSAGE_LIST
 कस
 font_variation_settings
@@ -562,8 +574,8 @@ ScamGuard
 ORT_MODEL_REQUIRES_COMPILATION
 EmojiSupportMatch.None
 libcore.io.Memory
-TextSelectionRange
 JUDGE
+TextSelectionRange
 Stylus
 SEALED
 SHIELD
@@ -576,21 +588,21 @@ androidx.content.action.LOAD_EMOJI_FONT
 Password
 gold_bench_sample.txt
 SeekBar
-EXTRA_SKIP_FILE_OPERATION
 https://github.com/namandhakad712/Cha...
+EXTRA_SKIP_FILE_OPERATION
 captionBar
-pair
 generic
+pair
 BOOL_LIST
 GCM
-BOOL
 tel:1930
-short
+BOOL
 Sentences
+short
 IMPERSONATION_URGENCY
 TRUST
-COMPLETING_RETRY
 Strategy.Unspecified
+COMPLETING_RETRY
 WebGpuExecutionProvider
 OrBuilderList
 android.permission.MODIFY_PHONE_STATE
@@ -598,11 +610,11 @@ SYMMETRIC
 ACCESSIBILITY_CLICKABLE_SPAN_ID
 TEMPLE
 imeAction
-ChaukasApp
 ACTION_PAGE_LEFT
+ChaukasApp
 modelClass.constructors
-FAILED
 pokeLong
+FAILED
 POISONED
 font_ttc_index
 ACTION_SHOW_ON_SCREEN
@@ -610,6 +622,7 @@ CheckedTextView
 model_dl_id
 customActions
 PreEnter
+net_cache
 CustomActions
 rupees_flagged
 robolectric
@@ -622,8 +635,8 @@ java.lang.Throwable
 map.entries
 /data/misc/profiles/cur/0/
 effectiveNodeIndex
-Outlined
 PIN_FOR_CREDIT_MYTH
+Outlined
 unknown
 android.widget.SeekBar
 HMAC_SHA512_128BITTAG_RAW
@@ -632,8 +645,8 @@ INITIALIZED
 awaiter
 REMOVE
 ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT16
-deqIdx$volatile
 notif_alarm
+deqIdx$volatile
 EP_UNSUPPORTED
 LineHeightStyle.Alignment.Bottom
 ACTION_DRAG_START
@@ -642,11 +655,13 @@ $this$navigate
 com.android.mms
 MORE
 FIXED32_LIST
-.immediate
+VllmSr
 SecureOff
+.immediate
 _consensus$volatile
 char
 per_burst
+choice
 None
 CUDAExecutionProvider
 LOOKALIKE_HANDLE
@@ -659,11 +674,11 @@ ENABLE_ON_SUBGRAPH
 Send
 Bytes
 CollectionItemInfo
-BoundReached
 pehle
+BoundReached
 uimode
-keyId_
 KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS
+keyId_
 AppLocalesStorageHelper
 REMOTE
 ALIGN_RIGHT
@@ -675,9 +690,10 @@ _rootCause$volatile
 ENABLE
 android.support.action.showsUserInter...
 ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT16
-ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT64
 चौक
+ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT64
 ASSAMESE
+digital_arrest
 CLOSED
 LocalImageVectorCache
 USE_FP16
@@ -689,16 +705,16 @@ INT32_LIST_PACKED
 LineHeightStyle.Trim.None
 RESUME
 /chat/completions
-findViewByAccessibilityIdTraversal
 RISKY
+findViewByAccessibilityIdTraversal
 Idle
 HardLight
 SINT64_LIST_PACKED
 kotlin.String.Companion
 com.splashtop.remote.pad
 jnilib
-LocalDensity
 process
+LocalDensity
 debug
 ActiveParent
 chaukas_alerts
@@ -708,12 +724,14 @@ chaukas
 value_
 com.amazon.mShop.android.shopping
 DstOver
+otp_theft
 RK_NPU
 mAttachInfo
-classes.dex
 _cur$volatile
+classes.dex
 ଓଡ଼ିଆ
 AES/GCM/NoPadding
+decision_model_int4.onnx.tmp
 stack
 Left
 __androidx_security_crypto_encrypted_...
@@ -734,22 +752,25 @@ ClearTextSubstitution
 SFIXED32_LIST
 TwilightManager
 ON_ANY
+kyc_impersonation
 VOXELS
-makeOptionalFitsSystemWindows
 guava.concurrent.generate_cancellatio...
+makeOptionalFitsSystemWindows
 GMT
 SINT32
+openai
 route
 ON_PAUSE
 groupAnchor
 type.googleapis.com/google.crypto.tin...
 Recomposer:animation
-getEmojiConsistencySet
+stat_net_cache_hit
 Wrap
+getEmojiConsistencySet
 DROP_LATEST
 ₹%.1fCr
-ExitTransition.KeepUntilTransitionsFi...
 SHORTENER
+ExitTransition.KeepUntilTransitionsFi...
 FAMILY
 DELIVERY
 onBackInvokedDispatcher
@@ -765,6 +786,7 @@ EnterTransition.None
 PERMIT
 android.os.SystemProperties
 Recomposer:recompose
+answer
 stage
 CANCEL
 DmlExecutionProvider
@@ -773,6 +795,7 @@ SYSTEM
 missingDelimiterValue
 CancelTraversal
 listener
+questions
 GPU
 ORT_INVALID_PROTOBUF
 AwaitContinuation
@@ -780,8 +803,8 @@ Compose:onForgotten
 android:menu:expandedactionview
 KYC
 kotlin.Boolean
-List
 MALICIOUS_LINK
+List
 onnxruntime_providers_qnn
 ONNX_TYPE_UNKNOWN
 CRITICAL
@@ -792,8 +815,8 @@ sms_bytes_uploaded
 max_tokens
 count
 .json
-graph
 Weight
+graph
 Role
 DISABLED
 scam_alerts
@@ -802,11 +825,11 @@ DIGITAL_ARREST
 java.lang.annotation.Annotation
 javax.crypto.spec.GCMParameterSpec
 font_weight
+kekUri_
 AndroidOwner:onMeasure
 notif_family
-kekUri_
-ModelTransfer
 TERMINATED
+ModelTransfer
 compositionLocalMap
 ACTION_SET_SELECTION
 isCtrlPressed
@@ -826,7 +849,9 @@ Leading
 owner
 classSimpleName
 engine_mode
+CONFIGURE
 IconCompat
+custom
 ONNX_TENSOR_ELEMENT_DATA_TYPE_COMPLEX64
 home
 Filled
@@ -835,9 +860,10 @@ nodes
 LEDGER
 hash_
 DEFAULT
-android.support.allowGeneratedReplies
 DROP_OLDEST
+android.support.allowGeneratedReplies
 SetText
+answers
 updateDisplayListIfDirty
 DIRECT_ML
 SFIXED64_LIST
@@ -866,6 +892,7 @@ arch_disk_io_
 LocalClipboardManager
 TestTagsAsResourceId
 ACTION_CLEAR_SELECTION
+config_wiped
 Right
 AES128_CTR_HMAC_SHA256
 CoreMLExecutionProvider
@@ -879,29 +906,32 @@ file
 BYTE_STRING
 traversalIndex
 com.paytm.self
+0.6B
 CancellableContinuation
 HMAC_SHA256_128BITTAG
-0.6B
 map
 Final
+together
 COO
 HIDE
 max
 ACTION_PAGE_RIGHT
 SaveableStateHolder_BackStackEntryKey
+trigger
 menu
 ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT8E...
 url
-getLong
 मराठी
+getLong
 Italic
-focusManager
 ONNX_TENSOR_ELEMENT_DATA_TYPE_UNDEFINED
+focusManager
 ORT_OK
 trusted
 ACTION_HIDE_TOOLTIP
 viewParent
 p50_ms
+https://api.openai.com/v1
 EmojiCompat.MetadataRepo.create
 keysetInfo_
 RESUMED
@@ -926,6 +956,7 @@ ERROR_IF_OUTPUT_FILE_EXISTS
 TopLeft
 sendersAndCloseStatus$volatile
 Accept
+stat_net_fail
 PROOF
 separator
 feed
@@ -966,11 +997,12 @@ Vertical
 SINT32_LIST
 01
 02
-PUBLICATION
 03
+PUBLICATION
+apiKey
+04
 navigationBarsIgnoringVisibility
 argumentName
-apiKey
 BASIC_OPT
 onnxruntime4j_jni
 about
@@ -1022,8 +1054,8 @@ STRING
 android.widget.EditText
 LocalFontLoader
 MARATHI
-primitiveName_
 NO_DECISION
+primitiveName_
 OnLongClick
 android.intent.extra.SUBJECT
 navigator
@@ -1035,8 +1067,8 @@ FontFamily.Default
 androidx.profileinstaller.action.INST...
 nativeCanvas
 ON_START
-android.intent.action.DOWNLOAD_COMPLETE
 KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS
+android.intent.action.DOWNLOAD_COMPLETE
 kotlinx.coroutines.io.parallelism
 ResourcesCompat
 collection
@@ -1047,17 +1079,16 @@ profileInstalled
 semanticAction
 stat_scanned
 CSRC
-androidx.lifecycle.internal.SavedStat...
 SUSPECT
+androidx.lifecycle.internal.SavedStat...
 _isTerminated$volatile
-Ȉ
 Compose:applyChanges
+Ȉ
 AES256_GCM_SIV
 EXPIRY_URGENCY
-rule
 ColorBurn
-Empty
 thermal_degradation_ratio
+Empty
 onBackPressedCallback
 ₹%.1fL
 linux
@@ -1077,6 +1108,7 @@ hmacKey_
 java.lang.Object
 dexopt/baseline.profm
 kotlinx.coroutines.bufferedChannel.se...
+PARCEL_SEIZURE_FRAUD
 Strictness.Normal
 ONNX_TYPE_MAP
 ByteString
@@ -1090,26 +1122,26 @@ permissions
 superclass
 delimiter
 NONE
-application/json
 kotlinx.coroutines.semaphore.maxSpinC...
+application/json
 ShutDown
 version_
 java.util.Set
 ORT_MODEL_LOAD_CANCELED
 params_
 11:31
-Suffix
 isBoringSslFIPSBuild
+Suffix
 onnxruntime_providers_openvino
 result_code
 NO_PREFIX
-_delayed$volatile
 UPI_COLLECT_REQUEST
+_delayed$volatile
 DELETE_SKIP_FILE
 ROCM
 Heading
-kotlin.collections.MutableMap
 androidx.compose.ui.semantics.id
+kotlin.collections.MutableMap
 signature
 KeyStoreHelper
 ActivityResultRegistry
@@ -1119,8 +1151,8 @@ savedStateRegistry
 NO_THREAD_ELEMENTS
 INTERRUPTED_SEND
 Visible
-velocityVector
 onboarding
+velocityVector
 DOUBLE
 org.telegram.messenger
 event
@@ -1129,8 +1161,8 @@ entry/
 encryptedKeyset_
 DARK
 attention_mask
-PENDING
 MODEL
+PENDING
 androidx.profileinstaller.action.BENC...
 MOSAIC
 com.truecaller
@@ -1139,15 +1171,17 @@ outState
 VmRSS:
 java.lang.Comparable
 ACTION_SET_TEXT
+openrouter
 android.text
 DstAtop
+span
 UnfocusedEmpty
 Done
 hostLifecycleState
 Characters
+HMACSHA256
 OP_SET_MAX_LIFECYCLE
 float
-HMACSHA256
 Cursor
 AES/CTR/NOPADDING
 reference
@@ -1160,11 +1194,12 @@ from
 android.permission.POST_NOTIFICATIONS
 enqIdx$volatile
 offset
+onChange
 Strategy.Balanced
 _exceptionsHolder$volatile
+SAFE
 0123456789abcdef
 StopInput
-SAFE
 SEND
 Softlight
 rss_mb
@@ -1175,8 +1210,8 @@ file_id
 putObject
 replacement
 OFFLINE
-$onBackInvoked
 ime
+$onBackInvoked
 AndroidOwner:measureAndLayout
 android.text.EmojiConsistency
 producerIndex$volatile
@@ -1214,20 +1249,22 @@ requestedPathSegments
 providers
 $this$SettingRow
 amd64
-exception
 STRING_LIST
+exception
 _state$volatile
 effectiveNodeIndexOut
 ABCDEFGHJKLMNPQRSTUVWXYZ23456789
-androidx.core.view.extra.INPUT_CONTEN...
 $this$HairRow
+androidx.core.view.extra.INPUT_CONTEN...
 IsTraversalGroup
 ExitTransition.None
 actionIntent
+OTP_TRAP
 CROSSED
+score
 Compose:sideeffects
-Ȉ
 WordBreak.Unspecified
+Ȉ
 A:
 TAMIL
 AndroidOwner:onTouch
@@ -1248,8 +1285,8 @@ LocalInputManager
 CUSTOM
 hmacKeyFormat_
 EmojiCompat.EmojiCompatInitializer.run
-AES/ECB/NOPADDING
 CH
+AES/ECB/NOPADDING
 RESULT_PARSE_EXCEPTION
 ColorDodge
 Hyphens.None
@@ -1266,9 +1303,9 @@ SWIGGY
 Initial
 Startup
 acc
-Email
-/proc/self/status
 Chaukas
+/proc/self/status
+Email
 androidx.profileinstaller.action.SKIP...
 Miter
 ગુજરાતી
@@ -1281,8 +1318,8 @@ typeUrl_
 RESULT_OK
 androidx.core.view.inputmethod.Editor...
 ALLOW
-polarity
 _resumed$volatile
+polarity
 notif_quiet
 LIGHT
 ONNX_TENSOR_ELEMENT_DATA_TYPE_BFLOAT16
@@ -1291,7 +1328,6 @@ RadioButton
 type.googleapis.com/google.crypto.tin...
 CheckBox
 ISOLATION_TACTIC
-http
 stateDescription
 ELECTRIC
 KYC_IMPERSONATION
@@ -1309,32 +1345,34 @@ LIVE
 WordBreak.Phrase
 ROCMExecutionProvider
 ORT_NO_SUCHFILE
-ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT8
 androidx.compose.foundation.text.inli...
+ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT8
 android.graphics.drawable.VectorDrawable
 inference_runs_this_device
 lines
 net.one97.paytm
 ACTION_SCROLL_UP
+loan_apk
 com.whatsapp
 BITMAP_MASKABLE
 Down
 androidx.view.accessibility.Accessibi...
 BLOCK_SPARSE
 label
-message
 GUJARATI
+message
 ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64
+QR_UPI_TRAP
 android:support:fragments
 ACTION_DRAG_DROP
 Mouse
 Offset.Unspecified
 Measuring
 Previous
-START
 ImeAction
-family
+START
 PageDown
+family
 tail$volatile
 grantResults
 setExclusiveCheckable
@@ -1356,8 +1394,8 @@ OTP_CONTEXT_MATCH
 runningWorkers$volatile
 handle
 androidx.compose.ui.input.pointer.Poi...
-alerts
 MAE
+alerts
 putFloat
 VITIS_AI
 system
@@ -1366,8 +1404,8 @@ x64
 com.google.crypto.tink.shaded.protobu...
 insertIndex
 RESULT_NOT_WRITABLE
-.dp
 UNKNOWN_HASH
+.dp
 navigatorProvider
 MAP
 .xml
@@ -1384,18 +1422,18 @@ LocalViewConfiguration
 verdict/upi
 androidx.view.accessibility.Accessibi...
 Strategy.Simple
-kotlin.Long
 .em
+kotlin.Long
 androidx.view.accessibility.Accessibi...
-Completing
 Style
+Completing
 UPDATE
-onnxruntime_providers_dnnl
 SAVE
+onnxruntime_providers_dnnl
 ALIGN_LEFT
 trusted_senders
-head$volatile
 Focused
+head$volatile
 p95_ms
 SOURCE_APP
 Text
@@ -1406,18 +1444,17 @@ locales
 NavUtils
 anchor
 x86
-Xyz
 16:20
+Xyz
 DESTROYED
 androidx.core.app.extra.COMPAT_TEMPLATE
 ATOMIC
 kotlin.collections.Collection
-_decision$volatile
 DETAILS
+_decision$volatile
 paneTitle
-body
-receivers$volatile
 fromFile
+receivers$volatile
 mode
 ruleEngine
 MB
@@ -1435,8 +1472,8 @@ MagnifierPositionInRoot
 MenuItemWrapper
 LocalAutofillTree
 PAYMENT_TO_PERSONAL_ACC
-java.util.List
 DecisionOnnxRunner
+java.util.List
 ಕನ್ನಡ
 lastScheduledTask$volatile
 type.googleapis.com/google.crypto.tin...
@@ -1445,6 +1482,7 @@ kotlin.Int
 VitisAIExecutionProvider
 queryParam
 VOID
+mistral
 keyValue_
 android.view.
 FLOAT
@@ -1461,20 +1499,22 @@ kotlinx.coroutines.DefaultExecutor.ke...
 x86_64
 Phone
 Modifier
+ON
 Collapse
 Conscrypt
 arrayBaseOffset
 Keyboard
 application
 layout_inflater
+UNPUBLISHED
 Main
 On
 reason
 LineHeightStyle.Alignment.Proportional
 aarch64
 stat_inf_runs
-type.googleapis.com/google.crypto.tin...
 _prev$volatile
+type.googleapis.com/google.crypto.tin...
 layoutResult
 ORT_NO_MODEL
 android.widget.HorizontalScrollView
@@ -1485,6 +1525,7 @@ ERROR
 androidx.compose.ui.platform.AndroidC...
 HYBRID
 app
+models
 QR
 device_id
 maxState
@@ -1497,24 +1538,25 @@ _closeCause$volatile
 _COROUTINE.
 com.google.crypto.tink.shaded.protobu...
 choices
-REMOVE_FROZEN
 TaskStackBuilder
+REMOVE_FROZEN
 ppc64
 com.sbi.lotusintouch
 peekInt
 HH:mm
 android.intent.action.SENDTO
-androidx.savedstate.Restarter
 kotlinx.coroutines.semaphore.segmentSize
+androidx.savedstate.Restarter
 android.view.accessibility.extra.DATA...
 Repeated
 stat_online_used
 DROP_SHADER_CACHE
 kotlin.collections.ListIterator
 GROUP
+default
 putByte
-waterfall
 LISTENER
+waterfall
 SM
 objectFieldOffset
 outBundle
@@ -1552,6 +1594,7 @@ XNNPACK
 unreachable
 LAYOUT_OPT
 androidx.core.view.inputmethod.Editor...
+ollama
 AES_CMAC
 UINT64_LIST
 AccessibilityDelegate
@@ -1559,8 +1602,8 @@ name
 Up
 battery_low
 NestedScrollView
-XCHACHA20_POLY1305_RAW
 FAKE_KYC_AND_UTILITY_CUT
+XCHACHA20_POLY1305_RAW
 getDescriptor
 com.google.crypto.tink.shaded.protobu...
 string
@@ -1568,11 +1611,13 @@ distance
 kotlin.coroutines.jvm.internal.BaseCo...
 android
 java.lang.module.ModuleDescriptor
+PARCEL_CUSTOMS
 PROTECT
 SrcIn
 Justify
 LineThrough
 TINK
+decision_model_int4.onnx
 androidx.view.accessibility.Accessibi...
 HMACSHA1
 navigationBarStyle
@@ -1585,23 +1630,25 @@ TraversalIndex
 collectionInfo
 TREAT_AS_VIEW_TREE_APPEARING
 XA
+android.settings.APP_NOTIFICATION_SET...
 XB
 Cancelled
-RatingBar
 getEmptyRegistry
+RatingBar
 keyInfo_
 android.intent.action.VIEW
 window
 json_object
-Cancelling
 DISARMED
+Cancelling
 sendSegment$volatile
+criteria
 .sp
 $tick$delegate
 androidx:appcompat
 EmptyCoroutineContext
-ACTION_ARGUMENT_SELECTION_END_INT
 CPU_ACQUIRED
+ACTION_ARGUMENT_SELECTION_END_INT
 connectivity
 SINT64_LIST
 AES256_GCM_SIV_RAW
@@ -1621,9 +1668,10 @@ showsUserInterface
 mRecreateDisplayList
 BLOCKING
 BOOL_LIST_PACKED
+https://api.groq.com/openai/v1
 Dispatchers.Unconfined
-tappableElementIgnoringVisibility
 BENGALI
+tappableElementIgnoringVisibility
 onBackPressedDispatcherOwner
 DOWNLOAD
 captionBarIgnoringVisibility
@@ -1641,19 +1689,20 @@ com.SBI.in
 /100
 extra_download_id
 Clamp
+OTP_THEFT
 StartInput
 SFIXED32
 BYTES
 EP_SUPPORTED_OPTIMAL
 kotlinx.coroutines.fast.service.loader
-EmojiCompatInitializer
 arrest
+EmojiCompatInitializer
 stat_rs_flagged
 insets
 kotlin.Any
-onnxruntime_providers_shared
 KEY_COMPONENT_ACTIVITY_REGISTERED_RCS
 20:58
+onnxruntime_providers_shared
 ThemeUtils
 mean_ms
 backStackEntryId
@@ -1664,8 +1713,8 @@ LocalLayoutDirection
 android.view.View
 java.lang.Byte
 keyboardActions
-android.view.accessibility.action.ARG...
 हिन्दी
+android.view.accessibility.action.ARG...
 UnfocusedNotEmpty
 appCtx
 putInt
@@ -1689,8 +1738,8 @@ p50_mean_ms
 android.intent.action.DIAL
 nextFunction
 NEURAL_LOCAL
-unexpected
 systemBars
+unexpected
 NO_RECEIVE_RESULT
 PageRight
 why
@@ -1713,19 +1762,20 @@ getDeclaredField
 ACTION_PREVIOUS_HTML_ELEMENT
 Ellipsis
 20:44
-androidx.lifecycle.savedstate.vm.tag
 20:41
+androidx.lifecycle.savedstate.vm.tag
 update_checked_at
 PHISH
 WindowInsetsCompat
 INT32_LIST
 DnnlExecutionProvider
+PRESET
 mIsChildViewEnabled
 a:
 NEURAL_ONLINE
 android_id
-IsPopup
 user
+IsPopup
 getModule
 owner$volatile
 HMAC_SHA512_256BITTAG
@@ -1740,18 +1790,19 @@ popUpTo
 messageType
 keyUri_
 BILL
-androidx.lifecycle.LifecycleDispatche...
 PerformImeAction
+androidx.lifecycle.LifecycleDispatche...
 getSuppressed
+.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMIS...
 DOUBLE_LIST_PACKED
 CREATE_MLPROGRAM
 ACTION_UNKNOWN
-defaultLifecycleObserver
 AUTHORITY_IMPERSONATION
+defaultLifecycleObserver
 FLAG_CONVERT_TO_PLAIN_TEXT
 SOURCE_PROCESS_TEXT
-SHOULD_BUFFER
 AAJ
+SHOULD_BUFFER
 ReceiveContent
 LineHeightStyle.Alignment.Center
 STRING_SET
@@ -1759,8 +1810,8 @@ panic
 UNKNOWN_PREFIX
 ar
 kotlin.Unit
-kotlinx.coroutines.scheduler.resoluti...
 as
+kotlinx.coroutines.scheduler.resoluti...
 kotlin.jvm.internal.StringCompanionOb...
 XCHACHA20_POLY1305
 AES128_CTR_HMAC_SHA256_RAW
@@ -1768,6 +1819,7 @@ ContentDescription
 DpOffset.Unspecified
 ACTION_CLICK
 dxcompiler
+groq
 view.resources
 FragmentManager:StartActivityForResult
 PageLeft
@@ -1775,13 +1827,14 @@ enabled_notification_listeners
 தமிழ்
 icon
 _availablePermits$volatile
-%02d
 bn
+%02d
 MI_GRAPH_X
 ImageButton
 AzureExecutionProvider
 Selected
 androidx.compose.text.SpanStyle
+INVESTMENT_JOB
 %02x
 completion
 java.io.tmpdir
@@ -1790,8 +1843,8 @@ ToggleButton
 set
 ACTION_IME_ENTER
 throwable
-Strictness.Strict
 Blocking
+Strictness.Strict
 com.frugalshield.ACTION_ALERT_FAMILY
 ACL
 HMAC_SHA512_512BITTAG_RAW
@@ -1825,16 +1878,17 @@ Failed
 Color
 en
 EP_NOT_APPLICABLE
-NonDisposableHandle
 HINDI
+NonDisposableHandle
 13:09
+ApiClient
 AES
 RectangleShape
 ShowTextSubstitution
-TEST
 Dismiss
 burst
 ACTION_ACCESSIBILITY_FOCUS
+android.provider.extra.APP_PACKAGE
 logs_retained
 frame
 ACTION_LONG_CLICK
@@ -1859,18 +1913,19 @@ os.arch
 false
 go
 getDeclaredMethod
-Middle
 gu
+Middle
 PendingWork
 cold_start
 GRANT
+https://api.mistral.ai/v1
 Ascii
 TREAT_AS_VIEW_TREE_APPEARED
 ACTION_MOVE_WINDOW
 android.support.text.emoji.emojiCompa...
 input_ids
-configName_
 hi
+configName_
 invoke
 __androidx_security_crypto_encrypted_...
 clipboard
@@ -1891,11 +1946,13 @@ Exit
 LANGUAGE
 ENUM
 it
-AppCompatSpinner
 UNDECIDED
+AppCompatSpinner
 SET_PRIMARY_NAV
 getInt
 Ready
+verdict
+OpenAI
 kotlin.jvm.internal.
 Cmyk
 Map
@@ -1913,11 +1970,11 @@ keyManagerVersion_
 session_last_tab
 SCANNED
 kn
-GROUP_LIST
 ENGLISH
+GROUP_LIST
 kotlin.jvm.functions.Function
-receiveSegment$volatile
 ONLY_ENABLE_DEVICE_WITH_ANE
+receiveSegment$volatile
 FragmentManager:RequestPermissions
 TELUGU
 android.widget.ScrollView
@@ -1945,8 +2002,8 @@ model_expected_sha
 NULL
 TOO_LATE_TO_CANCEL
 Dst
-level
 mr
+level
 ms
 ASYMMETRIC_PUBLIC
 entry
@@ -1983,12 +2040,12 @@ COROUTINE_SUSPENDED
 config_viewMinRotaryEncoderFlingVelocity
 resolvedCompositionContext
 $tick
-MenuItemImpl
 pa
+MenuItemImpl
 android.widget.
 _LifecycleAdapter
-pulse
 LineHeightStyle.Alignment.Top
+pulse
 ENABLED
 chaukas_transfer
 APK
@@ -1996,14 +2053,16 @@ AutoCompleteTextView
 ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT8E5M2
 EditableText
 onboarding_done
+investment_job
 createAsync
 .Companion
 iterator
 java.util.Map
-DOWNLOADING
 /data/misc/profiles/cur/0
+DOWNLOADING
 Overlay
 INT16
+stat_net_offline
 TextDecoration.None
 ONNX_TYPE_SEQUENCE
 CoercionTracker
@@ -2018,11 +2077,11 @@ ACLExecutionProvider
 SOURCE
 CONDITION_FALSE
 SOURCE_DRAG_AND_DROP
-device
 HideKeyboard
+device
 RknpuExecutionProvider
-HMAC_SHA512_256BITTAG_RAW
 sms_scanned
+HMAC_SHA512_256BITTAG_RAW
 RESULT_CANCELED
 activity
 LocalLifecycleOwner
@@ -2037,9 +2096,10 @@ $this$$receiver
 key
 animator_duration_scale
 LONG
-kotlin.Enum.Companion
 RESOURCE
+kotlin.Enum.Companion
 profileinstaller_profileWrittenFor_la...
+genuine_service
 ACTION_EXPAND
 window.decorView
 COLLECT
@@ -2051,7 +2111,6 @@ _next$volatile
 ta
 OPEN
 te
-buf
 Words
 to
 compressed
@@ -2063,9 +2122,9 @@ ORT_ENGINE_ERROR
 horizontalScrollAxisRange
 rules
 dest
-putBoolean
-BROKEN
 ur
+BROKEN
+putBoolean
 Hyphens.Unspecified
 CHACHA20_POLY1305_RAW
 Dispatchers.Default
@@ -2073,12 +2132,12 @@ kotlinx.coroutines.flow.defaultConcur...
 ONNX_TYPE_OPTIONAL
 androidx.appcompat.app.AppCompatDeleg...
 java.util.Collection
-CLOSE_HANDLER_CLOSED
 HIDDEN
+CLOSE_HANDLER_CLOSED
 bufferEndSegment$volatile
 AES128_EAX_RAW
-AndroidOpenSSL
 fragment_
+AndroidOpenSSL
 NOW
 NOT_IN_STACK
 closeHandler$volatile
@@ -2086,6 +2145,7 @@ viewModel
 Mirror
 UTILITY
 AlertActionReceiver
+upi_collect
 removeObserver
 destination
 changes
@@ -2115,6 +2175,8 @@ UNKNOWN_KEYMATERIAL
 WebGPU
 androidx.core.app.NotificationCompat$...
 Dispatchers.Main.immediate
+stat_net_ok
+INVESTMENT_BAIT
 ORT_LOGGING_LEVEL_VERBOSE
 Compose:onRemembered
 statusBarsIgnoringVisibility
@@ -2125,7 +2187,6 @@ SrcOut
 ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY
 INT64_LIST_PACKED
 Index:
-none
 type
 LocalView
 ONNX_TENSOR_ELEMENT_DATA_TYPE_BOOL
@@ -2141,9 +2202,12 @@ AES256_CMAC_RAW
 ACTION_ARGUMENT_SELECTION_START_INT
 ShowKeyboard
 android.support.text.emoji.emojiCompa...
+parcel_customs
 saveableStateHolderRef
+llama3.1
 Next
 NOT_CROSSED
+CHECK
 ACTION_FOCUS
 NO_PAYMENT_DEMAND
 android.support.action.semanticAction
@@ -2167,27 +2231,28 @@ elements
 android.settings.REQUEST_IGNORE_BATTE...
 URI_MASKABLE
 తెలుగు
-SelectionEnd
 ON_CREATE
+SelectionEnd
 argument
 data
 ON_RESUME
 LocalConfiguration
+$ctx
 IsDialog
 android.permission.ACCESS_COARSE_LOCA...
 LocalUriHandler
 0000000000000000000000000000000000000...
-ORT_INVALID_GRAPH
 org.huggingface.tokenizers.Tokenizer
+ORT_INVALID_GRAPH
 tag
 https://api.github.com/repos/namandha...
 FIXED64_LIST_PACKED
 Inherit
 frugalshield_blocklist
 EmojiCompat.FontRequestEmojiCompatCon...
+SYNCHRONIZED
 PageUp
 localhost
-SYNCHRONIZED
 NotReady
 ONNX_TENSOR_ELEMENT_DATA_TYPE_DOUBLE
 LocalHapticFeedback
@@ -2210,12 +2275,13 @@ ScrollBy
 Screen
 21:04
 URDU
+OpenRouter
 ORT_EP_FAIL
 CopyText
 alarm
 kotlin.collections.Set
-android.intent.action.SEND
 SEQUENTIAL
+android.intent.action.SEND
 androidx.activity.result.contract.ext...
 CPU_AND_GPU
 factory
@@ -2235,15 +2301,17 @@ intent
 .path
 fragment
 com.frugalshield.ACTION_BLOCK_SENDER
+https://openrouter.ai/api/v1
 boolean
-FLOAT_LIST_PACKED
+FIX
 update_latest_url
+FLOAT_LIST_PACKED
 SrcAtop
 arguments
 Popup:
-emit
 category
 LocalWindowInfo
+emit
 Marking integer:status_bar_notification_info_maxnum:2131427332 used because it matches string pool constant status_
 Marking string:status_bar_notification_info_overflow:2131689661 used because it matches string pool constant status_
 Marking attr:listChoiceBackgroundIndicator:2130968745 used because it matches string pool constant list
@@ -2340,6 +2408,10 @@ Marking string:engine_mode_offline:2131689529 used because it matches string poo
 Marking string:engine_mode_offline_desc:2131689530 used because it matches string pool constant engine_mode
 Marking string:engine_mode_online:2131689531 used because it matches string pool constant engine_mode
 Marking string:engine_mode_online_desc:2131689532 used because it matches string pool constant engine_mode
+Marking attr:customNavigationLayout:2130968678 used because it matches string pool constant custom
+Marking id:custom:2131361868 used because it matches string pool constant custom
+Marking id:customPanel:2131361869 used because it matches string pool constant custom
+Marking layout:custom_dialog:2131558428 used because it matches string pool constant custom
 Marking attr:homeAsUpIndicator:2130968729 used because it matches string pool constant home
 Marking attr:homeLayout:2130968730 used because it matches string pool constant home
 Marking id:home:2131361884 used because it matches string pool constant home
@@ -2554,6 +2626,10 @@ Marking array:app_languages_latin:2130903040 used because it matches string pool
 Marking array:app_languages_native:2130903041 used because it matches string pool constant app
 Marking array:app_languages_tags:2130903042 used because it matches string pool constant app
 Marking string:app_name:2131689508 used because it matches string pool constant app
+Marking attr:defaultQueryHint:2130968681 used because it matches string pool constant default
+Marking id:default_activity_button:2131361871 used because it matches string pool constant default
+Marking string:default_error_message:2131689524 used because it matches string pool constant default
+Marking string:default_popup_window_title:2131689525 used because it matches string pool constant default
 Marking attr:viewInflaterClass:2130968875 used because it matches string pool constant view
 Marking id:view_tree_lifecycle_owner:2131361973 used because it matches string pool constant view
 Marking id:view_tree_on_back_pressed_dispatcher_owner:2131361974 used because it matches string pool constant view
@@ -2706,6 +2782,14 @@ Marking id:hide_ime_id:2131361882 used because it matches string pool constant h
 Marking id:hide_in_inspector_tag:2131361883 used because it matches string pool constant hi
 Marking attr:itemPadding:2130968739 used because it matches string pool constant it
 Marking id:italic:2131361893 used because it matches string pool constant it
+Marking string:verdict_action_block:2131689672 used because it matches string pool constant verdict
+Marking string:verdict_action_report:2131689673 used because it matches string pool constant verdict
+Marking string:verdict_action_warn_family:2131689674 used because it matches string pool constant verdict
+Marking string:verdict_crit_confidence:2131689675 used because it matches string pool constant verdict
+Marking string:verdict_safe:2131689676 used because it matches string pool constant verdict
+Marking string:verdict_scam:2131689677 used because it matches string pool constant verdict
+Marking string:verdict_suspicious:2131689678 used because it matches string pool constant verdict
+Marking string:verdict_why_title:2131689679 used because it matches string pool constant verdict
 Marking attr:nestedScrollViewStyle:2130968771 used because it matches string pool constant ne
 Marking id:never:2131361902 used because it matches string pool constant ne
 Marking attr:dialogCornerRadius:2130968683 used because it matches string pool constant dialog
@@ -2789,7 +2873,6 @@ Marking animator:fragment_open_enter:2130837508 used because it matches string p
 Marking animator:fragment_open_exit:2130837509 used because it matches string pool constant fragment_
 Marking id:fragment_container_view_tag:2131361880 used because it matches string pool constant fragment_
 Marking attr:destination:2130968682 used because it matches string pool constant destination
-Marking id:none:2131361903 used because it matches string pool constant none
 Marking attr:contentDescription:2130968670 used because it matches string pool constant cont
 Marking attr:contentInsetEnd:2130968671 used because it matches string pool constant cont
 Marking attr:contentInsetEndWithActions:2130968672 used because it matches string pool constant cont
@@ -2992,10 +3075,10 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @attr/contentInsetStart : reachable=true
 @attr/contentInsetStartWithNavigation : reachable=true
 @attr/controlBackground : reachable=true
-@attr/customNavigationLayout : reachable=false
+@attr/customNavigationLayout : reachable=true
 @attr/data : reachable=true
 @attr/dataPattern : reachable=true
-@attr/defaultQueryHint : reachable=false
+@attr/defaultQueryHint : reachable=true
 @attr/destination : reachable=true
 @attr/dialogCornerRadius : reachable=true
 @attr/dialogPreferredPadding : reachable=true
@@ -3766,10 +3849,10 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @id/consume_window_insets_tag : reachable=true
 @id/content : reachable=true
 @id/contentPanel : reachable=true
-@id/custom : reachable=false
+@id/custom : reachable=true
 @id/customPanel : reachable=true
 @id/decor_content_parent : reachable=true
-@id/default_activity_button : reachable=false
+@id/default_activity_button : reachable=true
 @id/dialog_button : reachable=true
 @id/disableHome : reachable=false
 @id/edit_query : reachable=false
@@ -3801,7 +3884,7 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @id/multiply : reachable=false
 @id/nav_controller_view_tag : reachable=false
 @id/never : reachable=true
-@id/none : reachable=true
+@id/none : reachable=false
 @id/normal : reachable=false
 @id/notification_background : reachable=true
 @id/notification_main_column : reachable=true
@@ -4012,7 +4095,7 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
     @style/TextAppearance_AppCompat_Tooltip
     @dimen/tooltip_margin
     @dimen/tooltip_vertical_padding
-@layout/custom_dialog : reachable=false
+@layout/custom_dialog : reachable=true
 @layout/ime_base_split_test_activity : reachable=true
 @layout/ime_secondary_split_test_activity : reachable=true
 @layout/notification_action : reachable=true
@@ -4174,7 +4257,7 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @string/m3c_date_range_picker_scroll_to_previous_month : reachable=false
 @string/m3c_date_range_picker_start_headline : reachable=false
 @string/m3c_date_range_picker_title : reachable=false
-@string/m3c_dialog : reachable=false
+@string/m3c_dialog : reachable=true
 @string/m3c_dropdown_menu_collapsed : reachable=false
 @string/m3c_dropdown_menu_expanded : reachable=false
 @string/m3c_search_bar_search : reachable=false
@@ -4262,14 +4345,14 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @string/time_min_ago : reachable=false
 @string/tooltip_description : reachable=true
 @string/tooltip_label : reachable=true
-@string/verdict_action_block : reachable=false
-@string/verdict_action_report : reachable=false
-@string/verdict_action_warn_family : reachable=false
-@string/verdict_crit_confidence : reachable=false
-@string/verdict_safe : reachable=false
-@string/verdict_scam : reachable=false
-@string/verdict_suspicious : reachable=false
-@string/verdict_why_title : reachable=false
+@string/verdict_action_block : reachable=true
+@string/verdict_action_report : reachable=true
+@string/verdict_action_warn_family : reachable=true
+@string/verdict_crit_confidence : reachable=true
+@string/verdict_safe : reachable=true
+@string/verdict_scam : reachable=true
+@string/verdict_suspicious : reachable=true
+@string/verdict_why_title : reachable=true
 @style/AlertDialog_AppCompat : reachable=false
     @style/Base_AlertDialog_AppCompat
 @style/AlertDialog_AppCompat_Light : reachable=false
@@ -5755,8 +5838,10 @@ The root reachable resources are:
  attr:contentInsetStart:2130968675
  attr:contentInsetStartWithNavigation:2130968676
  attr:controlBackground:2130968677
+ attr:customNavigationLayout:2130968678
  attr:data:2130968679
  attr:dataPattern:2130968680
+ attr:defaultQueryHint:2130968681
  attr:destination:2130968682
  attr:dialogCornerRadius:2130968683
  attr:dialogPreferredPadding:2130968684
@@ -6052,8 +6137,10 @@ The root reachable resources are:
  id:consume_window_insets_tag:2131361865
  id:content:2131361866
  id:contentPanel:2131361867
+ id:custom:2131361868
  id:customPanel:2131361869
  id:decor_content_parent:2131361870
+ id:default_activity_button:2131361871
  id:dialog_button:2131361872
  id:end:2131361876
  id:fragment_container_view_tag:2131361880
@@ -6071,7 +6158,6 @@ The root reachable resources are:
  id:list_item:2131361897
  id:message:2131361898
  id:never:2131361902
- id:none:2131361903
  id:notification_background:2131361905
  id:notification_main_column:2131361906
  id:notification_main_column_container:2131361907
@@ -6131,6 +6217,7 @@ The root reachable resources are:
  layout:abc_screen_simple:2131558421
  layout:abc_screen_simple_overlay_action_mode:2131558422
  layout:abc_screen_toolbar:2131558423
+ layout:custom_dialog:2131558428
  layout:ime_base_split_test_activity:2131558429
  layout:ime_secondary_split_test_activity:2131558430
  layout:notification_action:2131558431
@@ -6185,6 +6272,7 @@ The root reachable resources are:
  string:home_test_title:2131689545
  string:in_progress:2131689546
  string:indeterminate:2131689547
+ string:m3c_dialog:2131689584
  string:navigation_menu:2131689604
  string:not_selected:2131689605
  string:notif_channel_critical:2131689606
@@ -6231,6 +6319,14 @@ The root reachable resources are:
  string:template_percent:2131689665
  string:tooltip_description:2131689670
  string:tooltip_label:2131689671
+ string:verdict_action_block:2131689672
+ string:verdict_action_report:2131689673
+ string:verdict_action_warn_family:2131689674
+ string:verdict_crit_confidence:2131689675
+ string:verdict_safe:2131689676
+ string:verdict_scam:2131689677
+ string:verdict_suspicious:2131689678
+ string:verdict_why_title:2131689679
  style:DialogWindowTheme:2131755169
  style:RtlOverlay_DialogWindowTitle_AppCompat:2131755182
  style:RtlOverlay_Widget_AppCompat_ActionBar_TitleItem:2131755183
@@ -6416,8 +6512,6 @@ Unused resources are:
  id:checked:2131361861
  id:chronometer:2131361862
  id:collapseActionView:2131361863
- id:custom:2131361868
- id:default_activity_button:2131361871
  id:disableHome:2131361873
  id:edit_query:2131361874
  id:edit_text_id:2131361875
@@ -6432,6 +6526,7 @@ Unused resources are:
  id:middle:2131361899
  id:multiply:2131361900
  id:nav_controller_view_tag:2131361901
+ id:none:2131361903
  id:normal:2131361904
  id:off:2131361908
  id:on:2131361909
@@ -6473,7 +6568,6 @@ Unused resources are:
  layout:abc_activity_chooser_view:2131558406
  layout:abc_activity_chooser_view_list_item:2131558407
  layout:abc_tooltip:2131558427
- layout:custom_dialog:2131558428
  string:abc_action_bar_home_description:2131689472
  string:abc_action_menu_overflow_description:2131689474
  string:abc_activity_chooser_view_see_all:2131689476
@@ -6533,7 +6627,6 @@ Unused resources are:
  string:m3c_date_range_picker_scroll_to_previous_month:2131689581
  string:m3c_date_range_picker_start_headline:2131689582
  string:m3c_date_range_picker_title:2131689583
- string:m3c_dialog:2131689584
  string:m3c_dropdown_menu_collapsed:2131689585
  string:m3c_dropdown_menu_expanded:2131689586
  string:m3c_search_bar_search:2131689587
@@ -6575,14 +6668,6 @@ Unused resources are:
  string:time_hour_ago:2131689667
  string:time_just_now:2131689668
  string:time_min_ago:2131689669
- string:verdict_action_block:2131689672
- string:verdict_action_report:2131689673
- string:verdict_action_warn_family:2131689674
- string:verdict_crit_confidence:2131689675
- string:verdict_safe:2131689676
- string:verdict_scam:2131689677
- string:verdict_suspicious:2131689678
- string:verdict_why_title:2131689679
  style:Animation_AppCompat_Tooltip:2131755012
  style:Base_Animation_AppCompat_Tooltip:2131755017
  style:Base_TextAppearance_AppCompat_Light_Widget_PopupMenu_Large:2131755033

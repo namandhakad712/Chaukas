@@ -42,6 +42,7 @@ object ShieldStore {
     private lateinit var appCtx: Context
 
     fun init(context: Context) {
+        if (::appCtx.isInitialized && appCtx === context.applicationContext) return  // idempotent (QA 2.2)
         appCtx = context.applicationContext
         val p = appCtx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         polarityDark = when (p.getString("polarity", "SYSTEM")) {

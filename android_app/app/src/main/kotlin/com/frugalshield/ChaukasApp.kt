@@ -34,6 +34,9 @@ class ChaukasApp : Application() {
         super.onCreate()
         instance = this
         CrashLog.install(this)
+        // P0 (QA 2.2): the Guard binds at BOOT without any Activity —
+        // every store touch downstream crashed the process into a loop.
+        com.frugalshield.context.ShieldStore.init(this)
         createChannels()
         ModelTransfer.registerCompletionHook(this)
         // M1: state restore is prefs-only; the 397MB digest path stays off-main

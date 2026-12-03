@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         ShieldStore.init(this)
         applyStoredLanguage()
-        requestAlertPermissionIfNeeded()
+        if (savedInstanceState == null) requestAlertPermissionIfNeeded()  // QA 1.2: rotation-safe
         val firstRun = getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
             .getBoolean("onboarding_done", false).not()
         setContent {

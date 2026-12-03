@@ -26,12 +26,21 @@
 </script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-   CHAUKAS (चौकस) — marketing/docs site
+   CHAUKAS (चौकस) — launch site
    Design language: MONUMENT/DITHER — spec v2.0 (design/CHAUKAS-DESIGN-KIT)
    Dual polarity: Monumental night (dark, default) · Editorial paper (light)
    Laws: 0 blur · 0 shadow · hairline grid · mono = machine truth · serif = human truth
-   Every colour below comes from the token vars in :root / [data-theme].
+   Every colour comes from the token vars in :root / [data-theme].
    ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Type scale (the law of this page — set once, used everywhere) ─────── */
+:root{
+  --fs-display:clamp(44px,7vw,76px);   /* hero statement · serif · -0.03em */
+  --fs-h2:clamp(26px,4vw,34px);        /* section headlines · serif */
+  --fs-lede:15px;                      /* the single supporting sentence · Inter 1.7 */
+  --fs-body:12px;                      /* body copy */
+  --fs-mono:9px;                       /* machine truth · uppercase · .16em */
+}
 
 /* ─── Fonts (kit: 02-FONTS/files, OFL-1.1) ─────────────────────────────── */
 @font-face{font-family:'Inter';src:url('design/CHAUKAS-DESIGN-KIT/02-FONTS/files/Inter-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -111,13 +120,13 @@
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{
   background:var(--bg);
   color:var(--ink);
   font-family:var(--font-body);
-  font-size:15.5px;
-  line-height:1.65;
+  font-size:var(--fs-body);
+  line-height:1.7;
   font-feature-settings:"ss01" on;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
@@ -136,8 +145,8 @@ a:hover{color:var(--link-hover)}
 .mono-label{
   font-family:var(--font-mono);
   text-transform:uppercase;
-  letter-spacing:.14em;
-  font-size:11px;
+  letter-spacing:.16em;
+  font-size:var(--fs-mono);
   font-weight:400;
 }
 .serif-display{
@@ -164,6 +173,8 @@ a:hover{color:var(--link-hover)}
 }
 .pill--primary{background:var(--inv-bg);color:var(--inv-ink)}
 .pill--primary:hover{transform:scale(1.02);color:var(--inv-ink)}
+.pill--cobalt{background:var(--cobalt);color:var(--sel-ink)}
+.pill--cobalt:hover{transform:scale(1.02);color:var(--sel-ink)}
 .pill--ghost{background:var(--srf);border:1px solid var(--line);color:var(--ink2)}
 .pill--ghost:hover{background:var(--srf2);border-color:var(--line2);color:var(--ink)}
 .pill--sm{height:36px;padding:0 16px}
@@ -193,57 +204,74 @@ html[data-theme="light"] .tt-lbl-l{display:inline}
 html[data-theme="light"] .tt-dot{background:var(--cobalt)}
 @media(max-width:420px){.tt-lbl{display:none}}
 
+/* ─── Top nav — sticky, bg var, hairline bottom, active link cobalt ─────── */
+.topnav{
+  position:sticky;top:0;z-index:60;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.topnav .wrap{display:flex;align-items:center;gap:clamp(12px,2vw,22px);height:58px}
+.nav-brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.nav-brand:hover{color:var(--ink)}
+.nav-brand .dev{font-size:19px;line-height:1}
+.nav-rule{width:22px;height:1px;background:var(--line2);flex:none}
+.nav-v{color:var(--ink2)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.2vw,26px);margin-left:auto}
+.nav-link{
+  font-family:var(--font-mono);font-size:var(--fs-mono);font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+  color:var(--ink2);transition:color .15s ease;
+}
+.nav-link:hover{color:var(--ink)}
+.nav-link.active{color:var(--cobalt-bright)}
+@media(max-width:860px){.nav-links{display:none}}
+@media(max-width:520px){.nav-rule,.nav-v{display:none}}
+
 /* ─── Section scaffold ──────────────────────────────────────────────────── */
 section{padding-block:clamp(60px,9vw,116px)}
 .rule{height:1px;background:var(--line);transform-origin:0 50%}
-.kicker{display:flex;align-items:center;gap:12px;color:var(--ink3)}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--cobalt-bright)}
 .kicker .idx{color:var(--cobalt-bright)}
-.h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.08;margin-top:16px;max-width:30ch}
-.sub{margin-top:14px;color:var(--ink2);max-width:62ch;font-size:clamp(.95rem,1.2vw,1.05rem)}
+.h2{font-size:var(--fs-h2);line-height:1.2;letter-spacing:-0.02em;margin-top:16px;max-width:30ch;color:var(--ink)}
+.sub{margin-top:14px;color:var(--ink2);max-width:62ch;font-size:var(--fs-lede);line-height:1.7}
 
 /* ─── HERO (T1 · monumental serif-over-dither) ──────────────────────────── */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero{position:relative;min-height:calc(100svh - 58px);display:flex;flex-direction:column;overflow:hidden}
 .temple{
   position:absolute;inset:0;z-index:0;
   width:100%;height:100%;display:block;
   image-rendering:pixelated;
 }
 /* Directional scrims — the ONLY gradients allowed (over dither art, never over body copy) */
-html[data-theme="light"] .scrim-top{background:linear-gradient(to bottom,rgba(var(--scrim),.82),rgba(var(--scrim),.4) 55%,rgba(var(--scrim),0))}
-html[data-theme="light"] .scrim-bottom{background:linear-gradient(to top,rgba(var(--scrim),.85),rgba(var(--scrim),.5) 45%,rgba(var(--scrim),0))}
 .scrim{position:absolute;z-index:1;pointer-events:none}
 .revealed{opacity:1 !important} /* CDN-failure fallback target */
 .scrim-top{left:0;right:0;top:0;height:clamp(110px,20vh,176px);background:linear-gradient(to bottom,rgba(var(--scrim),.95),rgba(var(--scrim),.6) 55%,rgba(var(--scrim),0))}
 .scrim-bottom{left:0;right:0;bottom:0;height:clamp(220px,36vh,288px);background:linear-gradient(to top,rgba(var(--scrim),1),rgba(var(--scrim),.7) 45%,rgba(var(--scrim),0))}
-.scrim-left{top:96px;bottom:96px;left:0;width:100%;background:linear-gradient(to right,rgba(var(--scrim),.85),rgba(var(--scrim),.45) 55%,rgba(var(--scrim),0))}
+.scrim-left{top:96px;bottom:96px;left:0;width:100%;background:linear-gradient(to right,rgba(var(--scrim),.95),rgba(var(--scrim),.78) 62%,rgba(var(--scrim),.42))}
 @media(min-width:768px){.scrim-left{width:88%;background:linear-gradient(to right,rgba(var(--scrim),.92),rgba(var(--scrim),.6) 62%,rgba(var(--scrim),0))}}
 .hero-inner{
   position:relative;z-index:2;flex:1;
   display:flex;flex-direction:column;justify-content:flex-end;
-  padding-top:clamp(96px,16vh,150px);
+  padding-top:clamp(48px,10vh,96px);
   padding-bottom:clamp(26px,5vh,54px);
 }
-.mast{display:flex;align-items:center;gap:14px}
-.mast .theme-toggle{margin-left:auto}
-.mast-dev{font-size:clamp(1.5rem,3vw,2rem);line-height:1;color:var(--ink)}
-.mast-rule{width:clamp(32px,6vw,72px);height:1px;background:var(--line2)}
-.mast-v{color:var(--ink2)}
-.kicker-line{display:flex;align-items:center;gap:10px;margin-top:20px;color:var(--ink2)}
+.kicker-line{display:flex;align-items:center;gap:10px;color:var(--cobalt-bright)}
 .dot{width:7px;height:7px;border-radius:999px;background:var(--safe);flex:none}
 .hero-h1{
-  margin-top:14px;
-  font-size:clamp(2.7rem,8.6vw,7rem);
-  line-height:.95;
+  margin-top:16px;
+  font-size:var(--fs-display);
+  line-height:1.1;
+  letter-spacing:-0.03em;
   color:var(--ink);
 }
 .hero-h1 em{font-style:italic;color:var(--cobalt)}
-/* clip-reveal lines (base state visible; GSAP animates only when loaded) */
+/* clip-reveal line (base state visible; GSAP animates only when loaded) */
 .hl{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .hl-in{display:block}
 .hero-foot{margin-top:clamp(22px,4vh,42px);display:flex;flex-direction:column;gap:24px}
 @media(min-width:860px){.hero-foot{flex-direction:row;justify-content:space-between;align-items:flex-end}}
-.hero-sub{max-width:56ch;color:var(--ink2);font-size:clamp(.95rem,1.15vw,1.05rem)}
-.hero-sub .m{font-family:var(--font-mono);font-size:.85em;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.hero-sub{max-width:56ch;color:var(--ink2);font-size:var(--fs-lede);line-height:1.7}
+.hero-sub .m{font-family:var(--font-mono);font-size:.82em;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;flex:none}
 
 /* Mono ticker (globals.css animate-ticker) */
@@ -254,16 +282,16 @@ html[data-theme="light"] .scrim-bottom{background:linear-gradient(to top,rgba(va
 .tk-sep{color:var(--cobalt-bright);flex:none}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ─── 01 · RECEIPTS STRIP ───────────────────────────────────────────────── */
+/* ─── 01 · THE SHIELD — stat band + phone-framed screen figures ─────────── */
 .receipts{
-  margin-top:clamp(28px,4vw,44px);
+  margin-top:clamp(26px,4vw,42px);
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   background:var(--srf);border:1px solid var(--line);border-radius:12px;overflow:hidden;
 }
 .rc{padding:clamp(18px,3vw,30px);border-left:1px solid var(--line);min-width:0}
 .rc:first-child{border-left:0}
-.rc .num{font-size:clamp(2.2rem,4.6vw,3.2rem);line-height:1;color:var(--ink);display:flex;align-items:baseline;gap:8px}
-.rc .unit{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--ink2)}
+.rc .num{font-size:clamp(34px,4.6vw,40px);line-height:1;letter-spacing:-0.02em;color:var(--ink);display:flex;align-items:baseline;gap:8px}
+.rc .unit{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:var(--ink2)}
 .rc .lbl{margin-top:10px;color:var(--ink3)}
 @media(max-width:760px){
   .receipts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -271,35 +299,38 @@ html[data-theme="light"] .scrim-bottom{background:linear-gradient(to top,rgba(va
   .rc:nth-child(n+3){border-top:1px solid var(--line)}
 }
 
-/* ─── 02 · THE APP ──────────────────────────────────────────────────────── */
-.spec-row{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.honesty{
-  flex:1 1 320px;min-width:0;
-  border-left:2px solid var(--cobalt);
-  padding:4px 0 4px 14px;
-  color:var(--ink2);font-size:.9rem;max-width:70ch;
+/* Phone-framed figures — hairline body, 28px radius, camera dot, NO shadow */
+.shield-grid{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.4vw,44px)}
+@media(min-width:761px){.shot-f:nth-child(even){margin-block-start:clamp(36px,7vw,92px)}}
+@media(max-width:760px){.shield-grid{grid-template-columns:1fr}}
+.shot-f{min-width:0}
+.phone{
+  position:relative;overflow:hidden;
+  border:1px solid var(--line2);border-radius:28px;
+  background:var(--card);padding-top:24px;
 }
-.app-grid{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(18px,3vw,32px);align-items:start}
-@media(max-width:940px){.app-grid{grid-template-columns:1fr}}
-.gallery{display:grid;gap:16px}
-.shot{padding:12px;display:grid;gap:10px}
-.shot img{border-radius:8px;border:1px solid var(--line);width:100%}
-.shot .cap{display:flex;justify-content:space-between;gap:12px;color:var(--ink3)}
-.rail{display:grid;gap:14px;align-content:start}
-.rail-head{color:var(--ink3);padding-bottom:2px}
-.note{padding:clamp(16px,2.5vw,22px)}
-.note h3{color:var(--ink)}
-.note p{margin-top:8px;color:var(--ink2);font-size:13.5px;line-height:1.6}
+.phone::before{ /* camera dot */
+  content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);
+  width:9px;height:9px;border-radius:999px;background:var(--line2);z-index:2;
+}
+.phone img{width:100%;height:auto;display:block}
+/* theme swap: specificity must beat .phone img (0,1,1) — hence img.scr-* (0,2,1) */
+.phone img.scr-l{display:none}
+html[data-theme="light"] .phone img.scr-d{display:none}
+html[data-theme="light"] .phone img.scr-l{display:block}
+.shot-f figcaption{margin-top:12px;display:grid;gap:5px}
+.shot-f .fk{font-family:var(--font-mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt-bright)}
+.shot-f .fc{font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
 
-/* ─── 03 · HOW IT WORKS ─────────────────────────────────────────────────── */
+/* ─── 02 · HOW IT WORKS ─────────────────────────────────────────────────── */
 .pillars{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.pillars{grid-template-columns:1fr}}
 .pillar{padding:clamp(18px,2.6vw,26px)}
 .pillar .no{color:var(--cobalt-bright)}
-.pillar h3{margin-top:12px;font-size:clamp(1.4rem,2.4vw,1.7rem);color:var(--ink)}
-.pillar p{margin-top:10px;color:var(--ink2);font-size:14px}
+.pillar h3{margin-top:12px;font-size:clamp(1.4rem,2.4vw,1.7rem);line-height:1.15;color:var(--ink)}
+.pillar p{margin-top:10px;color:var(--ink2)}
 .pillar code{
-  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;
   background:var(--srf2);border:1px solid var(--line);border-radius:6px;
   padding:1px 6px;color:var(--ink);white-space:nowrap;
 }
@@ -321,11 +352,12 @@ html[data-theme="light"] .scrim-bottom{background:linear-gradient(to top,rgba(va
 }
 @keyframes blink-caret{0%,49%{opacity:1}50%,100%{opacity:0}}
 
-/* ─── 04 · COMPONENTS (kit showcase demos) ──────────────────────────────── */
+/* ─── 03 · COMPONENTS (kit showcase demos) ──────────────────────────────── */
 .comp-grid{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 @media(max-width:640px){.comp-grid{grid-template-columns:1fr}}
 .comp-card{padding:clamp(16px,2.5vw,20px);display:flex;flex-direction:column;gap:12px;min-width:0;align-items:flex-start}
 .comp-kicker{font-size:8px;letter-spacing:.16em;color:var(--cobalt-bright)}
+.comp-wide{grid-column:1/-1;width:100%}
 
 /* Risk badges — verdict law: pill, tinted border .40, tinted bg .10, dot */
 .rb-row{display:flex;flex-wrap:wrap;gap:8px}
@@ -416,13 +448,14 @@ html[data-theme="light"] .scrim-bottom{background:linear-gradient(to top,rgba(va
 }
 .notif-tag{margin-top:6px;font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt-bright)}
 
-/* Download progress — new v2.1.0 feature demo */
+/* Download progress + latency meter — hairline track, hard fill */
 .dlprog{display:grid;gap:10px;width:100%}
 .dlprog-track{height:10px;border:1px solid var(--line);border-radius:999px;background:var(--srf2);overflow:hidden}
 .dlprog-fill{display:block;height:100%;width:62%;background:var(--safe)}
+.dlprog-fill--cobalt{width:87%;background:var(--cobalt)}
 .dlprog-lbl{font-family:var(--font-mono);font-size:8.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 
-/* Update row — new v2.1.0 in-app updater demo */
+/* Update row — new v2.2.0 in-app updater demo */
 .updrow{
   display:flex;align-items:center;gap:10px;width:100%;
   border:1px solid var(--line);border-radius:12px;padding:13px 14px;
@@ -442,7 +475,74 @@ html[data-theme="light"] .scrim-bottom{background:linear-gradient(to top,rgba(va
 /* Theme toggle demo container */
 .comp-toggle-demo{display:flex}
 
-/* ─── 05 · PRIVACY PROOF ────────────────────────────────────────────────── */
+/* NEW · STAT COUNTER — serif 40px number + mono label, hairline dividers */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.stat{padding:4px 18px;border-left:1px solid var(--line);min-width:0}
+.stat:first-child{border-left:0;padding-left:0}
+.statnum{
+  font-family:var(--font-serif);font-weight:400;letter-spacing:-0.02em;
+  font-size:40px;line-height:1.05;color:var(--ink);
+  display:flex;align-items:baseline;gap:7px;
+}
+.statnum .unit{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:var(--ink2)}
+.stat .lbl{margin-top:8px;color:var(--ink3)}
+@media(max-width:640px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .stat:nth-child(odd){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line);padding-top:14px}
+}
+
+/* NEW · PERMISSION CARD — one verdict colour (green), StatusOk-style chips */
+.perm{width:100%;display:grid}
+.perm-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+  padding:12px 2px;border-top:1px solid var(--line);
+  font-family:var(--font-mono);font-size:9px;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+}
+.perm-row:first-child{border-top:0;padding-top:2px}
+.perm-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  height:24px;padding:0 10px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--safe) 40%,transparent);
+  background:color-mix(in srgb,var(--safe) 10%,transparent);
+  color:var(--safe);font-size:8px;letter-spacing:.14em;white-space:nowrap;
+}
+
+/* NEW · INSTALL STEPS — mono 01/02/03, terminal-adjacent */
+.steps{list-style:none;width:100%;display:grid}
+.steps li{
+  display:flex;gap:16px;align-items:baseline;
+  padding:13px 2px;border-top:1px solid var(--line);
+}
+.steps li:first-child{border-top:0;padding-top:2px}
+.steps .no{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--cobalt-bright);flex:none}
+.st-t{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.st-s{margin-top:4px;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+
+/* NEW · RENDER STATES — loading flicker · empty · error (labels, no copy) */
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+@media(max-width:640px){.states{grid-template-columns:1fr}}
+.state{display:grid;gap:10px;align-content:start;min-width:0}
+.st-k{color:var(--ink3);font-size:8px}
+.flick{
+  height:46px;border:1px solid var(--line);border-radius:8px;
+  background:repeating-conic-gradient(var(--srf2) 0% 25%,var(--card) 0% 50%) 0 0/8px 8px;
+  animation:flick .8s steps(2,end) infinite;
+}
+@keyframes flick{to{background-position:8px 8px}}
+.st-empty{
+  min-height:46px;border:1px solid color-mix(in srgb,var(--safe) 40%,transparent);border-radius:8px;
+  display:flex;align-items:center;padding:0 12px;
+  font-family:var(--font-mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--safe);
+}
+.st-err{
+  min-height:46px;border:1px solid color-mix(in srgb,var(--dan) 40%,transparent);border-radius:8px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;
+  font-family:var(--font-mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dan);
+}
+
+/* ─── 04 · PRIVACY PROOF ────────────────────────────────────────────────── */
 .privacy-grid{margin-top:clamp(26px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,3vw,32px);align-items:start}
 @media(max-width:900px){.privacy-grid{grid-template-columns:1fr}}
 .quant-seal{
@@ -459,21 +559,21 @@ html[data-theme="light"] .scrim-bottom{background:linear-gradient(to top,rgba(va
 }
 .qc span{font-family:var(--font-mono);font-size:8px;font-weight:500;line-height:1}
 .quant-cap{margin-top:10px;color:var(--ink3)}
-.serif-line{margin-top:clamp(22px,4vw,34px);font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;color:var(--ink);max-width:24ch}
+.serif-line{margin-top:clamp(22px,4vw,34px);font-size:var(--fs-h2);line-height:1.2;letter-spacing:-0.02em;color:var(--ink);max-width:24ch}
 .privacy-right{display:grid;gap:14px}
 .audit{padding:clamp(16px,2.5vw,22px);display:grid;gap:10px}
 .audit .a-no{color:var(--cobalt-bright)}
-.audit p{color:var(--ink2);font-size:13.5px}
+.audit p{color:var(--ink2)}
 .audit .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:2px}
 .audit .links a{color:var(--link);text-decoration:none}
 .audit .links a:hover{color:var(--link-hover)}
 .hash-note{
-  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;
   color:var(--warn);text-transform:uppercase;
   border-top:1px solid var(--line);padding-top:10px;
 }
 
-/* ─── 06 · DOWNLOAD ─────────────────────────────────────────────────────── */
+/* ─── 05 · GET IT ───────────────────────────────────────────────────────── */
 .dl-card{margin-top:clamp(26px,4vw,44px);overflow:hidden}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .dl-card table{width:100%;min-width:620px;border-collapse:collapse;font-family:var(--font-mono)}
@@ -486,7 +586,7 @@ html[data-theme="light"] .scrim-bottom{background:linear-gradient(to top,rgba(va
 .dl-card tr:last-child td{border-bottom:0}
 .dl-card td.artifact{color:var(--ink);font-weight:500;white-space:nowrap}
 .dl-card td a{text-decoration:none;white-space:nowrap}
-.dl-note{border-top:1px solid var(--line);padding:14px 18px;color:var(--ink2);font-size:.88rem}
+.dl-note{border-top:1px solid var(--line);padding:14px 18px;color:var(--ink2);font-size:var(--fs-body)}
 .dl-note .tag{
   font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--warn);margin-right:8px;
@@ -498,7 +598,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
 .foot-line{color:var(--ink3);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
 .foot-dev{font-size:15px;color:var(--ink2)}
 .foot-links{display:flex;flex-wrap:wrap;gap:10px 24px}
-.foot-links a{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink2)}
+.foot-links a{font-family:var(--font-mono);font-size:var(--fs-mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink2)}
 .foot-links a:hover{color:var(--cobalt-bright)}
 
 /* ─── Motion law (DESIGN_SPEC §1.6): honour prefers-reduced-motion ─────── */
@@ -509,6 +609,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   .ticker-track{animation:none}
   .caret{animation:none}
   .pulse-dot{animation:none}
+  .flick{animation:none}
   .qc{transition:none}
   .pill{transition:none}
   .sw-thumb{transition:none}
@@ -520,6 +621,34 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
 </head>
 <body>
 
+<!-- ═══ TOP NAV · sticky · ≤5 anchors · GET IT pill ═════════════════════ -->
+<nav class="topnav" aria-label="Primary">
+  <div class="wrap">
+    <a class="nav-brand" href="#top" aria-label="Chaukas — back to top">
+      <span class="dev" lang="hi">चौकस</span>
+      <span class="nav-rule" aria-hidden="true"></span>
+      <span class="mono-label nav-v">CHAUKAS · 2.2.0</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" data-sec="product" href="#product">PRODUCT</a>
+      <a class="nav-link" data-sec="how" href="#how">HOW</a>
+      <a class="nav-link" data-sec="components" href="#components">COMPONENTS</a>
+      <a class="nav-link" data-sec="privacy" href="#privacy">PRIVACY</a>
+      <a class="nav-link" data-sec="get" href="#get">GET IT</a>
+    </div>
+    <a class="pill pill--cobalt pill--sm" href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">GET IT</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+      <span class="tt-ic" aria-hidden="true">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </span>
+      <span class="tt-lbl tt-lbl-d">DARK</span>
+      <span class="tt-lbl tt-lbl-l">LIGHT</span>
+      <span class="tt-dot pulse-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+</nav>
+
 <!-- ═══ HERO · T1 monumental serif-over-dither ══════════════════════════ -->
 <header class="hero" id="top">
   <canvas id="temple-canvas" class="temple" role="img"
@@ -529,38 +658,22 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   <div class="scrim scrim-bottom" aria-hidden="true"></div>
 
   <div class="hero-inner wrap">
-    <div class="mast">
-      <span class="dev mast-dev" lang="hi">चौकस</span>
-      <span class="mast-rule" aria-hidden="true"></span>
-      <span class="mono-label mast-v">CHAUKAS · 2.1.0</span>
-      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
-        <span class="tt-ic" aria-hidden="true">
-          <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </span>
-        <span class="tt-lbl tt-lbl-d">DARK</span>
-        <span class="tt-lbl tt-lbl-l">LIGHT</span>
-        <span class="tt-dot pulse-dot" aria-hidden="true"></span>
-      </button>
-    </div>
     <p class="mono-label kicker-line">
       <span class="dot pulse-dot" aria-hidden="true"></span>
       ON-DEVICE SCAM SHIELD · BHARAT · 100% OFFLINE
     </p>
     <h1 class="serif-display hero-h1">
-      <span class="hl"><span class="hl-in">Scam call aaya?</span></span>
-      <span class="hl"><span class="hl-in">Chaukas <em>pehle</em> bolega.</span></span>
+      <span class="hl"><span class="hl-in">The scam shield that <em>never calls home.</em></span></span>
     </h1>
     <div class="hero-foot">
       <p class="hero-sub">
-        The shield, the engine, the proof — all on your phone: a <span class="m">0.6B INT4</span> model
-        judging every suspicious message <span class="m">61 ms</span> per verdict,
-        <span class="m">397 MB</span> of weights, <span class="m">14 languages</span>,
-        <span class="m">zero uploads</span>.
+        A <span class="m">0.6B INT4</span> brain reads every suspicious message on your phone —
+        <span class="m">61 ms</span> verdicts, <span class="m">397 MB</span> weights,
+        <span class="m">14 languages</span>, <span class="m">zero uploads</span>.
       </p>
       <div class="hero-ctas">
-        <a class="pill pill--primary" href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">GET THE APK →</a>
-        <a class="pill pill--ghost" href="#system">SEE THE SPEC ↓</a>
+        <a class="pill pill--cobalt" href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">GET THE APK →</a>
+        <a class="pill pill--ghost" href="#product">SEE THE SHIELD ↓</a>
       </div>
     </div>
   </div>
@@ -589,109 +702,132 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
 
 <main>
 
-<!-- ═══ 01 · RECEIPTS STRIP ═════════════════════════════════════════════ -->
-<section id="system" aria-label="System receipts">
+<!-- ═══ 01 · THE SHIELD — the launch moment: stats + phone-framed screens ═ -->
+<section id="product" aria-label="The shield — screens and receipts">
   <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="mono-label kicker"><span class="idx">01</span> SYSTEM RECEIPTS</p>
-    <h2 class="serif-display h2">Hard numbers, not promises.</h2>
-    <p class="sub">Printed by the app itself — on-device, no server in the loop.</p>
-    <div class="receipts">
+    <p class="mono-label kicker"><span class="idx">01</span> THE SHIELD</p>
+    <h2 class="serif-display h2">The shield, screen by screen.</h2>
+    <p class="sub">Real renders from the design kit — every screen ships in both grounds.</p>
+
+    <div class="receipts" aria-label="System receipts">
       <div class="rc">
-        <div class="num serif-display">0<span class="unit">BYTES</span></div>
+        <div class="num serif-display"><span data-count="0">0</span><span class="unit">BYTES</span></div>
         <p class="mono-label lbl">SENT TO ANY SERVER</p>
       </div>
       <div class="rc">
-        <div class="num serif-display">61<span class="unit">MS</span></div>
+        <div class="num serif-display"><span data-count="61">61</span><span class="unit">MS</span></div>
         <p class="mono-label lbl">ON-DEVICE VERDICT</p>
       </div>
       <div class="rc">
-        <div class="num serif-display">14<span class="unit">LANGUAGES</span></div>
+        <div class="num serif-display"><span data-count="14">14</span><span class="unit">LANGUAGES</span></div>
         <p class="mono-label lbl">FULL UI · EVERY SCREEN</p>
       </div>
       <div class="rc">
-        <div class="num serif-display">142+<span class="unit">RULES</span></div>
+        <div class="num serif-display"><span data-count="142" data-suffix="+">142+</span><span class="unit">RULES</span></div>
         <p class="mono-label lbl">STAGE-1 · DETERMINISTIC</p>
       </div>
     </div>
+
+    <div class="shield-grid">
+
+      <figure class="shot-f">
+        <div class="phone">
+          <img class="scr-d" src="assets/screens/s01-dark.png" alt="Chaukas splash screen on the dark monumental-night ground — a dithered cobalt monument with the boot terminal below" loading="lazy" decoding="async" width="780" height="1688">
+          <img class="scr-l" src="assets/screens/s01-light.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="780" height="1688">
+        </div>
+        <figcaption>
+          <span class="fk">S01 · SPLASH — BRAND MONUMENT</span>
+          <span class="fc">The temple, dithered.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-f">
+        <div class="phone">
+          <img class="scr-d" src="assets/screens/s05-dark.png" alt="Chaukas brain-download screen — cobalt dither spiral above a terminal with PARAMS 0.6B and DISK 393 MB" loading="lazy" decoding="async" width="780" height="1688">
+          <img class="scr-l" src="assets/screens/s05-light.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="780" height="1688">
+        </div>
+        <figcaption>
+          <span class="fk">S05 · THE BRAIN — INT4 DOWNLOAD</span>
+          <span class="fc">0.6B params. One download.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-f">
+        <div class="phone">
+          <img class="scr-d" src="assets/screens/s06-dark.png" alt="Chaukas shield home in the safe state — risk index 71 at top, live feed rows with verdict badges below" loading="lazy" decoding="async" width="780" height="1688">
+          <img class="scr-l" src="assets/screens/s06-light.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="780" height="1688">
+        </div>
+        <figcaption>
+          <span class="fk">S06 · SHIELD HOME — SAFE STATE</span>
+          <span class="fc">One glance: risk, feed, verdicts.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-f">
+        <div class="phone">
+          <img class="scr-d" src="assets/screens/s09-dark.png" alt="Chaukas critical verdict for a digital-arrest scam — red headline, rule trace terminal, and a Block and Report to 1930 action" loading="lazy" decoding="async" width="780" height="1688">
+          <img class="scr-l" src="assets/screens/s09-light.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="780" height="1688">
+        </div>
+        <figcaption>
+          <span class="fk">S09 · VERDICT — CRITICAL</span>
+          <span class="fc">Names the trick. Files 1930.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-f">
+        <div class="phone">
+          <img class="scr-d" src="assets/screens/s12-dark.png" alt="Chaukas panic lock — full-red alarm screen with red dither pulse rings and call family, family sms and 1930 actions" loading="lazy" decoding="async" width="780" height="1688">
+          <img class="scr-l" src="assets/screens/s12-light.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="780" height="1688">
+        </div>
+        <figcaption>
+          <span class="fk">S12 · PANIC LOCK — ALARM</span>
+          <span class="fc">Two-second hold to dismiss.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-f">
+        <div class="phone">
+          <img class="scr-d" src="assets/screens/s14-dark.png" alt="Chaukas family link screen — a dithered phone beside the family plan with manage action" loading="lazy" decoding="async" width="780" height="1688">
+          <img class="scr-l" src="assets/screens/s14-light.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="780" height="1688">
+        </div>
+        <figcaption>
+          <span class="fk">S14 · FAMILY LINK</span>
+          <span class="fc">Family sees the alarm first.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-f">
+        <div class="phone">
+          <img class="scr-d" src="assets/screens/s15-dark.png" alt="Chaukas weekly report, hafte ka hisaab — amber quant matrix with 1.4 lakh rupees potential loss and 57 scams caught" loading="lazy" decoding="async" width="780" height="1688">
+          <img class="scr-l" src="assets/screens/s15-light.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="780" height="1688">
+        </div>
+        <figcaption>
+          <span class="fk">S15 · WEEKLY — HAFTE KA HISAAB</span>
+          <span class="fc">₹1.4L at risk. 57 caught.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-f">
+        <div class="phone">
+          <img class="scr-d" src="assets/screens/s18-dark.png" alt="Chaukas privacy proof — aapka phone, aapka data, with a quant matrix and a terminal printing egress numbers" loading="lazy" decoding="async" width="780" height="1688">
+          <img class="scr-l" src="assets/screens/s18-light.png" alt="" aria-hidden="true" loading="lazy" decoding="async" width="780" height="1688">
+        </div>
+        <figcaption>
+          <span class="fk">S18 · PRIVACY PROOF</span>
+          <span class="fc">Zero bytes, printed as receipt.</span>
+        </figcaption>
+      </figure>
+
+    </div>
   </div>
 </section>
 
-<!-- ═══ 02 · THE APP ════════════════════════════════════════════════════ -->
-<section id="app" aria-label="The app — screen gallery and field notes">
-  <div class="rule" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="mono-label kicker"><span class="idx">02</span> THE APP</p>
-    <h2 class="serif-display h2">Eighteen screens. One law: receipts over promises.</h2>
-
-    <div class="spec-row">
-      <p class="honesty">
-        The Compose app implements the MONUMENT/DITHER v2.0 laws — the showcase is the real source.
-      </p>
-      <a class="pill pill--ghost pill--sm" href="design/CHAUKAS-DESIGN-KIT/04-COMPONENTS/showcase/">SHOWCASE SOURCE — THE REAL CODE ↗</a>
-    </div>
-
-    <div class="app-grid">
-      <div class="gallery">
-        <figure class="shot hairline-card">
-          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/app-section-dark.png"
-               alt="Wide render of the showcase app section — all eighteen Chaukas screens, S01 to S18, on the dark monumental-night ground" loading="lazy" decoding="async">
-          <figcaption class="mono-label cap"><span>UI SYSTEM RENDERS — MONUMENT/DITHER KIT V2.0</span><span>S01–S18 · DARK</span></figcaption>
-        </figure>
-        <figure class="shot hairline-card">
-          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/app-section-light.png"
-               alt="The same app section on the light editorial-paper ground — tuned for daylight, not inverted" loading="lazy" decoding="async">
-          <figcaption class="mono-label cap"><span>LIGHT GROUND · EDITORIAL PAPER</span><span>S01–S18</span></figcaption>
-        </figure>
-        <figure class="shot hairline-card">
-          <img src="design/CHAUKAS-DESIGN-KIT/05-SCREENS-PNG/showcase-cover.png"
-               alt="Cover of the MONUMENT/DITHER v2.0 design kit showcase — dithered temple hero over the token grid and system sections" loading="lazy" decoding="async">
-          <figcaption class="mono-label cap"><span>SHOWCASE COVER — DESIGN KIT V2.0</span><span>SPEC + SYSTEM</span></figcaption>
-        </figure>
-      </div>
-
-      <aside class="rail" aria-label="Flagship screens">
-        <p class="mono-label rail-head">FLAGSHIP SCREENS</p>
-
-        <div class="note hairline-card">
-          <h3 class="mono-label">S06 · SHIELD HOME — SAFE STATE</h3>
-          <p>Risk index up top, badge stream below — “kya chal raha hai?” answered in one glance,
-             then it gets out of the way.</p>
-        </div>
-
-        <div class="note hairline-card">
-          <h3 class="mono-label">S09 · VERDICT — DIGITAL ARREST</h3>
-          <p>The headline names the exact trick, a rule trace lists every trigger, and the report
-             flows to the real 1930 cybercrime helpline.</p>
-        </div>
-
-        <div class="note hairline-card">
-          <h3 class="mono-label">S12 · PANIC LOCK</h3>
-          <p>The only full-red screen — dismiss needs a 2-second hold-fill, because scammers coach
-             victims to “tap the white button”.</p>
-        </div>
-
-        <div class="note hairline-card">
-          <h3 class="mono-label">S17 · BHAROSA LIST</h3>
-          <p>Verified bank sender IDs bypass the model entirely — 0 ms, zero false positives on
-             bank OTPs.</p>
-        </div>
-
-        <div class="note hairline-card">
-          <h3 class="mono-label">S18 · PRIVACY PROOF</h3>
-          <p>The terminal prints hard numbers (0 packets) instead of promises; the amber quant
-             matrix seals it.</p>
-        </div>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 03 · HOW IT WORKS ═══════════════════════════════════════════════ -->
+<!-- ═══ 02 · HOW IT WORKS ═══════════════════════════════════════════════ -->
 <section id="how" aria-label="How it works — the three pillars">
   <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="mono-label kicker"><span class="idx">03</span> HOW IT WORKS</p>
+    <p class="mono-label kicker"><span class="idx">02</span> HOW IT WORKS</p>
     <h2 class="serif-display h2">Listen. Judge. Protect.</h2>
     <p class="sub">Three layers, one verdict — and the network is never touched.</p>
 
@@ -700,20 +836,19 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
         <p class="mono-label no">01 · LISTEN</p>
         <h3 class="serif-display">The ear, not the vault</h3>
         <p><code>NotificationListenerService</code> reads message notifications as they arrive —
-           on-device, nothing stored. Never <code>READ_SMS</code>: the Play-policy-safe path.</p>
+           on-device, nothing stored. Never <code>READ_SMS</code>.</p>
       </div>
       <div class="pillar hairline-card">
         <p class="mono-label no">02 · JUDGE</p>
         <h3 class="serif-display">Rules first, brain second</h3>
-        <p>60+ deterministic rules settle the obvious in &lt;2 ms — DLT sender IDs, OTP shapes,
-           collect-request traps. Hard cases go to the <code>0.6B INT4</code> model:
-           <code>61 ms on-device</code>.</p>
+        <p>Deterministic rules settle the obvious in <code>&lt;2 ms</code> — hard cases go to the
+           <code>0.6B INT4</code> model: <code>61 ms</code>, on-device.</p>
       </div>
       <div class="pillar hairline-card">
         <p class="mono-label no">03 · PROTECT</p>
         <h3 class="serif-display">Action, with receipts</h3>
-        <p>Block the sender, file the <code>1930</code> cybercrime report with a reference
-           number, alert family. Panic lock keeps the actions one thumb away.</p>
+        <p>Block the sender, file the <code>1930</code> report with a reference number,
+           alert family.</p>
       </div>
     </div>
 
@@ -733,11 +868,11 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   </div>
 </section>
 
-<!-- ═══ 04 · COMPONENTS ═════════════════════════════════════════════════ -->
+<!-- ═══ 03 · COMPONENTS ═════════════════════════════════════════════════ -->
 <section id="components" aria-label="UI components — kit showcase demos">
   <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="mono-label kicker"><span class="idx">04</span> COMPONENTS</p>
+    <p class="mono-label kicker"><span class="idx">03</span> COMPONENTS</p>
     <h2 class="serif-display h2">The working parts.</h2>
     <p class="sub">Live demos of the kit’s components — both grounds, zero chrome.</p>
 
@@ -817,7 +952,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
       </article>
 
       <article class="comp-card hairline-card">
-        <p class="mono-label comp-kicker">DOWNLOAD — NEW IN 2.1.0 · RESUMABLE</p>
+        <p class="mono-label comp-kicker">DOWNLOAD — NEW IN 2.2.0 · RESUMABLE</p>
         <div class="dlprog">
           <div class="dlprog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="Model download 62 percent complete">
             <i class="dlprog-fill" aria-hidden="true"></i>
@@ -827,10 +962,10 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
       </article>
 
       <article class="comp-card hairline-card">
-        <p class="mono-label comp-kicker">UPDATE ROW — NEW IN 2.1.0</p>
+        <p class="mono-label comp-kicker">UPDATE ROW — NEW IN 2.2.0</p>
         <a class="updrow" href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">
           <i class="upd-dot" aria-hidden="true"></i>
-          <span>UPDATE v2.1.0 AVAILABLE</span>
+          <span>UPDATE v2.2.0 AVAILABLE</span>
           <span class="upd-arrow" aria-hidden="true">→</span>
         </a>
       </article>
@@ -858,15 +993,95 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
         </div>
       </article>
 
+      <!-- ── NEW · STAT COUNTER ─────────────────────────────────────────── -->
+      <article class="comp-card comp-wide hairline-card">
+        <p class="mono-label comp-kicker">STAT COUNTER — SERIF 40PX · MONO LABEL · COUNT-UP ON VIEW</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="statnum">35–70<span class="unit">MS</span></div>
+            <p class="mono-label lbl">VERDICT SLA</p>
+          </div>
+          <div class="stat">
+            <div class="statnum">0<span class="unit">BYTES</span></div>
+            <p class="mono-label lbl">EGRESS</p>
+          </div>
+          <div class="stat">
+            <div class="statnum">397<span class="unit">MB</span></div>
+            <p class="mono-label lbl">INT4 WEIGHTS</p>
+          </div>
+          <div class="stat">
+            <div class="statnum">16<span class="unit">FAMILIES</span></div>
+            <p class="mono-label lbl">STAGE-1 RULES</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── NEW · PERMISSION CARD ──────────────────────────────────────── -->
+      <article class="comp-card comp-wide hairline-card">
+        <p class="mono-label comp-kicker">PERMISSION CARD — HONESTY, ROW BY ROW</p>
+        <div class="perm">
+          <div class="perm-row"><span>POST_NOTIFICATIONS</span><span class="perm-chip">GRANTED ✓</span></div>
+          <div class="perm-row"><span>NOTIFICATION LISTENER</span><span class="perm-chip">GRANTED ✓</span></div>
+          <div class="perm-row"><span>BATTERY EXEMPT</span><span class="perm-chip">GRANTED ✓</span></div>
+          <div class="perm-row"><span>SMS · READ_SMS</span><span class="perm-chip">NEVER ASKED — BY DESIGN</span></div>
+        </div>
+      </article>
+
+      <!-- ── NEW · INSTALL STEPS ────────────────────────────────────────── -->
+      <article class="comp-card comp-wide hairline-card">
+        <p class="mono-label comp-kicker">INSTALL STEPS — GRAB · ALLOW · ARMED</p>
+        <ol class="steps">
+          <li><span class="no">01</span>
+            <div><p class="st-t">GRAB THE APK</p>
+            <p class="st-s">GITHUB RELEASE LATEST · SHA256 PUBLISHED</p></div></li>
+          <li><span class="no">02</span>
+            <div><p class="st-t">ALLOW THE LISTENER</p>
+            <p class="st-s">NOTIFICATIONS ONLY · NEVER SMS</p></div></li>
+          <li><span class="no">03</span>
+            <div><p class="st-t">SHIELD ON</p>
+            <p class="st-s">RULES ARMED · FIRST VERDICT &lt;2 MS</p></div></li>
+        </ol>
+      </article>
+
+      <!-- ── NEW · RENDER STATES ────────────────────────────────────────── -->
+      <article class="comp-card comp-wide hairline-card">
+        <p class="mono-label comp-kicker">RENDER STATES — LOADING · EMPTY · ERROR</p>
+        <div class="states">
+          <div class="state">
+            <p class="mono-label st-k">LOADING</p>
+            <div class="flick" aria-hidden="true"></div>
+          </div>
+          <div class="state">
+            <p class="mono-label st-k">EMPTY · CRASH LOG</p>
+            <p class="st-empty">ZERO CRASHES ON DEVICE</p>
+          </div>
+          <div class="state">
+            <p class="mono-label st-k">ERROR</p>
+            <div class="st-err"><span>ENGINE UNREACHABLE</span><span class="spill spill--odanger">RETRY</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ── NEW · LATENCY METER ────────────────────────────────────────── -->
+      <article class="comp-card comp-wide hairline-card">
+        <p class="mono-label comp-kicker">LATENCY METER — ON-DEVICE · DEBUG BENCH</p>
+        <div class="dlprog">
+          <div class="dlprog-track" role="img" aria-label="Latency meter: verdict 61 milliseconds inside the 35 to 70 millisecond budget">
+            <i class="dlprog-fill dlprog-fill--cobalt" aria-hidden="true"></i>
+          </div>
+          <p class="dlprog-lbl">RULES &lt;2 MS · VERDICT 61 MS · BUDGET 35–70 MS</p>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
 
-<!-- ═══ 05 · PRIVACY PROOF ══════════════════════════════════════════════ -->
+<!-- ═══ 04 · PRIVACY PROOF ══════════════════════════════════════════════ -->
 <section id="privacy" aria-label="Privacy proof — zero uploads by architecture">
   <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="mono-label kicker"><span class="idx">05</span> PRIVACY PROOF</p>
+    <p class="mono-label kicker"><span class="idx">04</span> PRIVACY PROOF</p>
     <h2 class="serif-display h2">0 bytes sent — by architecture.</h2>
     <p class="sub">The verdict engine has no network stack to leak — the matrix re-rolls; the numbers never do.</p>
 
@@ -899,8 +1114,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
 
         <div class="audit hairline-card">
           <p class="mono-label a-no">OPEN AUDIT</p>
-          <p>Apache-2.0, all of it. Rules, engine, screens and the design kit are in the repo —
-             read the source before you trust the shield.</p>
+          <p>Apache-2.0, all of it. Read the source before you trust the shield.</p>
           <div class="links">
             <a class="mono-label" href="https://github.com/namandhakad712/Chaukas" target="_blank" rel="noopener">GITHUB ↗</a>
             <a class="mono-label" href="https://github.com/namandhakad712/Chaukas/releases/latest" target="_blank" rel="noopener">RELEASES ↗</a>
@@ -912,11 +1126,11 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   </div>
 </section>
 
-<!-- ═══ 06 · DOWNLOAD ═══════════════════════════════════════════════════ -->
-<section id="download" aria-label="Download the shield">
+<!-- ═══ 05 · GET IT ═════════════════════════════════════════════════════ -->
+<section id="get" aria-label="Get the shield">
   <div class="rule" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="mono-label kicker"><span class="idx">06</span> DOWNLOAD</p>
+    <p class="mono-label kicker"><span class="idx">05</span> GET IT</p>
     <h2 class="serif-display h2">Get the shield.</h2>
     <p class="sub">Three artifacts, one release page — each published with its sha256.</p>
 
@@ -963,7 +1177,7 @@ footer{border-top:1px solid var(--line);padding-block:44px 56px}
   <div class="wrap foot">
     <p class="mono-label foot-line">
       <span class="dev foot-dev" lang="hi">चौकस</span>
-      <span>· CHAUKAS 2.1.0 (CODE 7) · APACHE-2.0 · MADE FOR BHARAT</span>
+      <span>· CHAUKAS 2.2.0 (CODE 7) · APACHE-2.0 · MADE FOR BHARAT</span>
     </p>
     <p class="mono-label foot-line">
       UI SYSTEM: MONUMENT/DITHER — DESIGN LANGUAGE SPEC v2.0 (IN-REPO:
@@ -1292,6 +1506,29 @@ function paintTemple(ctx, w, h, t, mode) {
   });
   apply(chaukasTheme()); /* sync label + aria state with the bootstrapped ground */
 })();
+
+/* ─── Nav — active section link gets cobalt (no GSAP dependency) ────────── */
+(function () {
+  var links = document.querySelectorAll('.nav-link[data-sec]');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  function pick(id) {
+    links.forEach(function (l) {
+      var on = l.getAttribute('data-sec') === id;
+      l.classList.toggle('active', on);
+      if (on) l.setAttribute('aria-current', 'true');
+      else l.removeAttribute('aria-current');
+    });
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) pick(en.target.id);
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  links.forEach(function (l) {
+    var s = document.getElementById(l.getAttribute('data-sec'));
+    if (s) io.observe(s);
+  });
+})();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -1299,11 +1536,12 @@ function paintTemple(ctx, w, h, t, mode) {
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
    GSAP interactions — fully guarded.
-   Law: base CSS keeps EVERYTHING visible (no opacity:0 anywhere); tweens are
-   from()-based and only registered when GSAP + ScrollTrigger actually loaded
-   and prefers-reduced-motion is not set. If the CDN fails, a tiny
-   IntersectionObserver toggles a .revealed class instead — no text ever
-   depends on JS to be readable.
+   Law: base CSS keeps EVERYTHING visible (no opacity:0 anywhere) and every
+   [data-count] element already carries its FINAL value in the HTML — numbers
+   never depend on JS. Tweens are from()-based and only registered when GSAP +
+   ScrollTrigger actually loaded and prefers-reduced-motion is not set. If the
+   CDN fails, an IntersectionObserver toggles a .revealed class instead and
+   the counters are restored to their HTML values.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   var REDUCED = window.matchMedia &&
@@ -1312,11 +1550,19 @@ function paintTemple(ctx, w, h, t, mode) {
 
   var REVEALS = '.hairline-card, .rc, .term, .quant-seal';
 
+  /* Restore the counters' final HTML values (a failed tween must never leave
+     a zero on the page). */
+  function restoreCounters() {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || '');
+    });
+  }
+
   /* Fallback: mark sections as they enter — content is already visible, this
      only exists so nothing can ever be stuck hidden by a failed tween. */
   function fallbackReveal() {
-    if (!('IntersectionObserver' in window)) return;
-    var els = document.querySelectorAll('.kicker, .h2, .sub, .rule, ' + REVEALS);
+    if (!('IntersectionObserver' in window)) { restoreCounters(); return; }
+    var els = document.querySelectorAll('.kicker, .h2, .sub, .rule, .kicker-line, .hero-sub, .hero-ctas, .shot-f, ' + REVEALS);
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
@@ -1332,18 +1578,12 @@ function paintTemple(ctx, w, h, t, mode) {
     if (!(window.gsap && window.ScrollTrigger)) { fallbackReveal(); return; }
     gsap.registerPlugin(ScrollTrigger);
 
-    /* Nav (mast) items — fade/rise, stagger 0.08 */
-    gsap.from('.mast > *', {
-      opacity: 0, y: -8, duration: 0.5, stagger: 0.08, delay: 0.1, ease: 'power2.out'
-    });
-    gsap.from('.mast-rule', { scaleX: 0, transformOrigin: '0 50%', duration: 0.5, delay: 0.25 });
-
-    /* Hero headline — clip-reveal per line */
+    /* Hero headline — clip-reveal + rise */
     gsap.from('.hero-h1 .hl-in', {
-      yPercent: 110, duration: 0.7, stagger: 0.12, delay: 0.18, ease: 'power3.out'
+      yPercent: 110, duration: 0.7, delay: 0.15, ease: 'power3.out'
     });
     gsap.from('.kicker-line, .hero-sub, .hero-ctas', {
-      opacity: 0, y: 16, duration: 0.5, stagger: 0.08, delay: 0.4, ease: 'power2.out'
+      opacity: 0, y: 16, duration: 0.5, stagger: 0.08, delay: 0.35, ease: 'power2.out'
     });
 
     /* Per section: headers stagger-reveal (16px rise, 0.5s, 0.08 stagger) +
@@ -1373,6 +1613,29 @@ function paintTemple(ctx, w, h, t, mode) {
       });
     });
 
+    /* THE SHIELD figures — subtle scale .97 → 1 reveal */
+    gsap.utils.toArray('.shot-f').forEach(function (el) {
+      gsap.from(el, {
+        opacity: 0, scale: 0.97, y: 16, duration: 0.55, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      });
+    });
+
+    /* Stat counters — count up once when scrolled into view.
+       Final values already live in the HTML (no-JS = numbers present). */
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var fin = el.getAttribute('data-count') || '0';
+      var suf = el.getAttribute('data-suffix') || '';
+      var obj = { v: 0 };
+      el.textContent = '0' + suf;
+      gsap.to(obj, {
+        v: parseInt(fin, 10), duration: 1.3, ease: 'power1.out',
+        onUpdate: function () { el.textContent = Math.round(obj.v) + suf; },
+        onComplete: function () { el.textContent = fin + suf; },
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+      });
+    });
+
     /* Quant matrix cells — random stagger flicker, once */
     var qcells = document.querySelectorAll('#quant .qc');
     if (qcells.length) {
@@ -1383,6 +1646,7 @@ function paintTemple(ctx, w, h, t, mode) {
       });
     }
   } catch (err) {
+    restoreCounters();
     fallbackReveal();
   }
 })();

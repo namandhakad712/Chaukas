@@ -97,6 +97,7 @@ fun DebugScreen(go: (String) -> Unit) {
                     "> brain    ${if (ModelTransfer.isInstalled(ctx)) "INSTALLED ${ModelTransfer.installedFile(ctx).length() / (1024 * 1024)}MB" else "rules-only — side-load or download"}",
                     "> updates  ${updateLine(ctx)}",
                     "> crashes  ${crashes.size} on device",
+                    "> stats    scans ${com.frugalshield.online.KeyStoreHelper.counter(ctx, "stat_scanned")} · blocked ${com.frugalshield.online.KeyStoreHelper.counter(ctx, "stat_blocked")} · cloud ${com.frugalshield.online.KeyStoreHelper.counter(ctx, "stat_online_used")} · net ${com.frugalshield.online.KeyStoreHelper.counter(ctx, "stat_net_ok")}/${com.frugalshield.online.KeyStoreHelper.counter(ctx, "stat_net_attempt")} · cache-hit ${com.frugalshield.online.KeyStoreHelper.counter(ctx, "stat_net_cache_hit")}",
                 ),
                 modifier = Modifier.fillMaxWidth(),
                 footer = "LOCAL-FIRST · NO TELEMETRY UNLESS SENT BY YOU",

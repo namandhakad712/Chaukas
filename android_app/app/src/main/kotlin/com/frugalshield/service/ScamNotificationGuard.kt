@@ -90,6 +90,7 @@ class ScamNotificationGuard : NotificationListenerService() {
 
         when (verdict) {
             is Stage1Verdict.Benign -> {
+                KeyStoreHelper.bumpCounter(this, "stat_scanned")  // QA 2.6: benign scans count, or the risk index reads ~99 from day one
                 Log.d(TAG, "S1 benign in ${stage1Ms.format(2)}ms (${body.length} chars)")  // no content in logs
             }
             is Stage1Verdict.Malicious -> {
@@ -101,9 +102,11 @@ class ScamNotificationGuard : NotificationListenerService() {
                 if (!ShieldStore.quietHoursActive()) {
                     alertOverlay.show(
                         DecisionResult(
-                            scamProbability = 0.99f, scamCategory = "MALICIOUS_LINK",
-                            riskScore = 96f, inferenceMs = stage1Ms.toLong(), stage = "rule"
-                        ), reason = verdict.reason, packageName = pkg, senderAddress = title
+                            // QA 2.6: a rule hit is not a model probability —
+                            // surface RULE MATCH, not fabricated precision
+                            scamProbability = 0.95f, scamCategory = "MALICIOUS_LINK",
+                            riskScore = 95f, inferenceMs = stage1Ms.toLong(), stage = "RULE MATCH"
+                        ), reason = verdict.reason + " · rule match (not a model probability)", packageName = pkg, senderAddress = title
                     )
                 }
             }
@@ -113,7 +116,11 @@ class ScamNotificationGuard : NotificationListenerService() {
                     // online) and falls back safely on any failure. Counters are
                     // bumped inside the router (single source of truth).
                     val v = withContext(Dispatchers.Default) {
-                        com.frugalshield.online.HybridRouter.evaluate(this@ScamNotificationGuard, body, pkg)
+                        // QA 2.5: the router re-runs rules with the REAL (pkg, header)
+                        // pair — block_addr entries now apply on the neural path too
+                        com.frugalshield.online.HybridRouter.evaluate(
+                            this@ScamNotificationGuard, body, pkg, title,
+                        )
                     }
                     ShieldStore.bumpInferenceRuns()
                     if (v.isScam) recordRupees(body)

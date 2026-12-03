@@ -86,12 +86,17 @@ class DecisionOnnxRunner private constructor(
         var loadMs = 0L
         if (session == null) {
             if (!loading.compareAndSet(false, true)) {
-                // another thread is loading; busy-wait briefly then retry
-                while (sessionRef.get() == null) Thread.sleep(5)
+                // P0 (QA 2.4): bounded wait — the unbounded spin leaked a
+                // Dispatchers.Default worker per notification when the
+                // model was missing (i.e. ALWAYS on rules-only installs).
+                repeat(200) {
+                    if (sessionRef.get() != null) return@repeat
+                    Thread.sleep(5)
+                }
             }
             try { loadMs = loadSession(); session = sessionRef.get() } finally { loading.set(false) }
         }
-        session!!
+        session ?: throw IllegalStateException("engine unavailable (model missing or load in progress)")
         lastUsedAt = System.currentTimeMillis()
         val t0 = android.os.SystemClock.elapsedRealtime()
         val (ids, mask) = tokenHelper.encode(text)

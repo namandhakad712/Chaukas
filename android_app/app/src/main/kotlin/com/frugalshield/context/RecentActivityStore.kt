@@ -56,8 +56,13 @@ object RecentActivityStore {
 
     private fun deserialize(row: String): Entry? {
         val p = row.split(",")
-        if (p.size != 4) return null
-        val ts = p[0].toLongOrNull() ?: return null
-        return Entry(ts, p[1], p[2], p[3] == "1")
+        // v2.2.0: category/source may contain commas (URL reasons) — first
+        // field is ts, LAST is the scam byte, the middle joins back
+        if (p.size < 4) return null
+        val ts = p.first().toLongOrNull() ?: return null
+        val scam = p.last() == "1"
+        val category = p[1]
+        val source = p.drop(2).dropLast(1).joinToString(",")
+        return Entry(ts, category, source, scam)
     }
 }

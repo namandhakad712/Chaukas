@@ -17,6 +17,7 @@ package com.frugalshield.online
  *  - Enforced timeouts, no redirects to arbitrary hosts, response size cap.
  */
 
+import android.content.Context
 import android.util.Log
 import org.json.JSONArray
 import com.frugalshield.sys.VllmSr
@@ -57,41 +58,23 @@ object OnlineScamAi {
         config: AiEndpointConfig,
         messageText: String,
         senderLabel: String?,
+        context: Context? = null,
     ): OnlineVerdict? {
         val started = System.currentTimeMillis()
         val body = buildRequestJson(config, messageText, senderLabel) // content redacted inside buildRequestJson
-        var conn: HttpURLConnection? = null
         return try {
-            val url = URL(config.baseUrl.trimEnd('/') + "/chat/completions")
-            if (!transportOk(url, config.allowInsecure)) {
-                Log.w(TAG, "endpoint rejected: non-https public host")
-                return null
-            }
-            conn = (url.openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                connectTimeout = TIMEOUT_CONNECT_MS
-                readTimeout = TIMEOUT_READ_MS
-                doOutput = true
-                setRequestProperty("Content-Type", "application/json")
-                setRequestProperty("Authorization", "Bearer ${config.apiKey}")
-                // security: no redirect hopping to arbitrary hosts
-                instanceFollowRedirects = false
-            }
-            conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
-
-            val code = conn.responseCode
-            if (code != 200) {
-                Log.w(TAG, "endpoint returned HTTP $code")
-                null
-            } else {
-                val text = readCapped(conn) ?: return null
-                parseVerdict(text, config.model)
-            }
+            // v2.2.0: shared net.ApiClient — https law, connectivity gate, host
+            // backoff, counters; verdict cache keyed on the REDACTED message
+            val json = com.frugalshield.net.ApiClient.post(
+                context, config, "/chat/completions",
+                org.json.JSONObject(body), TIMEOUT_READ_MS,
+                cacheKey = "verdict|" + com.frugalshield.sys.VllmSr.redact(messageText).hashCode(),
+            ) ?: return null
+            parseVerdict(json.toString(), config.model)
         } catch (t: Throwable) {
             Log.w(TAG, "online classify failed: ${t.javaClass.simpleName}")
             null
         } finally {
-            conn?.disconnect()
         }
     }
 

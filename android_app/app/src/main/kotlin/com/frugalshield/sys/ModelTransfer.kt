@@ -35,8 +35,10 @@ object ModelTransfer {
     private const val K_JOB_ID = "model_dl_id"
     private const val K_EXPECTED_SHA = "model_expected_sha"
     private const val STAGE_DIR = "staging"
-    private const val FINAL_DIR = "brain"
-    private const val FINAL_NAME = "brain-int4.tflite"
+    // QA 4.1: must match DecisionOnnxRunner's expected file EXACTLY, or a
+    // perfect 397MB install would still leave the app "RULES ONLY" forever.
+    private const val FINAL_DIR = "models"
+    private const val FINAL_NAME = "decision_model_int4.onnx"
 
     /** Where the brain ships. Signed GitHub release asset; SHA-256 is pinned
      *  from the release's SHA256SUMS and re-checked on-device before install. */
@@ -166,10 +168,16 @@ object ModelTransfer {
             when (status) {
                 DownloadManager.STATUS_SUCCESSFUL -> {
                     state.value = Progress(State.VERIFYING, soFar, total)
-                    // heavy work NEVER inline on main (M1) — callers dispatch to IO;
-                    // verifyInline=true only from the IO-dispatched completion path
                     if (verifyInline) verifyAndInstall(context)
-                    else state.value
+                    else {
+                        // QA 4.2: the completion broadcast is lost when the
+                        // process is dead — poll/restore now recover the
+                        // verify+install on IO instead of sticking forever.
+                        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+                            verifyAndInstall(context)
+                        }
+                        state.value  // the when-branch must still return Progress
+                    }
                 }
                 DownloadManager.STATUS_FAILED -> {
                     cancel(context, quiet = true)

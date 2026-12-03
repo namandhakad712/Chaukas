@@ -531,17 +531,31 @@ fun HomeScreen(go: (String) -> Unit) {
     val liveRow = liveScam?.let { e ->
         RowMsg(
             e.category, "${e.source} · ${relTime(e.timestampMs, now)}",
-            RiskLevel.CRITICAL, "NOW", "entry/${serializeEntry(e)}",
+            RiskLevel.CRITICAL, "NOW", "entry/${android.net.Uri.encode(serializeEntry(e))}",
         )
     }
     val realRows = entries.take(5).map { e ->
         RowMsg(
             e.category, "${e.source} · ${relTime(e.timestampMs, now)}",
             if (e.isScam) RiskLevel.CRITICAL else RiskLevel.SAFE,
-            clockTime(e.timestampMs), "entry/${serializeEntry(e)}",
+            clockTime(e.timestampMs), "entry/${android.net.Uri.encode(serializeEntry(e))}",
         )
     }
     val stream = buildList {
+        // v2.2.0 — the ledger doubles as the system status surface:
+        // crash ledger surfacing (QA 4.3) + POST_NOTIFICATIONS honesty chip (QA 1.1)
+        val alertsOn = remember(tick) {
+            androidx.core.content.ContextCompat.checkSelfPermission(
+                ctx, android.Manifest.permission.POST_NOTIFICATIONS
+            ) == android.content.pm.PackageManager.PERMISSION_GRANTED || android.os.Build.VERSION.SDK_INT < 33
+        }
+        val unreadCrashes = remember(tick) { com.frugalshield.sys.CrashLog.unreadCount(ctx) }
+        if (unreadCrashes > 0) add(
+            RowMsg("CRASH LEDGER · $unreadCrashes NEW", "debug bench — review or send", RiskLevel.SUSPECT, "SYS", "debug")
+        )
+        if (!alertsOn) add(
+            RowMsg("ALERTS OFF", "POST_NOTIFICATIONS denied — alert path dark. GRANT in settings", RiskLevel.SUSPECT, "SYS", "more")
+        )
         if (liveRow != null) add(liveRow)
         realRows.forEach { if (liveRow == null || it.route != liveRow.route) add(it) }
     }
@@ -592,7 +606,7 @@ fun HomeScreen(go: (String) -> Unit) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.clickable { go("entry/${serializeEntry(liveScam)}") },
+                    modifier = Modifier.clickable { go("entry/${android.net.Uri.encode(serializeEntry(liveScam))}") },
                 ) {
                     PulseDot(Signals.dan, 4)
                     MonoText("LIVE · ${liveScam.category}", size = 8, tracking = 0.14f, color = Signals.dan)
@@ -759,7 +773,7 @@ fun FeedScreen(go: (String) -> Unit) {
                         RowMsg(
                             e.category, "${e.source} · ${relTime(e.timestampMs, now)}",
                             if (e.isScam) RiskLevel.CRITICAL else RiskLevel.SAFE,
-                            clockTime(e.timestampMs), "entry/${serializeEntry(e)}",
+                            clockTime(e.timestampMs), "entry/${android.net.Uri.encode(serializeEntry(e))}",
                         )
                     }
                 if (shown.isEmpty()) return@forEach
