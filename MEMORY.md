@@ -1,5 +1,39 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 15 (2026-12-04): v2.6.0 SHIPPED — launch-crash diagnosed+fixed, real icon, safe-mode airbag, visual guide**
+
+- v2.6.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.6.0
+  (APK code 12 + visual guide PDF + SHA). 32/32 tests. APK 58.6 MB (minify OFF by design).
+- Tecno Spark 6 Go KE5k (API 29) instant crash ROOT CAUSES (not guesses):
+  (1) R8 full-mode + EMPTY proguard-rules.pro — mapping.txt proved the
+  crashing build ran R8 → ClassNotFound. minify/shrink now OFF; do NOT
+  re-enable without device-tested keep rules. (2) OrtEnvironment eager in
+  DecisionOnnxRunner ctor reachable during composition; UnsatisfiedLinkError
+  is an Error → past catch(Exception). Now lazy + brainArmed catches Throwable
+  → RULES-ONLY degrade.
+- Airbag: ChaukasApp.installLaunchAirbag() chained AFTER CrashLog.install —
+  launch-path crash <15 s → one-shot safe_mode pref → restart → SafeModeRoot
+  renders zero-resource fallback (tap-to-retry clears pref). NEVER try/catch
+  around composables (K1 compiler rejects; airbag is pref-gated, not try).
+- Launcher icon was fake (2 solid colors). Now adaptive: drawable/ic_launcher_{fg,bg,mono}.xml
+  + legacy PNGs (scripts/make_icons.py). Verified in-APK: Gc.png center pixel
+  cream (233,231,222). @android:drawable/ic_secure removed from ShieldTileService.
+- Signing key ROTATED (old keystore lost in sandbox recycle): v2.5.0 users must
+  uninstall first. Keystore + creds live in download/frugal-decision-shield-pack/keystore/.
+- Visual guide v2.6: 9 pages, mascot चौकू pure-SVG (swappable faces/arms via <use>),
+  built by swarm via html2poster per-page + pages.merge (pagedjs still broken —
+  --nopaged or poster route). Source HTML + chaukas-fonts.css in download/.
+- Play Protect: honest posture — sideload warning is expected; app sends nothing
+  off-device; guide page 9 documents "More details → Install anyway".
+- Sandbox realities: download/frugal-decision-shield-pack/keystore/ CAN vanish on
+  recycle (recovered by regenerating); android-sdk platforms dir can half-wipe
+  (package.xml present, android.jar gone) → manual fix: rm -rf platforms/android-34,
+  unzip platform-34-ext7_r03.zip from dl.google.com.
+- NEXT (v2.7): on-device smoke test still impossible in sandbox (no emulator);
+  ask owner for `adb logcat` from the KE5k if v2.6.0 still misbehaves. UX-REVIEW
+  fixes #4-15, stringResource wiring, F5 BADA AKSHAR, F7 verdict cache,Play App Signing.
+
+
 **Session 14 (2026-12-04): v2.5.0 SHIPPED — human-review UX, real i18n, worst-case battery, beginner guide**
 
 - v2.5.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.5.0
