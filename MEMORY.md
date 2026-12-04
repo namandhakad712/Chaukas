@@ -1,5 +1,40 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 14 (2026-12-04): v2.5.0 SHIPPED — human-review UX, real i18n, worst-case battery, beginner guide**
+
+- v2.5.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.5.0
+  (APK code 11 + bilingual guide PDF + SHA). HEAD bc594f0. 32/32 tests green.
+- UX-REVIEW-v2.5.md: 3-persona human review (first-timer/panic/elder-share),
+  TOP-15 ranked. MUST-1/2/3 ALL LANDED: red SHIELD BAND HAI row replaces the
+  lying green all-clear when listener off; family SMS = warm Hinglish ending
+  in "paisa ya OTP maangna = scam. Shak ho to turant 1930"; panic reachable
+  from any scam verdict + THREAT chip + deep link. Fix #4-15 in the doc for v2.6.
+- i18n swarm fixed the COSMETIC language window: S03 now applies immediately
+  (AppCompatDelegate.setApplicationLocales + appcompat 1.7 was already in
+  deps), two-way sync API 33+, application-context locale wrap, S03 rows =
+  native + EN name + selected tone, 14 locales x 119 voice keys native-quality,
+  alert notification pills + family SMS draft localized end-to-end, RTL: mono
+  counters pinned LTR, app_languages.xml order fixed, "9 languages" bug fixed.
+  Remaining backlog: hardcoded Compose surfaces (Home/verdict/panic) still
+  don't consume stringResource — wiring = per-call-site swap, keys all exist.
+- Worst-case battery +5 tests (32/32): LANGS integrity, rupees-format edges,
+  engine-dial hostile prefs (REAL BUG: missing trim() in EngineDial — fixed),
+  adversarial Stage1 (empty/10k/emoji/zero-width/homoglyphs), hostile sender
+  fields. Keystore.properties does NOT survive clone reset — regenerate from
+  keystore-pack credentials before any release build.
+- Delivered Chaukas-Guide-v2.5.pdf (8 pages EN+हिन्दी, creative-flow route,
+  Devanagari TTF fetched from google/fonts → ~/.local/share/fonts + pack).
+  Noto Devanagari NOT in sandbox system fonts — re-fetch if fonts vanish.
+- Sandbox quirks this session: /usr/share/fonts permission denied; pagedjs
+  npm-installed into skill dir but script wants its own resolution — used
+  --nopaged (Chromium native pagination, fine for flow docs); APK upload
+  needs cd to release dir (relative @file).
+- NEXT (v2.6): UX fixes #4-15 (onboarding explainer voice lines, settings
+  ordering, undo discoverability), stringResource wiring of hardcoded
+  Compose surfaces, visual fixes #4-10 from VISUAL-REVIEW-v2.4, F5 BADA
+  AKSHAR sweep, F7 verdict cache, Play App Signing migration.
+
+
 **Session 13 (2026-12-03): v2.4.0 SHIPPED — visual audit + four feature increments**
 
 - v2.4.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.4.0
