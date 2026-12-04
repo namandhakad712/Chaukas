@@ -5,6 +5,9 @@ array app_languages_native
 array app_languages_tags
 color ic_bg
 color ic_fg
+drawable ic_launcher_bg
+drawable ic_launcher_fg
+drawable ic_launcher_mono
 font instrumentserif_italic
 font instrumentserif_regular
 font inter_regular
@@ -15,6 +18,7 @@ font plexmono_medium
 font plexmono_regular
 font plexmono_semibold
 mipmap ic_launcher
+mipmap ic_launcher_round
 string about_credits_body
 string about_credits_title
 string about_how_body

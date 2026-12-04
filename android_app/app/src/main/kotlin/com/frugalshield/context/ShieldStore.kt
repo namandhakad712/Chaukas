@@ -107,7 +107,11 @@ object ShieldStore {
     /** True when the INT4 brain is present on disk (S05 honest state). */
     fun brainArmed(context: Context): Boolean = try {
         com.frugalshield.ml.DecisionOnnxRunner.get(context).isLoaded
-    } catch (_: Exception) {
+    } catch (_: Throwable) {
+        // Throwable, NOT Exception: a failed native-lib load surfaces as
+        // UnsatisfiedLinkError (an Error) and previously escaped the guard,
+        // crashing the screen that asked. Degrade to RULES-ONLY instead —
+        // this runs on the MAIN thread inside composition (S01/S16).
         false
     }
 

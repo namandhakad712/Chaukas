@@ -47,7 +47,17 @@ class DecisionOnnxRunner private constructor(
     private val tokenizerJsonPath: String,
     private val numThreads: Int = 4
 ) {
-    private val env: OrtEnvironment = OrtEnvironment.getEnvironment()
+    // Launch-crash hardening: OrtEnvironment.getEnvironment() triggers the
+    // JNI load of libonnxruntime.so. It used to run in the CONSTRUCTOR, so a
+    // composition-path call (SplashScreen/Settings → ShieldStore.brainArmed →
+    // DecisionOnnxRunner.get) loaded the native lib on the MAIN thread during
+    // first launch — and with stripped JNI bindings it was an instant
+    // UnsatisfiedLinkError (an Error: `catch (Exception)` does NOT stop it).
+    // Now construction is a plain object; the native load happens only when
+    // loadSession()/score() actually run — both called off-main (Guard scope
+    // on Dispatchers.Default, HybridRouter, BenchReceiver). If the load
+    // fails, score() throws and its callers already degrade to RULES-ONLY.
+    private val env: OrtEnvironment by lazy { OrtEnvironment.getEnvironment() }
     private val sessionRef = AtomicReference<OrtSession?>(null)
     private val loading = AtomicBoolean(false)
     @Volatile private var lastUsedAt: Long = System.currentTimeMillis()

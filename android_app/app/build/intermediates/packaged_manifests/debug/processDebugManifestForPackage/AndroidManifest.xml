@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.frugalshield"
-    android:versionCode="10"
-    android:versionName="2.4.0" >
+    android:versionCode="12"
+    android:versionName="2.6.0" >
 
     <uses-sdk
         android:minSdkVersion="29"
@@ -41,14 +41,21 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.FrugalShield" >
 
-        <!-- Stage 1+2 pipeline entry: local-first notification inspection. -->
+        <!--
+             Stage 1+2 pipeline entry: local-first notification inspection.
+             NOTE: the old android:icon="@android:drawable/ic_secure" was
+             removed — referencing a private-ish framework drawable from the
+             app manifest is unreliable across OEM builds; per-component
+             icons only make sense when they resolve to our own resources
+             (see @mipmap/ic_launcher, owned separately).
+        -->
         <service
             android:name="com.frugalshield.sys.ShieldTileService"
             android:exported="true"
-            android:icon="@android:drawable/ic_secure"
             android:label="Chaukas Shield"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" >
             <intent-filter>

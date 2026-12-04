@@ -1,35 +1,19 @@
 [
     {
-        "merged": "com.frugalshield.app-debug-64:/font_inter_regular.ttf.flat",
-        "source": "com.frugalshield.app-main-66:/font/inter_regular.ttf"
+        "merged": "com.frugalshield.app-debug-64:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-hdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.frugalshield.app-debug-64:/font_notodevanagari_medium.ttf.flat",
-        "source": "com.frugalshield.app-main-66:/font/notodevanagari_medium.ttf"
+        "merged": "com.frugalshield.app-debug-64:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-mdpi/ic_launcher.png"
     },
     {
-        "merged": "com.frugalshield.app-debug-64:/font_plexmono_medium.ttf.flat",
-        "source": "com.frugalshield.app-main-66:/font/plexmono_medium.ttf"
-    },
-    {
-        "merged": "com.frugalshield.app-debug-64:/font_plexmono_regular.ttf.flat",
-        "source": "com.frugalshield.app-main-66:/font/plexmono_regular.ttf"
-    },
-    {
-        "merged": "com.frugalshield.app-debug-64:/xml_locales_config.xml.flat",
-        "source": "com.frugalshield.app-main-66:/xml/locales_config.xml"
-    },
-    {
-        "merged": "com.frugalshield.app-debug-64:/font_plexmono_semibold.ttf.flat",
-        "source": "com.frugalshield.app-main-66:/font/plexmono_semibold.ttf"
+        "merged": "com.frugalshield.app-debug-64:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-xxhdpi/ic_launcher_round.png"
     },
     {
         "merged": "com.frugalshield.app-debug-64:/font_instrumentserif_regular.ttf.flat",
         "source": "com.frugalshield.app-main-66:/font/instrumentserif_regular.ttf"
-    },
-    {
-        "merged": "com.frugalshield.app-debug-64:/font_notodevanagari_bold.ttf.flat",
-        "source": "com.frugalshield.app-main-66:/font/notodevanagari_bold.ttf"
     },
     {
         "merged": "com.frugalshield.app-debug-64:/font_inter_semibold.ttf.flat",
@@ -42,5 +26,77 @@
     {
         "merged": "com.frugalshield.app-debug-64:/font_instrumentserif_italic.ttf.flat",
         "source": "com.frugalshield.app-main-66:/font/instrumentserif_italic.ttf"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/font_plexmono_semibold.ttf.flat",
+        "source": "com.frugalshield.app-main-66:/font/plexmono_semibold.ttf"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/font_notodevanagari_bold.ttf.flat",
+        "source": "com.frugalshield.app-main-66:/font/notodevanagari_bold.ttf"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/font_inter_regular.ttf.flat",
+        "source": "com.frugalshield.app-main-66:/font/inter_regular.ttf"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/font_notodevanagari_medium.ttf.flat",
+        "source": "com.frugalshield.app-main-66:/font/notodevanagari_medium.ttf"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/xml_locales_config.xml.flat",
+        "source": "com.frugalshield.app-main-66:/xml/locales_config.xml"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/drawable_ic_launcher_fg.xml.flat",
+        "source": "com.frugalshield.app-main-66:/drawable/ic_launcher_fg.xml"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/drawable_ic_launcher_bg.xml.flat",
+        "source": "com.frugalshield.app-main-66:/drawable/ic_launcher_bg.xml"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/font_plexmono_medium.ttf.flat",
+        "source": "com.frugalshield.app-main-66:/font/plexmono_medium.ttf"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/font_plexmono_regular.ttf.flat",
+        "source": "com.frugalshield.app-main-66:/font/plexmono_regular.ttf"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.frugalshield.app-main-66:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.frugalshield.app-debug-64:/drawable_ic_launcher_mono.xml.flat",
+        "source": "com.frugalshield.app-main-66:/drawable/ic_launcher_mono.xml"
     }
 ]

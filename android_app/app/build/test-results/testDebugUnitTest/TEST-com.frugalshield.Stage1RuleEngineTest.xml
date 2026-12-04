@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.frugalshield.Stage1RuleEngineTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T05:41:45" hostname="c-6b1249ec-1463cd94-ec273a5f1749" time="0.025">
+<testsuite name="com.frugalshield.Stage1RuleEngineTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-04T16:46:32" hostname="c-6b12e3ce-1463cd94-7bf354afd319" time="0.061">
   <properties/>
-  <testcase name="IRCTC update is benign" classname="com.frugalshield.Stage1RuleEngineTest" time="0.001"/>
+  <testcase name="IRCTC update is benign" classname="com.frugalshield.Stage1RuleEngineTest" time="0.002"/>
   <testcase name="apk link is malicious without ML" classname="com.frugalshield.Stage1RuleEngineTest" time="0.001"/>
-  <testcase name="digital arrest language routes to neural" classname="com.frugalshield.Stage1RuleEngineTest" time="0.0"/>
-  <testcase name="legit bank debit is benign" classname="com.frugalshield.Stage1RuleEngineTest" time="0.008"/>
-  <testcase name="brand lookalike domain is malicious" classname="com.frugalshield.Stage1RuleEngineTest" time="0.0"/>
-  <testcase name="collect request language routes to neural" classname="com.frugalshield.Stage1RuleEngineTest" time="0.001"/>
-  <testcase name="legit OTP is benign" classname="com.frugalshield.Stage1RuleEngineTest" time="0.0"/>
-  <testcase name="stage1 latency under 2ms on phone-class text" classname="com.frugalshield.Stage1RuleEngineTest" time="0.008"/>
-  <testcase name="impersonation routes to neural" classname="com.frugalshield.Stage1RuleEngineTest" time="0.002"/>
-  <testcase name="family chat mentioning money is benign" classname="com.frugalshield.Stage1RuleEngineTest" time="0.002"/>
+  <testcase name="digital arrest language routes to neural" classname="com.frugalshield.Stage1RuleEngineTest" time="0.001"/>
+  <testcase name="legit bank debit is benign" classname="com.frugalshield.Stage1RuleEngineTest" time="0.009"/>
+  <testcase name="brand lookalike domain is malicious" classname="com.frugalshield.Stage1RuleEngineTest" time="0.001"/>
+  <testcase name="collect request language routes to neural" classname="com.frugalshield.Stage1RuleEngineTest" time="0.0"/>
+  <testcase name="legit OTP is benign" classname="com.frugalshield.Stage1RuleEngineTest" time="0.001"/>
+  <testcase name="stage1 latency under 2ms on phone-class text" classname="com.frugalshield.Stage1RuleEngineTest" time="0.005"/>
+  <testcase name="impersonation routes to neural" classname="com.frugalshield.Stage1RuleEngineTest" time="0.001"/>
+  <testcase name="family chat mentioning money is benign" classname="com.frugalshield.Stage1RuleEngineTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

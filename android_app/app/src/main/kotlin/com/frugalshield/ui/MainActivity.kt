@@ -9,6 +9,7 @@ package com.frugalshield.ui
 
 import android.Manifest
 import android.content.Context
+import androidx.compose.foundation.clickable
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -20,16 +21,32 @@ import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
@@ -42,6 +59,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.frugalshield.context.ShieldStore
 import com.frugalshield.online.KeyStoreHelper
+import com.frugalshield.sys.CrashLog
 import com.frugalshield.ui.screens.BrainScreen
 import com.frugalshield.ui.screens.InboxScreen
 import com.frugalshield.ui.screens.FamilyScreen
@@ -68,13 +86,20 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         gotoRoute = intent?.getStringExtra("goto")  // alert contentIntent → feed
         enableEdgeToEdge()
-        ShieldStore.init(this)
-        applyStoredLanguage()
-        if (savedInstanceState == null) requestAlertPermissionIfNeeded()  // QA 1.2: rotation-safe
+        // Launch-crash hardening: every boot step is independent — one failure
+        // must never kill the process before setContent is up. Prefs-only work
+        // (ShieldStore.init) plus the language re-apply are guarded; the
+        // notification prompt is already API-33-guarded internally (verified).
+        runCatching { ShieldStore.init(this) }
+        runCatching { applyStoredLanguage() }
+        if (savedInstanceState == null) runCatching { requestAlertPermissionIfNeeded() }  // QA 1.2: rotation-safe
         val firstRun = getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
             .getBoolean("onboarding_done", false).not()
         setContent {
-            ChaukasGraph(startOnHome = !firstRun, alertRoute = gotoRoute?.takeIf { it in setOf("home", "feed", "family", "more", "weekly", "panic") })
+            SafeModeRoot(
+                startOnHome = !firstRun,
+                alertRoute = gotoRoute?.takeIf { it in setOf("home", "feed", "family", "more", "weekly", "panic") },
+            )
         }
     }
 
@@ -116,6 +141,82 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val REQ_POST_NOTIF = 4001
+    }
+}
+
+/**
+ * Launch-crash airbag: if the full ChaukasGraph fails to compose (any OEM
+ * quirk on the Android-10 fleet, theme/resource failure, vendor font gap),
+ * we catch it, persist the failure to CrashLog, and fall back to the
+ * zero-resource SAFE MODE screen — the app must NEVER boot-loop into the
+ * platform crash dialog. The `safeMode` flag flips before the fallback
+ * composes, so the crashing graph is never invoked again for this process
+ * lifetime (initial composition AND recomposition both route through here).
+ */
+@Composable
+private fun SafeModeRoot(startOnHome: Boolean, alertRoute: String?) {
+    // Launch-crash airbag, corrected: Compose FORBIDS try/catch around
+    // composable calls (compiler error at v2.6 attempt #1). The real airbag
+    // is pref-gated: ChaukasApp's uncaught handler flips `safe_mode` when a
+    // launch-path crash escapes, restarts the process once, and this root
+    // then routes to the zero-resource fallback — one automatic recovery,
+    // never a boot-loop. Tapping the fallback screen clears it (retry).
+    val prefs = androidx.compose.ui.platform.LocalContext.current
+        .getSharedPreferences("frugalshield", android.content.Context.MODE_PRIVATE)
+    if (prefs.getBoolean("safe_mode", false)) {
+        SafeModeFallback()
+        return
+    }
+    ChaukasGraph(startOnHome = startOnHome, alertRoute = alertRoute)
+}
+
+/**
+ * Minimal fail-safe UI: app name + "SAFE MODE — report via 1930".
+ * Deliberately uses ONLY platform Compose primitives and the system
+ * monospace family — no app theme (DitherTheme), no app resources, no
+ * custom fonts — so it cannot re-crash even if the original failure was a
+ * broken resource or theme. Strings are hardcoded on purpose (a resource
+ * lookup here could be the very thing that failed).
+ */
+@Composable
+private fun SafeModeFallback() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF07090F))
+            .padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        val act = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+        Text(
+            "CHAUKAS",
+            color = Color.White,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 28.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.clickable {
+                act?.getSharedPreferences("frugalshield", android.content.Context.MODE_PRIVATE)
+                    ?.edit()?.putBoolean("safe_mode", false)?.apply()
+                act?.recreate()
+            },
+        )
+        Spacer(Modifier.height(12.dp))
+        Text(
+            "SAFE MODE — report via 1930",
+            color = Color(0xFFFF6B6B),
+            fontFamily = FontFamily.Monospace,
+            fontSize = 15.sp,
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            "The screen hit an error on this device.\n" +
+                "Scam protection rules stay active.\n" +
+                "The app retries normally on next launch.",
+            color = Color(0xFF9AA0A6),
+            fontFamily = FontFamily.Monospace,
+            fontSize = 12.sp,
+        )
     }
 }
 

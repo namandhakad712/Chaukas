@@ -15,8 +15,8 @@ android {
         applicationId = "com.frugalshield"
         minSdk = 29            // Android 10 (target envelope: Android 10-15)
         targetSdk = 34         // Android 14; 15 (API 35) compatible
-        versionCode = 11
-        versionName = "2.5.0"
+        versionCode = 12
+        versionName = "2.6.0"
         // Base APK stays small: the INT4 ONNX model ships via Play Asset Delivery
         // (install-time asset pack 'models', ~400 MB) — not inside the APK.
         // ORT native libs: arm64-v8a only (target class is 4GB LPDDR4X phones; keeps APK < 15MB base)
@@ -27,8 +27,20 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // ── LAUNCH-CRASH FIX (v2.5.1) — R8 disabled by owner decision ──────
+            // Field report: release APK instantly crashes on launch (Tecno Spark
+            // 6 Go KE5k, API 29). minify+shrink with `proguard-android-optimize`
+            // and an EMPTY proguard-rules.pro means R8 full mode (AGP 8.x
+            // default) strips/renames classes reached reflectively or via JNI:
+            // Compose, kotlinx-coroutines, and ai.onnxruntime.* (native runtime
+            // resolves those names) → release-only instant
+            // ClassNotFoundException / UnsatisfiedLinkError at first
+            // composition. Owner's call ("function over polish, reliability
+            // first"): ship UNMINIFIED until keep rules can be curated AND
+            // verified on a real device — do not re-enable without one.
+            isMinifyEnabled = false
+            isShrinkResources = false
+            // Rules file stays referenced for a future, device-tested re-enable.
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

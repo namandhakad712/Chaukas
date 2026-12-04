@@ -1,4 +1,7 @@
-#Fri Dec 04 05:51:21 UTC 2026
-base.0=/home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+#Fri Dec 04 16:48:53 UTC 2026
+base.0=/home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
+base.1=/home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/mergeDexRelease/classes2.dex
 path.0=classes.dex
+path.1=classes2.dex
 renamed.0=classes.dex
+renamed.1=classes2.dex

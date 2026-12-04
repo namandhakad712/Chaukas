@@ -8,7 +8,8 @@
     buildFolder="build"
     bootClassPath="/home/z/my-project/android-sdk/platforms/android-34/android.jar:/home/z/my-project/android-sdk/build-tools/34.0.0/core-lambda-stubs.jar"
     javaSourceLevel="17"
-    compileTarget="android-34">
+    compileTarget="android-34"
+    neverShrinking="true">
   <lintOptions
       absolutePaths="true"
       checkReleaseBuilds="true"

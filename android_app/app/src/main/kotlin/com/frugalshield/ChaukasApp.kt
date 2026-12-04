@@ -29,6 +29,9 @@ class ChaukasApp : Application() {
         const val CHANNEL_ALERTS_SILENT = "scam_alerts_quiet"
         lateinit var instance: Application
             private set
+
+        /** Set at onCreate; the airbag only escalates crashes within 15 s of this. */
+        @Volatile var processStartMs: Long = 0L
     }
 
     // i18n: the AppCompatDelegate per-app-locale backport localizes ACTIVITY
@@ -38,7 +41,16 @@ class ChaukasApp : Application() {
     // stored tag is wrapped here. API 33+ is skipped — the platform
     // LocaleManager localizes every context already and must stay authoritative.
     override fun attachBaseContext(base: Context) {
-        super.attachBaseContext(wrapWithStoredLocale(base))
+        // Launch-crash hardening: ANY throw here kills the process before
+        // Application.onCreate (and before CrashLog exists) — an instant,
+        // silent launch crash. Fail-safe = default locale, log only.
+        super.attachBaseContext(
+            runCatching { wrapWithStoredLocale(base) }
+                .getOrElse {
+                    Log.w(TAG, "locale wrap failed; booting with default locale", it)
+                    base
+                }
+        )
     }
 
     private fun wrapWithStoredLocale(base: Context): Context {
@@ -54,12 +66,18 @@ class ChaukasApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        processStartMs = android.os.SystemClock.elapsedRealtime()
         instance = this
         CrashLog.install(this)
+        installLaunchAirbag()  // wraps CrashLog's handler: log first, then one-shot safe-mode escalation
         // P0 (QA 2.2): the Guard binds at BOOT without any Activity —
         // every store touch downstream crashed the process into a loop.
-        com.frugalshield.context.ShieldStore.init(this)
-        createChannels()
+        // Launch-crash hardening: prefs reads here must never break boot;
+        // ShieldStore falls back to its safe defaults (polarity=null, etc.)
+        runCatching { com.frugalshield.context.ShieldStore.init(this) }
+            .onFailure { Log.e(TAG, "ShieldStore.init failed; safe defaults active", it) }
+        runCatching { createChannels() }
+            .onFailure { Log.e(TAG, "createChannels failed; alerts may be unrouted", it) }
         ModelTransfer.registerCompletionHook(this)
         // M1: state restore is prefs-only; the 397MB digest path stays off-main
         CoroutineScope(Dispatchers.IO).launch { ModelTransfer.restore(this@ChaukasApp) }
@@ -112,4 +130,28 @@ class ChaukasApp : Application() {
         }
     }
 
+
+    /**
+     * Launch-path airbag (v2.6): a crash escaping the boot path (composition,
+     * init) within 15 s of process start flips the one-shot `safe_mode` flag
+     * and restarts the process; SafeModeRoot then renders the zero-resource
+     * fallback. Exactly ONE automatic recovery — the second crash reaches the
+     * platform dialog honestly, and the fallback screen offers tap-to-retry.
+     */
+    private fun installLaunchAirbag() {
+        val prev = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, e ->
+            runCatching { CrashLog.write(applicationContext, thread, e) }
+            val prefs = getSharedPreferences("frugalshield", MODE_PRIVATE)
+            val launchPath = android.os.SystemClock.elapsedRealtime() - processStartMs < 15_000L
+            if (launchPath && !prefs.getBoolean("safe_mode", false)) {
+                prefs.edit().putBoolean("safe_mode", true).commit()
+                val i = packageManager.getLaunchIntentForPackage(packageName)
+                i?.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK or android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                if (i != null) startActivity(i)
+                Runtime.getRuntime().exit(0)
+            }
+            prev?.uncaughtException(thread, e)
+        }
+    }
 }

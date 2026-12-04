@@ -59,7 +59,6 @@ com.frugalshield.app-pngs-57 /home/z/my-project/frugal-decision-shield/android_a
 com.frugalshield.app-resValues-58 /home/z/my-project/frugal-decision-shield/android_app/app/build/generated/res/resValues/release
 com.frugalshield.app-packageReleaseResources-59 /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
 com.frugalshield.app-packageReleaseResources-60 /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
-com.frugalshield.app-merged-not-compiled-resources-61 /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/merged-not-compiled-resources/release
-com.frugalshield.app-release-62 /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/merged_res/release/mergeReleaseResources
-com.frugalshield.app-main-63 /home/z/my-project/frugal-decision-shield/android_app/app/src/main/res
-com.frugalshield.app-release-64 /home/z/my-project/frugal-decision-shield/android_app/app/src/release/res
+com.frugalshield.app-release-61 /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/merged_res/release/mergeReleaseResources
+com.frugalshield.app-main-62 /home/z/my-project/frugal-decision-shield/android_app/app/src/main/res
+com.frugalshield.app-release-63 /home/z/my-project/frugal-decision-shield/android_app/app/src/release/res

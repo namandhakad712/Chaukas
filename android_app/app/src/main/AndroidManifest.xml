@@ -17,16 +17,21 @@
         android:name=".ChaukasApp"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="false"
         android:supportsRtl="true"
         android:localeConfig="@xml/locales_config"
         android:theme="@style/Theme.FrugalShield">
 
-        <!-- Stage 1+2 pipeline entry: local-first notification inspection. -->
+        <!-- Stage 1+2 pipeline entry: local-first notification inspection.
+             NOTE: the old android:icon="@android:drawable/ic_secure" was
+             removed — referencing a private-ish framework drawable from the
+             app manifest is unreliable across OEM builds; per-component
+             icons only make sense when they resolve to our own resources
+             (see @mipmap/ic_launcher, owned separately). -->
         <service
             android:name=".sys.ShieldTileService"
             android:exported="true"
-            android:icon="@android:drawable/ic_secure"
             android:label="Chaukas Shield"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
