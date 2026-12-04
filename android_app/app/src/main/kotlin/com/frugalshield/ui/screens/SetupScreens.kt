@@ -57,7 +57,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.core.os.LocaleListCompat
 import com.frugalshield.context.ShieldStore
 import com.frugalshield.online.KeyStoreHelper
 import com.frugalshield.ui.dither.DitherScene
@@ -359,9 +361,9 @@ fun OnboardingScreen(go: (String) -> Unit) {
 // ------------------------------------------------------------------
 
 /** The 14 REAL locales of this app — order + native names match app_languages.xml. */
-private data class Lang(val tag: String, val native: String, val latin: String)
+internal data class Lang(val tag: String, val native: String, val latin: String)
 
-private val LANGS = listOf(
+internal val LANGS = listOf(
     Lang("en", "English", "ENGLISH"),
     Lang("hi", "हिन्दी", "HINDI"),
     Lang("bn", "বাংলা", "BENGALI"),
@@ -381,12 +383,12 @@ private val LANGS = listOf(
 /** Hinglish preselected per kit — the real stand-in locale is Hindi. */
 private const val DEFAULT_LANG_TAG = "hi"
 
-/** Language cell — h-44 hairline chip, native name, green dot when selected. */
+/** Language cell — h-44 hairline chip: native name + English name, mono ✓ when on. */
 @Composable
 private fun LangCell(lang: Lang, on: Boolean, onSelect: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier
-            .heightIn(min = 44.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
             .border(1.dp, Chrome.line, RoundedCornerShape(12.dp))
@@ -395,25 +397,40 @@ private fun LangCell(lang: Lang, on: Boolean, onSelect: () -> Unit, modifier: Mo
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = 14.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                lang.native,
-                // law §2.5: Devanagari in Noto Sans Devanagari; other Indic
-                // scripts fall back to the platform's per-script Noto
-                style = TextStyle(
-                    fontFamily = when (lang.tag) {
-                        "hi", "mr", "ne" -> com.frugalshield.ui.theme.NotoDevanagari
-                        else -> null
-                    },
-                    fontSize = 10.sp, letterSpacing = 1.4.sp,
-                ),
-                color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Column {
+                Text(
+                    lang.native,
+                    // law §2.5: Devanagari in the bundled Noto Sans Devanagari;
+                    // other Indic scripts + Urdu shape via the platform's
+                    // per-script Noto fallback. Indic scripts get relaxed
+                    // tracking + 11sp — 1.4sp mono tracking at 10sp breaks
+                    // Tamil/Telugu/Gujarati legibility (conjunct + matra crowding).
+                    style = TextStyle(
+                        fontFamily = when (lang.tag) {
+                            "hi", "mr", "ne" -> com.frugalshield.ui.theme.NotoDevanagari
+                            else -> null
+                        },
+                        fontSize = if (lang.tag == "en") 10.sp else 11.sp,
+                        letterSpacing = if (lang.tag == "en") 1.4.sp else 0.3.sp,
+                    ),
+                    color = if (on) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                // English name under every native name — a reader can always
+                // identify the tongue even if the script renders unfamiliar.
+                MonoText(
+                    lang.latin, size = 7, tracking = 0.14f,
+                    color = if (on) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f)
+                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
             if (on) {
-                Box(Modifier.size(6.dp).clip(CircleShape).background(Signals.safe))
+                // selection law: mono machine-glyph check + green tone (Signals.safe)
+                MonoText("✓", size = 10, tracking = 0f, color = Signals.safe)
             }
         }
     }
@@ -421,13 +438,29 @@ private fun LangCell(lang: Lang, on: Boolean, onSelect: () -> Unit, modifier: Mo
 
 /**
  * S03. One tap per language; the choice persists via KeyStoreHelper (the REAL
- * stored tag) and the CONTINUE label names the chosen tongue.
+ * stored tag) AND applies immediately through AppCompatDelegate
+ * .setApplicationLocales — the per-app locale backport (appcompat 1.6+,
+ * works on this app's minSdk 29; API 33+ delegates to the platform
+ * LocaleManager). Applying recreates the activity, so a mid-setup marker
+ * ("setup_resume_route") re-lands the user HERE with their selection shown,
+ * not back on splash. The CONTINUE label names the chosen tongue.
  */
 @Composable
 fun LanguageScreen(go: (String) -> Unit) {
     val ctx = LocalContext.current
     val stored = KeyStoreHelper.languageTag(ctx)
     var sel by remember { mutableStateOf(if (LANGS.any { it.tag == stored }) stored else DEFAULT_LANG_TAG) }
+
+    /** Persist + APPLY now (no "restart to apply"); no-op when already active. */
+    fun applyLang(tag: String) {
+        sel = tag
+        KeyStoreHelper.setLanguageTag(ctx, tag)
+        if (AppCompatDelegate.getApplicationLocales().toLanguageTags() == tag) return
+        // locale change recreates MainActivity — remember the setup position
+        ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+            .edit().putString("setup_resume_route", "language").apply()
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+    }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         StatusBar()
@@ -449,10 +482,7 @@ fun LanguageScreen(go: (String) -> Unit) {
                             LangCell(
                                 lang,
                                 on = lang.tag == sel,
-                                onSelect = {
-                                    sel = lang.tag
-                                    KeyStoreHelper.setLanguageTag(ctx, lang.tag)
-                                },
+                                onSelect = { applyLang(lang.tag) },
                                 modifier = Modifier.weight(1f),
                             )
                         }
@@ -470,7 +500,12 @@ fun LanguageScreen(go: (String) -> Unit) {
         }
         Box(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp, top = 12.dp)) {
             val chosen = LANGS.first { it.tag == sel }
-            Pill("CONTINUE IN ${chosen.latin} →", Modifier.fillMaxWidth()) { go("permissions") }
+            Pill("CONTINUE IN ${chosen.latin} →", Modifier.fillMaxWidth()) {
+                // setup marker is only for locale-driven recreations — clear it
+                ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+                    .edit().remove("setup_resume_route").apply()
+                go("permissions")
+            }
         }
     }
 }

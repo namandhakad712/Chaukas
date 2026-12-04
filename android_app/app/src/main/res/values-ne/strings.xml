@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">सबै ठीक हुन्छ।\\nजम्मा 3 काम।</string>
+    <string name="panic_step1_title">कल काट्नुहोस्</string>
+    <string name="panic_step1_desc">भिडियो कल बन्द गर्नुहोस्। प्रहरी यसरी आउँदैन।</string>
+    <string name="panic_step1_cta">कल टुङ्ग्याउनुहोस्</string>
+    <string name="panic_step1_done">कल काटियो ✓</string>
+    <string name="panic_step1_done_fallback">बैंक एपमा जानुहोस् — कलबाट टाढा जानुहोस् ✓</string>
+    <string name="panic_step2_title">परिवारलाई भन्नुहोस्</string>
+    <string name="panic_step2_desc">एक्लो पार्नु नै ठगको हतियार हो। घरलाई भन्नुहोस्।</string>
+    <string name="panic_step2_cta">आमा + बुबालाई चेताउनुहोस्</string>
+    <string name="panic_step2_done">भनियो ✓</string>
+    <string name="panic_step3_title">1930 डायल</string>
+    <string name="panic_step3_desc">साइबर हेल्पलाइन — देशको घोटाला नियन्त्रण।</string>
+    <string name="panic_step3_cta">1930 डायल गर्नुहोस्</string>
+    <string name="panic_sms_body">डिजिटल अरेस्टको कल आयो — Chaukas प्यानिक शिल्ड। पैसा नपठाउनुहोस्, मसँग कुरा गर्नुहोस्।</string>
+    <string name="panic_hold_hint">ठगहरू भन्छन्: “सेतो बटन थिच्नुहोस्।” त्यसैले — बन्द गर्न 2 सेकेन्ड थिचेर राख्नुहोस्।</string>
+    <string name="weekly_title_voice">हप्ताको हिसाब.</string>
+    <string name="weekly_share_text">CHAUKAS · हप्ताको हिसाब — हप्ता %1$d\\nजाँचिएका SMS: %2$d · रोकिएका घोटाला: %3$d\\nसम्भावित क्षति (रोकिएको): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas शिल्ड रिपोर्ट (यो हप्ता): %1$d सन्देश जाँचिए, %2$d घोटाला रोकिए, ₹%3$d मागिएको रकम रोकियो। सन्देशको विषयवस्तु कहिल्यै साझा गरिँदैन। — Chaukas एपबाट</string>
+    <string name="dial_calm_desc">शान्त — गलत चेतावनी सबैभन्दा कम</string>
+    <string name="dial_balanced_desc">क्यालिब्रेटेड पूर्वनिर्धारित</string>
+    <string name="dial_tense_desc">सतर्क — बढी SUSPECT चेतावनी</string>
+    <string name="notif_action_dial1930">📞 1930 (साइबर हेल्पलाइन)</string>
+    <string name="notif_action_family">👨‍👩‍👧 परिवारलाई भन्नुहोस्</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas चेतावनी: मलाई घोटाला सन्देश (डिजिटल अरेस्ट/ठगी) आउन सक्छ। कृपया मलाई कल गर्नुहोस् र सतर्क रहनुहोस्। — Chaukas एपबाट</string>
 </resources>

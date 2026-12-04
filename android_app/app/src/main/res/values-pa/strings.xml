@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">ਸਭ ਠੀਕ ਹੋਵੇਗਾ.\\nਬੱਸ 3 ਕੰਮ.</string>
+    <string name="panic_step1_title">ਕਾਲ ਕੱਟੋ</string>
+    <string name="panic_step1_desc">ਵੀਡੀਓ ਕਾਲ ਬੰਦ ਕਰੋ। ਪੁਲਿਸ ਇੰਝ ਨਹੀਂ ਆਉਂਦੀ।</string>
+    <string name="panic_step1_cta">ਕਾਲ ਖਤਮ ਕਰੋ</string>
+    <string name="panic_step1_done">ਕਾਲ ਕੱਟੀ ✓</string>
+    <string name="panic_step1_done_fallback">ਬੈਂਕ ਐਪ ਤੇ ਜਾਓ — ਕਾਲ ਤੋਂ ਦੂਰ ਹੋ ਜਾਓ ✓</string>
+    <string name="panic_step2_title">ਪਰਿਵਾਰ ਨੂੰ ਦੱਸੋ</string>
+    <string name="panic_step2_desc">ਅਕੇਲਾ ਪਾਉਣਾ ਹੀ ਠੱਗ ਦਾ ਹਥਿਆਰ ਹੈ। ਘਰ ਨੂੰ ਦੱਸੋ।</string>
+    <string name="panic_step2_cta">ਮਮੀ + ਪਾਪਾ ਨੂੰ ਚੇਤਵਾਨੀ</string>
+    <string name="panic_step2_done">ਦੱਸ ਦਿੱਤਾ ✓</string>
+    <string name="panic_step3_title">1930 ਡਾਇਲ</string>
+    <string name="panic_step3_desc">ਸਾਈਬਰ ਹੈਲਪਲਾਈਨ — ਦੇਸ਼ ਦੀ ਸਕੈਮ ਕੰਟਰੋਲ।</string>
+    <string name="panic_step3_cta">1930 ਡਾਇਲ ਕਰੋ</string>
+    <string name="panic_sms_body">ਡਿਜੀਟਲ ਅਰੈਸਟ ਦੀ ਕਾਲ ਆਈ ਹੈ — Chaukas ਪੈਨਿਕ ਸ਼ੀਲਡ। ਪੈਸੇ ਨਾ ਭੇਜੋ, ਮੇਰੇ ਨਾਲ ਗੱਲ ਕਰੋ।</string>
+    <string name="panic_hold_hint">ਠੱਗ ਕਹਿੰਦੇ ਹਨ: “ਚਿੱਟਾ ਬਟਨ ਦਬਾਓ।” ਇਸ ਲਈ — ਬੰਦ ਕਰਨ ਲਈ 2 ਸਕਿੰਟ ਦਬਾ ਕੇ ਰੱਖੋ।</string>
+    <string name="weekly_title_voice">ਹਫ਼ਤੇ ਦਾ ਹਿਸਾਬ.</string>
+    <string name="weekly_share_text">CHAUKAS · ਹਫ਼ਤੇ ਦਾ ਹਿਸਾਬ — ਹਫ਼ਤਾ %1$d\\nਜਾਂਚੇ ਗਏ SMS: %2$d · ਰੋਕੇ ਗਏ ਸਕੈਮ: %3$d\\nਸੰਭਾਵਿਤ ਨੁਕਸਾਨ (ਰੋਕਿਆ): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas ਸ਼ੀਲਡ ਰਿਪੋਰਟ (ਇਸ ਹਫ਼ਤੇ): %1$d ਸੁਨੇਹੇ ਜਾਂਚੇ, %2$d ਸਕੈਮ ਰੋਕੇ, ₹%3$d ਮੰਗੀ ਰਕਮ ਰੋਕੀ। ਸੁਨੇਹਿਆਂ ਦੀ ਸਮੱਗਰੀ ਕਦੇ ਸਾਂਝੀ ਨਹੀਂ ਹੁੰਦੀ। — Chaukas ਐਪ ਵੱਲੋਂ</string>
+    <string name="dial_calm_desc">ਸ਼ਾਂਤ — ਗਲਤ ਚੇਤਵਾਨੀ ਸਭ ਤੋਂ ਘੱਟ</string>
+    <string name="dial_balanced_desc">ਕੈਲੀਬ੍ਰੇਟਡ ਡਿਫ਼ੌਲਟ</string>
+    <string name="dial_tense_desc">ਸਤਰਕ — ਵੱਧ SUSPECT ਚੇਤਵਾਨੀਆਂ</string>
+    <string name="notif_action_dial1930">📞 1930 (ਸਾਈਬਰ ਹੈਲਪਲਾਈਨ)</string>
+    <string name="notif_action_family">👨‍👩‍👧 ਪਰਿਵਾਰ ਨੂੰ ਦੱਸੋ</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas ਚੇਤਵਾਨੀ: ਮੈਨੂੰ ਸਕੈਮ ਸੁਨੇਹੇ (ਡਿਜੀਟਲ ਅਰੈਸਟ/ਧੋਖਾਧੜੀ) ਆ ਸਕਦੇ ਹਨ। ਕਿਰਪਾ ਕਰਕੇ ਮੈਨੂੰ ਕਾਲ ਕਰੋ ਅਤੇ ਸਤਰਕ ਰਹੋ। — Chaukas ਐਪ ਵੱਲੋਂ</string>
 </resources>

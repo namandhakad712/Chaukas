@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">ସବୁ ଠିକ୍ ହେବ।\\nମାତ୍ର 3 କାମ।</string>
+    <string name="panic_step1_title">କଲ୍ କାଟନ୍ତୁ</string>
+    <string name="panic_step1_desc">ଭିଡିଓ କଲ୍ ବନ୍ଦ କରନ୍ତୁ। ପୋଲିସ୍ ଏମିତି ଆସନ୍ତି ନାହିଁ।</string>
+    <string name="panic_step1_cta">କଲ୍ ଶେଷ କରନ୍ତୁ</string>
+    <string name="panic_step1_done">କଲ୍ କାଟିଗଲା ✓</string>
+    <string name="panic_step1_done_fallback">ବ୍ୟାଙ୍କ ଆପକୁ ଯାଆନ୍ତୁ — କଲରୁ ଦୂରରେ ରୁହନ୍ତୁ ✓</string>
+    <string name="panic_step2_title">ପରିବାରକୁ କୁହନ୍ତୁ</string>
+    <string name="panic_step2_desc">ଏକାତ୍ମତା ହିଁ ଠକର ଅସ୍ତ୍ର। ଘରକୁ କୁହନ୍ତୁ।</string>
+    <string name="panic_step2_cta">ମା + ବାପାଙ୍କୁ ଚେତାବନୀ</string>
+    <string name="panic_step2_done">କୁହାଗଲା ✓</string>
+    <string name="panic_step3_title">1930 ଡାଇଲ୍</string>
+    <string name="panic_step3_desc">ସାଇବର ହେଲ୍ପଲାଇନ୍ — ଦେଶର ସ୍କାମ୍ ନିୟନ୍ତ୍ରଣ।</string>
+    <string name="panic_step3_cta">1930 ଡାଇଲ୍ କରନ୍ତୁ</string>
+    <string name="panic_sms_body">ଡିଜିଟାଲ୍ ଆରେସ୍ଟର କଲ୍ ଆସିଛି — Chaukas ପ୍ୟାନିକ୍ ଶିଲ୍ଡ। ପଇସା ପଠାନ୍ତୁ ନାହିଁ, ମୋ ସହିତ କଥା ହୁଅନ୍ତୁ।</string>
+    <string name="panic_hold_hint">ଠକମାନେ କୁହନ୍ତି: “ଧଳା ବଟନ୍ ଦବାନ୍ତୁ।” ତେଣୁ — ବନ୍ଦ କରିବାକୁ 2 ସେକେଣ୍ଡ ଦବାଇ ରଖନ୍ତୁ।</string>
+    <string name="weekly_title_voice">ସପ୍ତାହର ହିସାବ.</string>
+    <string name="weekly_share_text">CHAUKAS · ସପ୍ତାହର ହିସାବ — ସପ୍ତାହ %1$d\\nସ୍କାନ୍ ହୋଇଥିବା SMS: %2$d · ଅଟକାଇଥିବା ସ୍କାମ୍: %3$d\\nସମ୍ଭାବ୍ୟ କ୍ଷତି (ଅଟକାଇଥିବା): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas ଶିଲ୍ଡ ରିପୋର୍ଟ (ଏହି ସପ୍ତାହ): %1$d ମେସେଜ୍ ସ୍କାନ୍, %2$d ସ୍କାମ୍ ଅଟକାଇଲା, ₹%3$d ମାଗିଥିବା ଟଙ୍କା ଅଟକାଇଲା। ମେସେଜ୍ ବିଷୟବସ୍ତୁ କେବେ ବି ସହଭାଗ ହୁଏ ନାହିଁ। — Chaukas ଆପରୁ</string>
+    <string name="dial_calm_desc">ଶାନ୍ତ — ଭୁଲ୍ ସତର୍କତା ସବୁଠାରୁ କମ୍</string>
+    <string name="dial_balanced_desc">ମାନକୃତ ଡିଫଲ୍ଟ</string>
+    <string name="dial_tense_desc">ସତର୍କ — ଅଧିକ SUSPECT ସତର୍କତା</string>
+    <string name="notif_action_dial1930">📞 1930 (ସାଇବର ହେଲ୍ପଲାଇନ୍)</string>
+    <string name="notif_action_family">👨‍👩‍👧 ପରିବାରକୁ ଜଣାନ୍ତୁ</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas ଚେତାବନୀ: ମୋତେ ସ୍କାମ୍ ମେସେଜ୍ (ଡିଜିଟାଲ୍ ଆରେସ୍ଟ/ପ୍ରତାରଣା) ଆସିପାରେ। ଦୟାକରି ମୋତେ କଲ୍ କରନ୍ତୁ ଓ ସତର୍କ ରୁହନ୍ତୁ। — Chaukas ଆପରୁ</string>
 </resources>

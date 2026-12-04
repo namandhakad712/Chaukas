@@ -17,7 +17,7 @@ object EngineDial {
 
     val ALL = listOf(CALM, BALANCED, TENSE)
 
-    fun threshold(dial: String): Float = when (dial.uppercase()) {
+    fun threshold(dial: String): Float = when (dial.uppercase().trim()) {
         CALM -> 0.70f
         TENSE -> 0.50f
         else -> 0.60f  // BALANCED == the calibrated DECISION_THRESHOLD

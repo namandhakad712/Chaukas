@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- In-app language picker (native name, latin name, BCP-47 tag).
-         Order: by speaker population in India. 12 locales since v1.2. -->
+         Order MUST match LANGS in SetupScreens.kt: by speaker population
+         in India. 14 locales. -->
     <string-array name="app_languages_native">
         <item>English</item>
         <item>हिन्दी</item>
         <item>বাংলা</item>
-        <item>मराठी</item>
-        <item>తెలుగు</item>
         <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>मराठी</item>
         <item>ગુજરાતી</item>
         <item>ಕನ್ನಡ</item>
         <item>മലയാളം</item>
@@ -22,9 +23,9 @@
         <item>English</item>
         <item>Hindi</item>
         <item>Bengali</item>
-        <item>Marathi</item>
-        <item>Telugu</item>
         <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Marathi</item>
         <item>Gujarati</item>
         <item>Kannada</item>
         <item>Malayalam</item>
@@ -38,9 +39,9 @@
         <item>en</item>
         <item>hi</item>
         <item>bn</item>
-        <item>mr</item>
-        <item>te</item>
         <item>ta</item>
+        <item>te</item>
+        <item>mr</item>
         <item>gu</item>
         <item>kn</item>
         <item>ml</item>

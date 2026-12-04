@@ -52,6 +52,9 @@
     <string msgid="7573152094250666567" name="close_sheet">"শ্বীট বন্ধ কৰক"</string>
     <string msgid="8038256446254964252" name="default_error_message">"অমান্য ইনপুট"</string>
     <string msgid="6312721426453364202" name="default_popup_window_title">"পপ-আপ ৱিণ্ড’"</string>
+    <string name="dial_balanced_desc">মানকৃত ডিফল্ট</string>
+    <string name="dial_calm_desc">শান্ত — ভুল সতৰ্কবাণী আটাইতকৈ কম</string>
+    <string name="dial_tense_desc">সতৰ্ক — অধিক SUSPECT সতৰ্কবাণী</string>
     <string msgid="1890207353314751437" name="dropdown_menu">"ড্ৰপডাউনৰ মেনু"</string>
     <string name="engine_mode_hybrid">হাইব্ৰিড (দুয়োৰৰ ভাল)</string>
     <string name="engine_mode_hybrid_desc">প্ৰথমে অন-ডিভাইচ; স্থানীয় মডেল অনিশ্চিত হ\'লে অনলাইন AI সুধে।</string>
@@ -59,6 +62,7 @@
     <string name="engine_mode_offline_desc">ব্যক্তিগত আৰু তৎক্ষণাত। ইণ্টাৰনেট অবিহনে কাম কৰে। পৰামৰ্শিত।</string>
     <string name="engine_mode_online">কেৱল অনলাইন AI</string>
     <string name="engine_mode_online_desc">বাৰ্তা আপোনাৰ বাছনি কৰা ক্লাউড AIলৈ পঠায়। ইণ্টাৰনেট আৰু API কী লাগে।</string>
+    <string name="family_share_report_text">Chaukas শ্বিল্ড ৰিপৰ্ট (এই সপ্তাহত): %1$d বাৰ্তা স্কেন, %2$d স্কেম আটকাল, ₹%3$d দাবী কৰা টকা আটকাল। বাৰ্তাৰ বিষয়বস্তু কেতিয়াও শ্বেয়াৰ নহয়। — Chaukas এপৰ</string>
     <string name="home_recent_empty">একো সন্দেহজনক নহয়। আপুনি সুৰক্ষিত।</string>
     <string name="home_recent_title">শেহতীয়া কাৰ্যকলাপ</string>
     <string name="home_scanning">পৰীক্ষা চলি আছে…</string>
@@ -132,10 +136,13 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"টুলটিপ"</string>
     <string msgid="542007171693138492" name="navigation_menu">"নেভিগেশ্বন মেনু"</string>
     <string msgid="6610465462668679431" name="not_selected">"বাছনি কৰা হোৱা নাই"</string>
+    <string name="notif_action_dial1930">📞 1930 (চাইবাৰ হেল্পলাইন)</string>
+    <string name="notif_action_family">👨‍👩‍👧 পৰিয়ালক জনাওক</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">অন-ডিভাইচ প্ৰতাৰণা / ডিজিটেল এৰেষ্ট সতৰ্কবাণী (অফলাইন)</string>
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_transfer">Model download</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas সতৰ্কবাণী: মোলৈ স্কেম বাৰ্তা (ডিজিটেল এৰেষ্ট/প্ৰতাৰণা) আহিব পাৰে। অনুগ্ৰহ কৰি মোক কল কৰক আৰু সতৰ্ক থাকক। — Chaukas এপৰ</string>
     <string name="notif_title_prefix">প্ৰতাৰণা সতৰ্কবাণী</string>
     <string msgid="875452955155264703" name="off">"অফ আছে"</string>
     <string msgid="8655164131929253426" name="on">"অন কৰা আছে"</string>
@@ -149,6 +156,21 @@
     <string name="onb_title_1">বাৰ্তাবোৰ আপোনাৰ ফোনতে থাকে</string>
     <string name="onb_title_2">ডিজিটেল এৰেষ্ট প্ৰতাৰণা ধৰে</string>
     <string name="onb_title_3">প্ৰতিজন ভাৰতীয়ৰ বাবে নিৰ্মিত</string>
+    <string name="panic_hold_hint">ঠগে কয়: “বগা বুটামত টিপক।” সেয়ে — বন্ধ কৰিবলৈ 2 ছেকেণ্ড টিপি ধৰক।</string>
+    <string name="panic_sms_body">ডিজিটেল এৰেষ্টৰ কল আহিছে — Chaukas পেনিক শ্বিল্ড। টকা নিদিব, মোৰ লগত কথা পাতিব।</string>
+    <string name="panic_step1_cta">কল শেষ কৰক</string>
+    <string name="panic_step1_desc">ভিডিও কল বন্ধ কৰক। আৰক্ষীয়ে এনেদৰে নাআহে।</string>
+    <string name="panic_step1_done">কল কাটা গ\'ল ✓</string>
+    <string name="panic_step1_done_fallback">বেংক এপলৈ যাওক — কলৰ পৰা আঁতৰি থাকক ✓</string>
+    <string name="panic_step1_title">কল কাটক</string>
+    <string name="panic_step2_cta">মা + দেউতাকক সতৰ্ক কৰক</string>
+    <string name="panic_step2_desc">অকলে ৰখাই ঠগৰ অস্ত্ৰ। ঘৰলৈ জনাওক।</string>
+    <string name="panic_step2_done">জনোৱা হ\'ল ✓</string>
+    <string name="panic_step2_title">পৰিয়ালক জনাওক</string>
+    <string name="panic_step3_cta">1930 ডায়েল কৰক</string>
+    <string name="panic_step3_desc">চাইবাৰ হেল্পলাইন — দেশৰ স্কেম নিয়ন্ত্ৰণ।</string>
+    <string name="panic_step3_title">1930 ডায়েল</string>
+    <string name="panic_voice_title">সকলো ঠিক হ\'ব।\\nমাত্ৰ 3 টা কাম।</string>
     <string name="perm_notif_action">ছেটিংছ খোলক</string>
     <string name="perm_notif_body">FrugalShield জাননী কেৱল প্ৰতাৰণা পৰীক্ষাৰ বাবে পঢ়ে। ই একো আপলোড নকৰে।</string>
     <string name="perm_notif_done">প্ৰবেশ পোৱা গ\'ল ✓</string>
@@ -206,4 +228,6 @@
     <string name="verdict_scam">প্ৰতাৰণা</string>
     <string name="verdict_suspicious">সন্দেহজনক</string>
     <string name="verdict_why_title">এই সিদ্ধান্ত কিয়</string>
+    <string name="weekly_share_text">CHAUKAS · সপ্তাহৰ হিচাপ — সপ্তাহ %1$d\\nস্কেন কৰা SMS: %2$d · আটকাধিন স্কেম: %3$d\\nসম্ভাৱ্য ক্ষতি (আটকাধিন): ₹%4$d</string>
+    <string name="weekly_title_voice">সপ্তাহৰ হিচাপ.</string>
 </resources>

@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">سب ٹھیک ہو گا۔\\nبس 3 کام۔</string>
+    <string name="panic_step1_title">کال کاٹ دیں</string>
+    <string name="panic_step1_desc">ویڈیو کال بند کریں۔ پولیس اس طرح نہیں آتی۔</string>
+    <string name="panic_step1_cta">کال ختم کریں</string>
+    <string name="panic_step1_done">کال کاٹ دی ✓</string>
+    <string name="panic_step1_done_fallback">بینک ایپ پر جائیں — کال سے ہٹ جائیں ✓</string>
+    <string name="panic_step2_title">گھر والوں کو بتائیں</string>
+    <string name="panic_step2_desc">تنہائی ہی ٹھگ کا ہتھیار ہے۔ گھر کو بتا دیں۔</string>
+    <string name="panic_step2_cta">امی + ابو کو خبر کریں</string>
+    <string name="panic_step2_done">بتا دیا ✓</string>
+    <string name="panic_step3_title">1930 ڈائل</string>
+    <string name="panic_step3_desc">سائبر ہیلپ لائن — ملکی فراڈ کنٹرول۔</string>
+    <string name="panic_step3_cta">1930 ڈائل کریں</string>
+    <string name="panic_sms_body">ڈیجیٹل اریسٹ کی کال آئی ہے — Chaukas پینک شیلڈ۔ پیسے نہ بھیجیں، میرے ساتھ بات کریں۔</string>
+    <string name="panic_hold_hint">ٹھگ کہتے ہیں: “سفید بٹن دبائیں۔” اس لیے — بند کرنے کے لیے 2 سیکنڈ دبا کر رکھیں۔</string>
+    <string name="weekly_title_voice">ہفتے کا حساب۔</string>
+    <string name="weekly_share_text">CHAUKAS · ہفتے کا حساب — ہفتہ %1$d\\nچیک گئے SMS: %2$d · روکے گئے فراڈ: %3$d\\nممکنہ نقصان (روکا گیا): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas شیلڈ رپورٹ (اس ہفتے): %1$d پیغامات چیکے، %2$d فراڈ روکے، ₹%3$d مانگی رقم روکی گئی۔ پیغامات کا مواد کبھی شیئر نہیں ہوتا۔ — Chaukas ایپ سے</string>
+    <string name="dial_calm_desc">پرسکون — غلط الرٹ سب سے کم</string>
+    <string name="dial_balanced_desc">کیلیبریٹڈ ڈیفالٹ</string>
+    <string name="dial_tense_desc">چوکس — زیادہ SUSPECT الرٹس</string>
+    <string name="notif_action_dial1930">📞 1930 (سائبر ہیلپ لائن)</string>
+    <string name="notif_action_family">👨‍👩‍👧 گھر والوں کو بتائیں</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas الرٹ: مجھے ممکنہ فراڈ کے پیغامات (ڈیجیٹل اریسٹ/دھوکے کی کوشش) آ سکتے ہیں۔ براہ کرم مجھے کال کریں اور چوکس رہیں۔ — Chaukas ایپ سے</string>
 </resources>

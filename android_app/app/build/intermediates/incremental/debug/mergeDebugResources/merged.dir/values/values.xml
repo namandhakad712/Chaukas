@@ -4,9 +4,9 @@
         <item>English</item>
         <item>Hindi</item>
         <item>Bengali</item>
-        <item>Marathi</item>
-        <item>Telugu</item>
         <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Marathi</item>
         <item>Gujarati</item>
         <item>Kannada</item>
         <item>Malayalam</item>
@@ -20,9 +20,9 @@
         <item>English</item>
         <item>हिन्दी</item>
         <item>বাংলা</item>
-        <item>मराठी</item>
-        <item>తెలుగు</item>
         <item>தமிழ்</item>
+        <item>తెలుగు</item>
+        <item>मराठी</item>
         <item>ગુજરાતી</item>
         <item>ಕನ್ನಡ</item>
         <item>മലയാളം</item>
@@ -36,9 +36,9 @@
         <item>en</item>
         <item>hi</item>
         <item>bn</item>
-        <item>mr</item>
-        <item>te</item>
         <item>ta</item>
+        <item>te</item>
+        <item>mr</item>
         <item>gu</item>
         <item>kn</item>
         <item>ml</item>
@@ -386,6 +386,9 @@
     <string name="close_sheet">"Close sheet"</string>
     <string name="default_error_message">"Invalid input"</string>
     <string name="default_popup_window_title" ns2:ignore="ExtraTranslation">"Pop-Up Window"</string>
+    <string name="dial_balanced_desc">calibrated default</string>
+    <string name="dial_calm_desc">quiet, fewest false alarms</string>
+    <string name="dial_tense_desc">vigilant, most SUSPECT alerts</string>
     <string name="dropdown_menu">"Dropdown menu"</string>
     <string name="engine_mode_hybrid">Hybrid (best of both)</string>
     <string name="engine_mode_hybrid_desc">On-device first; asks online AI when the local model is unsure.</string>
@@ -393,6 +396,7 @@
     <string name="engine_mode_offline_desc">Private and instant. Works without internet. Recommended.</string>
     <string name="engine_mode_online">Online AI only</string>
     <string name="engine_mode_online_desc">Sends the message to your chosen cloud AI. Needs internet and an API key.</string>
+    <string name="family_share_report_text">Chaukas shield report (this week): %1$d alerts scanned, %2$d scams blocked, ₹%3$d of demanded money flagged. No message contents are ever shared. — sent from the Chaukas app</string>
     <string name="home_recent_empty">Nothing suspicious. You\'re all clear.</string>
     <string name="home_recent_title">Recent activity</string>
     <string name="home_scanning">Scanning…</string>
@@ -470,10 +474,13 @@
     <string name="m3c_tooltip_pane_description">Tooltip</string>
     <string name="navigation_menu">"Navigation menu"</string>
     <string name="not_selected">Not selected</string>
+    <string name="notif_action_dial1930">📞 1930 (Cyber Helpline)</string>
+    <string name="notif_action_family">👨‍👩‍👧 Family ko batayein</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">On-device scam / digital-arrest warnings (offline)</string>
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_transfer">Model download</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas Alert: I may be receiving scam messages (possible digital-arrest/fraud attempt). Please call me and stay alert. — drafted by Chaukas</string>
     <string name="notif_title_prefix">Scam alert</string>
     <string name="off">Off</string>
     <string name="on">On</string>
@@ -487,6 +494,21 @@
     <string name="onb_title_1">Messages stay on your phone</string>
     <string name="onb_title_2">Catches digital-arrest scams</string>
     <string name="onb_title_3">Built for every Indian</string>
+    <string name="panic_hold_hint">SCAMMERS SAY: “TAP THE WHITE BUTTON.” ISLIYE — DISMISS SIRF 2 SECOND HOLD SE.</string>
+    <string name="panic_sms_body">Digital arrest ka call aaya hai — Chaukas panic shield. Paisa mat bhejo, mere saath baat karo.</string>
+    <string name="panic_step1_cta">END THE CALL</string>
+    <string name="panic_step1_desc">Video call band. Police aise nahi aati.</string>
+    <string name="panic_step1_done">CALL ENDED ✓</string>
+    <string name="panic_step1_done_fallback">SWITCH TO BANK APP — CALL SE HAT JAO ✓</string>
+    <string name="panic_step1_title">CALL KATDO</string>
+    <string name="panic_step2_cta">ALERT MAA + PAPA</string>
+    <string name="panic_step2_desc">Isolation hi hathiyar hai. Bata do.</string>
+    <string name="panic_step2_done">ALERTED ✓</string>
+    <string name="panic_step2_title">FAMILY KO BATAO</string>
+    <string name="panic_step3_cta">DIAL 1930</string>
+    <string name="panic_step3_desc">Cyber helpline — national scam control.</string>
+    <string name="panic_step3_title">1930 DIAL</string>
+    <string name="panic_voice_title">Sab theek hoga.\nBas 3 kaam.</string>
     <string name="perm_notif_action">Open settings</string>
     <string name="perm_notif_body">FrugalShield reads notifications only to check them for scams. It never uploads anything.</string>
     <string name="perm_notif_done">Access granted ✓</string>
@@ -544,6 +566,8 @@
     <string name="verdict_scam">SCAM</string>
     <string name="verdict_suspicious">SUSPICIOUS</string>
     <string name="verdict_why_title">Why this verdict</string>
+    <string name="weekly_share_text">CHAUKAS · Hafte ka hisaab — Week %1$d\nSMS scanned: %2$d · scams blocked: %3$d\nFlagged (potential loss): ₹%4$d</string>
+    <string name="weekly_title_voice">Hafte ka hisaab.</string>
     <style name="AlertDialog.AppCompat" parent="Base.AlertDialog.AppCompat"/>
     <style name="AlertDialog.AppCompat.Light" parent="Base.AlertDialog.AppCompat.Light"/>
     <style name="Animation.AppCompat.Dialog" parent="Base.Animation.AppCompat.Dialog"/>

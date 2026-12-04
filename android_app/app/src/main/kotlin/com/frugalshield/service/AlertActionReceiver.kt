@@ -30,7 +30,13 @@ class AlertActionReceiver : BroadcastReceiver() {
                     return
                 }
                 val sms = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$number")).apply {
-                    putExtra("sms_body", VernacularAlertOverlay.FAMILY_ALERT_TEXT)
+                    // i18n: draft text resolves in the app language (res key,
+                    // localized via the per-app locale — application-context
+                    // wrap on API<33, platform LocaleManager on 33+)
+                    putExtra(
+                        "sms_body",
+                        context.getString(com.frugalshield.R.string.notif_family_alert_text),
+                    )
                 }
                 sms.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 context.startActivity(sms)

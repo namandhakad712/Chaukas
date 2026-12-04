@@ -28,20 +28,20 @@ Marking id:view_tree_on_back_pressed_dispatcher_owner:2131361974 reachable: refe
 Marking dimen:abc_config_prefDialogWidth:2131165207 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_cascading_menu_item_layout:2131558411 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_popup_menu_header_item_layout:2131558418 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:actionBarPopupTheme:2130968579 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:panelMenuListTheme:2130968780 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking style:Theme_AppCompat_CompactMenu:2131755256 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking layout:abc_expanded_menu_layout:2131558413 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:actionBarTheme:2130968586 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:actionBarWidgetTheme:2130968587 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking attr:imageButtonStyle:2130968735 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_dialog_title_material:2131558412 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:actionBarTheme:2130968586 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_screen_toolbar:2131558423 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:decor_content_parent:2131361870 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_screen_simple_overlay_action_mode:2131558422 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_screen_simple:2131558421 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:title:2131361964 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:action_bar_activity_content:2131361832 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:actionBarPopupTheme:2130968579 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:panelMenuListTheme:2130968780 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking style:Theme_AppCompat_CompactMenu:2131755256 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking layout:abc_expanded_menu_layout:2131558413 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:actionBarWidgetTheme:2130968587 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking attr:imageButtonStyle:2130968735 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_unhandled_key_listeners:2131361957 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:checkboxStyle:2130968652 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:spinnerStyle:2130968816 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -55,7 +55,9 @@ Marking dimen:abc_cascading_menus_min_smallest_width:2131165206 reachable: refer
 Marking id:androidx_compose_ui_view_composition_context:2131361853 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:buttonStyle:2130968645 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking style:Theme_AppCompat_Light:2131755269 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:notif_title_prefix:2131689610 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:notif_title_prefix:2131689617 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:notif_action_dial1930:2131689610 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:notif_action_family:2131689611 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking color:abc_decor_view_status_guard_light:2131099654 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking color:abc_decor_view_status_guard:2131099653 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:is_pooling_container_tag:2131361892 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -112,7 +114,7 @@ Marking attr:autoCompleteTextViewStyle:2130968623 reachable: referenced from /ho
 Marking attr:alertDialogStyle:2130968615 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:pooling_container_listener_holder_tag:2131361911 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking bool:workmanager_test_configuration:2131034117 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:notif_channel_desc:2131689607 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:notif_channel_desc:2131689613 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:view_tree_lifecycle_owner:2131361973 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:view_tree_view_model_store_owner:2131361976 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking attr:editTextStyle:2130968705 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -209,11 +211,12 @@ Marking id:accessibility_custom_action_28:2131361820 reachable: referenced from 
 Marking id:accessibility_custom_action_29:2131361821 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:accessibility_custom_action_30:2131361823 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:accessibility_custom_action_31:2131361824 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:indeterminate:2131689547 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:selected:2131689637 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:not_selected:2131689605 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:template_percent:2131689665 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:in_progress:2131689546 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:indeterminate:2131689551 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:selected:2131689659 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:not_selected:2131689609 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:template_percent:2131689687 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:in_progress:2131689550 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:notif_family_alert_text:2131689616 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:split_action_bar:2131361939 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_accessibility_actions:2131361946 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:accessibility_action_clickable_span:2131361798 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -225,7 +228,7 @@ Marking string:abc_action_bar_up_description:2131689473 reachable: referenced fr
 Marking attr:checkedTextViewStyle:2130968653 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_list_menu_item_layout:2131558416 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:inspection_slot_table_set:2131361891 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:m3c_dialog:2131689584 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:m3c_dialog:2131689588 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:about_credits_title:2131689500 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:about_credits_body:2131689499 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:about_privacy_title:2131689506 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -235,7 +238,7 @@ Marking string:about_measured_body:2131689503 reachable: referenced from /home/z
 Marking string:about_how_body:2131689501 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking style:Theme_AppCompat_Empty:2131755268 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking string:about_how_title:2131689502 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
-Marking string:settings_about_oss:2131689638 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
+Marking string:settings_about_oss:2131689660 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_action_menu_layout:2131558403 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking layout:abc_action_menu_item_layout:2131558402 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
 Marking id:tag_state_description:2131361954 reachable: referenced from /home/z/my-project/frugal-decision-shield/android_app/app/build/intermediates/dex/release/minifyReleaseWithR8/classes.dex
@@ -696,6 +699,7 @@ java.lang.Throwable
 map.entries
 /data/misc/profiles/cur/0/
 effectiveNodeIndex
+setup_resume_route
 PIN_FOR_CREDIT_MYTH
 Outlined
 className
@@ -852,7 +856,6 @@ DROP_LATEST
 ExitTransition.KeepUntilTransitionsFi...
 SHORTENER
 FAMILY
-startDestination
 DELIVERY
 $token
 onBackInvokedDispatcher
@@ -1244,6 +1247,7 @@ index_WorkSpec_last_enqueue_time
 hmacKey_
 java.lang.Object
 dexopt/baseline.profm
+base
 interval_duration
 kotlinx.coroutines.bufferedChannel.se...
 Strictness.Normal
@@ -2664,7 +2668,9 @@ category
 LocalWindowInfo
 emit
 Marking integer:status_bar_notification_info_maxnum:2131427332 used because it matches string pool constant status_
-Marking string:status_bar_notification_info_overflow:2131689661 used because it matches string pool constant status_
+Marking string:status_bar_notification_info_overflow:2131689683 used because it matches string pool constant status_
+Marking string:weekly_share_text:2131689702 used because it matches string pool constant weekly
+Marking string:weekly_title_voice:2131689703 used because it matches string pool constant weekly
 Marking attr:listChoiceBackgroundIndicator:2130968745 used because it matches string pool constant list
 Marking attr:listChoiceIndicatorMultipleAnimated:2130968746 used because it matches string pool constant list
 Marking attr:listChoiceIndicatorSingleAnimated:2130968747 used because it matches string pool constant list
@@ -2739,8 +2745,8 @@ Marking attr:shortcutMatchRequired:2130968808 used because it matches string poo
 Marking id:shortcut:2131361933 used because it matches string pool constant short
 Marking id:group_divider:2131361881 used because it matches string pool constant group
 Marking attr:route:2130968801 used because it matches string pool constant route
-Marking attr:startDestination:2130968819 used because it matches string pool constant startDestination
 Marking attr:graph:2130968726 used because it matches string pool constant graph
+Marking string:notif_family_alert_text:2131689616 used because it matches string pool constant notif_family
 Marking attr:title:2130968855 used because it matches string pool constant title
 Marking attr:titleMargin:2130968856 used because it matches string pool constant title
 Marking attr:titleMarginBottom:2130968857 used because it matches string pool constant title
@@ -2754,12 +2760,12 @@ Marking attr:titleTextStyle:2130968864 used because it matches string pool const
 Marking id:title:2131361964 used because it matches string pool constant title
 Marking id:titleDividerNoCustom:2131361965 used because it matches string pool constant title
 Marking id:title_template:2131361966 used because it matches string pool constant title
-Marking string:engine_mode_hybrid:2131689527 used because it matches string pool constant engine_mode
-Marking string:engine_mode_hybrid_desc:2131689528 used because it matches string pool constant engine_mode
-Marking string:engine_mode_offline:2131689529 used because it matches string pool constant engine_mode
-Marking string:engine_mode_offline_desc:2131689530 used because it matches string pool constant engine_mode
-Marking string:engine_mode_online:2131689531 used because it matches string pool constant engine_mode
-Marking string:engine_mode_online_desc:2131689532 used because it matches string pool constant engine_mode
+Marking string:engine_mode_hybrid:2131689530 used because it matches string pool constant engine_mode
+Marking string:engine_mode_hybrid_desc:2131689531 used because it matches string pool constant engine_mode
+Marking string:engine_mode_offline:2131689532 used because it matches string pool constant engine_mode
+Marking string:engine_mode_offline_desc:2131689533 used because it matches string pool constant engine_mode
+Marking string:engine_mode_online:2131689534 used because it matches string pool constant engine_mode
+Marking string:engine_mode_online_desc:2131689535 used because it matches string pool constant engine_mode
 Marking attr:customNavigationLayout:2130968678 used because it matches string pool constant custom
 Marking id:custom:2131361868 used because it matches string pool constant custom
 Marking id:customPanel:2131361869 used because it matches string pool constant custom
@@ -2768,23 +2774,23 @@ Marking attr:homeAsUpIndicator:2130968729 used because it matches string pool co
 Marking attr:homeLayout:2130968730 used because it matches string pool constant home
 Marking id:home:2131361884 used because it matches string pool constant home
 Marking id:homeAsUp:2131361885 used because it matches string pool constant home
-Marking string:home_recent_empty:2131689533 used because it matches string pool constant home
-Marking string:home_recent_title:2131689534 used because it matches string pool constant home
-Marking string:home_scanning:2131689535 used because it matches string pool constant home
-Marking string:home_stats_blocked:2131689536 used because it matches string pool constant home
-Marking string:home_stats_latency:2131689537 used because it matches string pool constant home
-Marking string:home_stats_online:2131689538 used because it matches string pool constant home
-Marking string:home_stats_scanned:2131689539 used because it matches string pool constant home
-Marking string:home_status_active:2131689540 used because it matches string pool constant home
-Marking string:home_status_idle:2131689541 used because it matches string pool constant home
-Marking string:home_subtitle_on_device:2131689542 used because it matches string pool constant home
-Marking string:home_test_btn:2131689543 used because it matches string pool constant home
-Marking string:home_test_hint:2131689544 used because it matches string pool constant home
-Marking string:home_test_title:2131689545 used because it matches string pool constant home
+Marking string:home_recent_empty:2131689537 used because it matches string pool constant home
+Marking string:home_recent_title:2131689538 used because it matches string pool constant home
+Marking string:home_scanning:2131689539 used because it matches string pool constant home
+Marking string:home_stats_blocked:2131689540 used because it matches string pool constant home
+Marking string:home_stats_latency:2131689541 used because it matches string pool constant home
+Marking string:home_stats_online:2131689542 used because it matches string pool constant home
+Marking string:home_stats_scanned:2131689543 used because it matches string pool constant home
+Marking string:home_status_active:2131689544 used because it matches string pool constant home
+Marking string:home_status_idle:2131689545 used because it matches string pool constant home
+Marking string:home_subtitle_on_device:2131689546 used because it matches string pool constant home
+Marking string:home_test_btn:2131689547 used because it matches string pool constant home
+Marking string:home_test_hint:2131689548 used because it matches string pool constant home
+Marking string:home_test_title:2131689549 used because it matches string pool constant home
 Marking attr:navigationContentDescription:2130968768 used because it matches string pool constant navigation
 Marking attr:navigationIcon:2130968769 used because it matches string pool constant navigation
 Marking attr:navigationMode:2130968770 used because it matches string pool constant navigation
-Marking string:navigation_menu:2131689604 used because it matches string pool constant navigation
+Marking string:navigation_menu:2131689608 used because it matches string pool constant navigation
 Marking attr:action:2130968576 used because it matches string pool constant action
 Marking attr:actionBarDivider:2130968577 used because it matches string pool constant action
 Marking attr:actionBarItemBackground:2130968578 used because it matches string pool constant action
@@ -2856,11 +2862,11 @@ Marking id:text2:2131361960 used because it matches string pool constant text
 Marking id:textSpacerNoButtons:2131361961 used because it matches string pool constant text
 Marking id:textSpacerNoTitle:2131361962 used because it matches string pool constant text
 Marking integer:status_bar_notification_info_maxnum:2131427332 used because it matches string pool constant status
-Marking string:status_bar_notification_info_overflow:2131689661 used because it matches string pool constant status
+Marking string:status_bar_notification_info_overflow:2131689683 used because it matches string pool constant status
 Marking attr:maxButtonHeight:2130968762 used because it matches string pool constant max
 Marking attr:menu:2130968764 used because it matches string pool constant menu
 Marking attr:uri:2130968874 used because it matches string pool constant uri
-Marking string:selected:2131689637 used because it matches string pool constant selected
+Marking string:selected:2131689659 used because it matches string pool constant selected
 Marking attr:nullable:2130968772 used because it matches string pool constant null
 Marking string:about_credits_body:2131689499 used because it matches string pool constant about
 Marking string:about_credits_title:2131689500 used because it matches string pool constant about
@@ -2915,6 +2921,7 @@ Marking id:accessibility_custom_action_7:2131361828 used because it matches stri
 Marking id:accessibility_custom_action_8:2131361829 used because it matches string pool constant acc
 Marking id:accessibility_custom_action_9:2131361830 used because it matches string pool constant acc
 Marking id:message:2131361898 used because it matches string pool constant message
+Marking string:family_share_report_text:2131689536 used because it matches string pool constant family
 Marking style:TextAppearance_AppCompat:2131755199 used because it matches string pool constant Text
 Marking style:TextAppearance_AppCompat_Body1:2131755200 used because it matches string pool constant Text
 Marking style:TextAppearance_AppCompat_Body2:2131755201 used because it matches string pool constant Text
@@ -2972,13 +2979,13 @@ Marking style:TextAppearance_Widget_AppCompat_ExpandedMenu_Item:2131755252 used 
 Marking style:TextAppearance_Widget_AppCompat_Toolbar_Subtitle:2131755253 used because it matches string pool constant Text
 Marking style:TextAppearance_Widget_AppCompat_Toolbar_Title:2131755254 used because it matches string pool constant Text
 Marking xml:locales_config:2131886080 used because it matches string pool constant locales
-Marking string:reason_apk_link:2131689629 used because it matches string pool constant reason
-Marking string:reason_blacklisted_domain:2131689630 used because it matches string pool constant reason
-Marking string:reason_brand_lookalike:2131689631 used because it matches string pool constant reason
-Marking string:reason_malicious_link:2131689632 used because it matches string pool constant reason
-Marking string:reason_raw_ip_host:2131689633 used because it matches string pool constant reason
-Marking string:reason_sender_blocked:2131689634 used because it matches string pool constant reason
-Marking string:reason_url_shortener:2131689635 used because it matches string pool constant reason
+Marking string:reason_apk_link:2131689651 used because it matches string pool constant reason
+Marking string:reason_blacklisted_domain:2131689652 used because it matches string pool constant reason
+Marking string:reason_brand_lookalike:2131689653 used because it matches string pool constant reason
+Marking string:reason_malicious_link:2131689654 used because it matches string pool constant reason
+Marking string:reason_raw_ip_host:2131689655 used because it matches string pool constant reason
+Marking string:reason_sender_blocked:2131689656 used because it matches string pool constant reason
+Marking string:reason_url_shortener:2131689657 used because it matches string pool constant reason
 Marking attr:emojiCompatEnabled:2130968707 used because it matches string pool constant emojiCompat
 Marking array:app_languages_latin:2130903040 used because it matches string pool constant app
 Marking array:app_languages_native:2130903041 used because it matches string pool constant app
@@ -3014,6 +3021,9 @@ Marking attr:dialogCornerRadius:2130968683 used because it matches string pool c
 Marking attr:dialogPreferredPadding:2130968684 used because it matches string pool constant dial
 Marking attr:dialogTheme:2130968685 used because it matches string pool constant dial
 Marking id:dialog_button:2131361872 used because it matches string pool constant dial
+Marking string:dial_balanced_desc:2131689526 used because it matches string pool constant dial
+Marking string:dial_calm_desc:2131689527 used because it matches string pool constant dial
+Marking string:dial_tense_desc:2131689528 used because it matches string pool constant dial
 Marking color:notification_action_color_filter:2131099715 used because it matches string pool constant notification
 Marking color:notification_icon_bg_color:2131099716 used because it matches string pool constant notification
 Marking dimen:notification_action_icon_size:2131165281 used because it matches string pool constant notification
@@ -3068,6 +3078,21 @@ Marking array:app_languages_tags:2130903042 used because it matches string pool 
 Marking attr:popUpTo:2130968784 used because it matches string pool constant popUpTo
 Marking attr:popUpToInclusive:2130968785 used because it matches string pool constant popUpTo
 Marking attr:popUpToSaveState:2130968786 used because it matches string pool constant popUpTo
+Marking string:panic_hold_hint:2131689630 used because it matches string pool constant panic
+Marking string:panic_sms_body:2131689631 used because it matches string pool constant panic
+Marking string:panic_step1_cta:2131689632 used because it matches string pool constant panic
+Marking string:panic_step1_desc:2131689633 used because it matches string pool constant panic
+Marking string:panic_step1_done:2131689634 used because it matches string pool constant panic
+Marking string:panic_step1_done_fallback:2131689635 used because it matches string pool constant panic
+Marking string:panic_step1_title:2131689636 used because it matches string pool constant panic
+Marking string:panic_step2_cta:2131689637 used because it matches string pool constant panic
+Marking string:panic_step2_desc:2131689638 used because it matches string pool constant panic
+Marking string:panic_step2_done:2131689639 used because it matches string pool constant panic
+Marking string:panic_step2_title:2131689640 used because it matches string pool constant panic
+Marking string:panic_step3_cta:2131689641 used because it matches string pool constant panic
+Marking string:panic_step3_desc:2131689642 used because it matches string pool constant panic
+Marking string:panic_step3_title:2131689643 used because it matches string pool constant panic
+Marking string:panic_voice_title:2131689644 used because it matches string pool constant panic
 Marking attr:argType:2130968620 used because it matches string pool constant ar
 Marking attr:arrowHeadLength:2130968621 used because it matches string pool constant ar
 Marking attr:arrowShaftLength:2130968622 used because it matches string pool constant ar
@@ -3078,29 +3103,29 @@ Marking attr:iconTintMode:2130968733 used because it matches string pool constan
 Marking attr:iconifiedByDefault:2130968734 used because it matches string pool constant icon
 Marking id:icon:2131361886 used because it matches string pool constant icon
 Marking id:icon_group:2131361887 used because it matches string pool constant icon
-Marking string:settings_about_oss:2131689638 used because it matches string pool constant set
-Marking string:settings_about_title:2131689639 used because it matches string pool constant set
-Marking string:settings_about_version:2131689640 used because it matches string pool constant set
-Marking string:settings_engine_sub:2131689641 used because it matches string pool constant set
-Marking string:settings_engine_title:2131689642 used because it matches string pool constant set
-Marking string:settings_family_hint:2131689643 used because it matches string pool constant set
-Marking string:settings_family_save:2131689644 used because it matches string pool constant set
-Marking string:settings_family_title:2131689645 used because it matches string pool constant set
-Marking string:settings_lang_sub:2131689646 used because it matches string pool constant set
-Marking string:settings_lang_title:2131689647 used because it matches string pool constant set
-Marking string:settings_online_custom_hint:2131689648 used because it matches string pool constant set
-Marking string:settings_online_custom_url:2131689649 used because it matches string pool constant set
-Marking string:settings_online_fail:2131689650 used because it matches string pool constant set
-Marking string:settings_online_key:2131689651 used because it matches string pool constant set
-Marking string:settings_online_key_stored:2131689652 used because it matches string pool constant set
-Marking string:settings_online_model:2131689653 used because it matches string pool constant set
-Marking string:settings_online_ok:2131689654 used because it matches string pool constant set
-Marking string:settings_online_privacy:2131689655 used because it matches string pool constant set
-Marking string:settings_online_provider:2131689656 used because it matches string pool constant set
-Marking string:settings_online_save:2131689657 used because it matches string pool constant set
-Marking string:settings_online_testing:2131689658 used because it matches string pool constant set
-Marking string:settings_online_title:2131689659 used because it matches string pool constant set
-Marking string:settings_title:2131689660 used because it matches string pool constant set
+Marking string:settings_about_oss:2131689660 used because it matches string pool constant set
+Marking string:settings_about_title:2131689661 used because it matches string pool constant set
+Marking string:settings_about_version:2131689662 used because it matches string pool constant set
+Marking string:settings_engine_sub:2131689663 used because it matches string pool constant set
+Marking string:settings_engine_title:2131689664 used because it matches string pool constant set
+Marking string:settings_family_hint:2131689665 used because it matches string pool constant set
+Marking string:settings_family_save:2131689666 used because it matches string pool constant set
+Marking string:settings_family_title:2131689667 used because it matches string pool constant set
+Marking string:settings_lang_sub:2131689668 used because it matches string pool constant set
+Marking string:settings_lang_title:2131689669 used because it matches string pool constant set
+Marking string:settings_online_custom_hint:2131689670 used because it matches string pool constant set
+Marking string:settings_online_custom_url:2131689671 used because it matches string pool constant set
+Marking string:settings_online_fail:2131689672 used because it matches string pool constant set
+Marking string:settings_online_key:2131689673 used because it matches string pool constant set
+Marking string:settings_online_key_stored:2131689674 used because it matches string pool constant set
+Marking string:settings_online_model:2131689675 used because it matches string pool constant set
+Marking string:settings_online_ok:2131689676 used because it matches string pool constant set
+Marking string:settings_online_privacy:2131689677 used because it matches string pool constant set
+Marking string:settings_online_provider:2131689678 used because it matches string pool constant set
+Marking string:settings_online_save:2131689679 used because it matches string pool constant set
+Marking string:settings_online_testing:2131689680 used because it matches string pool constant set
+Marking string:settings_online_title:2131689681 used because it matches string pool constant set
+Marking string:settings_title:2131689682 used because it matches string pool constant set
 Marking integer:config_tooltipAnimTime:2131427331 used because it matches string pool constant config
 Marking attr:font:2130968712 used because it matches string pool constant font
 Marking attr:fontFamily:2130968713 used because it matches string pool constant font
@@ -3119,12 +3144,12 @@ Marking bool:enable_system_alarm_service_default:2131034114 used because it matc
 Marking bool:enable_system_foreground_service_default:2131034115 used because it matches string pool constant en
 Marking bool:enable_system_job_service_default:2131034116 used because it matches string pool constant en
 Marking id:end:2131361876 used because it matches string pool constant en
-Marking string:engine_mode_hybrid:2131689527 used because it matches string pool constant en
-Marking string:engine_mode_hybrid_desc:2131689528 used because it matches string pool constant en
-Marking string:engine_mode_offline:2131689529 used because it matches string pool constant en
-Marking string:engine_mode_offline_desc:2131689530 used because it matches string pool constant en
-Marking string:engine_mode_online:2131689531 used because it matches string pool constant en
-Marking string:engine_mode_online_desc:2131689532 used because it matches string pool constant en
+Marking string:engine_mode_hybrid:2131689530 used because it matches string pool constant en
+Marking string:engine_mode_hybrid_desc:2131689531 used because it matches string pool constant en
+Marking string:engine_mode_offline:2131689532 used because it matches string pool constant en
+Marking string:engine_mode_offline_desc:2131689533 used because it matches string pool constant en
+Marking string:engine_mode_online:2131689534 used because it matches string pool constant en
+Marking string:engine_mode_online_desc:2131689535 used because it matches string pool constant en
 Marking attr:contentDescription:2130968670 used because it matches string pool constant content
 Marking attr:contentInsetEnd:2130968671 used because it matches string pool constant content
 Marking attr:contentInsetEndWithActions:2130968672 used because it matches string pool constant content
@@ -3149,14 +3174,14 @@ Marking id:hide_ime_id:2131361882 used because it matches string pool constant h
 Marking id:hide_in_inspector_tag:2131361883 used because it matches string pool constant hi
 Marking attr:itemPadding:2130968739 used because it matches string pool constant it
 Marking id:italic:2131361893 used because it matches string pool constant it
-Marking string:verdict_action_block:2131689672 used because it matches string pool constant verdict
-Marking string:verdict_action_report:2131689673 used because it matches string pool constant verdict
-Marking string:verdict_action_warn_family:2131689674 used because it matches string pool constant verdict
-Marking string:verdict_crit_confidence:2131689675 used because it matches string pool constant verdict
-Marking string:verdict_safe:2131689676 used because it matches string pool constant verdict
-Marking string:verdict_scam:2131689677 used because it matches string pool constant verdict
-Marking string:verdict_suspicious:2131689678 used because it matches string pool constant verdict
-Marking string:verdict_why_title:2131689679 used because it matches string pool constant verdict
+Marking string:verdict_action_block:2131689694 used because it matches string pool constant verdict
+Marking string:verdict_action_report:2131689695 used because it matches string pool constant verdict
+Marking string:verdict_action_warn_family:2131689696 used because it matches string pool constant verdict
+Marking string:verdict_crit_confidence:2131689697 used because it matches string pool constant verdict
+Marking string:verdict_safe:2131689698 used because it matches string pool constant verdict
+Marking string:verdict_scam:2131689699 used because it matches string pool constant verdict
+Marking string:verdict_suspicious:2131689700 used because it matches string pool constant verdict
+Marking string:verdict_why_title:2131689701 used because it matches string pool constant verdict
 Marking attr:nestedScrollViewStyle:2130968771 used because it matches string pool constant ne
 Marking id:never:2131361902 used because it matches string pool constant ne
 Marking attr:dialogCornerRadius:2130968683 used because it matches string pool constant dialog
@@ -3171,6 +3196,21 @@ Marking attr:panelBackground:2130968779 used because it matches string pool cons
 Marking attr:panelMenuListTheme:2130968780 used because it matches string pool constant pa
 Marking attr:panelMenuListWidth:2130968781 used because it matches string pool constant pa
 Marking id:parentPanel:2131361910 used because it matches string pool constant pa
+Marking string:panic_hold_hint:2131689630 used because it matches string pool constant pa
+Marking string:panic_sms_body:2131689631 used because it matches string pool constant pa
+Marking string:panic_step1_cta:2131689632 used because it matches string pool constant pa
+Marking string:panic_step1_desc:2131689633 used because it matches string pool constant pa
+Marking string:panic_step1_done:2131689634 used because it matches string pool constant pa
+Marking string:panic_step1_done_fallback:2131689635 used because it matches string pool constant pa
+Marking string:panic_step1_title:2131689636 used because it matches string pool constant pa
+Marking string:panic_step2_cta:2131689637 used because it matches string pool constant pa
+Marking string:panic_step2_desc:2131689638 used because it matches string pool constant pa
+Marking string:panic_step2_done:2131689639 used because it matches string pool constant pa
+Marking string:panic_step2_title:2131689640 used because it matches string pool constant pa
+Marking string:panic_step3_cta:2131689641 used because it matches string pool constant pa
+Marking string:panic_step3_desc:2131689642 used because it matches string pool constant pa
+Marking string:panic_step3_title:2131689643 used because it matches string pool constant pa
+Marking string:panic_voice_title:2131689644 used because it matches string pool constant pa
 Marking attr:activityChooserViewStyle:2130968612 used because it matches string pool constant activity
 Marking id:activity_chooser_view_content:2131361849 used because it matches string pool constant activity
 Marking attr:targetPackage:2130968832 used because it matches string pool constant ta
@@ -3188,8 +3228,8 @@ Marking id:tag_transition_group:2131361955 used because it matches string pool c
 Marking id:tag_unhandled_key_event_manager:2131361956 used because it matches string pool constant ta
 Marking id:tag_unhandled_key_listeners:2131361957 used because it matches string pool constant ta
 Marking id:tag_window_insets_animation_callback:2131361958 used because it matches string pool constant ta
-Marking string:tab:2131689663 used because it matches string pool constant ta
-Marking string:tagline:2131689664 used because it matches string pool constant ta
+Marking string:tab:2131689685 used because it matches string pool constant ta
+Marking string:tagline:2131689686 used because it matches string pool constant ta
 Marking attr:textAllCaps:2130968833 used because it matches string pool constant te
 Marking attr:textAppearanceLargePopupMenu:2130968834 used because it matches string pool constant te
 Marking attr:textAppearanceListItem:2130968835 used because it matches string pool constant te
@@ -3207,7 +3247,7 @@ Marking id:text:2131361959 used because it matches string pool constant te
 Marking id:text2:2131361960 used because it matches string pool constant te
 Marking id:textSpacerNoButtons:2131361961 used because it matches string pool constant te
 Marking id:textSpacerNoTitle:2131361962 used because it matches string pool constant te
-Marking string:template_percent:2131689665 used because it matches string pool constant te
+Marking string:template_percent:2131689687 used because it matches string pool constant te
 Marking attr:toolbarNavigationButtonStyle:2130968865 used because it matches string pool constant to
 Marking attr:toolbarStyle:2130968866 used because it matches string pool constant to
 Marking attr:tooltipForegroundColor:2130968867 used because it matches string pool constant to
@@ -3227,8 +3267,8 @@ Marking drawable:tooltip_frame_dark:2131230827 used because it matches string po
 Marking drawable:tooltip_frame_light:2131230828 used because it matches string pool constant to
 Marking id:top:2131361967 used because it matches string pool constant to
 Marking id:topPanel:2131361968 used because it matches string pool constant to
-Marking string:tooltip_description:2131689670 used because it matches string pool constant to
-Marking string:tooltip_label:2131689671 used because it matches string pool constant to
+Marking string:tooltip_description:2131689692 used because it matches string pool constant to
+Marking string:tooltip_label:2131689693 used because it matches string pool constant to
 Marking attr:destination:2130968682 used because it matches string pool constant dest
 Marking attr:uri:2130968874 used because it matches string pool constant ur
 Marking attr:queryBackground:2130968793 used because it matches string pool constant query
@@ -3253,8 +3293,8 @@ Marking attr:contentInsetStartWithNavigation:2130968676 used because it matches 
 Marking attr:controlBackground:2130968677 used because it matches string pool constant cont
 Marking id:content:2131361866 used because it matches string pool constant cont
 Marking id:contentPanel:2131361867 used because it matches string pool constant cont
-Marking string:range_end:2131689627 used because it matches string pool constant range
-Marking string:range_start:2131689628 used because it matches string pool constant range
+Marking string:range_end:2131689649 used because it matches string pool constant range
+Marking string:range_start:2131689650 used because it matches string pool constant range
 Marking attr:data:2130968679 used because it matches string pool constant data
 Marking attr:dataPattern:2130968680 used because it matches string pool constant data
 Marking id:tag_accessibility_actions:2131361946 used because it matches string pool constant tag
@@ -3270,7 +3310,7 @@ Marking id:tag_transition_group:2131361955 used because it matches string pool c
 Marking id:tag_unhandled_key_event_manager:2131361956 used because it matches string pool constant tag
 Marking id:tag_unhandled_key_listeners:2131361957 used because it matches string pool constant tag
 Marking id:tag_window_insets_animation_callback:2131361958 used because it matches string pool constant tag
-Marking string:tagline:2131689664 used because it matches string pool constant tag
+Marking string:tagline:2131689686 used because it matches string pool constant tag
 Marking anim:fragment_fast_out_extra_slow_in:2130771992 used because it matches string pool constant fragment
 Marking animator:fragment_close_enter:2130837504 used because it matches string pool constant fragment
 Marking animator:fragment_close_exit:2130837505 used because it matches string pool constant fragment
@@ -3586,7 +3626,7 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @attr/spinnerStyle : reachable=true
 @attr/splitTrack : reachable=false
 @attr/srcCompat : reachable=false
-@attr/startDestination : reachable=true
+@attr/startDestination : reachable=false
 @attr/state_above_anchor : reachable=true
 @attr/subMenuArrow : reachable=false
 @attr/submitBackground : reachable=false
@@ -4573,6 +4613,9 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @string/close_sheet : reachable=false
 @string/default_error_message : reachable=true
 @string/default_popup_window_title : reachable=true
+@string/dial_balanced_desc : reachable=true
+@string/dial_calm_desc : reachable=true
+@string/dial_tense_desc : reachable=true
 @string/dropdown_menu : reachable=false
 @string/engine_mode_hybrid : reachable=true
 @string/engine_mode_hybrid_desc : reachable=true
@@ -4580,6 +4623,7 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @string/engine_mode_offline_desc : reachable=true
 @string/engine_mode_online : reachable=true
 @string/engine_mode_online_desc : reachable=true
+@string/family_share_report_text : reachable=true
 @string/home_recent_empty : reachable=true
 @string/home_recent_title : reachable=true
 @string/home_scanning : reachable=true
@@ -4653,10 +4697,13 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @string/m3c_tooltip_pane_description : reachable=false
 @string/navigation_menu : reachable=true
 @string/not_selected : reachable=true
+@string/notif_action_dial1930 : reachable=true
+@string/notif_action_family : reachable=true
 @string/notif_channel_critical : reachable=false
 @string/notif_channel_desc : reachable=true
 @string/notif_channel_name : reachable=false
 @string/notif_channel_transfer : reachable=false
+@string/notif_family_alert_text : reachable=true
 @string/notif_title_prefix : reachable=true
 @string/off : reachable=false
 @string/on : reachable=false
@@ -4670,6 +4717,21 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @string/onb_title_1 : reachable=false
 @string/onb_title_2 : reachable=false
 @string/onb_title_3 : reachable=false
+@string/panic_hold_hint : reachable=true
+@string/panic_sms_body : reachable=true
+@string/panic_step1_cta : reachable=true
+@string/panic_step1_desc : reachable=true
+@string/panic_step1_done : reachable=true
+@string/panic_step1_done_fallback : reachable=true
+@string/panic_step1_title : reachable=true
+@string/panic_step2_cta : reachable=true
+@string/panic_step2_desc : reachable=true
+@string/panic_step2_done : reachable=true
+@string/panic_step2_title : reachable=true
+@string/panic_step3_cta : reachable=true
+@string/panic_step3_desc : reachable=true
+@string/panic_step3_title : reachable=true
+@string/panic_voice_title : reachable=true
 @string/perm_notif_action : reachable=false
 @string/perm_notif_body : reachable=false
 @string/perm_notif_done : reachable=false
@@ -4727,6 +4789,8 @@ Marking id:fragment_container_view_tag:2131361880 used because it matches string
 @string/verdict_scam : reachable=true
 @string/verdict_suspicious : reachable=true
 @string/verdict_why_title : reachable=true
+@string/weekly_share_text : reachable=true
+@string/weekly_title_voice : reachable=true
 @style/AlertDialog_AppCompat : reachable=false
     @style/Base_AlertDialog_AppCompat
 @style/AlertDialog_AppCompat_Light : reachable=false
@@ -6291,7 +6355,6 @@ The root reachable resources are:
  attr:seekBarStyle:2130968805
  attr:shortcutMatchRequired:2130968808
  attr:spinnerStyle:2130968816
- attr:startDestination:2130968819
  attr:state_above_anchor:2130968820
  attr:targetPackage:2130968832
  attr:textAllCaps:2130968833
@@ -6640,79 +6703,103 @@ The root reachable resources are:
  string:app_name:2131689508
  string:default_error_message:2131689524
  string:default_popup_window_title:2131689525
- string:engine_mode_hybrid:2131689527
- string:engine_mode_hybrid_desc:2131689528
- string:engine_mode_offline:2131689529
- string:engine_mode_offline_desc:2131689530
- string:engine_mode_online:2131689531
- string:engine_mode_online_desc:2131689532
- string:home_recent_empty:2131689533
- string:home_recent_title:2131689534
- string:home_scanning:2131689535
- string:home_stats_blocked:2131689536
- string:home_stats_latency:2131689537
- string:home_stats_online:2131689538
- string:home_stats_scanned:2131689539
- string:home_status_active:2131689540
- string:home_status_idle:2131689541
- string:home_subtitle_on_device:2131689542
- string:home_test_btn:2131689543
- string:home_test_hint:2131689544
- string:home_test_title:2131689545
- string:in_progress:2131689546
- string:indeterminate:2131689547
- string:m3c_dialog:2131689584
- string:navigation_menu:2131689604
- string:not_selected:2131689605
- string:notif_channel_desc:2131689607
- string:notif_title_prefix:2131689610
- string:range_end:2131689627
- string:range_start:2131689628
- string:reason_apk_link:2131689629
- string:reason_blacklisted_domain:2131689630
- string:reason_brand_lookalike:2131689631
- string:reason_malicious_link:2131689632
- string:reason_raw_ip_host:2131689633
- string:reason_sender_blocked:2131689634
- string:reason_url_shortener:2131689635
- string:selected:2131689637
- string:settings_about_oss:2131689638
- string:settings_about_title:2131689639
- string:settings_about_version:2131689640
- string:settings_engine_sub:2131689641
- string:settings_engine_title:2131689642
- string:settings_family_hint:2131689643
- string:settings_family_save:2131689644
- string:settings_family_title:2131689645
- string:settings_lang_sub:2131689646
- string:settings_lang_title:2131689647
- string:settings_online_custom_hint:2131689648
- string:settings_online_custom_url:2131689649
- string:settings_online_fail:2131689650
- string:settings_online_key:2131689651
- string:settings_online_key_stored:2131689652
- string:settings_online_model:2131689653
- string:settings_online_ok:2131689654
- string:settings_online_privacy:2131689655
- string:settings_online_provider:2131689656
- string:settings_online_save:2131689657
- string:settings_online_testing:2131689658
- string:settings_online_title:2131689659
- string:settings_title:2131689660
- string:status_bar_notification_info_overflow:2131689661
- string:tab:2131689663
- string:tagline:2131689664
- string:template_percent:2131689665
- string:tooltip_description:2131689670
- string:tooltip_label:2131689671
- string:verdict_action_block:2131689672
- string:verdict_action_report:2131689673
- string:verdict_action_warn_family:2131689674
- string:verdict_crit_confidence:2131689675
- string:verdict_safe:2131689676
- string:verdict_scam:2131689677
- string:verdict_suspicious:2131689678
- string:verdict_why_title:2131689679
+ string:dial_balanced_desc:2131689526
+ string:dial_calm_desc:2131689527
+ string:dial_tense_desc:2131689528
+ string:engine_mode_hybrid:2131689530
+ string:engine_mode_hybrid_desc:2131689531
+ string:engine_mode_offline:2131689532
+ string:engine_mode_offline_desc:2131689533
+ string:engine_mode_online:2131689534
+ string:engine_mode_online_desc:2131689535
+ string:family_share_report_text:2131689536
+ string:home_recent_empty:2131689537
+ string:home_recent_title:2131689538
+ string:home_scanning:2131689539
+ string:home_stats_blocked:2131689540
+ string:home_stats_latency:2131689541
+ string:home_stats_online:2131689542
+ string:home_stats_scanned:2131689543
+ string:home_status_active:2131689544
+ string:home_status_idle:2131689545
+ string:home_subtitle_on_device:2131689546
+ string:home_test_btn:2131689547
+ string:home_test_hint:2131689548
+ string:home_test_title:2131689549
+ string:in_progress:2131689550
+ string:indeterminate:2131689551
+ string:m3c_dialog:2131689588
+ string:navigation_menu:2131689608
+ string:not_selected:2131689609
+ string:notif_action_dial1930:2131689610
+ string:notif_action_family:2131689611
+ string:notif_channel_desc:2131689613
+ string:notif_family_alert_text:2131689616
+ string:notif_title_prefix:2131689617
+ string:panic_hold_hint:2131689630
+ string:panic_sms_body:2131689631
+ string:panic_step1_cta:2131689632
+ string:panic_step1_desc:2131689633
+ string:panic_step1_done:2131689634
+ string:panic_step1_done_fallback:2131689635
+ string:panic_step1_title:2131689636
+ string:panic_step2_cta:2131689637
+ string:panic_step2_desc:2131689638
+ string:panic_step2_done:2131689639
+ string:panic_step2_title:2131689640
+ string:panic_step3_cta:2131689641
+ string:panic_step3_desc:2131689642
+ string:panic_step3_title:2131689643
+ string:panic_voice_title:2131689644
+ string:range_end:2131689649
+ string:range_start:2131689650
+ string:reason_apk_link:2131689651
+ string:reason_blacklisted_domain:2131689652
+ string:reason_brand_lookalike:2131689653
+ string:reason_malicious_link:2131689654
+ string:reason_raw_ip_host:2131689655
+ string:reason_sender_blocked:2131689656
+ string:reason_url_shortener:2131689657
+ string:selected:2131689659
+ string:settings_about_oss:2131689660
+ string:settings_about_title:2131689661
+ string:settings_about_version:2131689662
+ string:settings_engine_sub:2131689663
+ string:settings_engine_title:2131689664
+ string:settings_family_hint:2131689665
+ string:settings_family_save:2131689666
+ string:settings_family_title:2131689667
+ string:settings_lang_sub:2131689668
+ string:settings_lang_title:2131689669
+ string:settings_online_custom_hint:2131689670
+ string:settings_online_custom_url:2131689671
+ string:settings_online_fail:2131689672
+ string:settings_online_key:2131689673
+ string:settings_online_key_stored:2131689674
+ string:settings_online_model:2131689675
+ string:settings_online_ok:2131689676
+ string:settings_online_privacy:2131689677
+ string:settings_online_provider:2131689678
+ string:settings_online_save:2131689679
+ string:settings_online_testing:2131689680
+ string:settings_online_title:2131689681
+ string:settings_title:2131689682
+ string:status_bar_notification_info_overflow:2131689683
+ string:tab:2131689685
+ string:tagline:2131689686
+ string:template_percent:2131689687
+ string:tooltip_description:2131689692
+ string:tooltip_label:2131689693
+ string:verdict_action_block:2131689694
+ string:verdict_action_report:2131689695
+ string:verdict_action_warn_family:2131689696
+ string:verdict_crit_confidence:2131689697
+ string:verdict_safe:2131689698
+ string:verdict_scam:2131689699
+ string:verdict_suspicious:2131689700
+ string:verdict_why_title:2131689701
+ string:weekly_share_text:2131689702
+ string:weekly_title_voice:2131689703
  style:DialogWindowTheme:2131755169
  style:RtlOverlay_DialogWindowTitle_AppCompat:2131755182
  style:RtlOverlay_Widget_AppCompat_ActionBar_TitleItem:2131755183
@@ -6971,87 +7058,87 @@ Unused resources are:
  string:cat_upi_qr:2131689521
  string:close_drawer:2131689522
  string:close_sheet:2131689523
- string:dropdown_menu:2131689526
- string:m3c_bottom_sheet_collapse_description:2131689548
- string:m3c_bottom_sheet_dismiss_description:2131689549
- string:m3c_bottom_sheet_drag_handle_description:2131689550
- string:m3c_bottom_sheet_expand_description:2131689551
- string:m3c_bottom_sheet_pane_title:2131689552
- string:m3c_date_input_headline:2131689553
- string:m3c_date_input_headline_description:2131689554
- string:m3c_date_input_invalid_for_pattern:2131689555
- string:m3c_date_input_invalid_not_allowed:2131689556
- string:m3c_date_input_invalid_year_range:2131689557
- string:m3c_date_input_label:2131689558
- string:m3c_date_input_no_input_description:2131689559
- string:m3c_date_input_title:2131689560
- string:m3c_date_picker_headline:2131689561
- string:m3c_date_picker_headline_description:2131689562
- string:m3c_date_picker_navigate_to_year_description:2131689563
- string:m3c_date_picker_no_selection_description:2131689564
- string:m3c_date_picker_scroll_to_earlier_years:2131689565
- string:m3c_date_picker_scroll_to_later_years:2131689566
- string:m3c_date_picker_switch_to_calendar_mode:2131689567
- string:m3c_date_picker_switch_to_day_selection:2131689568
- string:m3c_date_picker_switch_to_input_mode:2131689569
- string:m3c_date_picker_switch_to_next_month:2131689570
- string:m3c_date_picker_switch_to_previous_month:2131689571
- string:m3c_date_picker_switch_to_year_selection:2131689572
- string:m3c_date_picker_title:2131689573
- string:m3c_date_picker_today_description:2131689574
- string:m3c_date_picker_year_picker_pane_title:2131689575
- string:m3c_date_range_input_invalid_range_input:2131689576
- string:m3c_date_range_input_title:2131689577
- string:m3c_date_range_picker_day_in_range:2131689578
- string:m3c_date_range_picker_end_headline:2131689579
- string:m3c_date_range_picker_scroll_to_next_month:2131689580
- string:m3c_date_range_picker_scroll_to_previous_month:2131689581
- string:m3c_date_range_picker_start_headline:2131689582
- string:m3c_date_range_picker_title:2131689583
- string:m3c_dropdown_menu_collapsed:2131689585
- string:m3c_dropdown_menu_expanded:2131689586
- string:m3c_search_bar_search:2131689587
- string:m3c_snackbar_dismiss:2131689588
- string:m3c_suggestions_available:2131689589
- string:m3c_time_picker_am:2131689590
- string:m3c_time_picker_hour:2131689591
- string:m3c_time_picker_hour_24h_suffix:2131689592
- string:m3c_time_picker_hour_selection:2131689593
- string:m3c_time_picker_hour_suffix:2131689594
- string:m3c_time_picker_hour_text_field:2131689595
- string:m3c_time_picker_minute:2131689596
- string:m3c_time_picker_minute_selection:2131689597
- string:m3c_time_picker_minute_suffix:2131689598
- string:m3c_time_picker_minute_text_field:2131689599
- string:m3c_time_picker_period_toggle_description:2131689600
- string:m3c_time_picker_pm:2131689601
- string:m3c_tooltip_long_press_label:2131689602
- string:m3c_tooltip_pane_description:2131689603
- string:notif_channel_critical:2131689606
- string:notif_channel_name:2131689608
- string:notif_channel_transfer:2131689609
- string:off:2131689611
- string:on:2131689612
- string:onb_body_1:2131689613
- string:onb_body_2:2131689614
- string:onb_body_3:2131689615
- string:onb_get_started:2131689616
- string:onb_grant_access:2131689617
- string:onb_next:2131689618
- string:onb_skip:2131689619
- string:onb_title_1:2131689620
- string:onb_title_2:2131689621
- string:onb_title_3:2131689622
- string:perm_notif_action:2131689623
- string:perm_notif_body:2131689624
- string:perm_notif_done:2131689625
- string:perm_notif_title:2131689626
- string:search_menu_title:2131689636
- string:switch_role:2131689662
- string:time_day_ago:2131689666
- string:time_hour_ago:2131689667
- string:time_just_now:2131689668
- string:time_min_ago:2131689669
+ string:dropdown_menu:2131689529
+ string:m3c_bottom_sheet_collapse_description:2131689552
+ string:m3c_bottom_sheet_dismiss_description:2131689553
+ string:m3c_bottom_sheet_drag_handle_description:2131689554
+ string:m3c_bottom_sheet_expand_description:2131689555
+ string:m3c_bottom_sheet_pane_title:2131689556
+ string:m3c_date_input_headline:2131689557
+ string:m3c_date_input_headline_description:2131689558
+ string:m3c_date_input_invalid_for_pattern:2131689559
+ string:m3c_date_input_invalid_not_allowed:2131689560
+ string:m3c_date_input_invalid_year_range:2131689561
+ string:m3c_date_input_label:2131689562
+ string:m3c_date_input_no_input_description:2131689563
+ string:m3c_date_input_title:2131689564
+ string:m3c_date_picker_headline:2131689565
+ string:m3c_date_picker_headline_description:2131689566
+ string:m3c_date_picker_navigate_to_year_description:2131689567
+ string:m3c_date_picker_no_selection_description:2131689568
+ string:m3c_date_picker_scroll_to_earlier_years:2131689569
+ string:m3c_date_picker_scroll_to_later_years:2131689570
+ string:m3c_date_picker_switch_to_calendar_mode:2131689571
+ string:m3c_date_picker_switch_to_day_selection:2131689572
+ string:m3c_date_picker_switch_to_input_mode:2131689573
+ string:m3c_date_picker_switch_to_next_month:2131689574
+ string:m3c_date_picker_switch_to_previous_month:2131689575
+ string:m3c_date_picker_switch_to_year_selection:2131689576
+ string:m3c_date_picker_title:2131689577
+ string:m3c_date_picker_today_description:2131689578
+ string:m3c_date_picker_year_picker_pane_title:2131689579
+ string:m3c_date_range_input_invalid_range_input:2131689580
+ string:m3c_date_range_input_title:2131689581
+ string:m3c_date_range_picker_day_in_range:2131689582
+ string:m3c_date_range_picker_end_headline:2131689583
+ string:m3c_date_range_picker_scroll_to_next_month:2131689584
+ string:m3c_date_range_picker_scroll_to_previous_month:2131689585
+ string:m3c_date_range_picker_start_headline:2131689586
+ string:m3c_date_range_picker_title:2131689587
+ string:m3c_dropdown_menu_collapsed:2131689589
+ string:m3c_dropdown_menu_expanded:2131689590
+ string:m3c_search_bar_search:2131689591
+ string:m3c_snackbar_dismiss:2131689592
+ string:m3c_suggestions_available:2131689593
+ string:m3c_time_picker_am:2131689594
+ string:m3c_time_picker_hour:2131689595
+ string:m3c_time_picker_hour_24h_suffix:2131689596
+ string:m3c_time_picker_hour_selection:2131689597
+ string:m3c_time_picker_hour_suffix:2131689598
+ string:m3c_time_picker_hour_text_field:2131689599
+ string:m3c_time_picker_minute:2131689600
+ string:m3c_time_picker_minute_selection:2131689601
+ string:m3c_time_picker_minute_suffix:2131689602
+ string:m3c_time_picker_minute_text_field:2131689603
+ string:m3c_time_picker_period_toggle_description:2131689604
+ string:m3c_time_picker_pm:2131689605
+ string:m3c_tooltip_long_press_label:2131689606
+ string:m3c_tooltip_pane_description:2131689607
+ string:notif_channel_critical:2131689612
+ string:notif_channel_name:2131689614
+ string:notif_channel_transfer:2131689615
+ string:off:2131689618
+ string:on:2131689619
+ string:onb_body_1:2131689620
+ string:onb_body_2:2131689621
+ string:onb_body_3:2131689622
+ string:onb_get_started:2131689623
+ string:onb_grant_access:2131689624
+ string:onb_next:2131689625
+ string:onb_skip:2131689626
+ string:onb_title_1:2131689627
+ string:onb_title_2:2131689628
+ string:onb_title_3:2131689629
+ string:perm_notif_action:2131689645
+ string:perm_notif_body:2131689646
+ string:perm_notif_done:2131689647
+ string:perm_notif_title:2131689648
+ string:search_menu_title:2131689658
+ string:switch_role:2131689684
+ string:time_day_ago:2131689688
+ string:time_hour_ago:2131689689
+ string:time_just_now:2131689690
+ string:time_min_ago:2131689691
  style:Animation_AppCompat_Tooltip:2131755012
  style:Base_Animation_AppCompat_Tooltip:2131755017
  style:Base_TextAppearance_AppCompat_Light_Widget_PopupMenu_Large:2131755033

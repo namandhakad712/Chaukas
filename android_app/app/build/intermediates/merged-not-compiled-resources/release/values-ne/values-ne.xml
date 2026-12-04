@@ -52,6 +52,9 @@
     <string msgid="7573152094250666567" name="close_sheet">"पाना बन्द गर्नुहोस्"</string>
     <string msgid="8038256446254964252" name="default_error_message">"अवैद्य इन्पुट"</string>
     <string msgid="6312721426453364202" name="default_popup_window_title">"पपअप विन्डो"</string>
+    <string name="dial_balanced_desc">क्यालिब्रेटेड पूर्वनिर्धारित</string>
+    <string name="dial_calm_desc">शान्त — गलत चेतावनी सबैभन्दा कम</string>
+    <string name="dial_tense_desc">सतर्क — बढी SUSPECT चेतावनी</string>
     <string msgid="1890207353314751437" name="dropdown_menu">"ड्रपडाउन मेनु"</string>
     <string name="engine_mode_hybrid">हाइब्रिड (दुवैको उत्तम)</string>
     <string name="engine_mode_hybrid_desc">पहिले अन-डिभाइस; स्थानीय मोडेल अनिश्चित हुँदा अनलाइन AI सोध्छ।</string>
@@ -59,6 +62,7 @@
     <string name="engine_mode_offline_desc">निजी र तत्काल। इन्टरनेट बिना चल्छ। सिफारिस गरिएको।</string>
     <string name="engine_mode_online">अनलाइन AI मात्र</string>
     <string name="engine_mode_online_desc">सन्देश तपाईंले रोजेको क्लाउड AI जान्छ। इन्टरनेट र API कुञ्जी चाहिन्छ।</string>
+    <string name="family_share_report_text">Chaukas शिल्ड रिपोर्ट (यो हप्ता): %1$d सन्देश जाँचिए, %2$d घोटाला रोकिए, ₹%3$d मागिएको रकम रोकियो। सन्देशको विषयवस्तु कहिल्यै साझा गरिँदैन। — Chaukas एपबाट</string>
     <string name="home_recent_empty">कुनै शंकास्पद छैन। तपाईं सुरक्षित हुनुहुन्छ।</string>
     <string name="home_recent_title">हालका गतिविधि</string>
     <string name="home_scanning">जाँच चलिरहेको छ…</string>
@@ -132,10 +136,13 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"टुलटिप"</string>
     <string msgid="542007171693138492" name="navigation_menu">"नेभिगेसन मेनु"</string>
     <string msgid="6610465462668679431" name="not_selected">"चयन गरिएको छैन"</string>
+    <string name="notif_action_dial1930">📞 1930 (साइबर हेल्पलाइन)</string>
+    <string name="notif_action_family">👨‍👩‍👧 परिवारलाई भन्नुहोस्</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">अन-डिभाइस ठगी / डिजिटल अरेस्ट चेतावनी (अफलाइन)</string>
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_transfer">Model download</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas चेतावनी: मलाई घोटाला सन्देश (डिजिटल अरेस्ट/ठगी) आउन सक्छ। कृपया मलाई कल गर्नुहोस् र सतर्क रहनुहोस्। — Chaukas एपबाट</string>
     <string name="notif_title_prefix">ठगी चेतावनी</string>
     <string msgid="875452955155264703" name="off">"अफ छ"</string>
     <string msgid="8655164131929253426" name="on">"अन छ"</string>
@@ -149,6 +156,21 @@
     <string name="onb_title_1">सन्देशहरू तपाईंको फोनमै रहन्छन्</string>
     <string name="onb_title_2">डिजिटल अरेस्ट ठगी समात्छ</string>
     <string name="onb_title_3">हरेक भारतीयका लागि बनाइएको</string>
+    <string name="panic_hold_hint">ठगहरू भन्छन्: “सेतो बटन थिच्नुहोस्।” त्यसैले — बन्द गर्न 2 सेकेन्ड थिचेर राख्नुहोस्।</string>
+    <string name="panic_sms_body">डिजिटल अरेस्टको कल आयो — Chaukas प्यानिक शिल्ड। पैसा नपठाउनुहोस्, मसँग कुरा गर्नुहोस्।</string>
+    <string name="panic_step1_cta">कल टुङ्ग्याउनुहोस्</string>
+    <string name="panic_step1_desc">भिडियो कल बन्द गर्नुहोस्। प्रहरी यसरी आउँदैन।</string>
+    <string name="panic_step1_done">कल काटियो ✓</string>
+    <string name="panic_step1_done_fallback">बैंक एपमा जानुहोस् — कलबाट टाढा जानुहोस् ✓</string>
+    <string name="panic_step1_title">कल काट्नुहोस्</string>
+    <string name="panic_step2_cta">आमा + बुबालाई चेताउनुहोस्</string>
+    <string name="panic_step2_desc">एक्लो पार्नु नै ठगको हतियार हो। घरलाई भन्नुहोस्।</string>
+    <string name="panic_step2_done">भनियो ✓</string>
+    <string name="panic_step2_title">परिवारलाई भन्नुहोस्</string>
+    <string name="panic_step3_cta">1930 डायल गर्नुहोस्</string>
+    <string name="panic_step3_desc">साइबर हेल्पलाइन — देशको घोटाला नियन्त्रण।</string>
+    <string name="panic_step3_title">1930 डायल</string>
+    <string name="panic_voice_title">सबै ठीक हुन्छ।\\nजम्मा 3 काम।</string>
     <string name="perm_notif_action">सेटिङ खोल्नुहोस्</string>
     <string name="perm_notif_body">FrugalShield नोटिफिकेसन ठगी जाँचका लागि मात्र पढ्छ। यसले केही अपलोड गर्दैन।</string>
     <string name="perm_notif_done">पहुँ प्राप्त भयो ✓</string>
@@ -206,4 +228,6 @@
     <string name="verdict_scam">ठगी</string>
     <string name="verdict_suspicious">शंकास्पद</string>
     <string name="verdict_why_title">यो निर्णय किन</string>
+    <string name="weekly_share_text">CHAUKAS · हप्ताको हिसाब — हप्ता %1$d\\nजाँचिएका SMS: %2$d · रोकिएका घोटाला: %3$d\\nसम्भावित क्षति (रोकिएको): ₹%4$d</string>
+    <string name="weekly_title_voice">हप्ताको हिसाब.</string>
 </resources>

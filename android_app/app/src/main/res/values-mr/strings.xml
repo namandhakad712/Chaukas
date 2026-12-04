@@ -7,7 +7,7 @@
     <string name="onb_title_2">डिजिटल अरेस्ट घोटाळे अनावरते</string>
     <string name="onb_body_2">खऱ्या भारतीय घोटाळा पॅटर्नवर प्रशिक्षित — नकली KYC, UPI collect सापळा, पार्सल कस्टम्स, डिजिटल अरेस्ट, गुंतवणूकचा मोह.</string>
     <string name="onb_title_3">प्रत्येक भारतीयासाठी तयार</string>
-    <string name="onb_body_3">9 भाषा बोलते. ऑफलाइन चालते. बजेट फोनवरही जलद.</string>
+    <string name="onb_body_3">14 भाषा बोलते. ऑफलाइन चालते. बजेट फोनवरही जलद.</string>
     <string name="onb_grant_access">नोटिफिकेशन ऍक्सेस द्या</string>
     <string name="onb_skip">वगळा</string>
     <string name="onb_next">पुढे</string>
@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">सगळं ठीक होईल.\\nफक्त 3 कामं.</string>
+    <string name="panic_step1_title">कॉल काटा</string>
+    <string name="panic_step1_desc">व्हिडिओ कॉल बंद करा. पोलीस असे येत नाहीत.</string>
+    <string name="panic_step1_cta">कॉल संपवा</string>
+    <string name="panic_step1_done">कॉल काटला ✓</string>
+    <string name="panic_step1_done_fallback">बँक अ‍ॅपकडे वळा — कॉलपासून दूर जा ✓</string>
+    <string name="panic_step2_title">कुटुंबाला सांगा</string>
+    <string name="panic_step2_desc">एकटेपणाच ही यंत्रणा आहे. घराला सांगा.</string>
+    <string name="panic_step2_cta">आई + बाबांना सांगा</string>
+    <string name="panic_step2_done">सांगितले ✓</string>
+    <string name="panic_step3_title">1930 डायल</string>
+    <string name="panic_step3_desc">सायबर हेल्पलाइन — देशातील घोटाळा नियंत्रण.</string>
+    <string name="panic_step3_cta">1930 डायल करा</string>
+    <string name="panic_sms_body">डिजिटल अरेस्टचा कॉल आला आहे — Chaukas पॅनिक शील्ड. पैसा पाठवू नका, माझ्याशी बोला.</string>
+    <string name="panic_hold_hint">ठग म्हणतात: “पांढरे बटण दाबा.” म्हणून — बंद करण्यासाठी 2 सेकंद दाबून धरा.</string>
+    <string name="weekly_title_voice">आठवड्याचा हिशोब.</string>
+    <string name="weekly_share_text">CHAUKAS · आठवड्याचा हिशोब — आठवडा %1$d\\nतपासलेले SMS: %2$d · अडवलेले घोटाळे: %3$d\\nसंभाव्य नुकसान (अडवले): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas शील्ड अहवाल (या आठवड्यात): %1$d संदेश तपासले, %2$d घोटाळे अडवले, ₹%3$d मागितलेली रक्कम अडवली. संदेशांचा आशय कधीही शेअर होत नाही. — Chaukas अ‍ॅपकडून</string>
+    <string name="dial_calm_desc">शांत — चुकीची सूचना सर्वात कमी</string>
+    <string name="dial_balanced_desc">कॅलिब्रेटेड डीफॉल्ट</string>
+    <string name="dial_tense_desc">सतर्क — जास्त SUSPECT सूचना</string>
+    <string name="notif_action_dial1930">📞 1930 (सायबर हेल्पलाइन)</string>
+    <string name="notif_action_family">👨‍👩‍👧 कुटुंबाला कळवा</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas सूचना: मला घोटाळ्याचे संदेश (डिजिटल अरेस्ट/फसवणूक) येऊ शकतात. कृपया मला कॉल करा आणि सतर्क रहा. — Chaukas अ‍ॅपकडून</string>
 </resources>

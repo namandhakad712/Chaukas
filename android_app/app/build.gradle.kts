@@ -15,8 +15,8 @@ android {
         applicationId = "com.frugalshield"
         minSdk = 29            // Android 10 (target envelope: Android 10-15)
         targetSdk = 34         // Android 14; 15 (API 35) compatible
-        versionCode = 10
-        versionName = "2.4.0"
+        versionCode = 11
+        versionName = "2.5.0"
         // Base APK stays small: the INT4 ONNX model ships via Play Asset Delivery
         // (install-time asset pack 'models', ~400 MB) — not inside the APK.
         // ORT native libs: arm64-v8a only (target class is 4GB LPDDR4X phones; keeps APK < 15MB base)

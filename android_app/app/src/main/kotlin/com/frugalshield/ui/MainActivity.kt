@@ -24,9 +24,12 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
@@ -71,7 +74,7 @@ class MainActivity : AppCompatActivity() {
         val firstRun = getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
             .getBoolean("onboarding_done", false).not()
         setContent {
-            ChaukasGraph(startOnHome = !firstRun, alertRoute = gotoRoute?.takeIf { it in setOf("home", "feed", "family", "more", "weekly") })
+            ChaukasGraph(startOnHome = !firstRun, alertRoute = gotoRoute?.takeIf { it in setOf("home", "feed", "family", "more", "weekly", "panic") })
         }
     }
 
@@ -88,8 +91,25 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applyStoredLanguage() {
-        val tag = KeyStoreHelper.languageTag(this)
-        if (tag.isNotBlank()) {
+        var tag = KeyStoreHelper.languageTag(this)
+        // API 33+: the platform LocaleManager owns per-app locales (the user
+        // can also change them in OS settings). Its choice wins and mirrors
+        // back to the in-app pref so the S03 picker stays in sync.
+        if (Build.VERSION.SDK_INT >= 33) {
+            runCatching {
+                val lm = getSystemService(android.app.LocaleManager::class.java)
+                val sysTag = lm.applicationLocales.toLanguageTags()
+                if (sysTag.isNotBlank()) {
+                    tag = sysTag
+                    if (KeyStoreHelper.languageTag(this) != sysTag) {
+                        KeyStoreHelper.setLanguageTag(this, sysTag)
+                    }
+                }
+            }
+        }
+        if (tag.isNotBlank() &&
+            AppCompatDelegate.getApplicationLocales().toLanguageTags() != tag
+        ) {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
         }
     }
@@ -109,15 +129,29 @@ fun ChaukasGraph(startOnHome: Boolean, alertRoute: String? = null) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
 
     DitherTheme(dark = dark) {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            NavHost(
-                navController = nav,
-                startDestination = when {
-                    !startOnHome -> "splash"
-                    alertRoute != null -> alertRoute  // alert contentIntent → feed
-                    else -> ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
-                        .getString("session_last_tab", "home") ?: "home"
-                },
+        // i18n/RTL law: the MONUMENT grid NEVER mirrors. An Urdu (RTL) locale
+        // flips the platform layout direction, which would mirror mono
+        // counters ("₹0 LOST", "2,141 SCANNED") and the editorial left rail.
+        // Pin the layout LTR — Urdu text still shapes and renders RTL inside
+        // each Text via the bidi algorithm; only the grid stays put, so the
+        // machine-truth mono layer (DESIGN_SPEC §voice) never reverses.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Surface(modifier = Modifier.fillMaxSize()) {
+                NavHost(
+                    navController = nav,
+                    startDestination = when {
+                        // i18n: picking a language applies the locale
+                        // immediately, which recreates this activity. A
+                        // mid-setup recreation would otherwise bounce the
+                        // user back to splash — resume at the language
+                        // screen (pref is cleared when setup leaves S03).
+                        !startOnHome ->
+                            ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+                                .getString("setup_resume_route", null) ?: "splash"
+                        alertRoute != null -> alertRoute  // alert contentIntent → feed
+                        else -> ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+                            .getString("session_last_tab", "home") ?: "home"
+                    },
                 enterTransition = {
                     slideIntoContainer(
                         AnimatedContentTransitionScope.SlideDirection.Start,
@@ -161,6 +195,7 @@ fun ChaukasGraph(startOnHome: Boolean, alertRoute: String? = null) {
                         backStackEntry.arguments?.getString("payload").orEmpty(), "UTF-8",
                     )
                     VerdictEntryScreen(payload) { nav.navigate(it) }
+                }
                 }
             }
         }

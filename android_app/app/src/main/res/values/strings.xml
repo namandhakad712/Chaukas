@@ -111,4 +111,35 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 — CORE-surface voice layer for the locale files. The mono
+         ENGLISH machine-truth strings (counters, "REPORT · WEEK", dial stops
+         "CALM · 0.70") stay in code per DESIGN_SPEC §voice; these keys carry
+         what a person READS: panic steps, weekly voice title, share texts,
+         alert action pills, family alert SMS. Base values are the shipped
+         Hinglish/English voice, verbatim from the current hardcoded screens. -->
+    <string name="panic_voice_title">Sab theek hoga.\nBas 3 kaam.</string>
+    <string name="panic_step1_title">CALL KATDO</string>
+    <string name="panic_step1_desc">Video call band. Police aise nahi aati.</string>
+    <string name="panic_step1_cta">END THE CALL</string>
+    <string name="panic_step1_done">CALL ENDED ✓</string>
+    <string name="panic_step1_done_fallback">SWITCH TO BANK APP — CALL SE HAT JAO ✓</string>
+    <string name="panic_step2_title">FAMILY KO BATAO</string>
+    <string name="panic_step2_desc">Isolation hi hathiyar hai. Bata do.</string>
+    <string name="panic_step2_cta">ALERT MAA + PAPA</string>
+    <string name="panic_step2_done">ALERTED ✓</string>
+    <string name="panic_step3_title">1930 DIAL</string>
+    <string name="panic_step3_desc">Cyber helpline — national scam control.</string>
+    <string name="panic_step3_cta">DIAL 1930</string>
+    <string name="panic_sms_body">Digital arrest ka call aaya hai — Chaukas panic shield. Paisa mat bhejo, mere saath baat karo.</string>
+    <string name="panic_hold_hint">SCAMMERS SAY: “TAP THE WHITE BUTTON.” ISLIYE — DISMISS SIRF 2 SECOND HOLD SE.</string>
+    <string name="weekly_title_voice">Hafte ka hisaab.</string>
+    <string name="weekly_share_text">CHAUKAS · Hafte ka hisaab — Week %1$d\nSMS scanned: %2$d · scams blocked: %3$d\nFlagged (potential loss): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas shield report (this week): %1$d alerts scanned, %2$d scams blocked, ₹%3$d of demanded money flagged. No message contents are ever shared. — sent from the Chaukas app</string>
+    <string name="dial_calm_desc">quiet, fewest false alarms</string>
+    <string name="dial_balanced_desc">calibrated default</string>
+    <string name="dial_tense_desc">vigilant, most SUSPECT alerts</string>
+    <string name="notif_action_dial1930">📞 1930 (Cyber Helpline)</string>
+    <string name="notif_action_family">👨‍👩‍👧 Family ko batayein</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas Alert: I may be receiving scam messages (possible digital-arrest/fraud attempt). Please call me and stay alert. — drafted by Chaukas</string>
 </resources>

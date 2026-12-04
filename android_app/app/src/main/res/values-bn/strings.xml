@@ -7,7 +7,7 @@
     <string name="onb_title_2">ডিজিটাল অ্যারেস্ট প্রতারণা ধরে</string>
     <string name="onb_body_2">প্রকৃত ভারতীয় প্রতারণা প্যাটার্নে প্রশিক্ষিত — নকল KYC, UPI collect ফাঁদ, পার্সেল কাস্টমস, ডিজিটাল অ্যারেস্ট, বিনিয়োগের লোভ।</string>
     <string name="onb_title_3">প্রতিটি ভারতীয়ের জন্য তৈরি</string>
-    <string name="onb_body_3">৯টি ভাষায় কথা বলে। অফলাইনে চলে। বাজেট ফোনেও দ্রুত।</string>
+    <string name="onb_body_3">১৪টি ভাষায় কথা বলে। অফলাইনে চলে। বাজেট ফোনেও দ্রুত।</string>
     <string name="onb_grant_access">নোটিফিকেশন অ্যাক্সেস দিন</string>
     <string name="onb_skip">এড়িয়ে যান</string>
     <string name="onb_next">পরবর্তী</string>
@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">সব ঠিক হবে।\\nমাত্র 3টি কাজ।</string>
+    <string name="panic_step1_title">কল কাটুন</string>
+    <string name="panic_step1_desc">ভিডিও কল বন্ধ করুন। পুলিশ এভাবে আসে না।</string>
+    <string name="panic_step1_cta">কল কাটুন</string>
+    <string name="panic_step1_done">কল কাটা হয়েছে ✓</string>
+    <string name="panic_step1_done_fallback">ব্যাঙ্ক অ্যাপে যান — কল থেকে সরুন ✓</string>
+    <string name="panic_step2_title">পরিবারকে জানান</string>
+    <string name="panic_step2_desc">আলাদা করে রাখাই ঠগের অস্ত্র। বাড়িকে জানান।</string>
+    <string name="panic_step2_cta">মা-বাবাকে সতর্ক করুন</string>
+    <string name="panic_step2_done">জানানো হয়েছে ✓</string>
+    <string name="panic_step3_title">1930 ডায়াল</string>
+    <string name="panic_step3_desc">সাইবার হেল্পলাইন — দেশের স্ক্যাম নিয়ন্ত্রণ।</string>
+    <string name="panic_step3_cta">1930 ডায়াল করুন</string>
+    <string name="panic_sms_body">ডিজিটাল অ্যারেস্টের কল এসেছে — Chaukas প্যানিক শিল্ড। টাকা পাঠাবেন না, আমার সঙ্গে কথা বলুন।</string>
+    <string name="panic_hold_hint">ঠগরা বলে: “সাদা বোতামে চাপুন।” তাই — বন্ধ করতে 2 সেকেন্ড চেপে ধরুন।</string>
+    <string name="weekly_title_voice">সপ্তাহের হিসাব.</string>
+    <string name="weekly_share_text">CHAUKAS · সপ্তাহের হিসাব — সপ্তাহ %1$d\\nস্ক্যান করা SMS: %2$d · আটকানো স্ক্যাম: %3$d\\nসম্ভাব্য ক্ষতি (আটকানো): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas শিল্ড রিপোর্ট (এই সপ্তাহে): %1$dটি বার্তা স্ক্যান, %2$dটি স্ক্যাম আটকানো, ₹%3$d দাবি করা টাকা আটকানো হয়েছে। বার্তার বিষয়বস্তু কখনও শেয়ার হয় না। — Chaukas অ্যাপ থেকে</string>
+    <string name="dial_calm_desc">শান্ত ফোন — ভুল সতর্কতা সবচেয়ে কম</string>
+    <string name="dial_balanced_desc">ক্যালিব্রেটেড ডিফল্ট</string>
+    <string name="dial_tense_desc">সতর্ক — সবচেয়ে বেশি SUSPECT সতর্কতা</string>
+    <string name="notif_action_dial1930">📞 1930 (সাইবার হেল্পলাইন)</string>
+    <string name="notif_action_family">👨‍👩‍👧 পরিবারকে জানান</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas সতর্কতা: আমার কাছে সম্ভবত স্ক্যাম বার্তা (ডিজিটাল অ্যারেস্ট/প্রতারণা) আসতে পারে। অনুগ্রহ করে আমাকে কল করুন ও সতর্ক থাকুন। — Chaukas অ্যাপ থেকে</string>
 </resources>

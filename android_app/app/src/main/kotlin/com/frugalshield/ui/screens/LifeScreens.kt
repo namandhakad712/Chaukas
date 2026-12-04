@@ -741,8 +741,8 @@ fun WeeklyScreen(go: (String) -> Unit) {
                 try {
                     val text = buildString {
                         append("CHAUKAS · Hafte ka hisaab — Week $wk\n")
-                        append("SMS scanned: $scanned · scams blocked: $blocked\n")
-                        append("Flagged (potential loss): ₹${ShieldStore.rupeesFlagged}\n")
+                        append("SMS scan kiye: $scanned · scam roke: $blocked\n")
+                        append("Mangte paise jo pakde (flagged): ₹${ShieldStore.rupeesFlagged}\n")
                         if (cats.isEmpty()) {
                             append("Categories: no data yet")
                         } else {
@@ -1056,9 +1056,12 @@ fun TrustedScreen(go: (String) -> Unit) {
                     "SHARE WEEK'S SHIELD REPORT → ${famContact.take(7)}…",
                     modifier = Modifier.fillMaxWidth(), tone = PillTone.PRIMARY, size = PillSize.SM,
                 ) {
-                    val msg = "Chaukas shield report (this week): ${wkAgg.scanned} alerts scanned, " +
-                        "${wkAgg.blocked} scams blocked, ₹${wkAgg.rupees} of demanded money flagged. " +
-                        "No message contents are ever shared. — sent from the Chaukas app"
+                    // UX-REVIEW-v2.5 MUST-2: Maa's whole product surface is this
+                    // one message — warm Hinglish, ends in the instruction
+                    val msg = "Chaukas ki is hafte ki report: ${wkAgg.scanned} alerts scan kiye, " +
+                        "${wkAgg.blocked} scam roke, ₹${wkAgg.rupees} ke mangte paise pakde. " +
+                        "Koi message ka content share nahi hota. Paisa ya OTP maangna = scam. " +
+                        "Shak ho to turant 1930 dial karein. — Chaukas app"
                     try {
                         ctx.startActivity(
                             android.content.Intent(android.content.Intent.ACTION_SENDTO)

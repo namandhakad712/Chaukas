@@ -52,6 +52,9 @@
     <string msgid="7573152094250666567" name="close_sheet">"ਸ਼ੀਟ ਬੰਦ ਕਰੋ"</string>
     <string msgid="8038256446254964252" name="default_error_message">"ਅਵੈਧ ਇਨਪੁੱਟ"</string>
     <string msgid="6312721426453364202" name="default_popup_window_title">"ਪੌਪ-ਅੱਪ ਵਿੰਡੋ"</string>
+    <string name="dial_balanced_desc">ਕੈਲੀਬ੍ਰੇਟਡ ਡਿਫ਼ੌਲਟ</string>
+    <string name="dial_calm_desc">ਸ਼ਾਂਤ — ਗਲਤ ਚੇਤਵਾਨੀ ਸਭ ਤੋਂ ਘੱਟ</string>
+    <string name="dial_tense_desc">ਸਤਰਕ — ਵੱਧ SUSPECT ਚੇਤਵਾਨੀਆਂ</string>
     <string msgid="1890207353314751437" name="dropdown_menu">"ਡ੍ਰੌਪ-ਡਾਊਨ ਮੀਨੂ"</string>
     <string name="engine_mode_hybrid">ਹਾਈਬ੍ਰਿਡ (ਦੋਵਾਂ ਦਾ ਵਧੀਆ)</string>
     <string name="engine_mode_hybrid_desc">ਪਹਿਲਾਂ ਆਨ-ਡਿਵਾਈਸ; ਜਦ ਸਥਾਨਕ ਮਾਡਲ ਅਨਿਸ਼ਚਿਤ ਹੋਵੇ ਤਾਂ ਆਨਲਾਈਨ AI ਨੂੰ ਪੁੱਛਦਾ ਹੈ।</string>
@@ -59,6 +62,7 @@
     <string name="engine_mode_offline_desc">ਪ੍ਰਾਈਵੇਟ ਅਤੇ ਤੁਰੰਤ। ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਕੰਮ ਕਰਦਾ ਹੈ। ਸਿਫ਼ਾਰਸ਼ੀ।</string>
     <string name="engine_mode_online">ਸਿਰਫ਼ ਆਨਲਾਈਨ AI</string>
     <string name="engine_mode_online_desc">ਸੁਨੇਹਾ ਤੁਹਾਡੇ ਚੁਣੇ ਕਲਾਉਡ AI ਨੂੰ ਭੇਜਦਾ ਹੈ। ਇੰਟਰਨੈੱਟ ਅਤੇ API ਕੁੰਜੀ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="family_share_report_text">Chaukas ਸ਼ੀਲਡ ਰਿਪੋਰਟ (ਇਸ ਹਫ਼ਤੇ): %1$d ਸੁਨੇਹੇ ਜਾਂਚੇ, %2$d ਸਕੈਮ ਰੋਕੇ, ₹%3$d ਮੰਗੀ ਰਕਮ ਰੋਕੀ। ਸੁਨੇਹਿਆਂ ਦੀ ਸਮੱਗਰੀ ਕਦੇ ਸਾਂਝੀ ਨਹੀਂ ਹੁੰਦੀ। — Chaukas ਐਪ ਵੱਲੋਂ</string>
     <string name="home_recent_empty">ਕੁਝ ਸ਼ੱਕੀ ਨਹੀਂ। ਤੁਸੀਂ ਸੁਰੱਖਿਅਤ ਹੋ।</string>
     <string name="home_recent_title">ਹਾਲੀਆ ਗਤੀਵਿਧੀ</string>
     <string name="home_scanning">ਜਾਂਚ ਜਾਰੀ…</string>
@@ -132,10 +136,13 @@
     <string msgid="5460405025248574620" name="m3c_tooltip_pane_description">"ਟੂਲ-ਟਿੱਪ"</string>
     <string msgid="542007171693138492" name="navigation_menu">"ਨੈਵੀਗੇਸ਼ਨ ਮੀਨੂ"</string>
     <string msgid="6610465462668679431" name="not_selected">"ਚੁਣੀ ਨਹੀਂ ਗਈ"</string>
+    <string name="notif_action_dial1930">📞 1930 (ਸਾਈਬਰ ਹੈਲਪਲਾਈਨ)</string>
+    <string name="notif_action_family">👨‍👩‍👧 ਪਰਿਵਾਰ ਨੂੰ ਦੱਸੋ</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_desc">ਆਨ-ਡਿਵਾਈਸ ਠੱਗੀ / ਡਿਜੀਟਲ ਅਰੈਸਟ ਚੇਤਾਵਨੀ (ਆਫ਼ਲਾਈਨ)</string>
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_transfer">Model download</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas ਚੇਤਵਾਨੀ: ਮੈਨੂੰ ਸਕੈਮ ਸੁਨੇਹੇ (ਡਿਜੀਟਲ ਅਰੈਸਟ/ਧੋਖਾਧੜੀ) ਆ ਸਕਦੇ ਹਨ। ਕਿਰਪਾ ਕਰਕੇ ਮੈਨੂੰ ਕਾਲ ਕਰੋ ਅਤੇ ਸਤਰਕ ਰਹੋ। — Chaukas ਐਪ ਵੱਲੋਂ</string>
     <string name="notif_title_prefix">ਠੱਗੀ ਚੇਤਾਵਨੀ</string>
     <string msgid="875452955155264703" name="off">"ਬੰਦ ਹੈ"</string>
     <string msgid="8655164131929253426" name="on">"ਚਾਲੂ ਹੈ"</string>
@@ -149,6 +156,21 @@
     <string name="onb_title_1">ਸੁਨੇਹੇ ਤੁਹਾਡੇ ਫ਼ੋਨ ਉੱਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ</string>
     <string name="onb_title_2">ਡਿਜੀਟਲ ਅਰੈਸਟ ਠੱਗੀਆਂ ਫੜਦਾ ਹੈ</string>
     <string name="onb_title_3">ਹਰ ਭਾਰਤੀ ਲਈ ਬਣਿਆ</string>
+    <string name="panic_hold_hint">ਠੱਗ ਕਹਿੰਦੇ ਹਨ: “ਚਿੱਟਾ ਬਟਨ ਦਬਾਓ।” ਇਸ ਲਈ — ਬੰਦ ਕਰਨ ਲਈ 2 ਸਕਿੰਟ ਦਬਾ ਕੇ ਰੱਖੋ।</string>
+    <string name="panic_sms_body">ਡਿਜੀਟਲ ਅਰੈਸਟ ਦੀ ਕਾਲ ਆਈ ਹੈ — Chaukas ਪੈਨਿਕ ਸ਼ੀਲਡ। ਪੈਸੇ ਨਾ ਭੇਜੋ, ਮੇਰੇ ਨਾਲ ਗੱਲ ਕਰੋ।</string>
+    <string name="panic_step1_cta">ਕਾਲ ਖਤਮ ਕਰੋ</string>
+    <string name="panic_step1_desc">ਵੀਡੀਓ ਕਾਲ ਬੰਦ ਕਰੋ। ਪੁਲਿਸ ਇੰਝ ਨਹੀਂ ਆਉਂਦੀ।</string>
+    <string name="panic_step1_done">ਕਾਲ ਕੱਟੀ ✓</string>
+    <string name="panic_step1_done_fallback">ਬੈਂਕ ਐਪ ਤੇ ਜਾਓ — ਕਾਲ ਤੋਂ ਦੂਰ ਹੋ ਜਾਓ ✓</string>
+    <string name="panic_step1_title">ਕਾਲ ਕੱਟੋ</string>
+    <string name="panic_step2_cta">ਮਮੀ + ਪਾਪਾ ਨੂੰ ਚੇਤਵਾਨੀ</string>
+    <string name="panic_step2_desc">ਅਕੇਲਾ ਪਾਉਣਾ ਹੀ ਠੱਗ ਦਾ ਹਥਿਆਰ ਹੈ। ਘਰ ਨੂੰ ਦੱਸੋ।</string>
+    <string name="panic_step2_done">ਦੱਸ ਦਿੱਤਾ ✓</string>
+    <string name="panic_step2_title">ਪਰਿਵਾਰ ਨੂੰ ਦੱਸੋ</string>
+    <string name="panic_step3_cta">1930 ਡਾਇਲ ਕਰੋ</string>
+    <string name="panic_step3_desc">ਸਾਈਬਰ ਹੈਲਪਲਾਈਨ — ਦੇਸ਼ ਦੀ ਸਕੈਮ ਕੰਟਰੋਲ।</string>
+    <string name="panic_step3_title">1930 ਡਾਇਲ</string>
+    <string name="panic_voice_title">ਸਭ ਠੀਕ ਹੋਵੇਗਾ.\\nਬੱਸ 3 ਕੰਮ.</string>
     <string name="perm_notif_action">ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ</string>
     <string name="perm_notif_body">FrugalShield ਨੋਟੀਫਿਕੇਸ਼ਨ ਸਿਰਫ਼ ਠੱਗੀ ਜਾਂਚ ਲਈ ਪੜ੍ਹਦਾ ਹੈ। ਇਹ ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਕਰਦਾ।</string>
     <string name="perm_notif_done">ਪਹੁੰਚ ਮਿਲ ਗਈ ✓</string>
@@ -206,4 +228,6 @@
     <string name="verdict_scam">ਠੱਗੀ</string>
     <string name="verdict_suspicious">ਸ਼ੱਕੀ</string>
     <string name="verdict_why_title">ਇਹ ਫ਼ੈਸਲਾ ਕਿਉਂ</string>
+    <string name="weekly_share_text">CHAUKAS · ਹਫ਼ਤੇ ਦਾ ਹਿਸਾਬ — ਹਫ਼ਤਾ %1$d\\nਜਾਂਚੇ ਗਏ SMS: %2$d · ਰੋਕੇ ਗਏ ਸਕੈਮ: %3$d\\nਸੰਭਾਵਿਤ ਨੁਕਸਾਨ (ਰੋਕਿਆ): ₹%4$d</string>
+    <string name="weekly_title_voice">ਹਫ਼ਤੇ ਦਾ ਹਿਸਾਬ.</string>
 </resources>

@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">সকলো ঠিক হ\'ব।\\nমাত্ৰ 3 টা কাম।</string>
+    <string name="panic_step1_title">কল কাটক</string>
+    <string name="panic_step1_desc">ভিডিও কল বন্ধ কৰক। আৰক্ষীয়ে এনেদৰে নাআহে।</string>
+    <string name="panic_step1_cta">কল শেষ কৰক</string>
+    <string name="panic_step1_done">কল কাটা গ\'ল ✓</string>
+    <string name="panic_step1_done_fallback">বেংক এপলৈ যাওক — কলৰ পৰা আঁতৰি থাকক ✓</string>
+    <string name="panic_step2_title">পৰিয়ালক জনাওক</string>
+    <string name="panic_step2_desc">অকলে ৰখাই ঠগৰ অস্ত্ৰ। ঘৰলৈ জনাওক।</string>
+    <string name="panic_step2_cta">মা + দেউতাকক সতৰ্ক কৰক</string>
+    <string name="panic_step2_done">জনোৱা হ\'ল ✓</string>
+    <string name="panic_step3_title">1930 ডায়েল</string>
+    <string name="panic_step3_desc">চাইবাৰ হেল্পলাইন — দেশৰ স্কেম নিয়ন্ত্ৰণ।</string>
+    <string name="panic_step3_cta">1930 ডায়েল কৰক</string>
+    <string name="panic_sms_body">ডিজিটেল এৰেষ্টৰ কল আহিছে — Chaukas পেনিক শ্বিল্ড। টকা নিদিব, মোৰ লগত কথা পাতিব।</string>
+    <string name="panic_hold_hint">ঠগে কয়: “বগা বুটামত টিপক।” সেয়ে — বন্ধ কৰিবলৈ 2 ছেকেণ্ড টিপি ধৰক।</string>
+    <string name="weekly_title_voice">সপ্তাহৰ হিচাপ.</string>
+    <string name="weekly_share_text">CHAUKAS · সপ্তাহৰ হিচাপ — সপ্তাহ %1$d\\nস্কেন কৰা SMS: %2$d · আটকাধিন স্কেম: %3$d\\nসম্ভাৱ্য ক্ষতি (আটকাধিন): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas শ্বিল্ড ৰিপৰ্ট (এই সপ্তাহত): %1$d বাৰ্তা স্কেন, %2$d স্কেম আটকাল, ₹%3$d দাবী কৰা টকা আটকাল। বাৰ্তাৰ বিষয়বস্তু কেতিয়াও শ্বেয়াৰ নহয়। — Chaukas এপৰ</string>
+    <string name="dial_calm_desc">শান্ত — ভুল সতৰ্কবাণী আটাইতকৈ কম</string>
+    <string name="dial_balanced_desc">মানকৃত ডিফল্ট</string>
+    <string name="dial_tense_desc">সতৰ্ক — অধিক SUSPECT সতৰ্কবাণী</string>
+    <string name="notif_action_dial1930">📞 1930 (চাইবাৰ হেল্পলাইন)</string>
+    <string name="notif_action_family">👨‍👩‍👧 পৰিয়ালক জনাওক</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas সতৰ্কবাণী: মোলৈ স্কেম বাৰ্তা (ডিজিটেল এৰেষ্ট/প্ৰতাৰণা) আহিব পাৰে। অনুগ্ৰহ কৰি মোক কল কৰক আৰু সতৰ্ক থাকক। — Chaukas এপৰ</string>
 </resources>

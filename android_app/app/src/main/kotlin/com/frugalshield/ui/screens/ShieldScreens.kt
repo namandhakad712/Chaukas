@@ -572,7 +572,16 @@ fun HomeScreen(go: (String) -> Unit) {
         if (!alertsOn) add(
             RowMsg("ALERTS OFF", "POST_NOTIFICATIONS denied — alert path dark. GRANT in settings", RiskLevel.SUSPECT, "SYS", "more")
         )
-        when {
+        // UX-REVIEW-v2.5 MUST-1: no listener = the shield catches NOTHING.
+        // The green VERIFIED row used to print over a disarmed shield — a
+        // first-timer reads calm green and believes they are protected.
+        if (!com.frugalshield.context.ShieldStore.listenerGranted(ctx)) add(
+            RowMsg(
+                "SHIELD BAND HAI",
+                "listener ki permission nahi — abhi kuch pakda nahi ja raha. THEEK KARNE KE LIYE TAP →",
+                RiskLevel.CRITICAL, "SYS", "more",
+            )
+        ) else when {
             hbAgeH < 0L -> add(
                 RowMsg("HEARTBEAT · NO DATA YET", "6h vitals worker arms after onboarding", RiskLevel.SAFE, "SYS", "more")
             )
@@ -608,14 +617,17 @@ fun HomeScreen(go: (String) -> Unit) {
             Text("Chaukas", style = Serif.Display(24, MaterialTheme.colorScheme.onBackground))
             val sig = if (threat) Signals.dan else Signals.safe
             Row(
+                // MUST-3: the THREAT chip was a dead status light — now it is
+                // the fastest door to panic from ANY screen state
                 Modifier.clip(RoundedCornerShape(999.dp))
                     .border(1.dp, sig.copy(alpha = 0.5f), RoundedCornerShape(999.dp))
+                    .clickable(enabled = threat) { go("panic") }
                     .padding(horizontal = 10.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 PulseDot(sig, 6)
-                MonoText(if (threat) "THREAT ACTIVE" else "SHIELD UP", size = 8, tracking = 0.16f, color = sig)
+                MonoText(if (threat) "THREAT ACTIVE → PANIC" else "SHIELD UP", size = 8, tracking = 0.16f, color = sig)
             }
         }
 
@@ -1035,13 +1047,18 @@ fun VerdictDemoScreen(verdictId: String, go: (String) -> Unit) {
                 familyLabel, Modifier.fillMaxWidth(), PillTone.GHOST,
                 enabled = ShieldStore.notifFamily && !familySent,
             ) {
-                val body = "${v.head0} ${v.head1} — Chaukas verdict"
+                // UX-REVIEW-v2.5 MUST-2: Maa reads this, not an engineer —
+                // warm Hinglish voice, ends in the one instruction that matters
+                val body = "${v.head0} ${v.head1} — ye message Chaukas ne pakda hai. Paisa ya OTP maangna = scam. Shak ho to turant 1930 dial karein. Koi bhi message ka content share nahi hota."
                 if (sendFamilySms(ctx, body)) familySent = true
             }
-            if (verdictId == "arrest") {
-                Pill("LIVE CALL → OPEN PANIC SHIELD", Modifier.fillMaxWidth(), PillTone.OUTLINE_DANGER) {
-                    go("panic")
-                }
+            // UX-REVIEW-v2.5 MUST-3: panic was gated to digital-arrest only —
+            // a UPI-scam victim mid-call had no panic path. Any live scam opens it.
+            if (verdictId == "arrest" || !safe) {
+                Pill(
+                    if (verdictId == "arrest") "LIVE CALL → OPEN PANIC SHIELD" else "SCAM JARI HAI? → PANIC SHIELD",
+                    Modifier.fillMaxWidth(), PillTone.OUTLINE_DANGER,
+                ) { go("panic") }
             }
         }
     }
@@ -1115,13 +1132,14 @@ fun VerdictEntryScreen(entryJson: String, go: (String) -> Unit) {
                 familyLabel, Modifier.fillMaxWidth(), PillTone.GHOST,
                 enabled = ShieldStore.notifFamily && !familySent,
             ) {
-                val body = "$head0 ${if (head1.isNotEmpty()) "$head1 " else ""}— Chaukas verdict"
+                val body = "$head0 ${if (head1.isNotEmpty()) "$head1 " else ""}— ye message Chaukas ne pakda hai. Paisa ya OTP maangna = scam. Shak ho to turant 1930 dial karein. Koi bhi message ka content share nahi hota."
                 if (sendFamilySms(ctx, body)) familySent = true
             }
-            if (e.category == "DIGITAL_ARREST_COERCION") {
-                Pill("LIVE CALL → OPEN PANIC SHIELD", Modifier.fillMaxWidth(), PillTone.OUTLINE_DANGER) {
-                    go("panic")
-                }
+            if (e.category == "DIGITAL_ARREST_COERCION" || e.isScam) {
+                Pill(
+                    if (e.category == "DIGITAL_ARREST_COERCION") "LIVE CALL → OPEN PANIC SHIELD" else "SCAM JARI HAI? → PANIC SHIELD",
+                    Modifier.fillMaxWidth(), PillTone.OUTLINE_DANGER,
+                ) { go("panic") }
             }
         }
         // real receipt tiles — hard values only

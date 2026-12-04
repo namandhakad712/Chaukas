@@ -7,7 +7,7 @@
     <string name="onb_title_2">డిజిటల్ అరెస్ట్ మోసాలను పట్టుకుంటుంది</string>
     <string name="onb_body_2">నిజమైన భారతీయ మోసం ప్యాటర్న్‌లపై శిక్షణ పొందింది — నకిలీ KYC, UPI collect గొలుసు, పార్సల్ కస్టమ్స్, డిజిటల్ అరెస్ట్, పెట్టుబడి మోహం.</string>
     <string name="onb_title_3">ప్రతి భారతీయుడి కోసం రూపొందించబడింది</string>
-    <string name="onb_body_3">9 భాషలు మాట్లాడుతుంది. ఆఫ్‌లైన్‌లో పనిచేస్తుంది. బడ్జెట్ ఫోన్‌లో కూడా వేగంగా.</string>
+    <string name="onb_body_3">14 భాషలు మాట్లాడుతుంది. ఆఫ్‌లైన్‌లో పనిచేస్తుంది. బడ్జెట్ ఫోన్‌లో కూడా వేగంగా.</string>
     <string name="onb_grant_access">నోటిఫికేషన్ యాక్సెస్ ఇవ్వండి</string>
     <string name="onb_skip">దాటవేయండి</string>
     <string name="onb_next">తరువాత</string>
@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">అంతా బాగుంటుంది.\\nకేవలం 3 పనులు.</string>
+    <string name="panic_step1_title">కాల్ కట్ చేయండి</string>
+    <string name="panic_step1_desc">వీడియో కాల్ ముగించండి. పోలీసులు ఇలా రారు.</string>
+    <string name="panic_step1_cta">కాల్ ముగించండి</string>
+    <string name="panic_step1_done">కాల్ ముగిసింది ✓</string>
+    <string name="panic_step1_done_fallback">బ్యాంక్ యాప్‌కి మారండి — కాల్ నుంచి దూరంగా ఉండండి ✓</string>
+    <string name="panic_step2_title">కుటుంబానికి చెప్పండి</string>
+    <string name="panic_step2_desc">ఒంటరితనమే మోసగాడి ఆయుధం. ఇంటికి చెప్పండి.</string>
+    <string name="panic_step2_cta">అమ్మ + నాన్నకు హెచ్చరించండి</string>
+    <string name="panic_step2_done">చెప్పబడింది ✓</string>
+    <string name="panic_step3_title">1930 డయల్</string>
+    <string name="panic_step3_desc">సైబర్ హెల్ప్‌లైన్ — దేశపు మోస నియంత్రణ.</string>
+    <string name="panic_step3_cta">1930 డయల్ చేయండి</string>
+    <string name="panic_sms_body">డిజిటల్ అరెస్ట్ కాల్ వచ్చింది — Chaukas పానిక్ షీల్డ్. డబ్బు పంపవద్దు, నాతో మాట్లాడండి.</string>
+    <string name="panic_hold_hint">మోసగాళ్లు అంటారు: “తెల్ల బటన్ నొక్కండి.” అందుకే — మూసేయడానికి 2 సెకన్లు నొక్కి పట్టుకోండి.</string>
+    <string name="weekly_title_voice">వారం లెక్క.</string>
+    <string name="weekly_share_text">CHAUKAS · వారం లెక్క — వారం %1$d\\nస్కాన్ చేసిన SMS: %2$d · అడ్డుకున్న మోసాలు: %3$d\\nసంభావ్య నష్టం (అడ్డుకున్నది): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas షీల్డ్ నివేదిక (ఈ వారం): %1$d సందేశాలు స్కాన్, %2$d మోసాలు అడ్డుకోబడ్డాయి, ₹%3$d డిమాండ్ చేసిన డబ్బు అడ్డుకోబడింది. సందేశాల విషయాలు ఎప్పుడూ పంచబడవు. — Chaukas యాప్ నుంచి</string>
+    <string name="dial_calm_desc">ప్రశాంతం — తప్పుడు హెచ్చరికలు అతి తక్కువ</string>
+    <string name="dial_balanced_desc">క్రమబద్ధీకృత డిఫాల్ట్</string>
+    <string name="dial_tense_desc">జాగ్రత్త — ఎక్కువ SUSPECT హెచ్చరికలు</string>
+    <string name="notif_action_dial1930">📞 1930 (సైబర్ హెల్ప్‌లైన్)</string>
+    <string name="notif_action_family">👨‍👩‍👧 కుటుంబానికి తెలియజేయండి</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas హెచ్చరిక: నాకు మోస సందేశాలు (డిజిటల్ అరెస్ట్/మోస ప్రయత్నం) రావచ్చు. దయచేసి నన్ను కాల్ చేయండి, జాగ్రత్తగా ఉండండి. — Chaukas యాప్ నుంచి</string>
 </resources>

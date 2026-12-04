@@ -1,6 +1,7 @@
 package com.frugalshield
 
 import com.frugalshield.filter.Stage1RuleEngine
+import com.frugalshield.ui.screens.formatRupeesLakh
 import com.frugalshield.filter.Stage1Verdict
 import com.frugalshield.ml.DecisionResult
 import com.frugalshield.online.mapProviderCategory
@@ -138,6 +139,84 @@ class CoreLogicTest {
         assertEquals(0.60f, com.frugalshield.ml.EngineDial.threshold("BALANCED"))
         assertEquals(0.50f, com.frugalshield.ml.EngineDial.threshold("TENSE"))
         assertEquals(0.60f, com.frugalshield.ml.EngineDial.threshold("garbage"))
+    }
+
+    // ═══════════════ v2.5 WORST-CASE / FALLCASE BATTERY ═══════════════
+    // Every input below is a real-world ugly case: the promise is the app
+    // never crashes, never invents a verdict, and never flags nothing.
+
+    @Test
+    fun worstcase_langs_list_is_a_valid_selection_window() {
+        // S03 integrity: 14 locales, unique BCP-47 tags, every row carries a
+        // non-empty native name, the default (hi) is present
+        val langs = com.frugalshield.ui.screens.LANGS
+        assertEquals(14, langs.size)
+        assertEquals(langs.size, langs.map { it.tag }.toSet().size)
+        langs.forEach { assertTrue("native name empty for ${it.tag}", it.native.isNotBlank()) }
+        assertTrue("default hi missing", langs.any { it.tag == "hi" })
+    }
+
+    @Test
+    fun worstcase_format_rupees_edges_never_show_bare_number() {
+        // 0, tiny, thousands, lakh, crore, negative junk — always ₹-prefixed
+        val f = ::formatRupeesLakh
+        for (n in intArrayOf(0, 5, 999, 1_000, 99_999, 100_000, 1_234_567, 99_999_999, -500)) {
+            val out = f(n)
+            assertTrue("no ₹ prefix for $n", out.startsWith("₹"))
+        }
+        assertEquals("₹0", f(0))
+        assertEquals("₹999", f(999))
+    }
+
+    @Test
+    fun worstcase_engine_dial_survives_messy_pref_values() {
+        // persisted prefs can be anything: case, whitespace, stale junk —
+        // every path must resolve to a real stop, never 0f or NaN
+        val d = com.frugalshield.ml.EngineDial
+        assertEquals(0.70f, d.threshold(" calm "))
+        assertEquals(0.50f, d.threshold("TENSE\n"))
+        assertEquals(0.60f, d.threshold(""))
+        assertEquals(0.60f, d.threshold("SPEED"))
+        d.ALL.forEach { stop -> assertTrue(d.threshold(stop) in 0.45f..0.75f) }
+    }
+
+    @Test
+    fun worstcase_stage1_adversarial_inputs_never_crash_or_fabricate() {
+        val engine = Stage1RuleEngine()
+        // ugly but harmless: must stay BENIGN (no false positive on nothing)
+        val benigns = listOf("", "   ", "hi", "ok thanks", "😂🙏💰🎉", "\u200b\u200b\u200b")
+        benigns.forEach { t ->
+            val v = engine.classify(t, null, null)
+            assertTrue("harmless input flagged: '$t'", v is Stage1Verdict.Benign)
+        }
+        // ugly and malicious: must never pass as benign
+        val malicious = listOf(
+            "OTP 4532 bhejo http://otp-verify.example/now",           // OTP + URL
+            "URGENT!!!!! ACCOUNT BLOCKED !!!! http://x.example/pay",  // caps scream + URL
+            "\u200bVerify\u200b now http://kyc.example/xyz",         // zero-width evasion + URL
+            "KYC expire — jaldi http://sbi-kyc.example/updt karo",     // Hinglish pressure + URL
+        )
+        malicious.forEach { t ->
+            val v = engine.classify(t, null, null)
+            assertTrue("malicious passed as benign: '$t'", v !is Stage1Verdict.Benign)
+        }
+        // extreme but neutral shapes: 10k chars, mixed-script, URL-only junk
+        val extremes = listOf(
+            "a".repeat(10_000),
+            "Веrifу yоur ассоunt http://x.example",  // Cyrillic homoglyphs + URL
+            "http://x.example",
+        )
+        extremes.forEach { t -> engine.classify(t, null, null) } // must not throw
+    }
+
+    @Test
+    fun worstcase_stage1_sender_and_extra_fields_take_hostile_payloads() {
+        // sender/extra come from the SMS database — hostile shapes must not crash
+        val engine = Stage1RuleEngine()
+        engine.classify("normal message", "\u0000\u007f junk", null)
+        engine.classify("normal message", "x".repeat(5_000), null)
+        engine.classify("normal message", null, "\ud83d\ude00".repeat(100))
+        engine.classify("normal message", "", "")
     }
 
     @Test

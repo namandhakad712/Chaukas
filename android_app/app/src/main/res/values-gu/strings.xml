@@ -7,7 +7,7 @@
     <string name="onb_title_2">ડિજિટલ અરેસ્ટ છેતરપિંડી પકડે છે</string>
     <string name="onb_body_2">અસલી ભારતીય છેતરપિંડી પેટર્ન પર તાલીમ મેળવેલ — નકલી KYC, UPI collect જાળ, પાર્સલ કસ્ટમ્સ, ડિજિટલ અરેસ્ટ, રોકાણનું લાલચ.</string>
     <string name="onb_title_3">દરેક ભારતીય માટે બનાવેલ</string>
-    <string name="onb_body_3">9 ભાષા બોલે છે. ઑફલાઇન ચાલે છે. બજેટ ફોનમાં પણ ઝડપી.</string>
+    <string name="onb_body_3">14 ભાષા બોલે છે. ઑફલાઇન ચાલે છે. બજેટ ફોનમાં પણ ઝડપી.</string>
     <string name="onb_grant_access">નોટિફિકેશન ઍક્સેસ આપો</string>
     <string name="onb_skip">છોડો</string>
     <string name="onb_next">આગળ</string>
@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">બધું બરાબર થશે.\\nફક્ત 3 કામ.</string>
+    <string name="panic_step1_title">કૉલ કાપો</string>
+    <string name="panic_step1_desc">વિડિયો કૉલ બંધ કરો. પોલીસ આમ નથી આવતી.</string>
+    <string name="panic_step1_cta">કૉલ સમાપ્ત કરો</string>
+    <string name="panic_step1_done">કૉલ કાપ્યો ✓</string>
+    <string name="panic_step1_done_fallback">બેંક એપ પર જાઓ — કૉલથી દૂર રહો ✓</string>
+    <string name="panic_step2_title">પરિવારને કહો</string>
+    <string name="panic_step2_desc">એકલપણું જ ઠગનું હથિયાર છે. ઘરને કહો.</string>
+    <string name="panic_step2_cta">મમ્મી + પપ્પાને ચેતવો</string>
+    <string name="panic_step2_done">કહી દીધું ✓</string>
+    <string name="panic_step3_title">1930 ડાયલ</string>
+    <string name="panic_step3_desc">સાયબર હેલ્પલાઇન — દેશનું સ્કેમ નિયંત્રણ.</string>
+    <string name="panic_step3_cta">1930 ડાયલ કરો</string>
+    <string name="panic_sms_body">ડિજિટલ અરેસ્ટનો કૉલ આવ્યો છે — Chaukas પેનિક શીલ્ડ. પૈસા મોકલશો નહીં, મારી સાથે વાત કરો.</string>
+    <string name="panic_hold_hint">ઠગ કહે છે: “સફેદ બટન દબાવો.” એટલે — બંધ કરવા 2 સેકન્ડ દબાવી રાખો.</string>
+    <string name="weekly_title_voice">અઠવાડિયાનો હિસાબ.</string>
+    <string name="weekly_share_text">CHAUKAS · અઠવાડિયાનો હિસાબ — અઠવાડિયું %1$d\\nતપાસેલા SMS: %2$d · અટકાવેલા સ્કેમ: %3$d\\nસંભવિત નુકસાન (અટકાવેલું): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas શીલ્ડ રિપોર્ટ (આ અઠવાડિયે): %1$d સંદેશ તપાસાયા, %2$d સ્કેમ અટકાવ્યા, ₹%3$d માંગેલી રકમ અટકાવાઈ. સંદેશની વિગતો ક્યારેય શેર થતી નથી. — Chaukas એપ તરફથી</string>
+    <string name="dial_calm_desc">શાંત — ખોટી ચેતવણી સૌથી ઓછી</string>
+    <string name="dial_balanced_desc">કેલિબ્રેટેડ ડિફૉલ્ટ</string>
+    <string name="dial_tense_desc">સતર્ક — વધુ SUSPECT ચેતવણીઓ</string>
+    <string name="notif_action_dial1930">📞 1930 (સાયબર હેલ્પલાઇન)</string>
+    <string name="notif_action_family">👨‍👩‍👧 પરિવારને જણાવો</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas ચેતવણી: મને સ્કેમ સંદેશ (ડિજિટલ અરેસ્ટ/છેતરપિંડી) આવી શકે છે. મહેરબાની કરીને મને કૉલ કરો અને સતર્ક રહો. — Chaukas એપ તરફથી</string>
 </resources>

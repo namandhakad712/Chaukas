@@ -7,7 +7,7 @@
     <string name="onb_title_2">डिजिटल अरेस्ट घोटाले पकड़ता है</string>
     <string name="onb_body_2">असली भारतीय घोटाला पैटर्न पर प्रशिक्षित — नकली KYC, UPI collect जाल, पार्सल कस्टम्स, डिजिटल अरेस्ट, निवेश के लालच।</string>
     <string name="onb_title_3">हर भारतीय के लिए बना</string>
-    <string name="onb_body_3">9 भाषाएँ बोलता है। ऑफ़लाइन चलता है। बजट फ़ोन पर भी तेज़।</string>
+    <string name="onb_body_3">14 भाषाएँ बोलता है। ऑफ़लाइन चलता है। बजट फ़ोन पर भी तेज़।</string>
     <string name="onb_grant_access">नोटिफिकेशन एक्सेस दें</string>
     <string name="onb_skip">छोड़ें</string>
     <string name="onb_next">आगे</string>
@@ -96,4 +96,31 @@
     <string name="notif_channel_name">Scam Alerts</string>
     <string name="notif_channel_critical">Critical scam alert</string>
     <string name="notif_channel_transfer">Model download</string>
+
+    <!-- i18n v2.4.1 core-surface voice layer (panic / weekly / dial /
+         alert pills). Base + keys mirror values/strings.xml. -->
+    <string name="panic_voice_title">सब ठीक होगा.\\nबस 3 काम.</string>
+    <string name="panic_step1_title">कॉल काट दो</string>
+    <string name="panic_step1_desc">वीडियो कॉल बंद करें। पुलिस ऐसे नहीं आती।</string>
+    <string name="panic_step1_cta">कॉल काटें</string>
+    <string name="panic_step1_done">कॉल काट दी ✓</string>
+    <string name="panic_step1_done_fallback">बैंक ऐप पर जाएँ — कॉल से हट जाएँ ✓</string>
+    <string name="panic_step2_title">परिवार को बताओ</string>
+    <string name="panic_step2_desc">अकेलापन ही ठग का हथियार है। घर को बता दो।</string>
+    <string name="panic_step2_cta">मम्मी-पापा को चेतावनी</string>
+    <string name="panic_step2_done">बता दिया ✓</string>
+    <string name="panic_step3_title">1930 डायल</string>
+    <string name="panic_step3_desc">साइबर हेल्पलाइन — देश का घोटाला कंट्रोल।</string>
+    <string name="panic_step3_cta">1930 डायल करें</string>
+    <string name="panic_sms_body">डिजिटल अरेस्ट का कॉल आया है — Chaukas पैनिक शील्ड। पैसा मत भेजो, मेरे साथ बात करो।</string>
+    <string name="panic_hold_hint">ठग कहते हैं: “सफ़ेद बटन दबाओ।” इसलिए — बंद करने के लिए 2 सेकंड दबाकर रखें।</string>
+    <string name="weekly_title_voice">हफ़्ते का हिसाब.</string>
+    <string name="weekly_share_text">CHAUKAS · हफ़्ते का हिसाब — सप्ताह %1$d\\nजाँचे गए SMS: %2$d · रोके गए घोटाले: %3$d\\nसंभावित नुकसान (रोका गया): ₹%4$d</string>
+    <string name="family_share_report_text">Chaukas ढाल रिपोर्ट (इस हफ़्ते): %1$d संदेश जाँचे, %2$d घोटाले रोके, ₹%3$d की माँगी रकम रोकी गई। कोई संदेश-विषय कभी साझा नहीं होता। — Chaukas ऐप से</string>
+    <string name="dial_calm_desc">शांत फ़ोन — झूठी चेतावनी सबसे कम</string>
+    <string name="dial_balanced_desc">कैलिब्रेटेड डिफ़ॉल्ट</string>
+    <string name="dial_tense_desc">सतर्क — सबसे ज़्यादा SUSPECT चेतावनियाँ</string>
+    <string name="notif_action_dial1930">📞 1930 (साइबर हेल्पलाइन)</string>
+    <string name="notif_action_family">👨‍👩‍👧 परिवार को बताएँ</string>
+    <string name="notif_family_alert_text">⚠️ Chaukas चेतावनी: मुझे संभव घोटाले (डिजिटल अरेस्ट/धोखाधड़ी) के संदेश आ रहे हैं। कृपया मुझे कॉल करें और सतर्क रहें। — Chaukas ऐप द्वारा</string>
 </resources>

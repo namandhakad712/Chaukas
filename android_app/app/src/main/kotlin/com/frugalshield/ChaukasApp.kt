@@ -31,6 +31,27 @@ class ChaukasApp : Application() {
             private set
     }
 
+    // i18n: the AppCompatDelegate per-app-locale backport localizes ACTIVITY
+    // contexts; SERVICE / RECEIVER / application contexts (the scam-alert
+    // notifications, vernacular overlay, channel strings) resolve through
+    // THIS context. Below API 33 nothing else would localize them, so the
+    // stored tag is wrapped here. API 33+ is skipped — the platform
+    // LocaleManager localizes every context already and must stay authoritative.
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(wrapWithStoredLocale(base))
+    }
+
+    private fun wrapWithStoredLocale(base: Context): Context {
+        if (Build.VERSION.SDK_INT >= 33) return base
+        return runCatching {
+            val tag = com.frugalshield.online.KeyStoreHelper.languageTag(base)
+            if (tag.isBlank()) return base
+            val config = android.content.res.Configuration(base.resources.configuration)
+            config.setLocales(android.os.LocaleList.forLanguageTags(tag))
+            base.createConfigurationContext(config)
+        }.getOrDefault(base)
+    }
+
     override fun onCreate() {
         super.onCreate()
         instance = this

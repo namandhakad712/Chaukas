@@ -145,8 +145,11 @@ class VernacularAlertOverlay(private val context: Context) {
             .setCategory(androidx.core.app.NotificationCompat.CATEGORY_ALARM)
             .setAutoCancel(true)
             .apply { block?.let { addAction(0, "🚫 ${copy.action}", it) } }
-            .addAction(0, "📞 1930 (Cyber Helpline)", callHelpline)
-            .addAction(0, "👨‍👩‍👧 Family ko batayein", alertFamily)
+            // i18n: action pills are the panic surface's voice layer — they
+            // resolve in the app locale (res: notif_action_*; the per-app
+            // locale makes every context here speak the S03 choice)
+            .addAction(0, res.getString(R.string.notif_action_dial1930), callHelpline)
+            .addAction(0, res.getString(R.string.notif_action_family), alertFamily)
             .build()
         nm.notify(NOTIF_ID, notif)
     }
@@ -159,8 +162,8 @@ class VernacularAlertOverlay(private val context: Context) {
         const val EXTRA_BODY = "body"
         const val EXTRA_PKG = "pkg"
         const val EXTRA_ADDR = "addr"
-        const val FAMILY_ALERT_TEXT =
-            "⚠️ Chaukas Alert: I may be receiving scam messages (possible digital-arrest/fraud attempt). " +
-                "Please call me and stay alert. — drafted by Chaukas"
+        // i18n: the family alert SMS draft moved to res (notif_family_alert_text)
+        // so the drafted text speaks the app's chosen language — AlertActionReceiver
+        // reads it via context.getString (localized by the per-app locale wrap).
     }
 }
