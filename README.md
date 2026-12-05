@@ -1,3 +1,5 @@
+![Chaukas — offline scam shield](docs/launch.gif)
+
 <h1 align="center">चौकस · CHAUKAS</h1>
 
 <p align="center">

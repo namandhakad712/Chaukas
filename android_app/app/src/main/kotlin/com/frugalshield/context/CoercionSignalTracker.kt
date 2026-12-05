@@ -33,26 +33,51 @@ class CoercionSignalTracker(private val context: Context) {
         listenCallState()
     }
 
+    // v2.7 QA leak fix: keep the registered callback handles so the Guard can
+    // release them in onDestroy — a rebind used to leak a telephony listener
+    // (pinned to this service instance) on every destroy/reconnect cycle.
+    private var telephonyManager: TelephonyManager? = null
+    private var telephonyCallback: TelephonyCallback? = null
+    @Suppress("DEPRECATION") private var phoneStateListener: android.telephony.PhoneStateListener? = null
+
+    /** Idempotent release of the telephony listener; safe to call from onDestroy. */
+    fun unregister() {
+        try {
+            val tm = telephonyManager ?: return
+            telephonyCallback?.let { tm.unregisterTelephonyCallback(it) }
+            @Suppress("DEPRECATION")
+            phoneStateListener?.let { tm.listen(it, android.telephony.PhoneStateListener.LISTEN_NONE) }
+        } catch (t: Throwable) {
+            Log.w(TAG, "telephony unregister skipped", t)
+        } finally {
+            telephonyCallback = null
+            phoneStateListener = null
+            telephonyManager = null
+        }
+    }
+
     private fun listenCallState() {
         try {
             val tm = context.getSystemService(TelephonyManager::class.java) ?: return
+            telephonyManager = tm
             if (android.os.Build.VERSION.SDK_INT >= 31) {
-                tm.registerTelephonyCallback(
-                    context.mainExecutor,
-                    object : TelephonyCallback(), TelephonyCallback.CallStateListener {
-                        override fun onCallStateChanged(state: Int) {
-                            activeCall.set(state != TelephonyManager.CALL_STATE_IDLE)
-                        }
+                val cb = object : TelephonyCallback(), TelephonyCallback.CallStateListener {
+                    override fun onCallStateChanged(state: Int) {
+                        activeCall.set(state != TelephonyManager.CALL_STATE_IDLE)
                     }
-                )
+                }
+                telephonyCallback = cb
+                tm.registerTelephonyCallback(context.mainExecutor, cb)
             } else {
                 @Suppress("DEPRECATION")
-                tm.listen(object : android.telephony.PhoneStateListener() {
+                val l = object : android.telephony.PhoneStateListener() {
                     @Deprecated("deprecated in API 31")
                     override fun onCallStateChanged(state: Int, phoneNumber: String?) {
                         activeCall.set(state != TelephonyManager.CALL_STATE_IDLE)
                     }
-                }, android.telephony.PhoneStateListener.LISTEN_CALL_STATE)
+                }
+                phoneStateListener = l
+                tm.listen(l, android.telephony.PhoneStateListener.LISTEN_CALL_STATE)
                 activeCall.set(tm.callState != TelephonyManager.CALL_STATE_IDLE)
             }
         } catch (t: Throwable) {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frugalshield.qa.QaThreadSafetyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:52:55" hostname="c-6b141e17-1463cd94-b31e55918e67" time="66.935">
+  <properties/>
+  <testcase name="concurrent_stage1_pure_classification_is_deterministic" classname="com.frugalshield.qa.QaThreadSafetyTest" time="15.232"/>
+  <testcase name="concurrent_store_ops_8x500_no_throw_and_bounded" classname="com.frugalshield.qa.QaThreadSafetyTest" time="47.552"/>
+  <testcase name="concurrent_shieldstore_stats_no_throw_and_honest_bounds" classname="com.frugalshield.qa.QaThreadSafetyTest" time="4.151"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

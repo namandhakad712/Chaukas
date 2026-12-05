@@ -27,6 +27,19 @@ class ChaukasApp : Application() {
         // "scam_alerts"; the quiet variant honors notifAlarm=false.
         const val CHANNEL_ALERTS = "scam_alerts"
         const val CHANNEL_ALERTS_SILENT = "scam_alerts_quiet"
+
+        /**
+         * SCAM alert vibration — LONG-SHORT-LONG (owner brief: haptic-grade
+         * pattern for the scam_alerts channel). Off/on ms pairs: 480ms pulse,
+         * 160ms gap, 120ms pulse, 160ms gap, 480ms pulse — distinct from the
+         * system's default ticker, recognisable palm-in-pocket. The quiet
+         * variant stays vibration-free. On minSdk 29 the CHANNEL owns this
+         * pattern (per-notification setVibrate is ignored on O+); it is also
+         * mirrored on the posted notification (VernacularAlertOverlay) as
+         * belt-and-braces.
+         */
+        val SCAM_VIBRATION_PATTERN = longArrayOf(0, 480, 160, 120, 160, 480)
+
         lateinit var instance: Application
             private set
 
@@ -83,8 +96,10 @@ class ChaukasApp : Application() {
         CoroutineScope(Dispatchers.IO).launch { ModelTransfer.restore(this@ChaukasApp) }
         // SPEC-v2.3 §1: SHIELD HEARTBEAT — 6h vitals worker (schedule only
         // after onboarding; the worker itself touches no lateinit state)
-        if (getSharedPreferences("frugalshield", MODE_PRIVATE)
-                .getBoolean("onboarding_done", false)
+        // v2.7 perf: ONE prefs handle for the whole boot path (no repeated
+        // getSharedPreferences lookups during cold start).
+        val bootPrefs = getSharedPreferences("frugalshield", MODE_PRIVATE)
+        if (bootPrefs.getBoolean("onboarding_done", false)
         ) {
             CoroutineScope(Dispatchers.IO).launch {
                 runCatching {
@@ -94,8 +109,10 @@ class ChaukasApp : Application() {
             }
         }
         // 6h backoff auto-check on IO; failure is logged and swallowed
-        if (UpdateManager.shouldAutoCheck(this)) {
-            CoroutineScope(Dispatchers.IO).launch {
+        // v2.7 perf: the shouldAutoCheck prefs read moved off the main boot
+        // path into the IO coroutine — boot never touches update-check state.
+        CoroutineScope(Dispatchers.IO).launch {
+            if (UpdateManager.shouldAutoCheck(this@ChaukasApp)) {
                 runCatching { UpdateManager.refresh(this@ChaukasApp) }
                     .onFailure { Log.w(TAG, "auto update-check failed: ${it.javaClass.simpleName}") }
             }
@@ -112,6 +129,9 @@ class ChaukasApp : Application() {
                 NotificationChannel(CHANNEL_ALERTS, "Scam Alerts", NotificationManager.IMPORTANCE_HIGH).apply {
                     description = getString(R.string.notif_channel_desc)
                     enableVibration(true)
+                    // owner brief: haptic-grade SCAM pattern (long-short-long);
+                    // importance untouched — only the vibration shape changes
+                    vibrationPattern = SCAM_VIBRATION_PATTERN
                 })
             nm.createNotificationChannel(
                 NotificationChannel(CHANNEL_ALERTS_SILENT, "Scam Alerts (quiet)", NotificationManager.IMPORTANCE_HIGH).apply {

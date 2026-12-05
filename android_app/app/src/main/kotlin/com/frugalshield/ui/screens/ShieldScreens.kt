@@ -18,12 +18,17 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.provider.Settings
 import android.telecom.TelecomManager
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -50,6 +55,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,6 +66,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
@@ -70,6 +77,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.app.ActivityCompat
 import com.frugalshield.context.RecentActivityStore
 import com.frugalshield.context.ShieldStore
 import com.frugalshield.context.TrustedSenderStore
@@ -355,6 +363,23 @@ private fun splitHeadline(sentence: String): Pair<String, String> {
 
 // ---------- real Android actions (all try/catch-guarded) ----------
 
+/** v2.7 perf: true when the system allows animation — the OS "remove
+ *  animations" switch (or developer zero-scale) freezes every spring here. */
+@Composable
+private fun rememberAnimEnabled(): Boolean {
+    val ctx = LocalContext.current
+    return remember {
+        Settings.Global.getFloat(
+            ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f,
+        ) > 0f
+    }
+}
+
+/** v2.7 perf: one medium spring spec for the whole file — damping 0.8f
+ *  (gentle, no bouncy overshoot), medium stiffness; "design medium". */
+private val RevealSpec = spring<Float>(dampingRatio = 0.8f, stiffness = Spring.StiffnessMedium)
+private val RevealColorSpec = spring<Color>(dampingRatio = 0.8f, stiffness = Spring.StiffnessMedium)
+
 /** BLOCK & REPORT — opens the dialer on 1930 (cyber helpline). Returns true if fired. */
 private fun dial1930(ctx: Context): Boolean = try {
     ctx.startActivity(
@@ -367,8 +392,7 @@ private fun dial1930(ctx: Context): Boolean = try {
 }
 
 /** Prefilled SMS to the family contact (blank number → chooser; user picks). */
-private fun sendFamilySms(ctx: Context, body: String): Boolean = try {
-    val number = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+private fun sendFamilySms(ctx: Context, body: String): Boolean = try {    val number = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
         .getString("family_contact", "")?.trim().orEmpty()
     val sms = Intent(Intent.ACTION_SENDTO, Uri.parse(if (number.isEmpty()) "smsto:" else "smsto:$number"))
         .putExtra("sms_body", body)
@@ -387,6 +411,41 @@ private fun tryEndCall(ctx: Context): Boolean = try {
     granted && tm != null && tm.endCall()
 } catch (_: Throwable) {
     false
+}
+
+// v2.7 perf: single-tap permission affordances from Home (bilingual rows).
+// No NEW permission surface: the listener deep-link already exists in
+// Settings, and POST_NOTIFICATIONS is the same platform dialog the app
+// already requests at boot — fired only ON TAP (nag-once law, never a
+// prompt loop).
+
+/** Home single-tap → the system notification-listener access screen. */
+internal fun openListenerSettings(ctx: Context) {
+    try {
+        ctx.startActivity(
+            Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    } catch (_: Exception) {
+    }
+}
+
+/**
+ * Home single-tap → POST_NOTIFICATIONS prompt (API 33+, activity context
+ * only). Returns false when it cannot fire (no activity / pre-33) so the
+ * caller falls back to routing into Settings.
+ */
+internal fun requestPostNotif(ctx: Context): Boolean {
+    if (android.os.Build.VERSION.SDK_INT < 33) return false
+    val act = ctx as? android.app.Activity ?: return false
+    return try {
+        ActivityCompat.requestPermissions(
+            act, arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 4001,
+        )
+        true
+    } catch (_: Throwable) {
+        false
+    }
 }
 
 // ------------------------------------------------------------------
@@ -411,8 +470,20 @@ private fun PulseDot(color: Color, dotSize: Int = 4) {
  *  Note: the caller supplies the 20dp column padding + 8dp row gaps. */
 @Composable
 private fun MessageRow(m: RowMsg, live: Boolean = false, onOpen: () -> Unit) {
+    // v2.7 perf: medium entrance (fade + 12dp rise) on a single spring —
+    // rows settling into the stream, not a showcase. Frozen when the system
+    // "remove animations" switch is on.
+    val animOk = rememberAnimEnabled()
+    val appear = remember(animOk) { Animatable(if (animOk) 0f else 1f) }
+    LaunchedEffect(animOk) {
+        if (animOk) appear.animateTo(1f, RevealSpec) else appear.snapTo(1f)
+    }
     Column(
         Modifier.fillMaxWidth()
+            .graphicsLayer {
+                alpha = appear.value
+                translationY = (1f - appear.value) * 12.dp.toPx()
+            }
             .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surface)
             .border(
@@ -462,16 +533,27 @@ private fun MessageRow(m: RowMsg, live: Boolean = false, onOpen: () -> Unit) {
     }
 }
 
-/** Kit FilterRow — h-7 rounded-full segs; selected inverted chip. */
+/** Kit FilterRow — h-7 rounded-full segs; selected inverted chip.
+ *  v2.7 perf: chip ink animates on the same medium spring instead of an
+ *  instant color swap (a quiet verdict-reveal grammar across the app). */
 @Composable
 private fun FilterRow(labels: List<String>, value: String, onChange: (String) -> Unit) {
+    val animOk = rememberAnimEnabled()
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         labels.forEach { f ->
             val on = f == value
+            val chipBg = if (animOk) {
+                animateColorAsState(
+                    if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+                    animationSpec = RevealColorSpec, label = "filterChip",
+                ).value
+            } else {
+                if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
+            }
             Box(
                 Modifier.height(28.dp)
                     .clip(RoundedCornerShape(999.dp))
-                    .background(if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface)
+                    .background(chipBg)
                     .then(if (!on) Modifier.border(1.dp, Chrome.line, RoundedCornerShape(999.dp)) else Modifier)
                     .clickable { onChange(f) }
                     .padding(horizontal = 12.dp),
@@ -508,10 +590,17 @@ private fun StatTile(k: String, v: String, modifier: Modifier = Modifier) {
 @Composable
 fun HomeScreen(go: (String) -> Unit) {
     val ctx = LocalContext.current
+    // v2.7 perf: resume tick re-queries grants the moment the user returns
+    // from system settings — the "SHIELD BAND HAI" row flips without waiting
+    // for the next 10s tick.
+    val resumeTick = onResumeTick()
     // re-read the real ledger + counters on a 10s tick (keeps NOW / LIVE honest)
     var tick by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) { while (true) { delay(10_000); tick++ } }
     val now = remember(tick) { System.currentTimeMillis() }
+    // v2.7 perf (ready-to-use state): Home renders instantly from the cached
+    // ledger — every read below is prefs/file-backed, nothing blocks on
+    // network or the ML engine before first frame.
     val entries = remember(tick) {
         RecentActivityStore.readAll(ctx).sortedByDescending { it.timestampMs }
     }
@@ -528,79 +617,133 @@ fun HomeScreen(go: (String) -> Unit) {
     // risk index — real math: blocked/scanned ratio 0..99; "--" until first scan
     val safeIndex = if (scanned == 0) "--" else (((blocked * 100) / scanned).coerceIn(0, 99)).toString()
 
-    val liveRow = liveScam?.let { e ->
+    // v2.7 perf: system-state reads memoised once per tick/resume (they used
+    // to re-run on EVERY recomposition: Secure-settings string, crash-file
+    // list, listener query, prefs, prefs, prefs).
+    val alertsOn = remember(tick, resumeTick) {
+        androidx.core.content.ContextCompat.checkSelfPermission(
+            ctx, android.Manifest.permission.POST_NOTIFICATIONS
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED || android.os.Build.VERSION.SDK_INT < 33
+    }
+    val unreadCrashes = remember(tick, resumeTick) { com.frugalshield.sys.CrashLog.unreadCount(ctx) }
+    val granted = remember(tick, resumeTick) { ShieldStore.listenerGranted(ctx) }
+    val hbAgeH = remember(tick, resumeTick) {
+        val hb = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+            .getLong("heartbeat_last_ok", 0L)
+        if (hb == 0L) -1L else (System.currentTimeMillis() - hb) / 3_600_000L
+    }
+    // QA re-audit P2-12: the kit showcase fires REAL intents from inside the
+    // production stream — the user can now turn the corpus off (Settings).
+    // v2.7 perf: prefs read memoised (was per recomposition).
+    val demoOn = remember(tick, resumeTick) {
+        ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+            .getBoolean("show_demo_corpus", true)
+    }
+
+    val liveRow = remember(tick, liveScam) { liveScam?.let { e ->
         RowMsg(
             e.category, "${e.source} · ${relTime(e.timestampMs, now)}",
             RiskLevel.CRITICAL, "NOW", "entry/${android.net.Uri.encode(serializeEntry(e))}",
         )
-    }
-    val realRows = entries.take(5).map { e ->
+    } }
+    val realRows = remember(tick, entries, now) { entries.take(5).map { e ->
         RowMsg(
             e.category, "${e.source} · ${relTime(e.timestampMs, now)}",
             if (e.isScam) RiskLevel.CRITICAL else RiskLevel.SAFE,
             clockTime(e.timestampMs), "entry/${android.net.Uri.encode(serializeEntry(e))}",
         )
+    } }
+
+    // QA round-3 P2: a prefs write inside composition on every
+    // recomposition — side effects belong in an effect
+    LaunchedEffect(alertsOn, granted) {
+        if (alertsOn && granted &&
+            com.frugalshield.context.ShieldStore.batteryExempt(ctx)
+        ) {
+            com.frugalshield.sys.ShieldHeartbeat.stampOk(ctx)
+        }
     }
-    val stream = buildList {
-        // v2.2.0 — the ledger doubles as the system status surface:
-        // crash ledger surfacing (QA 4.3) + POST_NOTIFICATIONS honesty chip (QA 1.1)
-        val alertsOn = remember(tick) {
-            androidx.core.content.ContextCompat.checkSelfPermission(
-                ctx, android.Manifest.permission.POST_NOTIFICATIONS
-            ) == android.content.pm.PackageManager.PERMISSION_GRANTED || android.os.Build.VERSION.SDK_INT < 33
-        }
-        val unreadCrashes = remember(tick) { com.frugalshield.sys.CrashLog.unreadCount(ctx) }
-        // SPEC-v2.3 §1: passive heartbeat — a healthy Home visit stamps vitals;
-        // a stale last_ok (>7h) is surfaced honestly (amber→red region)
-        val hbAgeH = remember(tick) {
-            val hb = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
-                .getLong("heartbeat_last_ok", 0L)
-            if (hb == 0L) -1L else (System.currentTimeMillis() - hb) / 3_600_000L
-        }
-        // QA round-3 P2: a prefs write inside composition on every
-        // recomposition — side effects belong in an effect
-        androidx.compose.runtime.LaunchedEffect(alertsOn) {
-            if (alertsOn && com.frugalshield.context.ShieldStore.listenerGranted(ctx) &&
-                com.frugalshield.context.ShieldStore.batteryExempt(ctx)
-            ) {
-                com.frugalshield.sys.ShieldHeartbeat.stampOk(ctx)
+
+    // v2.7 perf: the stream list is rebuilt only when an input changes — it
+    // used to be re-allocated on every recomposition, including filter taps.
+    val stream = remember(liveRow, realRows, alertsOn, unreadCrashes, granted, hbAgeH) {
+        buildList {
+            // v2.2.0 — the ledger doubles as the system status surface:
+            // crash ledger surfacing (QA 4.3) + POST_NOTIFICATIONS honesty chip (QA 1.1)
+            if (unreadCrashes > 0) add(
+                RowMsg("CRASH LEDGER · $unreadCrashes NEW", "debug bench — review or send", RiskLevel.SUSPECT, "SYS", "debug")
+            )
+            if (!alertsOn) add(
+                // v2.7 perf: bilingual single-tap affordance (EN + हिन्दी) —
+                // taps request the SAME POST_NOTIFICATIONS prompt the app
+                // already uses; once per open, never a nag loop.
+                RowMsg(
+                    "ALERTS OFF · अलर्ट बंद",
+                    "Scam alerts dark — tap to grant notifications. / स्कैम अलर्ट बंद — सूचनाएँ चालू करने के लिए टैप करें →",
+                    RiskLevel.SUSPECT, "SYS", "sys/alerts",
+                )
+            )
+            // UX-REVIEW-v2.5 MUST-1: no listener = the shield catches NOTHING.
+            // The green VERIFIED row used to print over a disarmed shield — a
+            // first-timer reads calm green and believes they are protected.
+            if (!granted) add(
+                RowMsg(
+                    "ENABLE SHIELD · शील्ड चालू करें",
+                    "Notification access off — nothing is caught right now. One tap to fix. / सूचना एक्सेस बंद — अभी कुछ पकड़ा नहीं जा रहा. ठीक करने के लिए टैप करें →",
+                    RiskLevel.CRITICAL, "SYS", "sys/listener",
+                )
+            ) else when {
+                hbAgeH < 0L -> add(
+                    RowMsg("HEARTBEAT · NO DATA YET", "6h vitals worker arms after onboarding", RiskLevel.SAFE, "SYS", "more")
+                )
+                hbAgeH >= 7L -> add(
+                    RowMsg("SHIELD STATUS UNKNOWN · ${hbAgeH}H", "vitals check lost — OEM kill? open SHIELD STATUS", RiskLevel.SUSPECT, "SYS", "more")
+                )
+                else -> add(
+                    RowMsg("HEARTBEAT · VERIFIED ${hbAgeH}H AGO", "all vitals green — 6h worker on watch", RiskLevel.SAFE, "SYS", "more")
+                )
             }
+            // v2.7.0 — MESSAGES affordance (owner brief: "view like a simple
+            // messaging app"): one SYS-styled row beside the ENABLE SHIELD set
+            // → the chat-style verdict ledger. Same RowMsg styling as above.
+            add(
+                RowMsg(
+                    "MESSAGES · संदेश",
+                    "Every scan as a chat bubble — colour + risk %. / हर scan एक chat bubble में — रंग + रिस्क % →",
+                    RiskLevel.SAFE, "SYS", "messages",
+                )
+            )
+            if (liveRow != null) add(liveRow)
+            realRows.forEach { if (liveRow == null || it.route != liveRow.route) add(it) }
         }
-        if (unreadCrashes > 0) add(
-            RowMsg("CRASH LEDGER · $unreadCrashes NEW", "debug bench — review or send", RiskLevel.SUSPECT, "SYS", "debug")
-        )
-        if (!alertsOn) add(
-            RowMsg("ALERTS OFF", "POST_NOTIFICATIONS denied — alert path dark. GRANT in settings", RiskLevel.SUSPECT, "SYS", "more")
-        )
-        // UX-REVIEW-v2.5 MUST-1: no listener = the shield catches NOTHING.
-        // The green VERIFIED row used to print over a disarmed shield — a
-        // first-timer reads calm green and believes they are protected.
-        if (!com.frugalshield.context.ShieldStore.listenerGranted(ctx)) add(
-            RowMsg(
-                "SHIELD BAND HAI",
-                "listener ki permission nahi — abhi kuch pakda nahi ja raha. THEEK KARNE KE LIYE TAP →",
-                RiskLevel.CRITICAL, "SYS", "more",
-            )
-        ) else when {
-            hbAgeH < 0L -> add(
-                RowMsg("HEARTBEAT · NO DATA YET", "6h vitals worker arms after onboarding", RiskLevel.SAFE, "SYS", "more")
-            )
-            hbAgeH >= 7L -> add(
-                RowMsg("SHIELD STATUS UNKNOWN · ${hbAgeH}H", "vitals check lost — OEM kill? open SHIELD STATUS", RiskLevel.SUSPECT, "SYS", "more")
-            )
-            else -> add(
-                RowMsg("HEARTBEAT · VERIFIED ${hbAgeH}H AGO", "all vitals green — 6h worker on watch", RiskLevel.SAFE, "SYS", "more")
-            )
-        }
-        if (liveRow != null) add(liveRow)
-        realRows.forEach { if (liveRow == null || it.route != liveRow.route) add(it) }
     }
-    val streamShown = stream.filter { passes(filter, it.level) }
-    // QA re-audit P2-12: the kit showcase fires REAL intents from inside the
-    // production stream — the user can now turn the corpus off (Settings)
-    val demoOn = ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
-        .getBoolean("show_demo_corpus", true)
-    val demoShown = if (demoOn) HOME_MSGS.filter { passes(filter, it.level) } else emptyList()
+    // v2.7 perf: filter projection is derived state — recomputes only when
+    // the filter flips or the stream changes, never on unrelated recomposition.
+    val streamShown by remember(stream) { derivedStateOf { stream.filter { passes(filter, it.level) } } }
+    val demoShown = remember(demoOn, filter) { if (demoOn) HOME_MSGS.filter { passes(filter, it.level) } else emptyList() }
+
+    // v2.7 perf: single-tap affordance — sys/* rows act in place instead of
+    // the old two-hop (row → Settings → grant).
+    val openHomeRow: (RowMsg) -> Unit = { m ->
+        when (m.route) {
+            "sys/listener" -> openListenerSettings(ctx)
+            "sys/alerts" -> if (!requestPostNotif(ctx)) go("more")
+            else -> go(m.route)
+        }
+    }
+    // v2.7 perf: verdict reveal — shield/threat ink cross-fades on the same
+    // medium spring; frozen entirely when the system removes animations.
+    val animOk = rememberAnimEnabled()
+    val sig = if (threat) Signals.dan else Signals.safe
+    val sigReveal = if (animOk) {
+        animateColorAsState(sig, animationSpec = RevealColorSpec, label = "shieldSig").value
+    } else sig
+    val riskInk = if (animOk) {
+        animateColorAsState(
+            if (threat) Signals.dan else MaterialTheme.colorScheme.onBackground,
+            animationSpec = RevealColorSpec, label = "riskInk",
+        ).value
+    } else if (threat) Signals.dan else MaterialTheme.colorScheme.onBackground
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         StatusBar(threat = threat)
@@ -615,19 +758,18 @@ fun HomeScreen(go: (String) -> Unit) {
             // Serif has no Devanagari glyphs, so the चौकस lockup lives on Splash
             // only (which uses the Noto Devanagari family, law §2.5)
             Text("Chaukas", style = Serif.Display(24, MaterialTheme.colorScheme.onBackground))
-            val sig = if (threat) Signals.dan else Signals.safe
             Row(
                 // MUST-3: the THREAT chip was a dead status light — now it is
                 // the fastest door to panic from ANY screen state
                 Modifier.clip(RoundedCornerShape(999.dp))
-                    .border(1.dp, sig.copy(alpha = 0.5f), RoundedCornerShape(999.dp))
+                    .border(1.dp, sigReveal.copy(alpha = 0.5f), RoundedCornerShape(999.dp))
                     .clickable(enabled = threat) { go("panic") }
                     .padding(horizontal = 10.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                PulseDot(sig, 6)
-                MonoText(if (threat) "THREAT ACTIVE → PANIC" else "SHIELD UP", size = 8, tracking = 0.16f, color = sig)
+                PulseDot(sigReveal, 6)
+                MonoText(if (threat) "THREAT ACTIVE → PANIC" else "SHIELD UP", size = 8, tracking = 0.16f, color = sigReveal)
             }
         }
 
@@ -694,10 +836,7 @@ fun HomeScreen(go: (String) -> Unit) {
                 // threat just tints it red (never an invented constant)
                 Text(
                     safeIndex,
-                    style = Serif.Display(
-                        30,
-                        if (threat) Signals.dan else MaterialTheme.colorScheme.onBackground,
-                    ),
+                    style = Serif.Display(30, riskInk),
                     modifier = Modifier.padding(top = 4.dp),
                 )
                 MonoText(
@@ -726,7 +865,7 @@ fun HomeScreen(go: (String) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             streamShown.forEach { m ->
-                MessageRow(m, live = liveRow != null && m.route == liveRow.route) { go(m.route) }
+                MessageRow(m, live = liveRow != null && m.route == liveRow.route) { openHomeRow(m) }
             }
             if (streamShown.isEmpty()) {
                 MonoText(
@@ -999,13 +1138,16 @@ fun VerdictDemoScreen(verdictId: String, go: (String) -> Unit) {
     val safe = v.level == RiskLevel.SAFE
 
     // rule trace — kit ├/└ lines with padEnd alignment
-    val termLines = buildList {
-        add(v.verdict)
-        v.rules.forEachIndexed { i, r ->
-            val branch = if (i == v.rules.lastIndex) "└" else "├"
-            add("$branch ${r.first.padEnd(26)} ${r.second}")
+    // v2.7 perf: trace built once per verdict (was rebuilt every recomposition)
+    val termLines = remember(v) {
+        buildList {
+            add(v.verdict)
+            v.rules.forEachIndexed { i, r ->
+                val branch = if (i == v.rules.lastIndex) "└" else "├"
+                add("$branch ${r.first.padEnd(26)} ${r.second}")
+            }
+            add(v.model)
         }
-        add(v.model)
     }
 
     VerdictLayout(
@@ -1084,16 +1226,21 @@ fun VerdictEntryScreen(entryJson: String, go: (String) -> Unit) {
 
     // QA re-audit blocker-2: provenance is printed AS STORED — a rules-only
     // fail-safe verdict or a cloud verdict must never wear the int4 badge
-    val rulePairs = buildList {
-        add("SOURCE" to e.source)
-        add("CATEGORY" to e.category)
-        if (showModel) add("MODEL" to e.source)
+    // v2.7 perf: provenance trace remembered per entry (was per recomposition)
+    val rulePairs = remember(e) {
+        buildList {
+            add("SOURCE" to e.source)
+            add("CATEGORY" to e.category)
+            if (showModel) add("MODEL" to e.source)
+        }
     }
-    val termLines = buildList {
-        add(if (e.isScam) "VERDICT: SCAM" else "VERDICT: SAFE")
-        rulePairs.forEachIndexed { i, r ->
-            val branch = if (i == rulePairs.lastIndex) "└" else "├"
-            add("$branch ${r.first.padEnd(26)} ${r.second}")
+    val termLines = remember(e, rulePairs) {
+        buildList {
+            add(if (e.isScam) "VERDICT: SCAM" else "VERDICT: SAFE")
+            rulePairs.forEachIndexed { i, r ->
+                val branch = if (i == rulePairs.lastIndex) "└" else "├"
+                add("$branch ${r.first.padEnd(26)} ${r.second}")
+            }
         }
     }
 

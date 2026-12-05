@@ -1,0 +1,1715 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.5.2" type="incidents">
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="This folder configuration (`v26`) is unnecessary; `minSdkVersion` is 29. Merge all the resources in this folder into `mipmap-anydpi`.">
+        <fix-data file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-anydpi-v26" folderName="mipmap-anydpi" requiresApi="29"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-anydpi-v26"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="85"
+            column="35"
+            startOffset="5104"
+            endLine="85"
+            endColumn="369"
+            endOffset="5438"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="91"
+            column="39"
+            startOffset="6240"
+            endLine="91"
+            endColumn="250"
+            endOffset="6451"/>
+    </incident>
+
+    <incident
+        id="PluralsCandidate"
+        severity="warning"
+        message="Formatting %d followed by words (&quot;alerts&quot;): This should probably be a plural rather than a string">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="138"
+            column="5"
+            startOffset="9699"
+            endLine="138"
+            endColumn="227"
+            endOffset="9921"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-as/strings.xml"
+            line="72"
+            column="35"
+            startOffset="5016"
+            endLine="72"
+            endColumn="396"
+            endOffset="5377"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-as/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6113"
+            endLine="78"
+            endColumn="243"
+            endOffset="6317"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-bn/strings.xml"
+            line="72"
+            column="35"
+            startOffset="5049"
+            endLine="72"
+            endColumn="345"
+            endOffset="5359"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-bn/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6119"
+            endLine="78"
+            endColumn="239"
+            endOffset="6319"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-gu/strings.xml"
+            line="72"
+            column="35"
+            startOffset="4982"
+            endLine="72"
+            endColumn="320"
+            endOffset="5267"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-gu/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6014"
+            endLine="78"
+            endColumn="235"
+            endOffset="6210"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-hi/strings.xml"
+            line="72"
+            column="35"
+            startOffset="4937"
+            endLine="72"
+            endColumn="336"
+            endOffset="5238"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-hi/strings.xml"
+            line="78"
+            column="39"
+            startOffset="5997"
+            endLine="78"
+            endColumn="233"
+            endOffset="6191"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-kn/strings.xml"
+            line="72"
+            column="35"
+            startOffset="5240"
+            endLine="72"
+            endColumn="393"
+            endOffset="5598"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-kn/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6422"
+            endLine="78"
+            endColumn="259"
+            endOffset="6642"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ml/strings.xml"
+            line="72"
+            column="35"
+            startOffset="5371"
+            endLine="72"
+            endColumn="393"
+            endOffset="5729"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ml/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6576"
+            endLine="78"
+            endColumn="261"
+            endOffset="6798"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-mr/strings.xml"
+            line="72"
+            column="35"
+            startOffset="4958"
+            endLine="72"
+            endColumn="323"
+            endOffset="5246"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-mr/strings.xml"
+            line="78"
+            column="39"
+            startOffset="5970"
+            endLine="78"
+            endColumn="235"
+            endOffset="6166"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ne/strings.xml"
+            line="72"
+            column="35"
+            startOffset="5007"
+            endLine="72"
+            endColumn="369"
+            endOffset="5341"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ne/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6100"
+            endLine="78"
+            endColumn="240"
+            endOffset="6301"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-or/strings.xml"
+            line="72"
+            column="35"
+            startOffset="5064"
+            endLine="72"
+            endColumn="398"
+            endOffset="5427"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-or/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6171"
+            endLine="78"
+            endColumn="246"
+            endOffset="6378"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-pa/strings.xml"
+            line="72"
+            column="35"
+            startOffset="4918"
+            endLine="72"
+            endColumn="395"
+            endOffset="5278"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-pa/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6038"
+            endLine="78"
+            endColumn="231"
+            endOffset="6230"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ta/strings.xml"
+            line="72"
+            column="35"
+            startOffset="5391"
+            endLine="72"
+            endColumn="411"
+            endOffset="5767"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ta/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6605"
+            endLine="78"
+            endColumn="278"
+            endOffset="6844"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-te/strings.xml"
+            line="72"
+            column="35"
+            startOffset="5259"
+            endLine="72"
+            endColumn="368"
+            endOffset="5592"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <fix-replace
+            description="Replace with –"
+            oldString="-"
+            replacement="–"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-te/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6416"
+            endLine="78"
+            endColumn="255"
+            endOffset="6632"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ur/strings.xml"
+            line="72"
+            column="35"
+            startOffset="4933"
+            endLine="72"
+            endColumn="373"
+            endOffset="5271"/>
+    </incident>
+
+    <incident
+        id="TypographyDashes"
+        severity="warning"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ur/strings.xml"
+            line="78"
+            column="39"
+            startOffset="6015"
+            endLine="78"
+            endColumn="235"
+            endOffset="6211"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; SDK_INT is always >= 29">
+        <fix-data conditional="true"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ChaukasApp.kt"
+            line="127"
+            column="13"
+            startOffset="6272"
+            endLine="127"
+            endColumn="51"
+            endOffset="6310"/>
+    </incident>
+
+    <incident
+        id="ApplySharedPref"
+        severity="warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background">
+        <fix-replace
+            description="Replace commit() with apply()"
+            oldPattern="(commit)\s*\("
+            replacement="apply"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ChaukasApp.kt"
+            line="168"
+            column="60"
+            startOffset="8529"
+            endLine="168"
+            endColumn="68"
+            endOffset="8537"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields; this is a memory leak">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/context/ShieldStore.kt"
+            line="51"
+            column="5"
+            startOffset="2214"
+            endLine="51"
+            endColumn="41"
+            endOffset="2250"/>
+    </incident>
+
+    <incident
+        id="StaticFieldLeak"
+        severity="warning"
+        message="Do not place Android context classes in static fields (static reference to `ShieldStore` which has field `appCtx` pointing to `Context`); this is a memory leak">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/context/ShieldStore.kt"
+            line="24"
+            column="1"
+            startOffset="998"
+            endLine="180"
+            endColumn="2"
+            endOffset="7977"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; SDK_INT is always >= 29">
+        <fix-data conditional="true"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/sys/ShieldHeartbeat.kt"
+            line="59"
+            column="13"
+            startOffset="2531"
+            endLine="59"
+            endColumn="40"
+            endOffset="2558"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; SDK_INT is always >= 29">
+        <fix-data conditional="true"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/sys/ShieldHeartbeat.kt"
+            line="167"
+            column="13"
+            startOffset="7420"
+            endLine="167"
+            endColumn="40"
+            endOffset="7447"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; SDK_INT is never &lt; 29">
+        <fix-data conditional="false"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/Haptics.kt"
+            line="58"
+            column="17"
+            startOffset="2732"
+            endLine="58"
+            endColumn="43"
+            endOffset="2758"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/MessagesScreen.kt"
+                startOffset="11618"
+                endOffset="11632"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/MessagesScreen.kt"
+            line="243"
+            column="28"
+            startOffset="11618"
+            endLine="243"
+            endColumn="42"
+            endOffset="11632"/>
+    </incident>
+
+    <incident
+        id="ModifierParameter"
+        severity="warning"
+        message="Modifier parameter should be the first optional parameter">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/kit/Atoms.kt"
+            line="341"
+            column="43"
+            startOffset="14563"
+            endLine="341"
+            endColumn="51"
+            endOffset="14571"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/DebugScreen.kt"
+                startOffset="2613"
+                endOffset="2627"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/DebugScreen.kt"
+            line="61"
+            column="28"
+            startOffset="2613"
+            endLine="61"
+            endColumn="42"
+            endOffset="2627"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/InboxScreen.kt"
+                startOffset="1424"
+                endOffset="1438"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/InboxScreen.kt"
+            line="35"
+            column="28"
+            startOffset="1424"
+            endLine="35"
+            endColumn="42"
+            endOffset="1438"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+                startOffset="5403"
+                endOffset="5417"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+            line="129"
+            column="28"
+            startOffset="5403"
+            endLine="129"
+            endColumn="42"
+            endOffset="5417"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+                startOffset="26449"
+                endOffset="26463"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+            line="622"
+            column="29"
+            startOffset="26449"
+            endLine="622"
+            endColumn="43"
+            endOffset="26463"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+                startOffset="34601"
+                endOffset="34615"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+            line="797"
+            column="93"
+            startOffset="34601"
+            endLine="797"
+            endColumn="107"
+            endOffset="34615"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+                startOffset="37704"
+                endOffset="37718"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+            line="851"
+            column="90"
+            startOffset="37704"
+            endLine="851"
+            endColumn="104"
+            endOffset="37718"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+                startOffset="46300"
+                endOffset="46314"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+            line="1009"
+            column="32"
+            startOffset="46300"
+            endLine="1009"
+            endColumn="46"
+            endOffset="46314"/>
+    </incident>
+
+    <incident
+        id="ComposableNaming"
+        severity="warning"
+        message="Composable functions that return Unit should start with an uppercase letter">
+        <fix-replace
+            description="Change to ScrimToBackground"
+            robot="true"
+            independent="true"
+            oldString="scrimToBackground"
+            replacement="ScrimToBackground"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/SetupScreens.kt"
+            line="164"
+            column="22"
+            startOffset="6850"
+            endLine="164"
+            endColumn="39"
+            endOffset="6867"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/ShieldScreens.kt"
+                startOffset="24462"
+                endOffset="24476"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/ShieldScreens.kt"
+            line="598"
+            column="28"
+            startOffset="24462"
+            endLine="598"
+            endColumn="42"
+            endOffset="24476"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableIntStateOf"
+            replacement="androidx.compose.runtime.mutableIntStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/ShieldScreens.kt"
+                startOffset="40663"
+                endOffset="40677"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/ShieldScreens.kt"
+            line="927"
+            column="28"
+            startOffset="40663"
+            endLine="927"
+            endColumn="42"
+            endOffset="40677"/>
+    </incident>
+
+    <incident
+        id="AutoboxingStateCreation"
+        severity="informational"
+        message="Prefer `mutableFloatStateOf` instead of `mutableStateOf`">
+        <fix-replace
+            description="Replace with mutableFloatStateOf"
+            replacement="androidx.compose.runtime.mutableFloatStateOf"
+            shortenNames="true"
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/ShieldScreens.kt"
+                startOffset="60322"
+                endOffset="60336"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/ShieldScreens.kt"
+            line="1376"
+            column="28"
+            startOffset="60322"
+            endLine="1376"
+            endColumn="42"
+            endOffset="60336"/>
+    </incident>
+
+    <incident
+        id="ComposableNaming"
+        severity="warning"
+        message="Composable functions with a return type should start with a lowercase letter">
+        <fix-replace
+            description="Change to bodyStyle"
+            robot="true"
+            independent="true"
+            oldString="BodyStyle"
+            replacement="bodyStyle"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/theme/Type.kt"
+            line="63"
+            column="5"
+            startOffset="2563"
+            endLine="63"
+            endColumn="14"
+            endOffset="2572"/>
+    </incident>
+
+    <incident
+        id="ModifierParameter"
+        severity="warning"
+        message="Modifier parameter should be the first optional parameter">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/theme/Type.kt"
+            line="77"
+            column="5"
+            startOffset="3017"
+            endLine="77"
+            endColumn="13"
+            endOffset="3025"/>
+    </incident>
+
+    <incident
+        id="ComposableNaming"
+        severity="warning"
+        message="Composable functions with a return type should start with a lowercase letter">
+        <fix-replace
+            description="Change to label"
+            robot="true"
+            independent="true"
+            oldString="Label"
+            replacement="label"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/theme/Type.kt"
+            line="44"
+            column="21"
+            startOffset="1777"
+            endLine="44"
+            endColumn="26"
+            endOffset="1782"/>
+    </incident>
+
+    <incident
+        id="ComposableNaming"
+        severity="warning"
+        message="Composable functions with a return type should start with a lowercase letter">
+        <fix-replace
+            description="Change to display"
+            robot="true"
+            independent="true"
+            oldString="Display"
+            replacement="display"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/theme/Type.kt"
+            line="54"
+            column="21"
+            startOffset="2193"
+            endLine="54"
+            endColumn="28"
+            endOffset="2200"/>
+    </incident>
+
+    <incident
+        id="ChromeOsAbiSupport"
+        severity="warning"
+        message="Missing x86_64 ABI support for ChromeOS">
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="24"
+            column="27"
+            startOffset="893"
+            endLine="24"
+            endColumn="46"
+            endOffset="912"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.19.1">
+        <fix-replace
+            description="Change to 1.19.1"
+            family="Update versions"
+            oldString="1.13.1"
+            replacement="1.19.1"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="110"
+            column="20"
+            startOffset="4054"
+            endLine="110"
+            endColumn="51"
+            endOffset="4085"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.appcompat:appcompat than 1.7.0 is available: 1.8.0">
+        <fix-replace
+            description="Change to 1.8.0"
+            family="Update versions"
+            oldString="1.7.0"
+            replacement="1.8.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="111"
+            column="20"
+            startOffset="4106"
+            endLine="111"
+            endColumn="56"
+            endOffset="4142"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.activity:activity-compose than 1.9.0 is available: 1.13.0">
+        <fix-replace
+            description="Change to 1.13.0"
+            family="Update versions"
+            oldString="1.9.0"
+            replacement="1.13.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="120"
+            column="20"
+            startOffset="4576"
+            endLine="120"
+            endColumn="62"
+            endOffset="4618"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.navigation:navigation-compose than 2.7.7 is available: 2.10.2">
+        <fix-replace
+            description="Change to 2.10.2"
+            family="Update versions"
+            oldString="2.7.7"
+            replacement="2.10.2"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="121"
+            column="20"
+            startOffset="4639"
+            endLine="121"
+            endColumn="66"
+            endOffset="4685"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.2 is available: 2.11.1">
+        <fix-replace
+            description="Change to 2.11.1"
+            family="Update versions"
+            oldString="2.8.2"
+            replacement="2.11.1"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="122"
+            column="20"
+            startOffset="4706"
+            endLine="122"
+            endColumn="72"
+            endOffset="4758"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.security:security-crypto than 1.1.0-alpha06 is available: 1.1.0">
+        <fix-replace
+            description="Change to 1.1.0"
+            family="Update versions"
+            oldString="1.1.0-alpha06"
+            replacement="1.1.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="126"
+            column="20"
+            startOffset="4910"
+            endLine="126"
+            endColumn="69"
+            endOffset="4959"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.work:work-runtime-ktx than 2.9.1 is available: 2.12.0">
+        <fix-replace
+            description="Change to 2.12.0"
+            family="Update versions"
+            oldString="2.9.1"
+            replacement="2.12.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="128"
+            column="20"
+            startOffset="5061"
+            endLine="128"
+            endColumn="58"
+            endOffset="5099"/>
+    </incident>
+
+    <incident
+        id="IconLauncherShape"
+        severity="warning"
+        message="Launcher icon used as round icon did not have a circular shape">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-mdpi/ic_launcher_round.png"/>
+    </incident>
+
+    <incident
+        id="IconLauncherShape"
+        severity="warning"
+        message="Launcher icon used as round icon did not have a circular shape">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/mipmap-hdpi/ic_launcher_round.png"/>
+    </incident>
+
+    <incident
+        id="MissingTranslation"
+        severity="error"
+        message="&quot;app_name&quot; is not translated in &quot;hi&quot; (Hindi), &quot;kn&quot; (Kannada), &quot;or&quot; (Odia), &quot;mr&quot; (Marathi), &quot;bn&quot; (Bangla), &quot;ta&quot; (Tamil), &quot;gu&quot; (Gujarati), &quot;pa&quot; (Punjabi), &quot;te&quot; (Telugu), &quot;as&quot; (Assamese), &quot;ne&quot; (Nepali), &quot;ur&quot; (Urdu), &quot;ml&quot; (Malayalam)">
+        <fix-attribute
+            description="Mark non-translatable"
+            attribute="translatable"
+            value="false"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="4"
+            column="13"
+            startOffset="89"
+            endLine="4"
+            endColumn="28"
+            endOffset="104"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-as/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5456"
+            endLine="74"
+            endColumn="283"
+            endOffset="5734"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-bn/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5442"
+            endLine="74"
+            endColumn="285"
+            endOffset="5722"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-gu/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5349"
+            endLine="74"
+            endColumn="285"
+            endOffset="5629"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-hi/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5321"
+            endLine="74"
+            endColumn="296"
+            endOffset="5612"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-kn/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5685"
+            endLine="74"
+            endColumn="313"
+            endOffset="5993"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ml/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5821"
+            endLine="74"
+            endColumn="322"
+            endOffset="6138"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-mr/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5328"
+            endLine="74"
+            endColumn="269"
+            endOffset="5592"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ne/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5423"
+            endLine="74"
+            endColumn="292"
+            endOffset="5710"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-or/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5508"
+            endLine="74"
+            endColumn="287"
+            endOffset="5790"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-pa/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5363"
+            endLine="74"
+            endColumn="297"
+            endOffset="5655"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ta/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5859"
+            endLine="74"
+            endColumn="312"
+            endOffset="6166"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-te/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5682"
+            endLine="74"
+            endColumn="311"
+            endOffset="5988"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+    <incident
+        id="StringFormatCount"
+        severity="warning"
+        message="Inconsistent number of arguments in formatting string `about_measured_body`; found both 0 here and 1 in values/strings.xml">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values-ur/strings.xml"
+            line="74"
+            column="5"
+            startOffset="5355"
+            endLine="74"
+            endColumn="284"
+            endOffset="5634"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"
+            message="Conflicting number of arguments (1) here"/>
+    </incident>
+
+    <incident
+        id="StringFormatInvalid"
+        severity="error"
+        message="Incorrect formatting string `about_measured_body`; missing conversion character in &apos;`% f`&apos;?">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="87"
+            column="5"
+            startOffset="5523"
+            endLine="87"
+            endColumn="325"
+            endOffset="5843"/>
+    </incident>
+
+</incidents>

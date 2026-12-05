@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frugalshield.qa.QaFailoverTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:52:52" hostname="c-6b141e17-1463cd94-b31e55918e67" time="0.311">
+  <properties/>
+  <testcase name="corrupt_model_evaluate_degrades_to_rules_only_verdict" classname="com.frugalshield.qa.QaFailoverTest" time="0.042"/>
+  <testcase name="rules_only_never_fabricates_neural_provenance" classname="com.frugalshield.qa.QaFailoverTest" time="0.002"/>
+  <testcase name="brain_absent_brainArmed_is_false_no_throw" classname="com.frugalshield.qa.QaFailoverTest" time="0.001"/>
+  <testcase name="hostile_engine_mode_value_falls_back_offline_and_pipeline_lives" classname="com.frugalshield.qa.QaFailoverTest" time="0.003"/>
+  <testcase name="online_mode_without_config_uses_the_local_floor" classname="com.frugalshield.qa.QaFailoverTest" time="0.252"/>
+  <testcase name="brain_corrupt_file_brainArmed_is_false_no_throw" classname="com.frugalshield.qa.QaFailoverTest" time="0.001"/>
+  <testcase name="brain_repeated_calls_stable_and_never_pin_a_broken_singleton" classname="com.frugalshield.qa.QaFailoverTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

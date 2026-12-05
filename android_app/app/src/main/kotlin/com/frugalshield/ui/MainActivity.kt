@@ -98,7 +98,9 @@ class MainActivity : AppCompatActivity() {
         setContent {
             SafeModeRoot(
                 startOnHome = !firstRun,
-                alertRoute = gotoRoute?.takeIf { it in setOf("home", "feed", "family", "more", "weekly", "panic") },
+                // v2.7.0: "messages" — the chat-style verdict ledger is a
+                // legit alert landing target (owner brief: messaging-app feel)
+                alertRoute = gotoRoute?.takeIf { it in setOf("home", "feed", "family", "more", "weekly", "panic", "messages") },
             )
         }
     }
@@ -276,6 +278,8 @@ fun ChaukasGraph(startOnHome: Boolean, alertRoute: String? = null) {
                 composable("home") { HomeScreen { nav.navigate(it) } }
                 composable("feed") { FeedScreen { nav.navigate(it) } }
                 composable("inbox") { InboxScreen { nav.navigate(it) } }
+                // v2.7.0 — MESSAGES: chat-style verdict ledger (newest at bottom)
+                composable("messages") { MessagesScreen { nav.navigate(it) } }
                 composable("family") { FamilyScreen { nav.navigate(it) } }
                 composable("more") { SettingsScreen { nav.navigate(it) } }
                 composable("alerts") { NotifsScreen { nav.navigate(it) } }
@@ -308,7 +312,9 @@ fun ChaukasGraph(startOnHome: Boolean, alertRoute: String? = null) {
             if (currentRoute == "home" && !startOnHome) {
                 prefs.edit().putBoolean("onboarding_done", true).apply()
             }
-            if (currentRoute in setOf("home", "feed", "family", "more")) {
+            // v2.7.0: "messages" joins the remembered tabs — a cold start
+            // lands back in the chat ledger if that is where the user was
+            if (currentRoute in setOf("home", "feed", "family", "more", "messages")) {
                 prefs.edit().putString("session_last_tab", currentRoute).apply()
             }
         }

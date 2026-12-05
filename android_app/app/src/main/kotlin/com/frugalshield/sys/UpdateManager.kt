@@ -24,6 +24,10 @@ object UpdateManager {
     private const val K_URL = "update_latest_url"
     private const val K_CHECKED_AT = "update_checked_at"
     private const val CHECK_INTERVAL_MS = 6L * 3600 * 1000 // 6h backoff
+    // v2.7 perf: failure backoff — an offline/unreachable feed must not be
+    // re-dialled on EVERY cold start; a failed attempt blocks retries for 30 min.
+    private const val K_LAST_ATTEMPT = "update_last_attempt"
+    private const val RETRY_AFTER_FAIL_MS = 30L * 60 * 1000
 
     data class UpdateInfo(val available: Boolean, val latest: String, val url: String, val checkedEver: Boolean = true)
 
@@ -66,6 +70,10 @@ object UpdateManager {
             Log.w(TAG, "update check failed: ${t.javaClass.simpleName}")
         } finally {
             conn?.disconnect()
+            // v2.7 perf: stamp the attempt regardless of outcome so the
+            // failure backoff in [shouldAutoCheck] can gate the next try.
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().putLong(K_LAST_ATTEMPT, System.currentTimeMillis()).apply()
         }
         return cached(context)
     }
@@ -74,7 +82,13 @@ object UpdateManager {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(K_CHECKED_AT, 0L)
 
     fun shouldAutoCheck(context: Context): Boolean =
-        System.currentTimeMillis() - lastCheckedAt(context) > CHECK_INTERVAL_MS
+        // v2.7 perf: 6h cadence on success (checked_at) AND a 30-min cooldown
+        // after any attempt — offline boots stop hammering the release feed.
+        System.currentTimeMillis() - lastCheckedAt(context) > CHECK_INTERVAL_MS &&
+            System.currentTimeMillis() - lastAttemptAt(context) > RETRY_AFTER_FAIL_MS
+
+    private fun lastAttemptAt(context: Context): Long =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getLong(K_LAST_ATTEMPT, 0L)
 
     fun openRelease(context: Context, url: String) {
         runCatching {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frugalshield.qa.QaUpgradePrefsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:54:02" hostname="c-6b141e17-1463cd94-b31e55918e67" time="0.018">
+  <properties/>
+  <testcase name="v25_shaped_install_gains_only_missing_defaults" classname="com.frugalshield.qa.QaUpgradePrefsTest" time="0.001"/>
+  <testcase name="migration_write_back_only_touches_missing_keys" classname="com.frugalshield.qa.QaUpgradePrefsTest" time="0.001"/>
+  <testcase name="hostile_values_survive_put_if_absent" classname="com.frugalshield.qa.QaUpgradePrefsTest" time="0.001"/>
+  <testcase name="quiet_hours_and_engine_dial_laws_hold_after_hostile_upgrade" classname="com.frugalshield.qa.QaUpgradePrefsTest" time="0.005"/>
+  <testcase name="double_boot_runs_migration_exactly_once" classname="com.frugalshield.qa.QaUpgradePrefsTest" time="0.001"/>
+  <testcase name="fresh_install_fills_full_default_schema" classname="com.frugalshield.qa.QaUpgradePrefsTest" time="0.001"/>
+  <testcase name="v26_shaped_install_is_a_pure_no_op" classname="com.frugalshield.qa.QaUpgradePrefsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frugalshield.qa.QaCrashLogFloodTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:52:52" hostname="c-6b141e17-1463cd94-b31e55918e67" time="0.148">
+  <properties/>
+  <testcase name="crash_files_older_than_14_days_are_evicted_first" classname="com.frugalshield.qa.QaCrashLogFloodTest" time="0.043"/>
+  <testcase name="clear_empties_dir_and_seen_set" classname="com.frugalshield.qa.QaCrashLogFloodTest" time="0.003"/>
+  <testcase name="flood_1000_caps_backlog_at_10_files" classname="com.frugalshield.qa.QaCrashLogFloodTest" time="0.095"/>
+  <testcase name="prune_keeps_newest_mtime_while_list_renders_name_desc" classname="com.frugalshield.qa.QaCrashLogFloodTest" time="0.004"/>
+  <testcase name="unread_and_seen_counters_are_honest" classname="com.frugalshield.qa.QaCrashLogFloodTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

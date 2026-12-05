@@ -150,6 +150,15 @@ class VernacularAlertOverlay(private val context: Context) {
             // locale makes every context here speak the S03 choice)
             .addAction(0, res.getString(R.string.notif_action_dial1930), callHelpline)
             .addAction(0, res.getString(R.string.notif_action_family), alertFamily)
+            // v2.7.0 belt-and-braces: mirror the channel's long-short-long scam
+            // pattern on the posted notification itself. O+ normally takes the
+            // CHANNEL's vibrationPattern (per-notification setVibrate is ignored
+            // on O+); this line covers OEM skins that drop channel vibration
+            // settings. The quiet variant (notifAlarm=false) stays vibration-free.
+            .apply {
+                if (com.frugalshield.context.ShieldStore.notifAlarm)
+                    setVibrate(com.frugalshield.ChaukasApp.SCAM_VIBRATION_PATTERN)
+            }
             .build()
         nm.notify(NOTIF_ID, notif)
     }

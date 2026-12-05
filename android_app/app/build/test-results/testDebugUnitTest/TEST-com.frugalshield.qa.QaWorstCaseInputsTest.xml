@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frugalshield.qa.QaWorstCaseInputsTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:54:02" hostname="c-6b141e17-1463cd94-b31e55918e67" time="1.419">
+  <properties/>
+  <testcase name="json_bomb_text_never_triggers_recursive_parsing" classname="com.frugalshield.qa.QaWorstCaseInputsTest" time="0.019"/>
+  <testcase name="one_megabyte_string_never_throws_and_verdict_stays_defined" classname="com.frugalshield.qa.QaWorstCaseInputsTest" time="0.697"/>
+  <testcase name="emoji_flood_5000_is_benign_and_never_throws" classname="com.frugalshield.qa.QaWorstCaseInputsTest" time="0.008"/>
+  <testcase name="burst_1000_identical_sms_is_stable_and_counters_exact" classname="com.frugalshield.qa.QaWorstCaseInputsTest" time="0.659"/>
+  <testcase name="whitespace_only_variants_are_stage1_benign_at_002" classname="com.frugalshield.qa.QaWorstCaseInputsTest" time="0.001"/>
+  <testcase name="mixed_script_homoglyph_never_throws_and_stays_defined" classname="com.frugalshield.qa.QaWorstCaseInputsTest" time="0.001"/>
+  <testcase name="hostile_sender_and_title_fields_survive_the_stores" classname="com.frugalshield.qa.QaWorstCaseInputsTest" time="0.028"/>
+  <testcase name="nul_zero_width_bidi_rtl_stay_defined_never_escalate" classname="com.frugalshield.qa.QaWorstCaseInputsTest" time="0.001"/>
+  <testcase name="malformed_base64_and_percent_junk_never_throws" classname="com.frugalshield.qa.QaWorstCaseInputsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

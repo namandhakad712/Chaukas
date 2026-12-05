@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frugalshield.ui.MessagesScreenLogicTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:54:04" hostname="c-6b141e17-1463cd94-b31e55918e67" time="0.019">
+  <properties/>
+  <testcase name="rules_only_priors_score_72" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.001"/>
+  <testcase name="titles_fall_back_to_category_when_missing" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.001"/>
+  <testcase name="neural_scam_sits_at_dial_floor_60" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="filter_safe_excludes_suspect_and_scam" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.001"/>
+  <testcase name="count_label_shows_shown_over_total" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="filter_suspect_catches_unjudged_rows" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="pct_label_is_bold_number_with_percent" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="online_model_scam_sits_at_dial_floor_60" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.001"/>
+  <testcase name="scam_verdict_badges_scam_band" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="chip_band_matches_band_of_score_for_every_real_path" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="unavailable_scores_50" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="filter_scam_keeps_only_scam_verdicts" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="judgment_headline_is_hinglish_not_a_raw_token" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="benign_scores_2" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="empty_state_is_filter_aware" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="band_boundaries_24_25_74_75" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="newest_at_bottom_ascending_order" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="filter_all_keeps_everything_including_unknown_values" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="fallback_scores_60" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.01"/>
+  <testcase name="unknown_and_fallback_badge_suspect" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="benign_and_corrected_badge_safe" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="band_zero_is_safe" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="band_top_and_coercion_never_crash" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="rules_hit_scores_95" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.001"/>
+  <testcase name="corrected_scores_2" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.0"/>
+  <testcase name="bubbles_carry_engine_provenance_and_headline" classname="com.frugalshield.ui.MessagesScreenLogicTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

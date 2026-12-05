@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.5.2" type="conditional_incidents">
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="fffffffff0000000" requiresApi="ffffffff00000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="25"
+            column="9"
+            startOffset="1348"
+            endLine="25"
+            endColumn="51"
+            endOffset="1390"/>
+        <map>
+            <api-levels id="minSdk"
+                value="fffffffff0000000"/>
+            <api-levels id="requiresApi"
+                value="ffffffff00000000"/>
+            <entry
+                name="message"
+                string="Attribute `localeConfig` is only used in API level 33 and higher (current min is %1$s)"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="fffffffff0000000" requiresApi="ffffffffc0000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/context/CoercionSignalTracker.kt"
+            line="47"
+            column="41"
+            startOffset="2236"
+            endLine="47"
+            endColumn="68"
+            endOffset="2263"/>
+        <map>
+            <entry
+                name="owner"
+                string="android.telephony.TelephonyManager"/>
+            <api-levels id="minSdk"
+                value="fffffffff0000000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffc0000000"/>
+            <entry
+                name="name"
+                string="unregisterTelephonyCallback"/>
+            <entry
+                name="message"
+                string="Call requires API level 31 (current min is %1$s): `android.telephony.TelephonyManager#unregisterTelephonyCallback`"/>
+            <entry
+                name="desc"
+                string="(Landroid.telephony.TelephonyCallback;)"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.READ_PHONE_STATE" message="Missing permissions required by TelecomManager.isInCall: %1$s" lastApi="2147483647"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/context/CoercionSignalTracker.kt"
+            line="95"
+            column="43"
+            startOffset="4430"
+            endLine="95"
+            endColumn="69"
+            endOffset="4456"/>
+        <map>
+            <entry
+                name="requirement"
+                string="android.permission.READ_PHONE_STATE"/>
+            <entry
+                name="message"
+                string="Missing permissions required by TelecomManager.isInCall: %1$s"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.ACCESS_NETWORK_STATE" message="Missing permissions required by ConnectivityManager.getNetworkCapabilities: %1$s" lastApi="2147483647"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/net/ApiClient.kt"
+            line="72"
+            column="24"
+            startOffset="3331"
+            endLine="72"
+            endColumn="67"
+            endOffset="3374"/>
+        <map>
+            <entry
+                name="requirement"
+                string="android.permission.ACCESS_NETWORK_STATE"/>
+            <entry
+                name="message"
+                string="Missing permissions required by ConnectivityManager.getNetworkCapabilities: %1$s"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.ACCESS_NETWORK_STATE" message="Missing permissions required by ConnectivityManager.getActiveNetwork: %1$s" lastApi="2147483647"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/net/ApiClient.kt"
+            line="72"
+            column="50"
+            startOffset="3357"
+            endLine="72"
+            endColumn="66"
+            endOffset="3373"/>
+        <map>
+            <entry
+                name="requirement"
+                string="android.permission.ACCESS_NETWORK_STATE"/>
+            <entry
+                name="message"
+                string="Missing permissions required by ConnectivityManager.getActiveNetwork: %1$s"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="fffffffff0000000" requiresApi="ffffffff00000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/net/ApiClient.kt"
+            line="127"
+            column="57"
+            startOffset="5785"
+            endLine="127"
+            endColumn="67"
+            endOffset="5795"/>
+        <map>
+            <entry
+                name="owner"
+                string="java.io.InputStream"/>
+            <api-levels id="minSdk"
+                value="fffffffff0000000"/>
+            <api-levels id="requiresApi"
+                value="ffffffff00000000"/>
+            <entry
+                name="name"
+                string="readNBytes"/>
+            <entry
+                name="message"
+                string="Call requires API level 33 (current min is %1$s): `java.io.InputStream#readNBytes`"/>
+            <entry
+                name="desc"
+                string="(I)"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NotificationPermission"
+        severity="error"
+        message="When targeting Android 13 or higher, posting a permission requires holding the `POST_NOTIFICATIONS` permission">
+        <fix-data missing="android.permission.POST_NOTIFICATIONS"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/sys/ShieldHeartbeat.kt"
+            line="148"
+            column="9"
+            startOffset="6853"
+            endLine="148"
+            endColumn="31"
+            endOffset="6875"/>
+    </incident>
+
+    <incident
+        id="NotificationPermission"
+        severity="error"
+        message="When targeting Android 13 or higher, posting a permission requires holding the `POST_NOTIFICATIONS` permission">
+        <fix-data missing="android.permission.POST_NOTIFICATIONS"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/sys/ShieldHeartbeat.kt"
+            line="190"
+            column="9"
+            startOffset="8853"
+            endLine="190"
+            endColumn="31"
+            endOffset="8875"/>
+    </incident>
+
+    <incident
+        id="StartActivityAndCollapseDeprecated"
+        severity="warning"
+        message="TileService#startActivityAndCollapse(Intent) is deprecated. Use TileService#startActivityAndCollapse(PendingIntent) instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/sys/ShieldTileService.kt"
+            line="52"
+            column="66"
+            startOffset="2185"
+            endLine="52"
+            endColumn="70"
+            endOffset="2189"/>
+        <map>
+            <condition targetLT="34"/>
+        </map>
+    </incident>
+
+    <incident
+        id="StartActivityAndCollapseDeprecated"
+        severity="error"
+        message="TileService#startActivityAndCollapse(Intent) is deprecated. Use TileService#startActivityAndCollapse(PendingIntent) instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/sys/ShieldTileService.kt"
+            line="52"
+            column="66"
+            startOffset="2185"
+            endLine="52"
+            endColumn="70"
+            endOffset="2189"/>
+        <map>
+            <condition targetGE="34"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="fffffffff0000000" requiresApi="ffffffff00000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/sys/VllmSr.kt"
+            line="208"
+            column="60"
+            startOffset="10599"
+            endLine="208"
+            endColumn="70"
+            endOffset="10609"/>
+        <map>
+            <entry
+                name="owner"
+                string="java.io.InputStream"/>
+            <api-levels id="minSdk"
+                value="fffffffff0000000"/>
+            <api-levels id="requiresApi"
+                value="ffffffff00000000"/>
+            <entry
+                name="name"
+                string="readNBytes"/>
+            <entry
+                name="message"
+                string="Call requires API level 33 (current min is %1$s): `java.io.InputStream#readNBytes`"/>
+            <entry
+                name="desc"
+                string="(I)"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NotificationPermission"
+        severity="error"
+        message="When targeting Android 13 or higher, posting a permission requires holding the `POST_NOTIFICATIONS` permission">
+        <fix-data missing="android.permission.POST_NOTIFICATIONS"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/VernacularAlertOverlay.kt"
+            line="163"
+            column="9"
+            startOffset="9413"
+            endLine="163"
+            endColumn="35"
+            endOffset="9439"/>
+    </incident>
+
+    <incident
+        id="BatteryLife"
+        severity="warning"
+        message="Use of `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` violates the Play Store Content Policy regarding acceptable use cases, as described in https://developer.android.com/training/monitoring-device-state/doze-standby.html">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+            line="212"
+            column="26"
+            startOffset="8044"
+            endLine="212"
+            endColumn="69"
+            endOffset="8087"/>
+        <map>
+            <condition targetGE="23"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="fffffffff0000000" requiresApi="ffffffff00000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/LifeScreens.kt"
+            line="809"
+            column="26"
+            startOffset="35404"
+            endLine="809"
+            endColumn="72"
+            endOffset="35450"/>
+        <map>
+            <entry
+                name="owner"
+                string="android.Manifest.permission"/>
+            <api-levels id="minSdk"
+                value="fffffffff0000000"/>
+            <api-levels id="requiresApi"
+                value="ffffffff00000000"/>
+            <entry
+                name="name"
+                string="POST_NOTIFICATIONS"/>
+            <entry
+                name="message"
+                string="Field requires API level 33 (current min is %1$s): `android.Manifest.permission#POST_NOTIFICATIONS`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="fffffffff0000000" requiresApi="ffffffff00000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/SetupScreens.kt"
+            line="548"
+            column="18"
+            startOffset="22896"
+            endLine="548"
+            endColumn="64"
+            endOffset="22942"/>
+        <map>
+            <entry
+                name="owner"
+                string="android.Manifest.permission"/>
+            <api-levels id="minSdk"
+                value="fffffffff0000000"/>
+            <api-levels id="requiresApi"
+                value="ffffffff00000000"/>
+            <entry
+                name="name"
+                string="POST_NOTIFICATIONS"/>
+            <entry
+                name="message"
+                string="Field requires API level 33 (current min is %1$s): `android.Manifest.permission#POST_NOTIFICATIONS`"/>
+        </map>
+    </incident>
+
+    <incident
+        id="BatteryLife"
+        severity="warning"
+        message="Use of `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` violates the Play Store Content Policy regarding acceptable use cases, as described in https://developer.android.com/training/monitoring-device-state/doze-standby.html">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/SetupScreens.kt"
+            line="585"
+            column="34"
+            startOffset="24416"
+            endLine="585"
+            endColumn="77"
+            endOffset="24459"/>
+        <map>
+            <condition targetGE="23"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.ANSWER_PHONE_CALLS" message="Missing permissions required by TelecomManager.endCall: %1$s" lastApi="2147483647"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/ShieldScreens.kt"
+            line="411"
+            column="30"
+            startOffset="16792"
+            endLine="411"
+            endColumn="42"
+            endOffset="16804"/>
+        <map>
+            <entry
+                name="requirement"
+                string="android.permission.ANSWER_PHONE_CALLS"/>
+            <entry
+                name="message"
+                string="Missing permissions required by TelecomManager.endCall: %1$s"/>
+        </map>
+    </incident>
+
+    <incident
+        id="InlinedApi"
+        severity="warning"
+        message="">
+        <fix-data minSdk="fffffffff0000000" requiresApi="ffffffff00000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*2}/com/frugalshield/ui/screens/ShieldScreens.kt"
+            line="625"
+            column="18"
+            startOffset="25959"
+            endLine="625"
+            endColumn="64"
+            endOffset="26005"/>
+        <map>
+            <entry
+                name="owner"
+                string="android.Manifest.permission"/>
+            <api-levels id="minSdk"
+                value="fffffffff0000000"/>
+            <api-levels id="requiresApi"
+                value="ffffffff00000000"/>
+            <entry
+                name="name"
+                string="POST_NOTIFICATIONS"/>
+            <entry
+                name="message"
+                string="Field requires API level 33 (current min is %1$s): `android.Manifest.permission#POST_NOTIFICATIONS`"/>
+        </map>
+    </incident>
+
+</incidents>

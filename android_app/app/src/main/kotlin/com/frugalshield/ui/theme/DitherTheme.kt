@@ -103,21 +103,42 @@ private fun lightSignals() = SignalColors(
     cobalt = BrandGround.cobaltLight, ring = PaperRing,
 )
 
-private fun darkScheme() = darkColorScheme(
-    primary = NightInk, onPrimary = NightBg,
-    background = NightBg, onBackground = NightInk,
-    surface = NightCard, onSurface = NightInk,
-    surfaceVariant = NightSec, onSurfaceVariant = NightMut,
-    outline = NightLine,
-)
-
-private fun lightScheme() = lightColorScheme(
-    primary = PaperInk, onPrimary = PaperCard,
-    background = PaperBg, onBackground = PaperInk,
-    surface = PaperCard, onSurface = PaperInk,
-    surfaceVariant = PaperSec, onSurfaceVariant = PaperMut,
-    outline = PaperLine,
-)
+// v2.7 perf: the two grounds + their signal/chrome sets are immutable —
+// built ONCE (lazy) instead of re-allocated on every theme composition.
+private val DarkScheme by lazy {
+    darkColorScheme(
+        primary = NightInk, onPrimary = NightBg,
+        background = NightBg, onBackground = NightInk,
+        surface = NightCard, onSurface = NightInk,
+        surfaceVariant = NightSec, onSurfaceVariant = NightMut,
+        outline = NightLine,
+    )
+}
+private val LightScheme by lazy {
+    lightColorScheme(
+        primary = PaperInk, onPrimary = PaperCard,
+        background = PaperBg, onBackground = PaperInk,
+        surface = PaperCard, onSurface = PaperInk,
+        surfaceVariant = PaperSec, onSurfaceVariant = PaperMut,
+        outline = PaperLine,
+    )
+}
+private val DarkSignals by lazy { darkSignals() }
+private val LightSignals by lazy { lightSignals() }
+private val DarkChrome by lazy {
+    DitherChrome(
+        srf = NightCard, srf2 = NightSec,
+        ink2 = NightMut, ink3 = NightMut.copy(alpha = 0.62f),
+        line = NightLine, line2 = NightInk.copy(alpha = 0.24f),
+    )
+}
+private val LightChrome by lazy {
+    DitherChrome(
+        srf = PaperCard, srf2 = PaperSec,
+        ink2 = PaperMut, ink3 = PaperMut.copy(alpha = 0.62f),
+        line = PaperLine, line2 = PaperInk.copy(alpha = 0.28f),
+    )
+}
 
 /** Root theme wrapper. Two grounds, no panic ground (v2.0 §2.3). */
 @Composable
@@ -125,21 +146,9 @@ fun DitherTheme(
     dark: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val scheme: ColorScheme = if (dark) darkScheme() else lightScheme()
-    val signals = if (dark) darkSignals() else lightSignals()
-    val chrome = if (dark) {
-        DitherChrome(
-            srf = NightCard, srf2 = NightSec,
-            ink2 = NightMut, ink3 = NightMut.copy(alpha = 0.62f),
-            line = NightLine, line2 = NightInk.copy(alpha = 0.24f),
-        )
-    } else {
-        DitherChrome(
-            srf = PaperCard, srf2 = PaperSec,
-            ink2 = PaperMut, ink3 = PaperMut.copy(alpha = 0.62f),
-            line = PaperLine, line2 = PaperInk.copy(alpha = 0.28f),
-        )
-    }
+    val scheme: ColorScheme = if (dark) DarkScheme else LightScheme
+    val signals = if (dark) DarkSignals else LightSignals
+    val chrome = if (dark) DarkChrome else LightChrome
 
     androidx.compose.runtime.CompositionLocalProvider(
         LocalSignals provides signals,

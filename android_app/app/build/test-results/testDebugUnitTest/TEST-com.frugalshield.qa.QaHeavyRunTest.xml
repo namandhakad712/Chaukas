@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frugalshield.qa.QaHeavyRunTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:52:52" hostname="c-6b141e17-1463cd94-b31e55918e67" time="2.473">
+  <properties/>
+  <testcase name="heavy_run_12k_pipeline_no_throw_and_wall_under_2s" classname="com.frugalshield.qa.QaHeavyRunTest" time="2.407"/>
+  <testcase name="heavy_run_store_rings_stay_bounded" classname="com.frugalshield.qa.QaHeavyRunTest" time="0.02"/>
+  <testcase name="heavy_run_verdict_law_matches_stage1_semantics" classname="com.frugalshield.qa.QaHeavyRunTest" time="0.041"/>
+  <testcase name="heavy_run_distribution_and_honest_counters" classname="com.frugalshield.qa.QaHeavyRunTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

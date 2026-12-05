@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frugalshield.perf.MigrationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:52:52" hostname="c-6b141e17-1463cd94-b31e55918e67" time="0.005">
+  <properties/>
+  <testcase name="current schema is a no-op" classname="com.frugalshield.perf.MigrationTest" time="0.002"/>
+  <testcase name="v0 user-set values are never overwritten" classname="com.frugalshield.perf.MigrationTest" time="0.001"/>
+  <testcase name="v0 migration is additive-only — unknown keys untouched" classname="com.frugalshield.perf.MigrationTest" time="0.001"/>
+  <testcase name="v0 missing keys gain safe defaults" classname="com.frugalshield.perf.MigrationTest" time="0.0"/>
+  <testcase name="fresh install enters as v0 and fills the full default schema" classname="com.frugalshield.perf.MigrationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

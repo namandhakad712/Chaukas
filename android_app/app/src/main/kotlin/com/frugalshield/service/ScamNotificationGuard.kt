@@ -54,6 +54,10 @@ class ScamNotificationGuard : NotificationListenerService() {
     override fun onDestroy() {
         // QA re-audit P1-6: destroy/rebind leaked the in-flight Job forever
         scope.cancel()
+        // v2.7 QA leak fix: release the telephony listener pinned by the tracker
+        // (a new one is built in onCreate on every rebind — without this each
+        // destroy/reconnect cycle leaked a PhoneStateListener registration).
+        runCatching { coercionTracker.unregister() }
         super.onDestroy()
     }
 

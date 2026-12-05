@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.frugalshield.qa.QaLeakAuditTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-05T15:52:55" hostname="c-6b141e17-1463cd94-b31e55918e67" time="0.603">
+  <properties/>
+  <testcase name="daystats_ring_30_day_window_eviction" classname="com.frugalshield.qa.QaLeakAuditTest" time="0.004"/>
+  <testcase name="coercion_tracker_unregister_releases_and_is_idempotent" classname="com.frugalshield.qa.QaLeakAuditTest" time="0.007"/>
+  <testcase name="titles_ring_cap_kill_switch_and_prune_titles" classname="com.frugalshield.qa.QaLeakAuditTest" time="0.547"/>
+  <testcase name="ledger_ring_evicts_beyond_200_rows" classname="com.frugalshield.qa.QaLeakAuditTest" time="0.018"/>
+  <testcase name="heavy_run_counters_single_source_of_truth" classname="com.frugalshield.qa.QaLeakAuditTest" time="0.002"/>
+  <testcase name="singleflight_drained_and_rate_deque_window_bounded" classname="com.frugalshield.qa.QaLeakAuditTest" time="0.01"/>
+  <testcase name="shieldstore_100x_reinit_idempotence" classname="com.frugalshield.qa.QaLeakAuditTest" time="0.009"/>
+  <testcase name="daystats_hostile_rows_parse_and_preserve" classname="com.frugalshield.qa.QaLeakAuditTest" time="0.001"/>
+  <system-out><![CDATA[heavy run walls: eval=599ms stores=1672ms
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

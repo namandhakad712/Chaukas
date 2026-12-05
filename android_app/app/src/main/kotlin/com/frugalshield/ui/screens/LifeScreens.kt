@@ -101,6 +101,8 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlin.random.Random
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 // ------------------------------------------------------------------
@@ -119,9 +121,11 @@ private fun tabRoute(t: Tab): String = when (t) {
  * Bumps on every ON_RESUME so live system state (listener grant,
  * battery exemption, engine mode) is re-queried after the user
  * returns from the system settings screen.
+ * v2.7 perf: shared with ShieldScreens (Home) so the permission rows
+ * flip the moment the user comes back from a grant.
  */
 @Composable
-private fun onResumeTick(): Int {
+internal fun onResumeTick(): Int {
     var tick by remember { mutableStateOf(0) }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
@@ -197,15 +201,9 @@ private fun KitSwitchRow(title: String, sub: String, on: Boolean, onChange: (Boo
     }
 }
 
-private fun openListenerSettings(ctx: Context) {
-    try {
-        ctx.startActivity(
-            Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        )
-    } catch (_: Exception) {
-    }
-}
+// v2.7 perf: openListenerSettings moved to ShieldScreens.kt (internal) so
+// Home's single-tap "ENABLE SHIELD" row and these settings rows share ONE
+// deep-link helper — no duplicate top-level function in the package.
 
 private fun requestBatteryExempt(ctx: Context) {
     try {
@@ -634,7 +632,9 @@ fun WeeklyScreen(go: (String) -> Unit) {
     val wk = remember { isoWeek() }
     val scanned = remember(wtick) { KeyStoreHelper.counter(ctx, "stat_scanned") }
     val blocked = remember(wtick) { KeyStoreHelper.counter(ctx, "stat_blocked") }
-    val scamEntries = remember { RecentActivityStore.readAll(ctx).filter { it.isScam } }
+    // v2.7 perf: ledger keyed to the resume tick like its siblings — the
+    // category chart went stale for the whole session (read-once remember).
+    val scamEntries = remember(wtick) { RecentActivityStore.readAll(ctx).filter { it.isScam } }
     // REAL category distribution over scam ledger entries (top 5)
     val cats: List<Pair<String, Int>> = remember(scamEntries) {
         if (scamEntries.isEmpty()) {
@@ -797,8 +797,12 @@ fun SettingsScreen(go: (String) -> Unit) {
             var refreshTick by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
             var checking by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
             var checkFailed by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-            val demoOn = refreshTick >= 0 && ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
-                .getBoolean("show_demo_corpus", true)
+            // v2.7 perf: prefs reads memoised per tick (were re-read on every
+            // recomposition of this screen)
+            val demoOn = remember(tick, refreshTick) {
+                ctx.getSharedPreferences("frugalshield", Context.MODE_PRIVATE)
+                    .getBoolean("show_demo_corpus", true)
+            }
             // QA 5.1: ONE honest card for every system grant — no scavenger hunt
             val alertsOn = remember(tick) {
                 androidx.core.content.ContextCompat.checkSelfPermission(
@@ -912,7 +916,11 @@ fun SettingsScreen(go: (String) -> Unit) {
                 Pill("SEE PROOF", tone = PillTone.GHOST, size = PillSize.SM) { go("privacy") }
             })
             // ── SYSTEM · v2.1.0 — update / provider / debug bench ──
-            val upd = com.frugalshield.sys.UpdateManager.cached(ctx)
+            // v2.7 perf: update state comes from the offline cache — the UI
+            // NEVER blocks on network; the CHECK tap moves the fetch to IO
+            // and hops the state writes back to the main thread.
+            val upd = remember(tick, refreshTick) { com.frugalshield.sys.UpdateManager.cached(ctx) }
+            val checkScope = androidx.compose.runtime.rememberCoroutineScope()
             var apiCfg by remember(tick) { mutableStateOf(KeyStoreHelper.loadOnlineConfig(ctx)) }
             var providerSheet by remember { mutableStateOf(false) }
             SettingRow(
@@ -929,14 +937,19 @@ fun SettingsScreen(go: (String) -> Unit) {
                         when { checking -> "CHECKING…"; checkFailed -> "RETRY"; else -> "CHECK" },
                         tone = PillTone.GHOST, size = PillSize.SM, enabled = !checking,
                     ) {
+                        // v2.7 perf: was a raw Thread{} writing Compose state
+                        // from a worker thread — now a structured coroutine on
+                        // IO, state written back on Main.
                         checking = true; checkFailed = false
-                        Thread {
+                        checkScope.launch(kotlinx.coroutines.Dispatchers.IO) {
                             com.frugalshield.sys.UpdateManager.refresh(ctx)
                             val again = com.frugalshield.sys.UpdateManager.cached(ctx)
-                            if (!again.checkedEver && !again.available) checkFailed = true
-                            checking = false
-                            refreshTick++
-                        }.start()
+                            withContext(kotlinx.coroutines.Dispatchers.Main) {
+                                if (!again.checkedEver && !again.available) checkFailed = true
+                                checking = false
+                                refreshTick++
+                            }
+                        }
                     }
                 },
             )
@@ -969,8 +982,13 @@ fun SettingsScreen(go: (String) -> Unit) {
                 )
             }
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
+                // v2.7 perf: version read from PackageManager — the footer no
+                // longer lies after an update lands on top of an older install.
+                val appVersion = remember(tick) {
+                    com.frugalshield.sys.UpdateManager.installedVersion(ctx)
+                }
                 MonoText(
-                    "CHAUKAS 2.4.0 · MADE FOR BHARAT · APACHE-2.0", size = 8,
+                    "CHAUKAS v$appVersion · MADE FOR BHARAT · APACHE-2.0", size = 8,
                     tracking = 0.18f, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
