@@ -1,5 +1,52 @@
 # MEMORY — Chaukas / FrugalShield
 
+**Session 16 (2026-12-05): v2.7.0 SHIPPED — Messages chat UI, haptics, perf round, trilingual guides, 106/106 QA**
+
+- v2.7.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.7.0
+  (APK code 13 + 3 guide PDFs + QA report + SHA, all 201). HEAD 7e06b28.
+- SANDBOX RECYCLE ate everything mid-session (repo+SDK+keystore+gradle cache
+  gone; download/ survived). Recovery path that worked: re-clone → restore
+  perf-swarm backups from download/perf-swarm-v2.7/ (7 files, ShieldMigrations
+  lives INSIDE ShieldStore.kt:187) → SDK rebuild → keystore #3. KEY #3 NOW:
+  v2.5/v2.6/v2.7 users must uninstall before cross-version install. Keystore
+  + creds stored in TWO places: download/frugal-decision-shield-pack/keystore/
+  AND download/keystore-backup-v270/.
+- Owner renames: mascot चौकू/Chaukoo → **चौकस/Chaukas** (Chaukoo reads
+  inappropriate). Guides rebuilt trilingual: HINGLISH (primary) / EN / HI,
+  9 pages each, all gates pass; source HTMLs + chaukas-fonts.css in download/.
+- MessagesScreen (owner demand): Google-Messages chat ledger, newest at
+  bottom, ALL/SAFE/SUSPECT/SCAM filters, color verdict + bold risk-% chip
+  (bandOf <25/<75/≥75), tap-expand provenance. Honest implied scores (rules
+  95 / priors 72 / fallback 60 / unavailable 50 / benign 2). No SMS body in
+  storage by law — bubbles show judgment lines + stored sender titles.
+- ui/Haptics.kt: tick 12ms / confirm 28ms / alarm 90-70-90 (SCAM only),
+  API-29+ guarded, system setting aware; VIBRATE permission added.
+  scam_alerts channel vibration [0,480,160,120,160,480] (immutable-channel
+  caveat: fresh installs only; setVibrate mirror per-notification).
+- Perf round: boot-prefs single handle, memoised Home reads, derivedStateOf,
+  remember streams, spring(0.8)+ANIMATOR_DURATION_SCALE gate, UpdateManager
+  backoff+structured IO, 105 dead strings trimmed (re-trim skipped in restore
+  — needs lint artifacts, negligible size).
+- QA: FULL suite 106/106 (43 qa + 26 ui + 22 core + 10 stage1 + 5 migration).
+  12k SMS in 614ms; crashlog cap 10; DayStats ≤30; upgrade prefs all shapes.
+  Report: download/Chaukas-2.7.0-QA-Stress-Report.md.
+- Leak FIXED: CoercionSignalTracker.unregister() (telephony handles released
+  in Guard.onDestroy; verified ×50 idempotent). NOTE: B-swarm repaired my
+  restore artifacts — CoercionSignalTracker PhoneStateListener needs fully-
+  qualified name (no import), and DitherTheme lives at ui/theme/ NOT ui/.
+- P2 KNOWN (v2.8): VllmSr.kt:68 quadratic redact regex (25.4s @ 100k chars,
+  CrashLog path only); ShieldStore.kt:88,94 non-atomic counter += (₹ receipt
+  race, audit-reproduced); P3: RecentActivityStore same-ms title collapse,
+  CrashLog.clear() recreates dir.
+- README top = docs/launch.gif (PIL-generated, scripts/make_launch_gif.py,
+  82KB 288x512 20-frame).
+- DitherTheme restore gotcha: perf backup path ui/DitherTheme.kt was WRONG
+  (real: ui/theme/DitherTheme.kt) — when restoring backups, verify packages
+  match before cp.
+- NEXT (v2.8): fix 2×P2 + 2×P3, baseline profile, R8 with device-tested keep
+  rules, real-device smoke test on KE5k (owner: adb logcat if issues).
+
+
 **Session 15 (2026-12-04): v2.6.0 SHIPPED — launch-crash diagnosed+fixed, real icon, safe-mode airbag, visual guide**
 
 - v2.6.0 LIVE: https://github.com/namandhakad712/Chaukas/releases/tag/v2.6.0
